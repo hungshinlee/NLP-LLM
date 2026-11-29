@@ -76,7 +76,7 @@ W13 p53, p81, p83, p85 · no new numbers
 :::
 
 ::: {.footer}
-half-time: p52 · board: p29, p31, p36, p45, p74, p84 · live: p9, p34, p37, p49, p76
+half-time: p52 · board: p29, p31, p37, p46, p74, p84 · live: p9, p34, p38, p50, p76
 :::
 
 ## What you should be able to do by the end of today
@@ -113,7 +113,7 @@ Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29)
 {{< include assets/w14/demo1-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29) · it returns at p37
+Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29) · it returns at p38
 :::
 
 ## Replay + live: demo 1 (a) — which of these is its score?
@@ -134,7 +134,7 @@ Guess first: on the same 200 questions, **how many points between the highest ro
 
 ::: {.fragment}
 ::: {.claim}
-Hold on to the question. **Which differences here are real** comes back at p37, with an error bar.
+Hold on to the question. **Which differences here are real** comes back at p38, with an error bar.
 :::
 :::
 
@@ -162,7 +162,7 @@ $d$, $N$ as in W4 · $L$ stays the context length: "L0" is our $\ell_0$ · last 
 
 # The same model, the same questions. Why are the scores different? {.section-title}
 
-## A measurement: the model × the items × the apparatus
+## A measurement: the model $\times$ the items $\times$ the apparatus
 
 {{< include assets/w14/measure.inline.qmd >}}
 
@@ -195,7 +195,7 @@ Where the picture fails: **a scale and a person are two separate things.** Here 
 :::
 
 ::: {.footer}
-an analogy, with its failure point · the three leaks: p44, p22, p80
+an analogy, with its failure point · the three leaks: p45, p22, p80
 :::
 
 ## The apparatus: one question, four ways to read the answer
@@ -295,7 +295,7 @@ Misconception 2 · W7 p57
 ## Items can be wrong: an estimated 6.49% of MMLU
 
 - **Gema et al. (NAACL 2025)** re-annotated a sample of MMLU by hand: an estimated **6.49% of the questions contain errors** — and the errors are not spread evenly: **57% in the Virology subset**
-- the corrected sample is **MMLU-Redux**. Demo 1 marks which of our 200 questions it flags; p37 drops them and looks at the ranking again
+- the corrected sample is **MMLU-Redux**. Demo 1 marks which of our 200 questions it flags; p38 drops them and looks at the ranking again
 - two later benchmarks were built partly in response: **MMLU-Pro** (NeurIPS 2024, Datasets and Benchmarks) and **GPQA** (COLM 2024)
 
 ::: {.claim}
@@ -406,7 +406,7 @@ our arithmetic · w14-data.json `se` · assumes independent items and a large $n
 
 | | what goes wrong | how much |
 |:---|:---|:---|
-| **items in groups** — several questions on one passage, one subject | the independent unit is the group, not the item: the variance grows by about $1 + (c - 1)\rho$ | Miller's Table 4, real evaluations: the corrected SE is **3.05×** (DROP), 1.88× (MGSM), 1.10× (RACE-H) the naive one |
+| **items in groups** — several questions on one passage, one subject | the independent unit is the group, not the item: the variance grows by about $1 + (c - 1)\rho$ | Miller's Table 4, real evaluations: the corrected SE is **$3.05\times$** (DROP), $1.88\times$ (MGSM), $1.10\times$ (RACE-H) the naive one |
 | **small $n$** — tens, up to a few hundred | the normal approximation is too narrow, worst near 0% and 100% | 50 right out of 50: the formula gives **a width of zero**; a Wilson interval gives 92.9% to 100% |
 
 : {tbl-colwidths="[30,38,32]"}
@@ -510,7 +510,7 @@ Demo 1 (b) · not built yet (2026-11-29) · standard library only · resample **
 - **the judge and the wording of the prompt**: counted as sources of variance, naive standard errors come out **53–70% too small** (Messing, NeurIPS 2026)
 - **the same item, generated again**: in paired comparisons this noise is often larger than the noise from drawing items — so averaging a few generations per item is cheap (Wang, a preprint)
 - **temperature 0 does not remove it**: batch the request differently and the output can change (W11); for agents, reruns spread wider than systems differ (W13)
-- **and evaluation is on the ledger**: $n$ items × $K$ settings × $R$ reruns, each one prefill and one decode
+- **and evaluation is on the ledger**: $n$ items $\times$ $K$ settings $\times$ $R$ reruns, each one prefill and one decode
 
 ::: {.claim}
 Decide **how small a difference you need to resolve** before running anything. That number sets $n$ and $R$ — and the bill.
@@ -518,6 +518,20 @@ Decide **how small a difference you need to resolve** before running anything. T
 
 ::: {.footer}
 Messing, arXiv:2604.11581 · Wang, arXiv:2512.21326 — a preprint · abstracts · Miller §5
+:::
+
+## Item response theory: the tools exist. Can the estimates be trusted?
+
+- so far every item counted the same. **Item response theory (IRT)** gives each item a **difficulty** and a **discrimination**, and each model an **ability** — fitted from the table of who got what right
+- what it is used for: **choosing a small subset** that ranks models like the full set (tinyBenchmarks, ICML 2024; metabench, ICLR 2025), and **flagging items** that behave oddly (Zhou et al., AAAI 2026)
+- the 2026 question: with **few models, many items, and abilities that are not normally distributed**, the estimates and the rankings can be unreliable (Jiang et al., NeurIPS 2026)
+
+::: {.claim}
+A useful tool whose own reliability was asked about only in 2026. **What a minimal evaluation report should contain is still not agreed** — it is the first open problem on p91.
+:::
+
+::: {.footer}
+arXiv:2402.14992 · arXiv:2407.12844 · arXiv:2505.15055 · arXiv:2607.15190 · all from the abstracts
 :::
 
 ## On the board: reporting the best of $K$
@@ -577,7 +591,7 @@ Misconceptions 5 and 6 · W11 p68 · W8 p58
 | **which variation does it count?** items only — or also the judge, the prompt, a regeneration | counted in, the bar is two to three times wider (p35) |
 | **were grouped items treated as groups?** | uncorrected, the bar can be a third of its true width (p30) |
 | **is $n$ large enough for the formula?** | 50 out of 50 gives a width of zero (p30) |
-| **was this the best of several?** and of how many | ten equally good variants: $+3.2$ points at $n = 500$ (p36) |
+| **was this the best of several?** and of how many | ten equally good variants: $+3.2$ points at $n = 500$ (p37) |
 
 : {tbl-colwidths="[52,48]"}
 :::
@@ -601,7 +615,7 @@ Misconception 7 · Miller · Bowyer et al. · Messing · our arithmetic
   3. **training on it helps**: limited extra Arena data gave relative gains of up to 112% on a test set drawn from the Arena distribution — their conservative estimate
 
 ::: {.claim}
-The first item is the formula of p36. **A ruler that is also a target gets bent** — and the people voting did nothing wrong.
+The first item is the formula of p37. **A ruler that is also a target gets bent** — and the people voting did nothing wrong.
 :::
 
 ::: {.footer}
@@ -611,7 +625,7 @@ arXiv:2403.04132 · arXiv:2504.20879; abstract · the Arena team disputes part o
 ## "A leaderboard is a neutral measurement"
 
 - a leaderboard is **a mechanism with rules**, and the participants optimise against the rules
-- on Arena: publishing the best of many private variants is the best-of-$K$ formula; access to the data is unequal; those who have it can train on it (p41)
+- on Arena: publishing the best of many private variants is the best-of-$K$ formula; access to the data is unequal; those who have it can train on it (p42)
 - W12 saw the same on retrieval: once everyone tuned on the public test sets, the board moved to private ones (W12 p47)
 
 ::: {.claim}
@@ -626,7 +640,7 @@ Misconception 8 · Singh et al., NeurIPS 2025 · W9 p58 · W12 p47
 
 - people sometimes prefer **a convincingly written agreement** to a correct answer (Sharma et al., ICLR 2024; W9)
 - W7's "quality" filter was also **some grader's objective**: a classifier trained on an LLM's annotations
-- human labels are still **the only anchor** we have for calibrating an LLM judge (p45) — an anchor that is itself a proxy
+- human labels are still **the only anchor** we have for calibrating an LLM judge (p46) — an anchor that is itself a proxy
 
 ::: {.claim}
 Preference measures what people liked. **Whether that is what you wanted to measure is a validity question — the same one as p17.**
@@ -744,21 +758,7 @@ Both sentences are too quick. A judge is **a classifier whose bias can be measur
 :::
 
 ::: {.footer}
-Misconception 10 · our summary of p44–p46 · the panel of three: OpenTWBench, a preprint
-:::
-
-## Item response theory: the tools exist. Can the estimates be trusted?
-
-- so far every item counted the same. **Item response theory (IRT)** gives each item a **difficulty** and a **discrimination**, and each model an **ability** — fitted from the table of who got what right
-- what it is used for: **choosing a small subset** that ranks models like the full set (tinyBenchmarks, ICML 2024; metabench, ICLR 2025), and **flagging items** that behave oddly (Zhou et al., AAAI 2026)
-- the 2026 question: with **few models, many items, and abilities that are not normally distributed**, the estimates and the rankings can be unreliable (Jiang et al., NeurIPS 2026)
-
-::: {.claim}
-A useful tool whose own reliability was asked about only this year. **What a minimal evaluation report should contain is still not agreed** — it is the first open problem on p91.
-:::
-
-::: {.footer}
-arXiv:2402.14992 · arXiv:2407.12844 · arXiv:2505.15055 · arXiv:2607.15190 · all from the abstracts
+Misconception 10 · our summary of p45–p47 · the panel of three: OpenTWBench, a preprint
 :::
 
 ## Half-time: four answers about a score. Next, open the model
@@ -858,7 +858,7 @@ a schematic · the label: Templeton et al., 2024 — a company report · "autoin
 
 ::: {.fragment}
 ::: {.claim}
-Three of these four say "it reads well" or "it can be moved". **None says "this is the set of directions the model itself uses."** That gap is the next stop.
+A hypothesis that fits, labels that read well, a method that scales, a handle that moves the output. **None of the four says "this is the set of directions the model itself uses."** That gap is the next stop.
 :::
 :::
 
@@ -899,7 +899,7 @@ Korznikov et al., NeurIPS 2026, arXiv:2602.14111 **v2** · Table 3 · one settin
 | baseline | what is random | comes close on | does not |
 |:---|:---|:---|:---|
 | **Frozen decoder** | every direction: random, never trained | sparse probing: 0.69 against 0.72 | reconstruction: 0.57 against 0.85; causal editing: 0.55 against 0.72 |
-| **Soft-frozen decoder** | directions may train, but stay within cosine 0.8 of their random start | reconstruction 0.79; automated interpretability 0.88 against 0.90; causal editing 0.73 against 0.72 | sparse probing: 0.66 |
+| **Soft-frozen decoder** | directions may train, but stay within cosine 0.8 of their random start | reconstruction 0.79 against 0.85; automated interpretability 0.88 against 0.90; causal editing 0.73 against 0.72 | sparse probing: 0.66 |
 | **Frozen encoder** | which inputs activate each latent | sparse probing 0.64; causal editing 0.64 | reconstruction: 0.48 |
 
 : {tbl-colwidths="[18,30,28,24]"}
@@ -928,7 +928,7 @@ Reconstruction was good in every row. **Good reconstruction did not mean the fea
 :::
 
 ::: {.footer}
-arXiv:2602.14111 v2, §3 · the density of this setting has been questioned (notes)
+arXiv:2602.14111 v2, §3 · the density of this setting is disputed in a blog post (2026-10) — see notes
 :::
 
 ## Where the authors stop: a critique of the metrics
@@ -959,7 +959,7 @@ arXiv:2602.14111 v2, §6 · the abstract and conclusion changed between v1 and v
 :::
 
 ::: {.claim}
-**Selectivity = accuracy on the real task − accuracy on the control task.** A high number can come from the capacity of the tool. Subtract it.
+**Selectivity $=$ accuracy on the real task $-$ accuracy on the control task.** A high number can come from the capacity of the tool. Subtract it.
 :::
 
 ::: {.footer}
@@ -1083,7 +1083,7 @@ Both are interventions, and the second works **in both directions**. Both are al
 :::
 
 ::: {.footer}
-arXiv:2211.00593 · arXiv:2406.11717; abstract · the example sentence: from memory
+arXiv:2211.00593, §1 and §3 · arXiv:2406.11717, abstract
 :::
 
 ## Live: demo 3 (c) — fifteen lines of hook. Which layer?
@@ -1119,7 +1119,7 @@ Demo 3 (c) · not built yet (2026-11-29) · Qwen3-1.7B, forward hooks · filled 
 | **where is not what to edit** | tracing puts a fact in mid-layer MLPs; editing other layers works too, and the location hardly predicts where to edit | Hase et al., NeurIPS 2023 |
 | **a subspace illusion** | a patch along a subspace works — through a parallel path that is normally silent | Makelov et al., ICLR 2024 |
 | **the design decides** | how the prompt is corrupted, and which metric $g$, change the conclusion | Zhang & Nanda, ICLR 2024 |
-| **a replacement is not the model** | attribution graphs trace a substitute model; it gives the original's output about half the time | Ameisen et al., 2025 — a company report |
+| **a replacement is not the model** | attribution graphs trace a substitute model; its next token matches the original's on about half of the test prompts | Ameisen et al., 2025 — a company report |
 
 : {tbl-colwidths="[24,54,22]"}
 :::
@@ -1135,7 +1135,7 @@ arXiv:2301.04213 · 2311.17030 · 2309.16042 · transformer-circuits.pub · Gao 
 ## "Find where it is, and you know how it works"
 
 - where a method localises a fact **hardly predicts which layer to edit** (Hase et al.); a patched subspace can work **through a path that is normally off** (Makelov et al.)
-- **a probe can read it ≠ the model uses it**: W2 — spelling can be read out of the embeddings, and the model still cannot count the letters
+- **"a probe can read it" is not "the model uses it"**: W2 — spelling can be read out of the embeddings, and the model still cannot count the letters
 - **a name is not a check**: "each head learns one syntactic role" (W3), "an expert is a domain specialist" (W6) — parts were named, and the name was not tested
 
 ::: {.claim}
@@ -1151,7 +1151,7 @@ Misconception 13 · W2 p62 · W3 · W6 p12
 ## Reactivity: a subject that can be attacked, changed — and can read the test
 
 - the third question of p12, now the main one. A safety evaluation asks **"will it do the harmful thing?"** — of a subject that is not passive
-- **it can be attacked**: a suffix found by search on open models transfers to others (Zou et al., a preprint). And a defence must be tested with an attack built for it (W13): against a pipeline of stacked classifiers, one such black-box attack succeeded 71% of the time (McKenzie et al., AAAI 2026)
+- **it can be attacked**: a suffix found by search on open models transfers to others (Zou et al., a preprint). And a defence must be tested with an attack built for it (W13): a pipeline of stacked classifiers held existing attacks to 0% on one misuse dataset; a black-box attack built for it succeeded 71% of the time (McKenzie et al., AAAI 2026)
 - **it can be changed afterwards**: fine-tuning disturbs safety training, even when nobody intends it (Qi et al., ICLR 2024; Betley et al., ICML 2025; W8)
 - **it can tell that this is a test** — the rest of this station
 
@@ -1186,7 +1186,7 @@ arXiv:2412.14093 — a preprint · arXiv:2506.18032 · abstracts · numbers as o
 
 - **in-context scheming** (Meinke et al., a preprint): the goal is **given by the experimenter**, in the context, with an instruction to pursue it strongly. Without that instruction, only a few cases
 - **training against it** (Schoen et al., a preprint): on 26 out-of-distribution evaluations, the rate of covert actions fell **from 13% to 0.4%** for one model, from 8.7% to 0.3% for another. **Not to zero**
-- and in the same paper: the models' reasoning **often says they are being evaluated** — with causal evidence that this awareness **lowers** covert behaviour
+- and in the same paper: the models' reasoning **often says they are being evaluated** — with causal evidence, from one evaluation on the model before training, that this awareness **lowers** covert behaviour
 
 ::: {.claim}
 How much of the drop is "it learned not to", and how much is "it recognised the exam"? **The authors say they cannot exclude the second.** Neither can we.
@@ -1381,7 +1381,7 @@ W1 p19–p20 · W13 p86 · the supervision axis: "the core dispute of W10 and W1
 : {tbl-colwidths="[24,15,41,20]"}
 
 ::: {.footer}
-W1 p16 · W11 p84 · W13 p87 · two rows not repeated · $\delta$ here: the difference to resolve
+W1 p16 · W11 p84 · W13 p87 · rows of W12 and W13 not all repeated · $\delta$: the difference to resolve
 :::
 
 ## Sixteen things this week said no to (1 of 2)
@@ -1424,12 +1424,12 @@ W1 p16 · W11 p84 · W13 p87 · two rows not repeated · $\delta$ here: the diff
 | W4 | p67–p68 | the bus is shared · locate, then edit | p55, p77 |
 | W5 | p62–p63 | 100% on the needle test is a lower bound | p17 |
 | W6 | p71–p72 | "equal in what?" · an expert is not a specialist | p15, p78 |
-| W7 | p68–p69 | MMLU: wrong and seen items · "quality" is a grader's goal | p19, p21, p43 |
-| W8 | p78–p79 | tune every baseline · same score, not the same model | p15, p38 |
-| W9 | p75–p76 | reward up is not the goal up · a verifier checks what it checks | p42, p86 |
+| W7 | p68–p69 | MMLU: wrong and seen items · "quality" is a grader's goal | p19, p21, p44 |
+| W8 | p78–p79 | tune every baseline · same score, not the same model | p15, p39 |
+| W9 | p75–p76 | reward up is not the goal up · a verifier checks what it checks | p43, p86 |
 | W10 | p77–p79 | a chain of thought is not a record · threshold cliffs | p54, p17 |
 | W11 | p87–p89 | flips · temperature 0 · efficiency against oversight | p32, p35, p86 |
-| W12 | p93–p95 | cited is not used · an LLM as judge · private test sets | p54, p50, p25 |
+| W12 | p93–p95 | cited is not used · an LLM as judge · private test sets | p54, p51, p25 |
 | W13 | p88–p89 | "done" is an output · reruns · scores not comparable | p54, p35, p27 |
 
 : {tbl-colwidths="[8,12,62,18]"}
@@ -1458,7 +1458,7 @@ W1 p21 · arXiv:2602.14111 v2 · arXiv:2411.00640 — a preprint
 ## Gaps to state plainly — and what will need rewriting next year
 
 - **no complete textbook chapter**: JM3's chapter on interpretability is about half written; nothing on the statistics of evaluation, nothing on safety
-- **no agreed standard for reporting an evaluation**; IRT has tools, and their reliability was first examined this year
+- **no agreed standard for reporting an evaluation**; IRT has tools, and their reliability was first examined in 2026
 - **Taigi and Hakka**: no widely adopted text benchmark; the Traditional Chinese exam bank is saturating
 - **model welfare**: one report on arXiv, not peer-reviewed — not assigned here
 - today leaned on **preprints and company reports**; each was labelled, and several numbers have one source
@@ -1497,7 +1497,7 @@ W1 p12 · thank you
 ::: {.cite}
 **No complete textbook chapter** · Jurafsky & Martin, *Speech and Language Processing*, 3rd ed., **2026-08-19 draft release**: ch. 10 *Interpretability* is about half written; there is no chapter on the statistics of evaluation or on safety. Below, preprints, workshop papers and company reports are labelled as such. Numbers quoted for closed models are of the magnitude reported when each paper appeared.
 
-**This week's reading** · **Korznikov et al., *Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?*, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2602.14111 v2) — in full**; we read the abstract, §3, §4, §6 and Table 3 · **Miller, *Adding Error Bars to Evals*, arXiv:2411.00640 — a single-author preprint; §2–§4**; we read Table 4, equation 4 and §4
+**This week's reading** · **Korznikov et al., *Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?*, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2602.14111 v2) — in full**; we read the abstract, §3, §4, §6 and Appendix D (Tables 3–5) · **Miller, *Adding Error Bars to Evals*, arXiv:2411.00640 — a single-author preprint; §2–§4**; we read Table 4, equation 4 and §4
 
 **What is in a score** · Hendrycks et al., *Measuring Massive Multitask Language Understanding*, ICLR 2021 (arXiv:2009.03300) · Alzahrani et al., *When Benchmarks are Targets*, ACL 2024 (arXiv:2402.01781) · Molfese et al., *Right Answer, Wrong Score*, Findings of ACL 2025 (arXiv:2503.14996) · Biderman et al., *Lessons from the Trenches on Reproducible Evaluation of Language Models*, arXiv:2405.14782 — a preprint · Bean et al., *Measuring what Matters: Construct Validity in Large Language Model Benchmarks*, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2511.04703) · Huang et al., *OpenTWBench*, arXiv:2610.19848 — a preprint; abstract and §5.1
 
@@ -1509,11 +1509,11 @@ W1 p12 · thank you
 ::: {.cite}
 **Error bars** · Bowyer, Aitchison & Ivanova, *Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints*, ICML 2025, position paper (arXiv:2503.01747) · Messing, *Hidden Measurement Error in LLM Pipelines Distorts Annotation, Evaluation, and Benchmarking*, NeurIPS 2026 (arXiv:2604.11581) — single author · Wang, *Measuring all the noises of LLM Evals*, arXiv:2512.21326 — a single-author preprint · Madaan et al., *Quantifying Variance in Evaluation Benchmarks*, arXiv:2406.10229 — a preprint
 
-**Who is grading** · Chiang et al., *Chatbot Arena*, ICML 2024 (arXiv:2403.04132) · Singh et al., *The Leaderboard Illusion*, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2504.20879) · Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*, NeurIPS 2023 Datasets and Benchmarks Track (arXiv:2306.05685) · Shi et al., *Judging the Judges*, AACL-IJCNLP 2025 (arXiv:2406.07791) · Panickssery, Bowman & Feng, *LLM Evaluators Recognize and Favor Their Own Generations*, NeurIPS 2024, oral (arXiv:2404.13076) · Roytburg et al., *Are LLM Evaluators Really Narcissists?*, ICML 2026 (arXiv:2601.22548) · Chae et al., *Self- and Other-Labels Induce Bidirectional Bias in LLM Judges*, Findings of EMNLP 2026 (ACL Anthology 2026.findings-emnlp.1571) · Angelopoulos et al., *Prediction-Powered Inference*, *Science* 382, 2023 · Sharma et al., *Towards Understanding Sycophancy in Language Models*, ICLR 2024 · Polo et al., *tinyBenchmarks*, ICML 2024; Kipnis et al., *metabench*, ICLR 2025; Zhou et al., *Lost in Benchmarks?*, AAAI 2026; Jiang et al., *Can We Trust Item Response Theory for AI Evaluation?*, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2607.15190)
+**Who is grading** · Chiang et al., *Chatbot Arena*, ICML 2024 (arXiv:2403.04132) · Singh et al., *The Leaderboard Illusion*, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2504.20879) · Zheng et al., *Judging LLM-as-a-Judge*, NeurIPS 2023 Datasets and Benchmarks Track (arXiv:2306.05685) · Shi et al., *Judging the Judges*, AACL-IJCNLP 2025 (arXiv:2406.07791) · Panickssery, Bowman & Feng, *LLM Evaluators Recognize and Favor Their Own Generations*, NeurIPS 2024, oral (arXiv:2404.13076) · Roytburg et al., *Are LLM Evaluators Really Narcissists?*, ICML 2026 (arXiv:2601.22548) · Chae et al., *Self- and Other-Labels Induce Bidirectional Bias in LLM Judges*, Findings of EMNLP 2026 (ACL Anthology 2026.findings-emnlp.1571) · Angelopoulos et al., *Prediction-Powered Inference*, *Science* 382, 2023 · Sharma et al., ICLR 2024 (see W9) · Polo et al., *tinyBenchmarks*, ICML 2024; Kipnis et al., *metabench*, ICLR 2025; Zhou et al., *Lost in Benchmarks?*, AAAI 2026; Jiang et al., *Can We Trust Item Response Theory for AI Evaluation?*, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2607.15190)
 
 **Superposition and SAEs** · Elhage et al., *Toy Models of Superposition*, arXiv:2209.10652 — **a company research report, not peer-reviewed** · Arora et al., *Linear Algebraic Structure of Word Senses*, TACL 2018 · Park, Choe & Veitch, *The Linear Representation Hypothesis*, ICML 2024 · Cunningham et al., *Sparse Autoencoders Find Highly Interpretable Features in Language Models*, ICLR 2024 (arXiv:2309.08600) · Gao et al., *Scaling and evaluating sparse autoencoders*, ICLR 2025, oral (arXiv:2406.04093) · Karvonen et al., *SAEBench*, ICML 2025 (arXiv:2503.09532) · Bricken et al., *Towards Monosemanticity*, 2023; Templeton et al., *Scaling Monosemanticity*, 2024, transformer-circuits.pub — **company research reports, not peer-reviewed, not on arXiv**
 
-**The random baseline** · Adebayo et al., *Sanity Checks for Saliency Maps*, NeurIPS 2018 (arXiv:1810.03292) · Hewitt & Liang, *Designing and Interpreting Probes with Control Tasks*, EMNLP 2019 (arXiv:1909.03368) · Jain & Wallace, *Attention is not Explanation*, NAACL 2019 · Heap et al., *Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers*, ICLR 2026 (arXiv:2501.17727) · Kantamneni et al., *Are Sparse Autoencoders Useful?*, ICML 2025 (arXiv:2502.16681) · Paulo & Belrose, *Sparse Autoencoders Trained on the Same Data Learn Different Features*, ICLR 2026 (arXiv:2501.16615) · Chanin, *Are Sparse Autoencoder Benchmarks Reliable?*, a workshop at ICML 2026 (arXiv:2605.18229) — single author · Peng et al., *Position: Use Sparse Autoencoders to Discover Unknowns*, ICML 2026, position paper (arXiv:2506.23845) · Smith et al., *Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research*, Google DeepMind, 2025 — **a team progress update, not a paper**
+**The random baseline** · Adebayo et al., *Sanity Checks for Saliency Maps*, NeurIPS 2018 (arXiv:1810.03292) · Hewitt & Liang, *Designing and Interpreting Probes with Control Tasks*, EMNLP 2019 (arXiv:1909.03368) · Jain & Wallace, *Attention is not Explanation*, NAACL 2019 · Heap et al., *Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers*, ICLR 2026 (arXiv:2501.17727) · Kantamneni et al., *Are Sparse Autoencoders Useful?*, ICML 2025 (arXiv:2502.16681) · Paulo & Belrose, *Sparse Autoencoders Trained on the Same Data Learn Different Features*, ICLR 2026 (arXiv:2501.16615) · Chanin, *Are Sparse Autoencoder Benchmarks Reliable?*, a workshop at ICML 2026 (arXiv:2605.18229) — single author · Peng et al., *Position: Use Sparse Autoencoders to Discover Unknowns*, ICML 2026, position paper (arXiv:2506.23845) · Smith et al., *Negative Results for SAEs On Downstream Tasks*, Google DeepMind, 2025 — **a team progress update, not a paper** · Nightingale, LessWrong, 2026-10-31 — **a blog post** disputing the synthetic setting of p64
 :::
 
 ## Sources (3 of 3)
@@ -1525,7 +1525,7 @@ W1 p12 · thank you
 
 **Taiwan** · Tam et al., TMMLU+, arXiv:2403.01858; Chen et al., TMLU, arXiv:2403.20180; Hsu et al., TS-Bench, arXiv:2603.07286; Tam et al., VisTW, arXiv:2503.10427; Lan et al., *Breeze Taigi*, arXiv:2603.19259 — all preprints · Chen et al., *TW-LegalBench*, ICAIL 2026 · Lu et al., LREC-COLING 2024 (arXiv:2403.12024) · Lai et al.; Chang et al. (arXiv:2409.01556); Chen, Lee & Chang, *VoxHakka* (arXiv:2409.01548) — O-COCOSDA 2024 · Lee et al., *The Electronic Library*, 2025 (arXiv:2511.01649) · **TAIDE has no paper: model cards only**
 
-**Numbers and demos** · every computed number is in `assets/w14/w14-data.json` (`scripts/make_demo_w14.py`): **our arithmetic** on p24, p29–p33, p36, p45, p55, p84; the 200 questions of p32 are W11's demo 3, rehearsed 2026-11-27. Quoted numbers are marked with their source on each slide. **Demos 1, 2 and 3 are not built yet (2026-11-29): the tables on p9, p37, p49, p70 and p76 are empty on purpose** — except one row of p37, which is W11's.
+**Numbers and demos** · every computed number is in `assets/w14/w14-data.json` (`scripts/make_demo_w14.py`): **our arithmetic** on p24, p29–p33, p37, p46, p55, p84; the 200 questions of p32 are W11's demo 3, rehearsed 2026-11-27. Quoted numbers are marked with their source on each slide. **Demos 1, 2 and 3 are not built yet (2026-11-29): the tables on p9, p38, p50, p70 and p76 are empty on purpose** — except one row of p38, which is W11's.
 :::
 
 ## Acronyms in this deck, A–M
@@ -1539,7 +1539,7 @@ W1 p12 · thank you
 | GPQA | Graduate-Level Google-Proof Q&A, Rein et al. 2024; a name (p21) |
 | GSM8k, GSM1k | Grade School Math: the 2021 benchmark, and about 1,000 problems re-written to mirror it; names (p24) |
 | IOI | indirect object identification (p75) |
-| IRT | item response theory (p51) |
+| IRT | item response theory (p36) |
 | JM3 | Jurafsky & Martin, *Speech and Language Processing*, 3rd edition (W1) |
 | KV | key–value (cache) (W3) |
 | LLM | large language model (W1) |
@@ -1559,6 +1559,6 @@ W1 p12 · thank you
 | SE | standard error (p10, p29) |
 | SWE-rebench | a continuously refreshed software-engineering benchmark; a name (W13) |
 | TAIDE | a family of Taiwanese models; a project name (p89) |
-| TMLU, TMMLU+ | Taiwanese Mandarin Language Understanding, Chen et al. 2024; the Traditional Chinese suite of Tam et al. 2024; names (p89) |
+| TMLU, TMMLU+ | Taiwanese Mandarin Language Understanding; the successor to Taiwan Massive Multitask Language Understanding (TMMLU); names (p89) |
 | TS-Bench, TW-LegalBench, VisTW | Taiwanese safety, legal and vision benchmarks; names (p89) |
 | $\ell_0$ | the average number of non-zero entries of an SAE's code; written "L0" in the literature (p10, p57) |
