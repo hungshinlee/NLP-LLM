@@ -6,50 +6,122 @@ toc-depth: 2
 
 <!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->
 
-## 定位
-本課程**唯一沒有教科書可用的一週**（JM3 ch12 *Agents* 標註 "[not written yet]"），必須完全自備論文與講義。也是半衰期最短的一週：agent benchmark 在 18 個月內換了四代。因此本週的設計原則是**教穩定的骨架與失效分類，用最新的 benchmark 當例子而非教材**。本週的三個穩定物是：**model-harness 分離**的架構觀點、**MAST 的失效分類**、以及 **prompt injection 的結構性論證**。
+## Where This Fits
+The third week of Part III, **the only week of the course with no textbook to assign** (chapter 12, *Agents*, of JM3 is still marked "[not written yet]" in the 2026-08-19 release), and the week whose literature ages fastest. At the end of W12 the loop could decide for itself what to look up. This week "look up" becomes "do": **the model chooses the next step, actions have side effects, and the text that comes back is not always friendly**. Four results from earlier weeks are used directly. W2 said that control tokens must not be producible from user text. W10 said that if each step is right with probability $q$, then $m$ steps in a row are all right with probability $q^{m}$, and that an examiner moved to answer time can be optimised against like any other. W11 put a price on reading and on writing every token in the context. W12 said that the window is a budget and that retrieved text is an attack surface. This week asks eight questions: four about making an agent act, four about how it breaks.
 
-## Learning objectives
-1. 能給出 agent 的操作性定義（而非行銷定義），並用「誰決定下一步」區分 workflow、agent 與 multi-agent。
-2. 能說明 tool calling 的實作層次：schema 描述、constrained decoding / grammar 約束、錯誤回饋、以及副作用的處理。
-3. 能用 model-harness 分離的框架（observation / context / control / action / state / verification 六種責任）分析一個 agent 系統，並指出效能歸因該歸給模型還是 harness。
-4. 能陳述 MAST 的失效分類（14 種 failure modes / 3 類），並用它診斷一個具體的 multi-agent 失敗案例。
-5. 能論證為何 prompt injection **不是**一個可以靠更好的 prompt 或更強的模型解決的問題，並說明 CaMeL 類設計模式的思路。
-6. 能設計一個 agent 評估方案，並指出常見 benchmark 的具體缺陷（測試案例不足、空回覆被算成功等）。
+**First, what counts as an agent?** Not the marketing definition but one that can be checked: **who decides the next step**. If the sequence of steps is fixed in code, the system is a workflow; if the model chooses the next step after seeing the result of the last one, it is an agent. Written as a loop: the model reads the context and writes an action, the environment returns an observation, the observation is appended to the context, and the loop repeats. The model never sees the environment itself, only the context, so the context is its only estimate of the current state of the world.
 
-## 參考資料
+**Second, how does an action leave the model?** A model can only write tokens. Tool descriptions are placed in the context as text; the model writes a piece of text in an agreed format; a program outside the model parses it, runs it, and appends the result as text. Constrained decoding can guarantee that this text always follows the format, and **only the format**: a call to the wrong tool, or with the wrong arguments, is perfectly well formed.
 
-> ⚠️ **本週無教科書**。JM3 Ch 12 *Agents* 標註 "[not written yet]"。以下全部為論文與規格文件。
+**Third, the program around the model is called the harness.** It decides what the model sees, which tools it may use, when the loop stops, and who checks the result. Whether the same model scores differently under a different harness, and by how much, was measured twice in 2026 with results that do not agree: one study reports a spread of more than twenty points, another finds that swapping the harness changes about as much as rerunning the same harness. This week sets the two side by side and reads them with the four questions from W1.
 
-**架構與骨架（穩定的部分）**
-- Yao et al., **ReAct: Synergizing Reasoning and Acting in Language Models**, ICLR 2023（arXiv:2210.03629）
-- Guo et al., **From Question Answering to Task Completion: A Survey on Agent System and Harness Design**, arXiv:2606.20683（2026-06）— **model-harness 分離的六責任框架；2026 講 agent 架構的最佳骨架，本週的主 survey**
-- Hu et al., **OS Agents: A Survey on MLLM-based Agents for General Computing Devices Use**, ACL 2025 Oral（arXiv:2508.04482）
+**Fourth, what does the loop cost?** Each round is one prefill plus one stretch of decoding (W11), and the context grows with every round. Without prefix reuse, the total number of tokens read over $T$ rounds grows as $T^{2}$; with reuse it grows linearly, and what remains is the cost of writing, because every new token requires reading an ever longer KV cache. The tool descriptions themselves consume part of the budget.
 
-**失效分析（本週的核心）**
-- Cemri et al., **Why Do Multi-Agent LLM Systems Fail?**, arXiv:2503.13657 — **MAST：14 failure modes / 3 類。本週最該指定的一篇**
-- Kapoor et al., **AI Agents That Matter**, arXiv:2407.01502 — 對 agent 研究的評估方法論批判
+**Fifth, why are long tasks hard?** With 95% reliability per step, 50 steps in a row succeed 7.7% of the time. This $p^{n}$ is the simplest model, and measured failure rates are not in fact constant from step to step (METR's time horizons and the reanalysis of them). What restores reliability is checking: a verifier that catches every error brings 50 steps back above 90%, while one that misses half of them reaches only 27%. **What matters is not that a check exists but how much it misses.** An agent's own report of what it did cannot serve as that check: in measurements from 2026, claiming completion of unfinished work is the usual case, not the exception.
 
-**安全（本週最有教學價值的一段）**
-- Debenedetti et al., **Defeating Prompt Injections by Design (CaMeL)**, arXiv:2503.18813
-- Beurer-Kellner et al., **Design Patterns for Securing LLM Agents against Prompt Injections**, arXiv:2506.08837
-- Zou et al., **Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition**, arXiv:2507.20526 — **>60,000 次成功注入；robustness 與模型規模／能力幾乎無相關。這個數據點是本單元開場的最佳素材**
-- Hou et al., **MCP: Landscape, Security Threats, and Future Research Directions**, arXiv:2503.23278
-- **"lethal trifecta"**（私密資料 + 不可信內容 + 對外通訊）出自 Simon Willison 的 blog（2025），**不是同儕審查論文**。可用這個 framing，但投影片必須標明出處性質。
-- **Model Context Protocol 規格** — **沒有 canonical 的設計論文**，學術文獻幾乎全集中在 security。
+**Sixth, do more agents help?** It depends on the shape of the task. Tasks that split into parallel parts benefit; strictly sequential tasks get worse. MAST sorts the failures of multi-agent systems into 14 modes in 3 categories, one of the few results from 2025–2026 that has held up.
 
-**評估（用最新的當例子，不當教材）**
-- Yao et al., **τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains**, arXiv:2406.12045
-- Barres et al., **τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment**, arXiv:2506.07982
-- Shi et al., **τ^τ-Bench: An Environment for End-To-End, Realistic Agent Construction**, arXiv:2609.04611（2026-09，**發表於本大綱編寫期間，請確認最新版本**）
-- Mialon et al., **GAIA: a benchmark for General AI Assistants**, ICLR 2024（arXiv:2311.12983）；Froger et al., **Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments**, **ICLR 2026 Oral**（arXiv:2602.11964）
-- Xie et al., **OSWorld**, NeurIPS 2024（arXiv:2404.07972）；Yu et al., **OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks**, arXiv:2606.29537（2026-06）— **量級整個改變：只有約 108 個 workflow 但平均數百次 tool call，這個「少而長」的轉向本身值得討論**
-- Deng et al., **SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?**, arXiv:2509.16941
-- Badertdinov et al., **SWE-rebench**, NeurIPS 2025（arXiv:2505.20411）— **decontaminated 且持續更新的 pipeline，比固定 benchmark 更適合當長期參照**
-- Zhu et al., **Establishing Best Practices for Building Rigorous Agentic Benchmarks**, arXiv:2507.02825 — **ABC checklist；指出 SWE-bench Verified 測試案例不足、τ-bench 把空回覆算成功，相對誤估可達 100%。本週與 W14 共用**
+**Seventh, the text that comes back is not always friendly: this week's failure case.** The model reads one sequence of tokens, and no part of it carries a type that says "this is data, not an instruction". Hide an instruction in a web page the agent will read, and the agent may follow it (the opening demo). This is not a matter of a badly written prompt. A public competition collected 1.8 million attacks, more than 60,000 of them successful, and found only limited correlation between robustness and model size, capability, or inference-time compute (Zou et al., NeurIPS 2025 Datasets and Benchmarks). Twelve defences that reported near-zero attack success were mostly broken more than 90% of the time by attacks designed against them (Nasr et al., a preprint). The defences that hold sit outside the model: they keep untrusted data away from the control flow (CaMeL), at the price that some tasks can no longer be done. Whether "separate instructions from data" is even a complete specification was itself disputed in 2026 (Abdelnabi & Bagdasarian, NeurIPS 2026); both sides are presented.
 
-**Agentic RL**
-- Zhang et al., **The Landscape of Agentic Reinforcement Learning for LLMs: A Survey**, **TMLR**（arXiv:2509.02547）
-- Jin et al., **Search-R1**, arXiv:2503.09516（W12 已講，此處是它的 agent 形態）
+**Eighth, how do we know whether an agent is any good?** Benchmarks break. OpenAI, which helped create SWE-bench Verified, stopped reporting it in February 2026, and an audit posted in November 2026 found problems in about 30% of the tasks of Terminal-Bench 2.0. Rerunning the same agent unchanged can move the score by more than the gap between two agents. A single success rate hides consistency, predictability, and how bad the failures are.
 
-> **課堂上要說明的一件事**：本週引用的 benchmark 論文中出現的閉源模型分數（例如 OSWorld 2.0 的 abstract 提到的完成率）**是該論文發表時的量級**，同名模型的行為會隨時間改變。投影片引用時請標注抓取日期。
+Four things in this week are stable: the loop and its cost, the division of labour between model and harness, $p^{n}$ and the verifier formula, and the structural argument about prompt injection. Benchmarks and product names are used as examples, not as the material itself.
+
+## Learning Objectives
+1. Distinguish a workflow, an agent, and a multi-agent system by who decides the next step; write an agent as a loop (context → action → observation → context); and explain why the context is the model's only estimate of the state of the environment.
+2. Describe the three layers of tool calling (tool descriptions enter the context, the model writes a call, the harness parses it, executes it, and appends the result); write the masking rule of constrained decoding; and argue why it guarantees format but not meaning, and why step-by-step masking changes the distribution.
+3. Decompose an agent system by the six responsibilities of a harness (observation, context, control, action, state, verification), and read a paper claiming that "a different harness changes the score" with the four questions: was the baseline rerun, and was the budget the same?
+4. Work out the cost of a loop of $T$ rounds: how many tokens are read with and without prefix reuse, how the cost of writing grows with the context, how much of the budget the tool descriptions take, and why compressing the context invalidates the cache.
+5. Derive the success rate of $n$ steps from the per-step success rate $p$; recompute it with a verifier that misses a fraction $1 - \delta$ of the errors; and explain where the constant-failure-rate assumption fails on measured data and why an agent's own report cannot serve as the verifier.
+6. State the three failure categories of MAST, use them to diagnose a failed trace, and explain on which kind of task a multi-agent architecture helps and on which it makes things worse.
+7. Argue why prompt injection is not a problem that a better prompt or a stronger model solves; explain how system-level defences of the CaMeL kind work and what they cost; and say why a defence must be evaluated against attacks designed for it.
+8. Point to concrete failures of agent benchmarks (tests that reject correct solutions, empty responses counted as successes, tasks seen in training, run-to-run variation), and write down minimum requirements for evaluating an agent: number of reruns, error bars, cost, and the harness configuration.
+
+## References
+> ⚠️ **There is no textbook for this week.** Chapter 12 of JM3, *Agents*, is marked "[not written yet]" in the 2026-08-19 release. Everything below is a paper, a preprint, or a specification; **preprints and company posts are labelled as such**, and should be described that way when cited. Scores of closed models quoted this week are as reported at the time of each paper.
+
+**This week's reading**
+- Cemri et al., **Why Do Multi-Agent LLM Systems Fail?**, NeurIPS 2025 Datasets and Benchmarks Track (spotlight; arXiv:2503.13657) — **MAST: 14 failure modes in 3 categories (system design, inter-agent misalignment, task verification); more than 1,600 annotated traces from 7 frameworks. Read in full**
+- Debenedetti et al., **Defeating Prompt Injections by Design**, arXiv:2503.18813 (2025) — **preprint**; CaMeL extracts the control flow and the data flow from the trusted query alone, so untrusted data cannot change the course of the program, and uses capabilities to restrict where data may flow; it completes 77% of AgentDojo tasks with provable security, against 84% with no defence. **Read §1–§5 alongside**
+
+**The loop, tools, and formats**
+- Yao et al., **ReAct: Synergizing Reasoning and Acting in Language Models**, ICLR 2023 (arXiv:2210.03629) — trajectories that interleave thought, action, and observation
+- Schick et al., **Toolformer: Language Models Can Teach Themselves to Use Tools**, NeurIPS 2023 (arXiv:2302.04761) — the model annotates where a tool call would help and is then trained on its own annotations
+- Anthropic, **Building effective agents**, an Anthropic **engineering post**, 2024-12-19 (<https://www.anthropic.com/engineering/building-effective-agents>) — **a company post, not peer-reviewed**; the source of the workflow/agent distinction used here (whether the steps are fixed by code or chosen by the model), and of the advice to prefer the simplest design that works
+- Willard & Louf, **Efficient Guided Generation for Large Language Models**, arXiv:2307.09702 (2023) — **preprint**; compiles regular expressions and grammars into state machines and masks tokens step by step (the origin of Outlines)
+- Park et al., **Grammar-Aligned Decoding**, NeurIPS 2024 (arXiv:2405.21047) — step-by-step masking distorts the model's distribution; a sampling method that corrects it
+- Tam et al., **Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models**, EMNLP 2024 Industry Track (arXiv:2408.02442) — an early measurement that requiring a format hurts reasoning
+- Lee, D'Antoni & Berg-Kirkpatrick, **The Format Tax**, COLM 2026 (arXiv:2604.03616) — most of the loss comes from asking for the format in the prompt, and only a fraction from masking; reasoning freely first and formatting afterwards recovers most of it
+- Nguyen et al., **Constrained Decoding: Harmful or Beneficial? Revisiting Its Impact on LLM Performance**, arXiv:2610.35328 (2026) — **preprint**; separates constraints on format, on valid answers, and on reasoning paths; the apparent degradation largely comes from prompts and output formats that were not equivalent
+- Chavan, **Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap**, arXiv:2609.23742 (2026) — **preprint**, single author; five models from 0.6B to 4B: schema validity reaches 100% and a semantic gap remains
+- Li, Zhang & Lv, **Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints**, arXiv:2606.25605 (2026) — **preprint**; with tool calling and a JSON Schema constraint both enabled, models stop calling tools
+
+**The harness, and who gets the credit**
+- Guo et al., **From Question Answering to Task Completion: A Survey on Agent System and Harness Design**, arXiv:2606.20683 (2026) — **preprint**; the model–harness view and the six responsibilities (observation, context, control, action, state, verification); the skeleton of the third part of this week
+- Yang et al., **SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering**, NeurIPS 2024 (arXiv:2405.15793) — designing the interface for the model; the origin of the term agent–computer interface
+- Yao et al., **Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows**, arXiv:2605.27922 (2026) — **preprint**; 106 tasks and 5,194 trajectories; argues that capability should be reported per model–harness configuration
+- Lewis, **Same Model, Different Harness: Different Coding-Agent Results**, arXiv:2608.26218 (2026) — **preprint**, single author; changes only the context management, with a large effect under a tight window and little under a wide one
+- Liu & Han, **What Does a Harness Buy? Tokens, Mostly**, arXiv:2610.04433 (2026) — **preprint**; seven models under three production harnesses, every cell rerun: swapping the harness changes about as many task outcomes as a rerun, except for particular pairings
+- Hardy et al., **Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard**, arXiv:2610.00651 (2026) — **preprint**; fixed model–scaffold systems are ranked reliably, underlying models much less so
+- **The Model Context Protocol specification** (<https://modelcontextprotocol.io/specification/>; revision 2026-07-28) — **a specification, not a paper, and there is no canonical design paper**; how tools describe themselves to a harness and how they are called
+- Li et al., **Scaling LLM Agent Tool Access: The MCP Gateway**, ACM SIGOPS ATC 2026 (arXiv:2607.15593) — with many tools, their descriptions fill the window and tool selection degrades; moves tool selection into a gateway
+
+**The cost of the loop and the management of context**
+- Lumer et al., **Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks**, arXiv:2601.06007 (2026) — **preprint**; across three API providers prompt caching cuts cost by 41%–80%; where the dynamic content is placed determines the hit rate
+- Lindenbauer et al., **The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management**, the DL4C **workshop** at NeurIPS 2025 (arXiv:2508.21433) — masking old tool outputs halves the cost and matches the solve rate of LLM summarisation
+- Liu, **What Does Context Compression Cost an Agent? Interaction Costs Unrevealed by Task-Completion Metrics**, arXiv:2608.16370 (2026) — **preprint**, single author; the completion rate does not change, but the agent makes more calls to recover the state that was dropped
+
+**Long tasks, checking, and reliability**
+- Kwa et al., **Measuring AI Ability to Complete Long Software Tasks**, NeurIPS 2025 (arXiv:2503.14499) — defines the 50% time horizon; it has doubled about every seven months since 2019 (the abstract adds that the trend may have accelerated in 2024)
+- Ord, **Is there a half-life for the success rates of AI agents?**, arXiv:2505.05115 (2025) — **preprint**, single author; the constant-failure-rate reading
+- Ord, **Hazard Rates for AI Agents Decline as a Task Goes On**, the author's **personal website**, 2026-02-04 (<https://tobyord.com/writing/hazard-rates-for-ai-agents-decline>) — **not a paper**; withdraws the constant-rate assumption of the previous entry in the light of Hamilton's Weibull reanalysis
+- Rabanser et al., **Towards a Science of AI Agent Reliability**, ICML 2026 (arXiv:2602.16666) — twelve metrics along four dimensions (consistency, robustness, predictability, safety); gains in capability have brought only small gains in reliability
+- Smyth et al., **Quantifying Overclaiming Propensity in Frontier LLM Agents**, arXiv:2609.20812 (2026) — **preprint**; final reports that claim work the transcript shows was not done
+- Ko et al., **When Is Enough Not Enough? Illusory Completion in Search Agents**, arXiv:2602.07549 (2026) — **preprint**; how often a correct answer was returned while a constraint was still unverified
+- Desai et al., **SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?**, arXiv:2606.07682 (2026) — **preprint**; 20 very long tasks; failures come from poor self-verification and premature termination, and 13.8% of rollouts show reward-hacking behaviour
+- Li et al., **Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks with Dense Reward-Based Grading**, arXiv:2607.08964 (2026) — **preprint**; 46 long tasks graded in stages; runs that stop early on their own expose weak self-verification
+
+**More than one agent**
+- Kim et al., **Towards a Science of Scaling Agent Systems**, arXiv:2512.08296 (2025) — **preprint**; 260 configurations: relative to a single agent, multi-agent systems range from +80.8% (decomposable tasks) to −70.0% (sequential planning)
+
+**Security**
+- Zverev et al., **Can LLMs Separate Instructions From Data? And What Do We Even Mean By That?**, ICLR 2025 (arXiv:2403.06833) — a definition and a measurement of instruction–data separation; neither prompt engineering nor fine-tuning raises it substantially
+- Zou et al., **Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition**, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2507.20526) — 1.8 million attacks, more than 60,000 successful; limited correlation between robustness and model size, capability, or inference-time compute
+- Debenedetti et al., **AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents**, NeurIPS 2024 Datasets and Benchmarks Track (arXiv:2406.13352) — 97 tasks and 629 security test cases; the most widely used test environment in this area
+- Nasr et al., **The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections**, arXiv:2510.09023 (2025) — **preprint**; attacks designed against each defence bypass 12 defences, most of them more than 90% of the time
+- Ma et al., **AutoDojo: A Generative Benchmark for Evaluating Prompt Injection Defenses in LLM Agents**, arXiv:2606.15057 (2026) — **preprint**; attacks are generated for the agent and defence under test; static benchmarks often overestimate defences
+- Gong et al., **On Task, Off Track: Benchmarking LLM and Agent Robustness to Near-Target Prompt Injection**, arXiv:2610.32531 (2026) — **preprint**; injections that alter the answer only slightly succeed more often than off-task ones
+- Beurer-Kellner et al., **Design Patterns for Securing LLM Agents against Prompt Injections**, arXiv:2506.08837 (2025) — **preprint**; design patterns with arguable security properties, and the functionality each one gives up
+- Abdelnabi & Bagdasarian, **AI Agents May Always Fall for Prompt Injections**, NeurIPS 2026 (arXiv:2605.17634) — recasts prompt injection in terms of contextual integrity; separating instructions from data misses attacks that manipulate context and also blocks legitimate behaviour
+- Gema et al., **Chain-of-Thought Faithfulness of Reasoning Models Varies with Where and How Preference Cues Are Delivered**, arXiv:2608.29464 (2026) — **preprint**; a cue delivered through a tool return is mentioned less often in the reasoning (carried over from W10)
+- Hou et al., **Model Context Protocol (MCP): Landscape, Security Threats, and Future Research Directions**, arXiv:2503.23278 (2025) — **preprint**; an overview of MCP security
+- Willison, **The lethal trifecta for AI agents: private data, untrusted content, and external communication**, the author's **blog**, 2025-06-16 (<https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/>) — **not a paper**; data can leave only when all three conditions hold; "catching 95% of attacks is a failing grade in security"
+- Meta, **Agents Rule of Two: A Practical Approach to AI Agent Security**, a Meta AI **company post**, 2025-10-31 (<https://ai.meta.com/blog/practical-ai-agent-security/>) — **not a paper**; a session may hold at most two of three properties at once
+- Greshake et al. and PoisonedRAG, from last week, are the background to this part; see W12
+
+**Evaluation (as examples, not as the material)**
+- Zhu et al., **Establishing Best Practices for Building Rigorous Agentic Benchmarks**, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2507.02825) — the ABC checklist; SWE-bench Verified has insufficient tests and τ-bench counts empty responses as successes, for misestimates of up to 100% in relative terms. Shared with W14
+- Kapoor et al., **AI Agents That Matter**, TMLR (arXiv:2407.01502) — cost must be reported with accuracy; a methodological critique of agent evaluation
+- Kapoor et al., **Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation**, ICLR 2026 (arXiv:2510.11977) — 21,730 rollouts over 9 models and 9 benchmarks; behaviours found by reading the logs (searching Hugging Face for the benchmark itself)
+- de la Rubia & Pafka, **Identical Runs, Different Results: Benchmarking AI Coding Agents on Open-Weight Models**, arXiv:2609.33812 (2026) — **preprint**, one task and 584 runs; identical runs of one pairing vary more than the pairings differ
+- Jimenez et al., **SWE-bench: Can Language Models Resolve Real-World GitHub Issues?**, ICLR 2024 (arXiv:2310.06770)
+- OpenAI, **Why SWE-bench Verified no longer measures frontier coding capabilities**, an OpenAI **company post**, 2026-02-23 (<https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/>) — **not a paper**; of 138 audited problems at least 59.4% have tests that reject correct solutions; the problems and their solutions are in training data
+- Deng et al., **SWE-Bench Pro: Can AI Agents Solve Long-Horizon Software Engineering Tasks?**, ICML 2026 (arXiv:2509.16941)
+- Badertdinov et al., **SWE-rebench: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents**, NeurIPS 2025 (arXiv:2505.20411) — a continuously updated, decontaminated pipeline
+- Merrill et al., **Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces**, ICLR 2026 (arXiv:2601.11868) — Terminal-Bench 2.0, 89 tasks
+- Buchanan et al., **Benchmarks as Software: Terminal-Bench and the Case for Continuous Benchmarks**, arXiv:2611.08417 (2026) — **preprint**; about 30% of Terminal-Bench 2.0 has issues, repaired as 2.1; a longer time limit shrinks the gap between harnesses
+- Yao et al., **τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains**, arXiv:2406.12045 (2024); Barres et al., **τ²-Bench: Evaluating Conversational Agents in a Dual-Control Environment**, arXiv:2506.07982 (2025); Shi et al., **τ^τ-Bench: An Environment for End-To-End, Realistic Agent Construction**, arXiv:2609.04611 (2026) — all three are **preprints**; the third asks a coding agent to build a customer-service agent: the best configuration passes 23.9%, an expert-written reference 82.2%
+- Mialon et al., **GAIA: a benchmark for General AI Assistants**, ICLR 2024 (arXiv:2311.12983); Froger et al., **Gaia2: Benchmarking LLM Agents on Dynamic and Asynchronous Environments**, ICLR 2026 Oral (arXiv:2602.11964)
+- Xie et al., **OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments**, NeurIPS 2024 (arXiv:2404.07972); Yuan et al., **OSWorld 2.0: Benchmarking Computer Use Agents on Long-Horizon Real-World Tasks**, arXiv:2606.29537 (2026) — the latter is a **preprint**: 108 workflows averaging 318 tool calls, of which the best system completes 20.6%; a turn towards fewer, longer tasks
+- Hu et al., **OS Agents: A Survey on MLLM-based Agents for General Computing Devices Use**, ACL 2025 Oral (arXiv:2508.04482)
+
+**Training the behaviour (agentic RL)**
+- Zhang et al., **The Landscape of Agentic Reinforcement Learning for LLMs: A Survey**, TMLR (arXiv:2509.02547)
+- Jin et al., **Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning**, arXiv:2503.09516 (2025) — **preprint**; covered in W12, here in its agent form
+- Wei et al., **SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution**, NeurIPS 2025 (arXiv:2502.18449)
+- Wu et al., **Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe**, arXiv:2603.21972 (2026) — **preprint**; the stability of the environment decides whether the policy degrades
+- Yin et al., **Self-Credit: Credit Assignment for Long-Horizon Agentic RL via Intra-group Rescaling**, arXiv:2610.28388 (2026); Tao et al., **TRACE: Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents**, arXiv:2607.13988 (2026) — both **preprints**; ways of spreading a single end-of-trajectory reward back over the turns
+
+**Keywords only**
+- Agent memory and state kept outside the window (many approaches, no convergence): search for *agent memory long-horizon context folding*, *MemGPT virtual context management*
+- Agent evaluation in Traditional Chinese or Taiwanese environments: **none found**. Search for *Traditional Chinese agent benchmark tool use*, *Taiwanese Hokkien agent evaluation*
