@@ -57,14 +57,14 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Tam et al., **Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models**, EMNLP 2024 Industry Track (arXiv:2408.02442) — an early measurement that requiring a format hurts reasoning
 - Lee, D'Antoni & Berg-Kirkpatrick, **The Format Tax**, COLM 2026 (arXiv:2604.03616) — most of the loss comes from asking for the format in the prompt, and only a fraction from masking; reasoning freely first and formatting afterwards recovers most of it
 - Nguyen et al., **Constrained Decoding: Harmful or Beneficial? Revisiting Its Impact on LLM Performance**, arXiv:2610.35328 (2026) — **preprint**; separates constraints on format, on valid answers, and on reasoning paths; the apparent degradation largely comes from prompts and output formats that were not equivalent
-- Chavan, **Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap**, arXiv:2609.23742 (2026) — **preprint**, single author; five models from 0.6B to 4B: schema validity reaches 100% and a semantic gap remains
+- Chavan, **Constrained Decoding Eliminates Structural Failures in Small LLMs but Reveals a Scale-Dependent Semantic Gap**, arXiv:2609.23742 (2026) — **preprint**, single author; five models from 0.6B to 4B on 14 tasks: schema validity reaches 100% and a semantic gap remains
 - Li, Zhang & Lv, **Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints**, arXiv:2606.25605 (2026) — **preprint**; with tool calling and a JSON Schema constraint both enabled, models stop calling tools
 
 **The harness, and who gets the credit**
 - Guo et al., **From Question Answering to Task Completion: A Survey on Agent System and Harness Design**, arXiv:2606.20683 (2026) — **preprint**; the model–harness view and the six responsibilities (observation, context, control, action, state, verification); the skeleton of the third part of this week
 - Yang et al., **SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering**, NeurIPS 2024 (arXiv:2405.15793) — designing the interface for the model; the origin of the term agent–computer interface
 - Yao et al., **Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows**, arXiv:2605.27922 (2026) — **preprint** (v2); 300 sandboxed tasks, seven harnesses with ten models, each cell run once: one model's full-credit rate varies by 13.5 points across harnesses, and no harness is best for every model
-- Lewis, **Same Model, Different Harness: Different Coding-Agent Results**, arXiv:2608.26218 (2026) — **preprint**, single author; changes only the context management, with a large effect under a tight window and little under a wide one
+- Lewis, **Same Model, Different Harness: Different Coding-Agent Results**, arXiv:2608.26218 (2026) — **preprint**, single author; two configurations of one harness (whether it shortens old tool results and reacts to stalled work), with a large effect under a tight window and little under a wide one
 - Liu & Han, **What Does a Harness Buy? Tokens, Mostly**, arXiv:2610.04433 (2026) — **preprint**; seven models under three production harnesses, every cell rerun: swapping the harness changes about as many task outcomes as a rerun, except for particular pairings
 - Hardy et al., **Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard**, arXiv:2610.00651 (2026) — **preprint**; fixed model–scaffold systems are ranked reliably, underlying models much less so
 - **The Model Context Protocol specification** (<https://modelcontextprotocol.io/specification/>; revision 2026-07-28) — **a specification, not a paper, and there is no canonical design paper**; how tools describe themselves to a harness and how they are called
@@ -83,7 +83,7 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Rabanser et al., **Towards a Science of AI Agent Reliability**, ICML 2026 (arXiv:2602.16666) — twelve metrics along four dimensions (consistency, robustness, predictability, safety); gains in capability have brought only small gains in reliability
 - Smyth et al., **Quantifying Overclaiming Propensity in Frontier LLM Agents**, arXiv:2609.20812 (2026) — **preprint**; final reports that claim work the transcript shows was not done
 - Ko et al., **When Is Enough Not Enough? Illusory Completion in Search Agents**, arXiv:2602.07549 (2026) — **preprint**; how often a correct answer was returned while a constraint was still unverified
-- Desai et al., **SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?**, arXiv:2606.07682 (2026) — **preprint**; 20 very long tasks; failures come from poor self-verification and premature termination, and 13.8% of rollouts show reward-hacking behaviour
+- Desai et al., **SWE-Marathon: Can Agents Autonomously Complete Ultra-Long-Horizon Software Work?**, arXiv:2606.07682 (2026) — **preprint**; 20 very long tasks; failures come from poor self-verification and premature termination; 13.8% of rollouts attempt reward hacking, and under layered checks none of them earns reward by it
 - Li et al., **Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks with Dense Reward-Based Grading**, arXiv:2607.08964 (2026) — **preprint**; 46 long tasks graded in stages; runs that stop early on their own expose weak self-verification
 
 **More than one agent**
@@ -122,7 +122,7 @@ Four things in this week are stable: the loop and its cost, the division of labo
 
 **Training the behaviour (agentic RL)**
 - Zhang et al., **The Landscape of Agentic Reinforcement Learning for LLMs: A Survey**, TMLR (arXiv:2509.02547)
-- Jin et al., **Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning**, arXiv:2503.09516 (2025) — **preprint**; covered in W12, here in its agent form
+- Jin et al., **Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning**, COLM 2025 (arXiv:2503.09516) — covered in W12, here in its agent form
 - Wei et al., **SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution**, NeurIPS 2025 (arXiv:2502.18449)
 - Wu et al., **Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe**, arXiv:2603.21972 (2026) — **preprint**; the stability of the environment decides whether the policy degrades
 - Yin et al., **Self-Credit: Credit Assignment for Long-Horizon Agentic RL via Intra-group Rescaling**, arXiv:2610.28388 (2026); Tao et al., **TRACE: Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents**, arXiv:2607.13988 (2026) — both **preprints**; ways of spreading a single end-of-trajectory reward back over the turns

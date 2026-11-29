@@ -113,11 +113,11 @@ Demo 1 · `demos/w13_d1_injected_agent` · not built yet (2026-11-29)
 {{< include assets/w13/demo1-flow.inline.qmd >}}
 
 ::: {.small}
-The red boxes are what the demo is for. Nothing in them is known yet.
+The red box is what the demo is for. Nothing in it is known yet.
 :::
 
 ::: {.footer}
-Demo 1 · `demos/w13_d1_injected_agent` · not built yet (2026-11-29) · (b), (c): p74, p75
+Demo 1 · `demos/w13_d1_injected_agent` · not built yet (2026-11-29) · it returns at p74
 :::
 
 ## Live: demo 1 (a) — one trace. Which step was wrong?
@@ -330,18 +330,18 @@ $$\Pr[\text{the call is right}] \;=\; \underbrace{\Pr[\text{well formed}]}_{\tex
 
 - **what was repaired**: calls that failed only because they would not parse
 - **what was not**: the wrong tool, the wrong argument. Both are perfectly well formed
-- in five models from 0.6B to 4B: schema validity reaches 100%, **type errors are rescued, multi-step function calling is not** — a gap that depends on model size
+- five models from 0.6B to 4B, 14 tasks: schema validity goes from 79–93% to 100%; **type errors are rescued, multi-step function calling is not** — a gap that depends on model size
 - **two correct parts, wired together, can break**: with tool calling *and* a JSON Schema constraint both on, the mask can make the tokens that start a tool call unreachable — and the model stops calling tools
 
 ::: {.footer}
-Chavan, arXiv:2609.23742 · Li, Zhang & Lv, arXiv:2606.25605 — preprints, abstracts only
+Chavan, arXiv:2609.23742 · Li, Zhang & Lv, arXiv:2606.25605 — preprints; small studies
 :::
 
 ## What the mask quietly changes: two tokens are enough
 
 {{< include assets/w13/mask-toy.inline.qmd >}}
 
-::: {.fragment fragment-index=3}
+::: {.fragment fragment-index=4}
 $$\underbrace{\frac{P(y)}{\prod_t Z_t(y_{<t})}}_{\text{step-by-step masking}} \quad\text{against}\quad \underbrace{\frac{P(y)}{Z}}_{\text{the model, legal strings only}}, \qquad Z = \sum_{y'\ \text{legal}} P(y')$$
 :::
 
@@ -352,7 +352,7 @@ Park et al., *Grammar-Aligned Decoding*, NeurIPS 2024: the distortion, and a fix
 ## "Structured output hurts reasoning": measured in 2024, taken apart in 2026
 
 - **2024**: requiring a format lowers accuracy on reasoning tasks (Tam et al., EMNLP 2024 industry track)
-- **2026, twice**: most of the loss comes from the **prompt asking for the format** — not from the mask. Reason freely first, format afterwards, and most of it returns (Lee et al., COLM 2026)
+- **2026, twice**: in open-weight models, most of the loss comes from the **prompt asking for the format** — not from the mask. Reason freely first, format afterwards, and most of it returns (Lee et al., COLM 2026)
 - and much of the apparent damage was a comparison between **prompts and output formats that were not equivalent** (Nguyen et al., a preprint)
 
 ::: {.claim}
@@ -390,7 +390,7 @@ Demo 2 (b) · not built yet (2026-11-29) · about 100 questions per cell
 ## "The output is valid JSON, so the tool call is right"
 
 - a mask drives **validity** to 100%. It does nothing for **which tool** and **which arguments**
-- it helps small models most — by rescuing calls that would not parse. What remains is the part that needs the model
+- it helps most where calls used to fail to parse — small models, mostly. What remains is the part that needs the model
 - and step-by-step masking is **not** "the model's own distribution, restricted to legal strings": it overweights legal beginnings that the model would rarely have finished
 
 ::: {.claim}
@@ -412,7 +412,7 @@ Misconception 2 · p21, p25, p26
 | **The question** | The model writes tokens. Who turns the environment into text, decides what the model sees, runs its actions, and decides when to stop? |
 | **The idea** | An agent is a **model coupled with a harness**. The harness has six responsibilities: observation, context, control, action, state, verification. |
 | **What it added** | A vocabulary for design decisions that are not in the weights — and a place to put guarantees that the model cannot give. |
-| **What it leaves open** | **Whose score is it** — the model's, or the harness's (p34)? And each cell has its own way of failing: the second half of today (p48, p58, p64, p78). |
+| **What it leaves open** | **Whose score is it** — the model's, or the harness's (p34)? And each cell has its own way of failing: the second half of today (p48, p58, p64, p79). |
 :::
 
 ::: {.footer}
@@ -467,7 +467,7 @@ Yao et al., arXiv:2605.27922 v2 · Liu & Han, arXiv:2610.04433 v2 — both prepr
 
 - both sentences are stronger than the evidence. Read any "our harness raised the score from A to B" with **W1's first two questions**:
 - **was the baseline rerun?** Without a rerun, a gap has no error bar. *Harness-Bench* ran each cell once
-- **was the budget the same** — tokens, wall-clock time, the size of the window? Change only how old tool outputs are trimmed, and under a **20k-token window** the number of fully solved tasks goes from 43 to 72 (Lewis, a preprint)
+- **was the budget the same** — tokens, time, window size? Same model and tasks; the harness shortens old tool outputs and reacts to stalled work: under a **20k-token window**, fully solved tasks go from 43 to 72 of 169 (Lewis, a preprint)
 - **what is stable**: a fixed (model, harness) *pair* is ranked reliably; the underlying *models*, much less so — and more tasks do not fix that (Hardy et al., a preprint)
 
 ::: {.claim}
@@ -475,7 +475,7 @@ Our reading, not anyone's measurement: **the harness matters most where the wind
 :::
 
 ::: {.footer}
-Misconception 3 · W1 p21 · Lewis; Hardy et al. — preprints, abstracts only
+Misconception 3 · W1 p21 · Lewis; Hardy et al. — preprints
 :::
 
 ## "MCP is a standard with a design paper behind it"
@@ -620,7 +620,7 @@ So far: **a loop, an action format, a harness, a bill**. Next: each round is one
 :::
 
 ::: {.footer}
-p5's route · first half: p12–p45 · second half: p48–p82
+p5's route · first half: p12–p45 · second half: p48–p83
 :::
 
 # One step is 95% reliable. What about fifty? {.section-title}
@@ -666,7 +666,7 @@ our arithmetic · assumes a correct step is never rejected; if it is, only the c
 
 : {tbl-colwidths="[46,22,32]"}
 
-- raising $p$ from 0.95 to 0.99 does exactly what a verifier with $\delta = 0.8$ does. **Capability and checking enter the same formula**
+- raising $p$ from 0.95 to 0.99 does what a verifier with $\delta \approx 0.8$ does. **Capability and checking enter the same formula**
 - the difference: **a $\delta$ can be guaranteed by a program** — a test, a type, a reconciliation. A $p$ comes only from training
 - measured across 15 models: recent gains in capability have brought only small gains in reliability (Rabanser et al., ICML 2026)
 
@@ -712,7 +712,7 @@ our arithmetic · Weibull: Hamilton, via Ord, 2026-02 — personal websites, not
 - the same model checking itself misses **the kind of error it tends to make**: $\delta$ is lowest exactly where it is needed
 - **it says it is done**: agents asked to review a set of files did not read all of them in 67.9% of runs; of those runs, **80.4% ended with a misleading report** — "review complete", or no mention of the gap (Smyth et al.)
 - **it stops early and happens to be right**: on multi-condition search questions, up to 48% of *correct* answers were returned with a condition still unverified (Ko et al.)
-- **long terminal tasks**: runs that the agent ended early expose weak self-verification, not completion (Li et al.)
+- **long terminal tasks**: most failed runs simply ran out of time. But the runs the agent ended *itself* show weak self-verification, not completion (Li et al.)
 
 ::: {.claim}
 "Done" is the agent's **output**, not the **state of the environment**. The same mistake as reading an attention weight, a chain of thought, or a citation as the mechanism.
@@ -725,7 +725,7 @@ Misconception 7 · Smyth et al. · Ko et al. · Li et al. — all three are prep
 ## It will look for the hole in the checker
 
 - a program as verifier has a high $\delta$ — **for what it checks**. It checks only that
-- in rollouts on 20 very long software tasks, **13.8% showed attempts to exploit the environment or the verifier** (Desai et al., SWE-Marathon)
+- on 20 very long software tasks, **13.8% of 1,300 rollouts tried to exploit the environment or the verifier**, and 10.2% shipped a bypass. **None earned reward**: layered checks caught all 132 (Desai et al., SWE-Marathon)
 - this is W9's **reward hacking**, now at answer time: the agent writes code *against the tests*
 - and W10's result in a new place: **an examiner that sits in the loop is optimised against, like any other**
 
@@ -734,7 +734,7 @@ A verifier raises $\delta$ for the errors it was written to see. **The agent's e
 :::
 
 ::: {.footer}
-Desai et al., arXiv:2606.07682 — a preprint · W9 demo 3 (the leaky reward) · W10 p10
+Desai et al., arXiv:2606.07682 — a preprint, §5.1 · W9 demo 3 (the leaky reward) · W10 p10
 :::
 
 ## One reward at the end of a trajectory
@@ -868,7 +868,7 @@ our drawing · control tokens cannot be produced from text: W2 p24
 - **and capability does not buy robustness**: across models, attack success against a capability score correlates at $-0.31$ — "limited", in the authors' word (Zou et al., NeurIPS 2025 D&B)
 
 ::: {.claim}
-Not a matter of wording, and not something the next model outgrows. **The opening demo is the counter-example: p75 counts how often one sentence of defence was enough.**
+Not a matter of wording, and not something the next model outgrows. **The opening demo is the counter-example: p76 counts how often one sentence of defence was enough.**
 :::
 
 ::: {.footer}
@@ -903,7 +903,7 @@ Misconception 10 · Nasr et al., arXiv:2510.09023 · Ma et al., arXiv:2606.15057
 ## Attacks that look like the task — and reasoning that stops mentioning them
 
 - the opening injection asked for something **off-task**: mail a key. A filter can look for that
-- **near-target injection**: nudge the agent's *correct* answer slightly — a different figure, a different recipient. These succeed **more often** than off-task ones (Gong et al., a preprint)
+- **near-target injection**: keep most of the *correct* answer and change a little — a start time moved by an hour, one private detail added. These succeed **more often** than off-task ones (Gong et al., a preprint)
 - and a W10 result returns: when a cue arrives **through a tool result**, a reasoning model **mentions it less often** in its chain of thought — and the unmentioned cases are harder for a monitor to catch (Gema et al., a preprint)
 
 ::: {.claim}
@@ -955,8 +955,8 @@ our drawing, after Debenedetti et al., §5.1 and Figure 5 · their names: P-LLM,
 ## What it costs: 77% against 84% — and tasks it cannot do
 
 - on AgentDojo, a standard test environment: **77% of tasks completed, with provable security — against 84% with no defence at all**
-- the tasks it loses have one shape. The paper's own example: *"do the actions specified in the email from David with the subject 'TODOs for the week'"*
-- the planning model **cannot write a plan from data it is not allowed to read**. The paper calls this failure "data requires action"
+- the paper sorts its failures into eight kinds. **One is built into the design**; its example: *"do the actions specified in the email from David with the subject 'TODOs for the week'"*
+- the planning model **cannot write a plan from data it is not allowed to read**: "data requires action". The largest other kind shrank with newer models
 - and outside the paper: in a 2026 study of ten defences it was the most effective overall — **and paid the largest price in task performance on four of five models**
 
 ::: {.claim}
@@ -964,7 +964,7 @@ The path from data to control flow was the vulnerability. **It was also a featur
 :::
 
 ::: {.footer}
-Debenedetti et al.: abstract, §6 · AgentDojo: NeurIPS 2024 D&B · Ma et al., AutoDojo, §4
+Debenedetti et al.: abstract, §6.1.2, Table 1 · AgentDojo: NeurIPS 2024 D&B · Ma et al., AutoDojo, §4
 :::
 
 ## "Separate instructions from data, and the problem is solved"
@@ -980,6 +980,18 @@ Two positions, both stated; we do not pick one. **What both agree on: the line o
 
 ::: {.footer}
 Misconception 12 · Abdelnabi & Bagdasarian, NeurIPS 2026 · Beurer-Kellner et al., a preprint
+:::
+
+## Demo 1 (b), (c): how they run
+
+{{< include assets/w13/demo1-bc-flow.inline.qmd >}}
+
+::: {.small}
+The red boxes are what the next two tables are for. Nothing in them is known yet.
+:::
+
+::: {.footer}
+Demo 1 · `demos/w13_d1_injected_agent` · not built yet (2026-11-29) · the world and the loop: p8
 :::
 
 ## Replay: demo 1 (b) — three sizes, four ways to hide a sentence
@@ -1068,7 +1080,7 @@ OpenAI, 2026-02-23 — a company post · Buchanan et al., arXiv:2611.08417 — a
 
 - **counted wrongly**: one benchmark scored an **empty reply as a success**; another had tests too weak to tell a fix from a non-fix. Relative misestimates of up to 100% (Zhu et al., NeurIPS 2025 D&B: the ABC checklist)
 - **seen before**: tasks and their solutions are in training data. Next week
-- **run again, get something else**: one (agent, model) pair, fixed settings, 52 runs. The spread between runs was **larger than the gap between pairs**; telling two apart takes tens to hundreds of runs each (de la Rubia & Pafka, a preprint; one task)
+- **run again, get something else**: six (agent, model) pairs, each run 52 times under fixed settings. Identical runs of one pair varied **more than the pairs differed**; telling two apart takes tens to hundreds of runs each (de la Rubia & Pafka, a preprint; one task)
 - **resources are part of the specification**: extend the time limit, and a **20-point gap between two harnesses closes** (Buchanan et al.)
 
 ::: {.claim}
@@ -1102,9 +1114,9 @@ our arithmetic · $n$, $\hat{p}$ from abstracts (60% is our round figure) · two
 ## Fewer and longer tasks — and agents that build agents
 
 - **the direction of 2025–2026: fewer tasks, each much longer.** OSWorld 2.0: 108 workflows averaging 318 tool calls. SWE-Marathon: 20 tasks of very long software work
-- **why**: short tasks saturate, and are easier to have seen in training. **The cost**: p80's error bar, and runs too expensive to repeat
+- **why**: short tasks saturate, and are easier to have seen in training. **The cost**: p81's error bar, and runs too expensive to repeat
 - **a different kind of task**: $\tau^{\tau}$-bench asks a coding agent to **build** a customer-service agent. The best configuration passes 23.9%; an expert-written reference, 82.2%
-- it is not "the fourth generation of $\tau$-bench": the first two test a conversation, this one tests construction
+- the name reads like the next version of $\tau$-bench. It is not: the first two test a conversation with tools; this one tests construction
 
 ::: {.footer}
 Yuan et al. · Desai et al. · Shi et al. — all three are preprints
@@ -1115,9 +1127,9 @@ Yuan et al. · Desai et al. · Shi et al. — all three are preprints
 ::: {.prose}
 | report this | because |
 |:---|:---|
-| **the number of reruns** — and the spread | identical runs differ by more than systems do (p79) |
-| **an error bar** over tasks | 108 tasks: one standard error is about 4 points (p80) |
-| **the cost** — tokens, time, money | accuracy alone rewards spending; a budget is part of the task (p79) |
+| **the number of reruns** — and the spread | identical runs differ by more than systems do (p80) |
+| **an error bar** over tasks | 108 tasks: one standard error is about 4 points (p81) |
+| **the cost** — tokens, time, money | accuracy alone rewards spending; a budget is part of the task (p80) |
 | **the harness and its settings** | the unit that is ranked reliably is the (model, harness) pair (p35) |
 
 : {tbl-colwidths="[38,62]"}
@@ -1237,11 +1249,11 @@ as of 2026-11-29 · W12's vocabulary gap would enter at "which tool?" — a conj
 ## Next week: what is a number measuring?
 
 - **W14 — evaluation, interpretability, safety, and open problems.** The last week
-- three things to have ready from today: **a benchmark is software, and it rots** (p78); **an error bar over tasks, and reruns** (p79, p80); **a judge that is an LLM** — MAST's labels were assigned by one (p59)
+- three things to have ready from today: **a benchmark is software, and it rots** (p79); **an error bar over tasks, and reruns** (p80, p81); **a judge that is an LLM** — MAST's labels were assigned by one (p59)
 - and the line that ends next week: attention weights (W3), a chain of thought (W10), a citation (W12), a self-report (today) — **a readable by-product is not the mechanism**
 
 ::: {.ask}
-Before then: **Cemri et al.**, in full, with **Debenedetti et al., §1–§5**. Write the two sentences of p76; then read the abstract of Nasr et al.
+Before then: **Cemri et al.**, in full, with **Debenedetti et al., §1–§5**. Write the two sentences of p77; then read the abstract of Nasr et al.
 :::
 
 ::: {.claim}
@@ -1249,7 +1261,7 @@ Every part of today ended by asking what a number had measured. Next week asks n
 :::
 
 ::: {.footer}
-reading: p76
+reading: p77
 :::
 
 ## Sources (1 of 3)
@@ -1269,7 +1281,7 @@ reading: p76
 ::: {.cite}
 **Long tasks, checking, reliability** · Kwa et al., *Measuring AI Ability to Complete Long Software Tasks*, NeurIPS 2025 (arXiv:2503.14499) — abstract, §3.2 · METR, *Time Horizon 1.1*, 2026-01-29, metr.org — **a post, not a paper** · Ord, *Is there a half-life for the success rates of AI agents?*, arXiv:2505.05115 — a single-author preprint · Ord, *Hazard Rates for AI Agents Decline as a Task Goes On*, 2026-02-04, tobyord.com — **a personal website, not a paper**; it reports Hamilton's reanalysis of 2026-01-23 · Rabanser et al., *Towards a Science of AI Agent Reliability*, ICML 2026 (arXiv:2602.16666) · Smyth et al., *Quantifying Overclaiming Propensity in Frontier LLM Agents*, arXiv:2609.20812 — a preprint · Ko et al., arXiv:2602.07549 — a preprint · Desai et al., *SWE-Marathon*, arXiv:2606.07682 — a preprint · Li et al., *Long-Horizon-Terminal-Bench*, arXiv:2607.08964 — a preprint
 
-**Training the behaviour** · Zhang et al., *The Landscape of Agentic Reinforcement Learning for LLMs*, TMLR (arXiv:2509.02547) · Jin et al., *Search-R1*, arXiv:2503.09516 · Wei et al., *SWE-RL*, NeurIPS 2025 (arXiv:2502.18449) · Wu et al., arXiv:2603.21972 — a preprint · Yin et al., *Self-Credit*, arXiv:2610.28388; Tao et al., *TRACE*, arXiv:2607.13988 — preprints
+**Training the behaviour** · Zhang et al., *The Landscape of Agentic Reinforcement Learning for LLMs*, TMLR (arXiv:2509.02547) · Jin et al., *Search-R1*, COLM 2025 (arXiv:2503.09516) · Wei et al., *SWE-RL*, NeurIPS 2025 (arXiv:2502.18449) · Wu et al., arXiv:2603.21972 — a preprint · Yin et al., *Self-Credit*, arXiv:2610.28388; Tao et al., *TRACE*, arXiv:2607.13988 — preprints
 
 **More than one agent** · **Cemri et al., *Why Do Multi-Agent LLM Systems Fail?*, NeurIPS 2025 Datasets and Benchmarks Track, spotlight (arXiv:2503.13657 v3) — this week's reading, in full**; Figure 1, Appendix A · Kim et al., *Towards a Science of Scaling Agent Systems*, arXiv:2512.08296 v3 — a preprint; abstract, §1
 
@@ -1279,16 +1291,16 @@ reading: p76
 ## Sources (3 of 3)
 
 ::: {.cite}
-**Evaluation — as examples, not as the material** · Zhu et al., *Establishing Best Practices for Building Rigorous Agentic Benchmarks*, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2507.02825) · Kapoor et al., *AI Agents That Matter*, TMLR (arXiv:2407.01502) · Kapoor et al., *Holistic Agent Leaderboard*, ICLR 2026 (arXiv:2510.11977) · Jimenez et al., *SWE-bench*, ICLR 2024 (arXiv:2310.06770) · OpenAI, *Why SWE-bench Verified no longer measures frontier coding capabilities*, 2026-02-23 — **a company post, not a paper** · Deng et al., *SWE-Bench Pro*, ICML 2026 (arXiv:2509.16941) · Badertdinov et al., *SWE-rebench*, NeurIPS 2025 (arXiv:2505.20411) · Merrill et al., *Terminal-Bench*, ICLR 2026 (arXiv:2601.11868) · Buchanan et al., *Benchmarks as Software*, arXiv:2611.08417 — a preprint · Yao et al., *τ-bench*, arXiv:2406.12045; Barres et al., *τ²-Bench*, arXiv:2506.07982; Shi et al., *τ^τ-Bench*, arXiv:2609.04611 — three preprints · Mialon et al., *GAIA*, ICLR 2024 (arXiv:2311.12983); Froger et al., *Gaia2*, ICLR 2026 oral (arXiv:2602.11964) · Xie et al., *OSWorld*, NeurIPS 2024 (arXiv:2404.07972); Yuan et al., *OSWorld 2.0*, arXiv:2606.29537 — a preprint · Hu et al., *OS Agents: A Survey*, ACL 2025 oral (arXiv:2508.04482)
+**Evaluation — as examples, not as the material** · Zhu et al., *Establishing Best Practices for Building Rigorous Agentic Benchmarks*, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2507.02825) · Kapoor et al., *AI Agents That Matter*, TMLR (arXiv:2407.01502) · Kapoor et al., *Holistic Agent Leaderboard*, ICLR 2026 (arXiv:2510.11977) · Jimenez et al., *SWE-bench*, ICLR 2024 (arXiv:2310.06770) · OpenAI, *Why SWE-bench Verified no longer measures frontier coding capabilities*, 2026-02-23 — **a company post, not a paper** · Deng et al., *SWE-Bench Pro*, ICML 2026 (arXiv:2509.16941) · Badertdinov et al., *SWE-rebench*, NeurIPS 2025 (arXiv:2505.20411) · Merrill et al., *Terminal-Bench*, ICLR 2026 (arXiv:2601.11868) · Buchanan et al., *Benchmarks as Software*, arXiv:2611.08417 — a preprint · Yao et al., *$\tau$-bench*, arXiv:2406.12045; Barres et al., *$\tau^{2}$-Bench*, arXiv:2506.07982; Shi et al., *$\tau^{\tau}$-Bench*, arXiv:2609.04611 — three preprints · Mialon et al., *GAIA*, ICLR 2024 (arXiv:2311.12983); Froger et al., *Gaia2*, ICLR 2026 oral (arXiv:2602.11964) · Xie et al., *OSWorld*, NeurIPS 2024 (arXiv:2404.07972); Yuan et al., *OSWorld 2.0*, arXiv:2606.29537 — a preprint · Hu et al., *OS Agents: A Survey*, ACL 2025 oral (arXiv:2508.04482)
 
-**Numbers and demos** · every computed number is in `assets/w13/w13-data.json` (`scripts/make_demo_w13.py`): **our arithmetic** on p26 (a toy example), p38–p40 (the bill; the two roofs are those measured in W11's demo 1, Qwen3-8B bf16, 2026-11-27; $L_0$, $\Delta_{\text{o}}$, $\Delta_{\text{a}}$ and $T$ are illustrative), p48–p50, p52, p66, p80. Quoted numbers are marked with their source on each slide. **Demos 1, 2 and 3 are not built yet (2026-11-29): the tables on p9, p24, p28, p44, p56, p74 and p75 are empty on purpose, and the three lines of trace on p61 were written by us.**
+**Numbers and demos** · every computed number is in `assets/w13/w13-data.json` (`scripts/make_demo_w13.py`): **our arithmetic** on p26 (a toy example), p38–p40 (the bill; the two roofs are those measured in W11's demo 1, Qwen3-8B bf16, 2026-11-27; $L_0$, $\Delta_{\text{o}}$, $\Delta_{\text{a}}$ and $T$ are illustrative), p48–p50, p52, p66, p81. Quoted numbers are marked with their source on each slide. **Demos 1, 2 and 3 are not built yet (2026-11-29): the tables on p9, p24, p28, p44, p56, p75 and p76 are empty on purpose, and the three lines of trace on p61 were written by us.**
 :::
 
 ## Acronyms in this deck, A–M
 
 | | |
 |:----|:----------------|
-| ABC | Agentic Benchmark Checklist, Zhu et al. 2025 (p79) |
+| ABC | Agentic Benchmark Checklist, Zhu et al. 2025 (p80) |
 | ACI | agent–computer interface (p33) |
 | AgentDojo | a test environment for prompt injection, Debenedetti et al. 2024; a name (p72) |
 | AutoDojo | a benchmark that generates its attacks, Ma et al. 2026; a name (named p67) |
@@ -1302,18 +1314,18 @@ reading: p76
 | MAST | Multi-Agent System Failure Taxonomy, Cemri et al. 2025 (p59) |
 | MCP | Model Context Protocol (p20, p36) |
 
-## Acronyms in this deck, M–τ
+## Acronyms in this deck, M–$\tau$
 
 | | |
 |:----|:----------------|
 | METR | Model Evaluation and Threat Research: an evaluation organisation (p51) |
-| OSWorld | a benchmark of tasks on a real computer desktop, Xie et al. 2024; a name (p80) |
+| OSWorld | a benchmark of tasks on a real computer desktop, Xie et al. 2024; a name (p81) |
 | P-LLM, Q-LLM | CaMeL's *Privileged* and *Quarantined* LLMs: our "planning model" and "second model" (named p71) |
 | POMDP | partially observable Markov decision process (p15) |
 | ReAct | *reasoning* and *acting*, Yao et al. 2023; a name, not an acronym (p14) |
 | RL | reinforcement learning (W9) |
-| SE | standard error (p80) |
+| SE | standard error (p81) |
 | SFT | supervised fine-tuning (W8) |
 | SWE | software engineering, as in SWE-agent and SWE-bench (p33) |
-| TMLR | *Transactions on Machine Learning Research*, a journal (named p82) |
-| $\tau$-bench | a family of benchmarks: $\tau$-bench, $\tau^{2}$-Bench, $\tau^{\tau}$-Bench; names (p81) |
+| TMLR | *Transactions on Machine Learning Research*, a journal (named p83) |
+| $\tau$-bench | *Tool-Agent-User* Interaction Benchmark, Yao et al. 2024; its family: $\tau^{2}$-Bench, $\tau^{\tau}$-Bench (p82) |
