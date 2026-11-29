@@ -1,0 +1,607 @@
+<!-- 由 scripts/make_figs_w13.py 產生，勿手改；投影片用 {{< include assets/w13/demo3-flow.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 470" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo3-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="30" font-size="27" fill="#0b5cad" text-anchor="start" font-weight="700">One kind of task, five lengths</text><rect x="20" y="46" width="310" height="120" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="82" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">file chores</text><text x="38" y="114" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">create, move, rewrite,</text><text x="38" y="144" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">count — in a temp folder</text><line x1="333" y1="106" x2="356" y2="106" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="360" y="46" width="310" height="120" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="378" y="82" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a chain of n steps</text><svg x="378" y="93.0283" width="208.104" height="26.7116" viewBox="0 0 208.104 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t125-figure_1">
+  <g id="t125-patch_1">
+   <path d="M 0 26.711625 
+L 208.104 26.711625 
+L 208.104 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t125-text_1">
+   <!-- $n = 2, 5, 10, 20, 40$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t125-Cmmi10-6e" d="M 494 109 
+Q 494 147 500 166 
+L 978 2075 
+Q 1025 2253 1025 2388 
+Q 1025 2663 838 2663 
+Q 638 2663 541 2423 
+Q 444 2184 353 1819 
+Q 353 1800 334 1789 
+Q 316 1778 300 1778 
+L 225 1778 
+Q 203 1778 187 1801 
+Q 172 1825 172 1844 
+Q 241 2122 305 2315 
+Q 369 2509 505 2668 
+Q 641 2828 844 2828 
+Q 1084 2828 1268 2676 
+Q 1453 2525 1453 2291 
+Q 1644 2541 1900 2684 
+Q 2156 2828 2444 2828 
+Q 2672 2828 2837 2750 
+Q 3003 2672 3095 2514 
+Q 3188 2356 3188 2138 
+Q 3188 1875 3070 1503 
+Q 2953 1131 2778 672 
+Q 2688 463 2688 288 
+Q 2688 97 2834 97 
+Q 3084 97 3251 365 
+Q 3419 634 3488 941 
+Q 3500 978 3541 978 
+L 3616 978 
+Q 3641 978 3658 962 
+Q 3675 947 3675 922 
+Q 3675 916 3669 903 
+Q 3581 541 3364 234 
+Q 3147 -72 2822 -72 
+Q 2597 -72 2437 83 
+Q 2278 238 2278 459 
+Q 2278 578 2328 709 
+Q 2409 919 2514 1209 
+Q 2619 1500 2686 1765 
+Q 2753 2031 2753 2234 
+Q 2753 2413 2679 2538 
+Q 2606 2663 2431 2663 
+Q 2197 2663 2000 2559 
+Q 1803 2456 1656 2286 
+Q 1509 2116 1388 1881 
+L 953 141 
+Q 931 53 854 -9 
+Q 778 -72 684 -72 
+Q 606 -72 550 -22 
+Q 494 28 494 109 
+z
+" transform="scale(0.015625)"/>
+     <path id="t125-Cmr10-3d" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/>
+     <path id="t125-Cmr10-32" d="M 319 0 
+L 319 172 
+Q 319 188 331 206 
+L 1325 1306 
+Q 1550 1550 1690 1715 
+Q 1831 1881 1968 2097 
+Q 2106 2313 2186 2536 
+Q 2266 2759 2266 3009 
+Q 2266 3272 2169 3511 
+Q 2072 3750 1880 3894 
+Q 1688 4038 1416 4038 
+Q 1138 4038 916 3870 
+Q 694 3703 603 3438 
+Q 628 3444 672 3444 
+Q 816 3444 917 3347 
+Q 1019 3250 1019 3097 
+Q 1019 2950 917 2848 
+Q 816 2747 672 2747 
+Q 522 2747 420 2851 
+Q 319 2956 319 3097 
+Q 319 3338 409 3548 
+Q 500 3759 670 3923 
+Q 841 4088 1055 4175 
+Q 1269 4263 1509 4263 
+Q 1875 4263 2190 4108 
+Q 2506 3953 2690 3670 
+Q 2875 3388 2875 3009 
+Q 2875 2731 2753 2481 
+Q 2631 2231 2440 2026 
+Q 2250 1822 1953 1562 
+Q 1656 1303 1563 1216 
+L 838 519 
+L 1453 519 
+Q 1906 519 2211 526 
+Q 2516 534 2534 550 
+Q 2609 631 2688 1141 
+L 2875 1141 
+L 2694 0 
+L 319 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="t125-Cmmi10-3b" d="M 634 -1153 
+Q 634 -1125 659 -1100 
+Q 891 -878 1019 -587 
+Q 1147 -297 1147 25 
+L 1147 103 
+Q 1044 0 891 0 
+Q 744 0 641 103 
+Q 538 206 538 353 
+Q 538 503 641 603 
+Q 744 703 891 703 
+Q 1119 703 1216 492 
+Q 1313 281 1313 25 
+Q 1313 -331 1170 -651 
+Q 1028 -972 769 -1228 
+Q 744 -1241 728 -1241 
+Q 697 -1241 665 -1212 
+Q 634 -1184 634 -1153 
+z
+" transform="scale(0.015625)"/>
+     <path id="t125-Cmr10-35" d="M 556 728 
+Q 622 541 758 387 
+Q 894 234 1080 148 
+Q 1266 63 1466 63 
+Q 1928 63 2103 422 
+Q 2278 781 2278 1294 
+Q 2278 1516 2270 1667 
+Q 2263 1819 2228 1959 
+Q 2169 2184 2020 2353 
+Q 1872 2522 1656 2522 
+Q 1441 2522 1286 2456 
+Q 1131 2391 1034 2303 
+Q 938 2216 863 2119 
+Q 788 2022 769 2016 
+L 697 2016 
+Q 681 2016 657 2036 
+Q 634 2056 634 2075 
+L 634 4213 
+Q 634 4228 654 4245 
+Q 675 4263 697 4263 
+L 716 4263 
+Q 1147 4056 1631 4056 
+Q 2106 4056 2547 4263 
+L 2566 4263 
+Q 2588 4263 2606 4247 
+Q 2625 4231 2625 4213 
+L 2625 4153 
+Q 2625 4122 2613 4122 
+Q 2394 3831 2064 3668 
+Q 1734 3506 1381 3506 
+Q 1125 3506 856 3578 
+L 856 2369 
+Q 1069 2541 1236 2614 
+Q 1403 2688 1663 2688 
+Q 2016 2688 2295 2484 
+Q 2575 2281 2725 1954 
+Q 2875 1628 2875 1288 
+Q 2875 903 2686 575 
+Q 2497 247 2172 53 
+Q 1847 -141 1466 -141 
+Q 1150 -141 886 21 
+Q 622 184 470 459 
+Q 319 734 319 1044 
+Q 319 1188 412 1278 
+Q 506 1369 647 1369 
+Q 788 1369 883 1276 
+Q 978 1184 978 1044 
+Q 978 906 883 811 
+Q 788 716 647 716 
+Q 625 716 597 720 
+Q 569 725 556 728 
+z
+" transform="scale(0.015625)"/>
+     <path id="t125-Cmr10-31" d="M 594 0 
+L 594 225 
+Q 1394 225 1394 428 
+L 1394 3788 
+Q 1063 3628 556 3628 
+L 556 3853 
+Q 1341 3853 1741 4263 
+L 1831 4263 
+Q 1853 4263 1873 4245 
+Q 1894 4228 1894 4206 
+L 1894 428 
+Q 1894 225 2694 225 
+L 2694 0 
+L 594 0 
+z
+" transform="scale(0.015625)"/>
+     <path id="t125-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+     <path id="t125-Cmr10-34" d="M 178 1056 
+L 178 1281 
+L 2156 4231 
+Q 2178 4263 2222 4263 
+L 2316 4263 
+Q 2388 4263 2388 4191 
+L 2388 1281 
+L 3016 1281 
+L 3016 1056 
+L 2388 1056 
+L 2388 428 
+Q 2388 297 2575 261 
+Q 2763 225 3009 225 
+L 3009 0 
+L 1247 0 
+L 1247 225 
+Q 1494 225 1681 261 
+Q 1869 297 1869 428 
+L 1869 1056 
+L 178 1056 
+z
+M 391 1281 
+L 1906 1281 
+L 1906 3547 
+L 391 1281 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t125-Cmmi10-6e" transform="translate(0 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-3d" transform="translate(77.568359 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-32" transform="translate(172.8125 0.390625)"/>
+    <use xlink:href="#t125-Cmmi10-3b" transform="translate(222.8125 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-35" transform="translate(268.056641 0.390625)"/>
+    <use xlink:href="#t125-Cmmi10-3b" transform="translate(318.056641 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-31" transform="translate(363.300781 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-30" transform="translate(413.300781 0.390625)"/>
+    <use xlink:href="#t125-Cmmi10-3b" transform="translate(463.300781 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-32" transform="translate(508.544922 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-30" transform="translate(558.544922 0.390625)"/>
+    <use xlink:href="#t125-Cmmi10-3b" transform="translate(608.544922 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-34" transform="translate(653.789062 0.390625)"/>
+    <use xlink:href="#t125-Cmr10-30" transform="translate(703.789062 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="586.104" y="114" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="6.8" lengthAdjust="spacing">;</text><text x="378" y="144" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">about 20 tasks each</text><line x1="673" y1="106" x2="696" y2="106" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="700" y="46" width="310" height="120" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="718" y="82" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a program checks</text><text x="718" y="114" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the final state of the</text><text x="718" y="144" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">folder: right or not</text><g class="fragment" data-fragment-index="1"><text x="20" y="222" font-size="27" fill="#b45309" text-anchor="start" font-weight="700">(a) the bill — every round is logged</text><rect x="20" y="238" width="280" height="128" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="274" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">per round</text><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">context length, tokens</text><text x="38" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">read, time to read and</text><text x="38" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">time to write</text><line x1="303" y1="302" x2="326" y2="302" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="330" y="238" width="300" height="128" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="348" y="274" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">run twice</text><text x="348" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">re-read everything, or</text><text x="348" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">reuse the prompt cache</text><line x1="634" y1="302" x2="666" y2="302" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="670" y="238" width="550" height="128" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="688" y="274" font-size="23" fill="#15803d" text-anchor="start" font-weight="700">expect</text><text x="688" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="291.3" lengthAdjust="spacing">tokens read: one curve like</text><svg x="985.551" y="278.128" width="30.912" height="33.6116" viewBox="0 -6.9 30.912 33.6116"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t126-figure_1">
+  <g id="t126-patch_1">
+   <path d="M 0 26.711625 
+L 30.912 26.711625 
+L 30.912 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t126-text_1">
+   <!-- $T^{2}$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t126-Cmmi10-54" d="M 294 84 
+Q 297 100 308 140 
+Q 319 181 336 203 
+Q 353 225 384 225 
+Q 934 225 1113 256 
+Q 1284 300 1319 441 
+L 2194 3956 
+Q 2222 4034 2222 4097 
+Q 2222 4147 1997 4147 
+L 1625 4147 
+Q 1197 4147 964 4015 
+Q 731 3884 622 3668 
+Q 513 3453 341 2963 
+Q 319 2906 275 2906 
+L 219 2906 
+Q 153 2906 153 2988 
+L 609 4313 
+Q 622 4372 672 4372 
+L 4453 4372 
+Q 4519 4372 4519 4288 
+L 4306 2963 
+Q 4306 2944 4284 2925 
+Q 4263 2906 4244 2906 
+L 4184 2906 
+Q 4122 2906 4122 2988 
+Q 4191 3441 4191 3628 
+Q 4191 3853 4097 3968 
+Q 4003 4084 3853 4115 
+Q 3703 4147 3463 4147 
+L 3084 4147 
+Q 2913 4147 2853 4115 
+Q 2794 4084 2753 3928 
+L 1875 416 
+Q 1872 403 1870 390 
+Q 1869 378 1863 359 
+Q 1863 278 1959 256 
+Q 2125 225 2669 225 
+Q 2731 225 2731 141 
+Q 2709 50 2696 25 
+Q 2684 0 2625 0 
+L 359 0 
+Q 294 0 294 84 
+z
+" transform="scale(0.015625)"/>
+     <path id="t126-Cmr10-32" d="M 319 0 
+L 319 172 
+Q 319 188 331 206 
+L 1325 1306 
+Q 1550 1550 1690 1715 
+Q 1831 1881 1968 2097 
+Q 2106 2313 2186 2536 
+Q 2266 2759 2266 3009 
+Q 2266 3272 2169 3511 
+Q 2072 3750 1880 3894 
+Q 1688 4038 1416 4038 
+Q 1138 4038 916 3870 
+Q 694 3703 603 3438 
+Q 628 3444 672 3444 
+Q 816 3444 917 3347 
+Q 1019 3250 1019 3097 
+Q 1019 2950 917 2848 
+Q 816 2747 672 2747 
+Q 522 2747 420 2851 
+Q 319 2956 319 3097 
+Q 319 3338 409 3548 
+Q 500 3759 670 3923 
+Q 841 4088 1055 4175 
+Q 1269 4263 1509 4263 
+Q 1875 4263 2190 4108 
+Q 2506 3953 2690 3670 
+Q 2875 3388 2875 3009 
+Q 2875 2731 2753 2481 
+Q 2631 2231 2440 2026 
+Q 2250 1822 1953 1562 
+Q 1656 1303 1563 1216 
+L 838 519 
+L 1453 519 
+Q 1906 519 2211 526 
+Q 2516 534 2534 550 
+Q 2609 631 2688 1141 
+L 2875 1141 
+L 2694 0 
+L 319 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t126-Cmmi10-54" transform="translate(0 0.109375)"/>
+    <use xlink:href="#t126-Cmr10-32" transform="translate(69.767969 38.373438) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="1016.46" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="97.6" lengthAdjust="spacing">, one like</text><svg x="1120.24" y="285.028" width="16.284" height="26.7116" viewBox="0 0 16.284 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t127-figure_1">
+  <g id="t127-patch_1">
+   <path d="M 0 26.711625 
+L 16.284 26.711625 
+L 16.284 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t127-text_1">
+   <!-- $T$ -->
+   <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t127-Cmmi10-54" d="M 294 84 
+Q 297 100 308 140 
+Q 319 181 336 203 
+Q 353 225 384 225 
+Q 934 225 1113 256 
+Q 1284 300 1319 441 
+L 2194 3956 
+Q 2222 4034 2222 4097 
+Q 2222 4147 1997 4147 
+L 1625 4147 
+Q 1197 4147 964 4015 
+Q 731 3884 622 3668 
+Q 513 3453 341 2963 
+Q 319 2906 275 2906 
+L 219 2906 
+Q 153 2906 153 2988 
+L 609 4313 
+Q 622 4372 672 4372 
+L 4453 4372 
+Q 4519 4372 4519 4288 
+L 4306 2963 
+Q 4306 2944 4284 2925 
+Q 4263 2906 4244 2906 
+L 4184 2906 
+Q 4122 2906 4122 2988 
+Q 4191 3441 4191 3628 
+Q 4191 3853 4097 3968 
+Q 4003 4084 3853 4115 
+Q 3703 4147 3463 4147 
+L 3084 4147 
+Q 2913 4147 2853 4115 
+Q 2794 4084 2753 3928 
+L 1875 416 
+Q 1872 403 1870 390 
+Q 1869 378 1863 359 
+Q 1863 278 1959 256 
+Q 2125 225 2669 225 
+Q 2731 225 2731 141 
+Q 2709 50 2696 25 
+Q 2684 0 2625 0 
+L 359 0 
+Q 294 0 294 84 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t127-Cmmi10-54" transform="translate(0 0.6875)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="1136.53" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="6.8" lengthAdjust="spacing">;</text><text x="688" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">after reuse, the time is in the writing</text></g><g class="fragment" data-fragment-index="2"><text x="20" y="408" font-size="27" fill="#6d28d9" text-anchor="start" font-weight="700">(b) success against n, three ways</text><rect x="20" y="420" width="150" height="44" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="95" y="450" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">no check</text><rect x="182" y="420" width="340" height="44" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="352" y="450" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">a program checks each step</text><rect x="534" y="420" width="300" height="44" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="684" y="450" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">the model checks itself</text><line x1="838" y1="442" x2="860" y2="442" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="864" y="420" width="356" height="44" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="908.554" y="450" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700" textLength="203.8" lengthAdjust="spacing">three lines against</text><svg x="1118.54" y="422.128" width="28.98" height="33.6116" viewBox="0 -6.9 28.98 33.6116"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t128-figure_1">
+  <g id="t128-patch_1">
+   <path d="M 0 26.711625 
+L 28.98 26.711625 
+L 28.98 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t128-text_1">
+   <!-- $p^{n}$ -->
+   <g style="fill: #dc2626" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t128-Cmmi10-70" d="M -159 -1241 
+Q -219 -1241 -219 -1159 
+Q -197 -1019 -134 -1019 
+Q 66 -1019 145 -983 
+Q 225 -947 269 -800 
+L 991 2081 
+Q 1038 2200 1038 2388 
+Q 1038 2663 850 2663 
+Q 650 2663 553 2423 
+Q 456 2184 366 1819 
+Q 366 1778 313 1778 
+L 238 1778 
+Q 222 1778 203 1801 
+Q 184 1825 184 1844 
+Q 253 2122 317 2315 
+Q 381 2509 517 2668 
+Q 653 2828 856 2828 
+Q 1075 2828 1240 2704 
+Q 1406 2581 1453 2369 
+Q 1628 2572 1840 2700 
+Q 2053 2828 2278 2828 
+Q 2547 2828 2745 2684 
+Q 2944 2541 3044 2308 
+Q 3144 2075 3144 1806 
+Q 3144 1394 2933 953 
+Q 2722 513 2361 220 
+Q 2000 -72 1588 -72 
+Q 1400 -72 1248 34 
+Q 1097 141 1013 313 
+L 722 -825 
+Q 706 -919 703 -934 
+Q 703 -1019 1125 -1019 
+Q 1191 -1019 1191 -1100 
+Q 1169 -1184 1155 -1212 
+Q 1141 -1241 1081 -1241 
+L -159 -1241 
+z
+M 1594 97 
+Q 1816 97 2006 280 
+Q 2197 463 2316 691 
+Q 2403 863 2479 1111 
+Q 2556 1359 2612 1640 
+Q 2669 1922 2669 2088 
+Q 2669 2234 2630 2362 
+Q 2591 2491 2502 2577 
+Q 2413 2663 2266 2663 
+Q 2031 2663 1823 2495 
+Q 1616 2328 1447 2081 
+L 1447 2059 
+L 1094 647 
+Q 1138 419 1263 258 
+Q 1388 97 1594 97 
+z
+" transform="scale(0.015625)"/>
+     <path id="t128-Cmmi10-6e" d="M 494 109 
+Q 494 147 500 166 
+L 978 2075 
+Q 1025 2253 1025 2388 
+Q 1025 2663 838 2663 
+Q 638 2663 541 2423 
+Q 444 2184 353 1819 
+Q 353 1800 334 1789 
+Q 316 1778 300 1778 
+L 225 1778 
+Q 203 1778 187 1801 
+Q 172 1825 172 1844 
+Q 241 2122 305 2315 
+Q 369 2509 505 2668 
+Q 641 2828 844 2828 
+Q 1084 2828 1268 2676 
+Q 1453 2525 1453 2291 
+Q 1644 2541 1900 2684 
+Q 2156 2828 2444 2828 
+Q 2672 2828 2837 2750 
+Q 3003 2672 3095 2514 
+Q 3188 2356 3188 2138 
+Q 3188 1875 3070 1503 
+Q 2953 1131 2778 672 
+Q 2688 463 2688 288 
+Q 2688 97 2834 97 
+Q 3084 97 3251 365 
+Q 3419 634 3488 941 
+Q 3500 978 3541 978 
+L 3616 978 
+Q 3641 978 3658 962 
+Q 3675 947 3675 922 
+Q 3675 916 3669 903 
+Q 3581 541 3364 234 
+Q 3147 -72 2822 -72 
+Q 2597 -72 2437 83 
+Q 2278 238 2278 459 
+Q 2278 578 2328 709 
+Q 2409 919 2514 1209 
+Q 2619 1500 2686 1765 
+Q 2753 2031 2753 2234 
+Q 2753 2413 2679 2538 
+Q 2606 2663 2431 2663 
+Q 2197 2663 2000 2559 
+Q 1803 2456 1656 2286 
+Q 1509 2116 1388 1881 
+L 953 141 
+Q 931 53 854 -9 
+Q 778 -72 684 -72 
+Q 606 -72 550 -22 
+Q 494 28 494 109 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t128-Cmmi10-70" transform="translate(0 0.804688)"/>
+    <use xlink:href="#t128-Cmmi10-6e" transform="translate(56.59625 39.06875) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg><text x="1147.52" y="450" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700" textLength="27.9" lengthAdjust="spacing">: ?</text></g></svg>
+```

@@ -6,6 +6,10 @@ toc-depth: 2
 
 <!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->
 
+::: {.callout-note appearance="minimal"}
+[**▶ Slides for this week**](../slides/w13.qmd)
+:::
+
 ## Where This Fits
 The third week of Part III, **the only week of the course with no textbook to assign** (chapter 12, *Agents*, of JM3 is still marked "[not written yet]" in the 2026-08-19 release), and the week whose literature ages fastest. At the end of W12 the loop could decide for itself what to look up. This week "look up" becomes "do": **the model chooses the next step, actions have side effects, and the text that comes back is not always friendly**. Four results from earlier weeks are used directly. W2 said that control tokens must not be producible from user text. W10 said that if each step is right with probability $q$, then $m$ steps in a row are all right with probability $q^{m}$, and that an examiner moved to answer time can be optimised against like any other. W11 put a price on reading and on writing every token in the context. W12 said that the window is a budget and that retrieved text is an attack surface. This week asks eight questions: four about making an agent act, four about how it breaks.
 
@@ -13,7 +17,7 @@ The third week of Part III, **the only week of the course with no textbook to as
 
 **Second, how does an action leave the model?** A model can only write tokens. Tool descriptions are placed in the context as text; the model writes a piece of text in an agreed format; a program outside the model parses it, runs it, and appends the result as text. Constrained decoding can guarantee that this text always follows the format, and **only the format**: a call to the wrong tool, or with the wrong arguments, is perfectly well formed.
 
-**Third, the program around the model is called the harness.** It decides what the model sees, which tools it may use, when the loop stops, and who checks the result. Whether the same model scores differently under a different harness, and by how much, was measured twice in 2026 with results that do not agree: one study reports a spread of more than twenty points, another finds that swapping the harness changes about as much as rerunning the same harness. This week sets the two side by side and reads them with the four questions from W1.
+**Third, the program around the model is called the harness.** It decides what the model sees, which tools it may use, when the loop stops, and who checks the result. Whether the same model scores differently under a different harness, and by how much, was measured twice in 2026 with results that do not agree: one study reports that a single model's score varies by more than ten points across harnesses, another finds that swapping the harness changes about as much as rerunning the same harness. This week sets the two side by side and reads them with the four questions from W1.
 
 **Fourth, what does the loop cost?** Each round is one prefill plus one stretch of decoding (W11), and the context grows with every round. Without prefix reuse, the total number of tokens read over $T$ rounds grows as $T^{2}$; with reuse it grows linearly, and what remains is the cost of writing, because every new token requires reading an ever longer KV cache. The tool descriptions themselves consume part of the budget.
 
@@ -59,7 +63,7 @@ Four things in this week are stable: the loop and its cost, the division of labo
 **The harness, and who gets the credit**
 - Guo et al., **From Question Answering to Task Completion: A Survey on Agent System and Harness Design**, arXiv:2606.20683 (2026) — **preprint**; the model–harness view and the six responsibilities (observation, context, control, action, state, verification); the skeleton of the third part of this week
 - Yang et al., **SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering**, NeurIPS 2024 (arXiv:2405.15793) — designing the interface for the model; the origin of the term agent–computer interface
-- Yao et al., **Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows**, arXiv:2605.27922 (2026) — **preprint**; 106 tasks and 5,194 trajectories; argues that capability should be reported per model–harness configuration
+- Yao et al., **Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows**, arXiv:2605.27922 (2026) — **preprint** (v2); 300 sandboxed tasks, seven harnesses with ten models, each cell run once: one model's full-credit rate varies by 13.5 points across harnesses, and no harness is best for every model
 - Lewis, **Same Model, Different Harness: Different Coding-Agent Results**, arXiv:2608.26218 (2026) — **preprint**, single author; changes only the context management, with a large effect under a tight window and little under a wide one
 - Liu & Han, **What Does a Harness Buy? Tokens, Mostly**, arXiv:2610.04433 (2026) — **preprint**; seven models under three production harnesses, every cell rerun: swapping the harness changes about as many task outcomes as a rerun, except for particular pairings
 - Hardy et al., **Agent Evaluation Reliability: More Tasks Won't (Always) Fix An Agent Leaderboard**, arXiv:2610.00651 (2026) — **preprint**; fixed model–scaffold systems are ranked reliably, underlying models much less so
@@ -74,6 +78,7 @@ Four things in this week are stable: the loop and its cost, the division of labo
 **Long tasks, checking, and reliability**
 - Kwa et al., **Measuring AI Ability to Complete Long Software Tasks**, NeurIPS 2025 (arXiv:2503.14499) — defines the 50% time horizon; it has doubled about every seven months since 2019 (the abstract adds that the trend may have accelerated in 2024)
 - Ord, **Is there a half-life for the success rates of AI agents?**, arXiv:2505.05115 (2025) — **preprint**, single author; the constant-failure-rate reading
+- METR, **Time Horizon 1.1**, a **post** on the organisation's website, 2026-01-29 (<https://metr.org/blog/2026-1-29-time-horizon-1-1/>) — **not a paper**; a re-estimate with longer tasks: the doubling time is about 196 days over the whole period, and 131 days for models released after 2023
 - Ord, **Hazard Rates for AI Agents Decline as a Task Goes On**, the author's **personal website**, 2026-02-04 (<https://tobyord.com/writing/hazard-rates-for-ai-agents-decline>) — **not a paper**; withdraws the constant-rate assumption of the previous entry in the light of Hamilton's Weibull reanalysis
 - Rabanser et al., **Towards a Science of AI Agent Reliability**, ICML 2026 (arXiv:2602.16666) — twelve metrics along four dimensions (consistency, robustness, predictability, safety); gains in capability have brought only small gains in reliability
 - Smyth et al., **Quantifying Overclaiming Propensity in Frontier LLM Agents**, arXiv:2609.20812 (2026) — **preprint**; final reports that claim work the transcript shows was not done
