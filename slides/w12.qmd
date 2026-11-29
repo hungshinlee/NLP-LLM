@@ -118,7 +118,7 @@ the number: W11 p17 · asked live, closed book — demo 2, not built yet (2026-1
 | $\mathbf{e}_x$, $\mathbf{e}_z$ · $d_{\text{e}}$ · $\tau$ | embeddings of a question and of a passage · their dimension · a temperature |
 | $\mathrm{tf}$ · $\mathrm{df}$ · $k_1$, $b$ | times a term occurs in a passage · passages containing the term · BM25's two constants |
 | $c$ · $o$ · $\ell$ | tokens in a chunk · tokens two neighbouring chunks share · tokens in the span that holds the answer |
-| $r$ · $a_{+}$ · $a_{0}$ | P(the evidence is in the context) · P(correct, given that it is) · P(correct, given that it is not) |
+| $r$ · $a_{+}$ · $a_{0}$ | $P$(the evidence is in the context) · $P$(correct, given that it is) · $P$(correct, given that it is not) |
 | $\gamma$ | in part 3 only: a **margin** between scores |
 :::
 
@@ -464,17 +464,17 @@ Demo 1 (b) · not built yet (2026-11-29): the table is empty on purpose
 
 ## "Dense retrieval beats BM25 across the board"
 
-- **BM25 breaks on paraphrase.** LIMIT (p43), reworded with synonyms: BM25's recall drops by nearly 90%
-- **dense breaks on exact strings and on unfamiliar domains.** The same LIMIT, before rewording: BM25 nearly perfect, single-vector models below 20%
-- **the two break in different places** — which is the argument for the hybrid, not for a winner
-- and whether vectors are needed at all depends on the setting: inside an agent's loop, one 2026 preprint (116 questions) finds literal search mostly matches vector retrieval
+- **BM25 breaks when the words change.** It matches strings: a paraphrase, or a question in another language, shares few of them or none (p20, p31)
+- **dense breaks on exact strings and on unfamiliar domains.** Outside the data they were trained on, the dense models of 2021 often lost to BM25 (BEIR, p30)
+- **the two break in different places** — which is the argument for the hybrid, not for a winner. Part 3 has a sharper case of each (p43, p46)
+- and whether vectors are needed at all depends on the setting: the last stop today has a case where plain string search holds its own (p86)
 
 ::: {.claim}
 A vector database is not the definition of RAG.
 :::
 
 ::: {.footer}
-Misconception 3 · Weller et al., ICLR 2026, §5 · Sen et al. 2026 — a preprint
+Misconception 3 · BEIR: Thakur et al., NeurIPS 2021 D&B · both failures, sharper: p43, p46
 :::
 
 # The dense score is learned. Learned from what — and how much can one vector hold? {.section-title}
@@ -512,7 +512,9 @@ $$\frac{s^{\star}(x, z)}{\tau} \;=\; \log \frac{p(z \mid x)}{p_{\text{neg}}(z)} 
 :::
 
 ::: {.fragment}
-- **the key step**: this is a classification — *which of the $B$ is the positive?* The Bayes-optimal classifier needs only the ratio $p(z \mid x)/p_{\text{neg}}(z)$
+$$P(\text{the positive is } z_i \mid x, z_1, \dots, z_B) \;=\; \frac{p(z_i \mid x)/p_{\text{neg}}(z_i)}{\sum_{m=1}^{B} p(z_m \mid x)/p_{\text{neg}}(z_m)}$$
+
+- **the key step**: the loss is a classification — *which of the $B$ is the positive?* Bayes' rule gives the line above. Match it term by term with the softmax: $\exp(s^{\star}/\tau) \propto p(z \mid x)/p_{\text{neg}}(z)$
 - $c(x)$: anything that depends on the question alone cancels inside the softmax
 - the inner product has rank at most $d_{\text{e}}$: the model fits a whole (question $\times$ passage) table with $d_{\text{e}}$ dimensions
 :::
@@ -578,7 +580,7 @@ Demo 1 (c) · not built yet (2026-11-29): filled in class · each cell: which pa
 ## "Cosine similarity of embeddings is semantic similarity"
 
 - it is similarity **as defined by the training pairs and the negatives**: under InfoNCE, a PMI (p37)
-- W1's antonyms were the same fact. In retrieval the consequence is heavier: a sentence and **its negation** sit almost on top of each other
+- W1's antonyms were the same fact. In retrieval the consequence is heavier: a sentence and **its negation** share nearly every word and every context — row 1 of p39
 - even "use cosine" is a choice. **Steck et al. (2024)**: in linear models, the regularisation alone can make cosine similarities **arbitrary**
 - and a score is comparable **only under one question**: a threshold across questions has no basis
 
@@ -607,7 +609,7 @@ Weller et al., ICLR 2026, Theorem 1 · unit vectors; “realised” with margin 
 | $\gamma = 0.1$ | $k = 10$ | $k = 100$ |
 |:---|---:|---:|
 | $n = 10^{6}$ passages | $d_{\text{e}} \ge 52$ | $d_{\text{e}} \ge 425$ |
-| $n = 10^{9}$ passages | | $d_{\text{e}} \ge 713$ |
+| $n = 10^{9}$ passages | $d_{\text{e}} \ge 81$ | $d_{\text{e}} \ge 713$ |
 
 : {tbl-colwidths="[40,30,30]"}
 
@@ -697,6 +699,7 @@ Demo 1 (d) · not built yet (2026-11-29): both tables are empty on purpose · no
 - on 46 documents, the best 4,096-dimensional model reaches **54%** recall@2. The bound asks for **3** dimensions; free vectors need **12**. **The gap is not in the number of dimensions**
 - whether to call it a limit of the single-vector form, or a mismatch between learned similarity and the task's relevance: **open at the end of 2026**
 - what both sides accept: letting the question and the passage **meet later** — multi-vector, re-ranking — does far better on such questions
+- and BM25's 97.8 is not a verdict either: reword the same 46 documents with **synonyms**, and it drops by more than 89%, below the neural models
 - a second place embeddings alone do badly: questions where **reasoning** is needed to see which passage is relevant (BRIGHT, ICLR 2025)
 
 ::: {.claim}
@@ -704,7 +707,7 @@ More dimensions buy capacity the model is not using. **What to change is when th
 :::
 
 ::: {.footer}
-Misconception 5 · Su et al., BRIGHT, ICLR 2025 Spotlight (arXiv:2407.12883), abstract
+Misconception 5 · synonyms: Weller et al., §5.2, Fig. 6 · Su et al., BRIGHT, ICLR 2025
 :::
 
 ## Leaderboards are optimised against, too: from MTEB to RTEB
@@ -740,12 +743,12 @@ The paper is good. The exercise is to say exactly what its experiment licenses, 
 Weller et al., arXiv:2508.21038v2 · Archish et al., arXiv:2603.29519v2 · W1 p21
 :::
 
-## Half-time: what to retrieve with is settled. Next, what happens after
+## Half-time: three answers on finding. Next, using them
 
 ![](assets/w12/half-time.svg){width="100%"}
 
 ::: {.claim}
-So far: **why** knowledge is kept outside, **four ways** to score a passage, and **what a learned score measures**. From here: a passage has been found — **was it the right one, was it used, and how would we know?**
+So far: **why** keep text outside, **how** to score it, **what a learned score measures**. Next: it was found — **was it used?**
 :::
 
 ::: {.footer}
@@ -1027,7 +1030,7 @@ Misconception 10 · Liu et al., arXiv:2304.09848 · systems of early 2023
 :::
 
 ::: {.footer}
-Wallat et al., ICTIR 2025: the distinction · the sentence: W11's number, as an illustration
+Wallat et al., ICTIR 2025: the distinction · the example sentence is ours: a class-B fact
 :::
 
 ## Two interventions: delete the passage, or edit it
@@ -1201,7 +1204,7 @@ $$t_{\text{read}}(L) \ge \frac{L\,\big(2N + 2\,n_{\text{layer}}\,L\,d\big)}{F_{\
 
 ::: {.fragment}
 ::: {.claim}
-**Thirty times the tokens, forty-five times the time**: the extra is attention's $L^{2}$ term, which overtakes the weights' side past $L = 12d \approx 49{,}000$. All three columns are lower bounds.
+**Thirty times the tokens, forty-five times the time**: the extra is attention's $L^{2}$ term, which overtakes the weights' side past $L \approx 12d \approx 49{,}000$ (W3). All three columns are lower bounds.
 :::
 :::
 
@@ -1220,7 +1223,7 @@ our arithmetic at W11's measured roofs · window: 32,768 tokens; 131,072 with Ya
 :::
 
 ::: {.footer}
-Misconception 14 · W11 p23 ($L_c$), p87 (misconception 4, returned here) · W3 p42–p45
+Misconception 12 · W11 p23 ($L_c$), p87 (W11's misconception 4, returned here) · W3 p42–p45
 :::
 
 ## "With a million tokens of context, RAG is no longer needed"
@@ -1235,12 +1238,12 @@ What does not go away with a longer window: **cost** (p77), **updates** (change 
 :::
 
 ::: {.footer}
-Misconception 12 · Li et al., EMNLP 2024 · LaRA, ICML 2025 · planted on W5 p63
+Misconception 13 · Li et al., EMNLP 2024 · LaRA, ICML 2025 · planted on W5 p63
 :::
 
 ## Long context's own failure: competition, not length
 
-- **Liu (a preprint of November 2026)**: neutral filler up to 32k tokens costs nothing. Sentences **in the same format as the evidence** cut accuracy to 0.16–0.33
+- **p56, seen from the other side**: length by itself was cheap — filler up to 32k tokens cost nothing; what cut accuracy was text **shaped like the evidence** (Liu — a preprint)
 - **Gollapudi et al. (NeurIPS 2026)**: use the context itself as the retriever over a whole corpus. As the corpus grows, irrelevant documents fill **the denominator of the softmax** — *attention dilution*
 - the term in circulation is **"context rot"**: from a 2025 report by a vector-database company — **not peer-reviewed, and the authors have an interest**
 
@@ -1249,7 +1252,7 @@ Misconception 12 · Li et al., EMNLP 2024 · LaRA, ICML 2025 · planted on W5 p6
 :::
 
 ::: {.footer}
-Misconception 13 · Liu — a preprint · Gollapudi et al., NeurIPS 2026 · Chroma — a company report
+Misconception 14 · Gollapudi et al., NeurIPS 2026 · Liu: p56 · Chroma — a company report
 :::
 
 ## A prefix can be reused. Passages cannot be stitched
@@ -1332,7 +1335,7 @@ GraphRAG — a preprint · Xiang et al., ICLR 2026 · Sen et al. — a preprint,
 :::
 
 ::: {.footer}
-Misconception 17 · a term of mid-2025: company posts and one survey (a preprint)
+Misconception 16 · a term of mid-2025: company posts and one survey (a preprint)
 :::
 
 ## Retrieved text is an attack surface
@@ -1347,7 +1350,7 @@ Today a poisoned passage produces a **wrong answer**. Next week the model acts o
 :::
 
 ::: {.footer}
-Misconception 16 · Greshake et al., AISec 2023 · Zou et al., USENIX Security 2025
+Misconception 17 · Greshake et al., AISec 2023 · Zou et al., USENIX Security 2025
 :::
 
 # Where this goes {.section-title}
@@ -1433,7 +1436,7 @@ W11 p84's rows; training rows unchanged, not repeated · $N_r$, $k'$: the re-ran
 | **9** · there is a best chunk size | three forces; three studies that disagree: measure $r$ on your data | — |
 | **10** · it cites a source, so the answer is grounded | correct is not faithful: edit the passage and see | W14 |
 | **11** · automatic RAG metrics can serve as ground truth | the judge is an LLM; no agreed standard yet | W14 |
-| **12** · with a million tokens of context, RAG is unnecessary | better on average, far dearer; the same answer on 60%: route | — |
+| **12** · long context is expensive because of $O(L^{2})$ | written tokens pay $M_{\text{KV}}(L)$: linear, and never shared | — |
 
 : {tbl-colwidths="[38,52,10]"}
 :::
@@ -1443,11 +1446,11 @@ W11 p84's rows; training rows unchanged, not repeated · $N_r$, $k'$: the re-ran
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **13** · the more in the context, the more the model knows | what hurts is competition, not length: a budget, not a warehouse | — |
-| **14** · long context is expensive because of $O(L^{2})$ | written tokens pay $M_{\text{KV}}(L)$: linear, and never shared | — |
+| **13** · with a million tokens of context, RAG is unnecessary | better on average, far dearer; the same answer on 60%: route | — |
+| **14** · the more in the context, the more the model knows | what hurts is competition, not length: a budget, not a warehouse | — |
 | **15** · each passage's KV can be cached and stitched | the KV is a function of the prefix: positions, and what came before | — |
-| **16** · retrieved text is data, not instructions | the model reads one sequence of tokens | W13 |
-| **17** · context engineering has known best practices | a framing from 2025: few controlled comparisons | W13 |
+| **16** · context engineering has known best practices | a framing from 2025: few controlled comparisons | W13 |
+| **17** · retrieved text is data, not instructions | the model reads one sequence of tokens | W13 |
 
 : {tbl-colwidths="[38,52,10]"}
 :::
@@ -1521,7 +1524,7 @@ reading (1): p48 · reading (2): p75
 **Numbers and demos** · every computed number is in `assets/w12/w12-data.json` (`scripts/make_demo_w12.py`): **our arithmetic** on p21, p26, p27, p42 (recomputed), p51–p54, p77 — the last from the two roofs measured in W11's demo 1 (Qwen3-8B bf16, 2026-11-27). **The curves on p53 are made-up functions**, for the shape only. Qwen3-8B's window (32,768 tokens; 131,072 with YaRN): its model card. **Demos 1–3 are not built yet (2026-11-29): the tables on p24, p31, p39, p45, p61, p62, p70, p71 and p82 are empty on purpose.**
 :::
 
-## Acronyms in this deck, A–F
+## Acronyms in this deck, A–C
 
 | | |
 |:----|:----------------|
@@ -1529,31 +1532,39 @@ reading (1): p48 · reading (2): p75
 | ANN | approximate nearest neighbour (search) (p25) |
 | ARES | Automated RAG Evaluation System, Saad-Falcon et al. 2024 (named p74) |
 | BEIR | Benchmarking-IR, Thakur et al. 2021: a zero-shot retrieval benchmark (p30) |
+| bf16 | bfloat16, a 16-bit floating-point format (W8) |
 | BM25 | "best match" 25: a ranking function of the Okapi system (p20) |
 | BRIGHT | a benchmark for reasoning-intensive retrieval, Su et al. 2025 (p46) |
 | CAG | cache-augmented generation (p81) |
 | ColBERT | Contextualized Late interaction over BERT (p26) |
 | CRAG | Comprehensive RAG Benchmark, Yang et al. 2024 (p18) |
-| DPR | Dense Passage Retrieval, Karpukhin et al. 2020 (p34) |
-| E5 | EmbEddings from bidirEctional Encoder rEpresentations, Wang et al. 2022 (named p30) |
-| bf16 | bfloat16, a 16-bit floating-point format (W8) |
-| FLOPs | floating-point operations (W1) |
 
-## Acronyms in this deck, G–P
+## Acronyms in this deck, D–I
 
 | | |
 |:----|:----------------|
+| DPR | Dense Passage Retrieval, Karpukhin et al. 2020 (p34) |
+| E5 | EmbEddings from bidirEctional Encoder rEpresentations, Wang et al. 2022 (named p30) |
+| FLARE | Forward-Looking Active REtrieval augmented generation, Jiang et al. 2023 (named p84) |
+| FLOPs | floating-point operations (W1) |
 | HNSW | hierarchical navigable small world (graphs): an ANN index (named p25) |
 | HyDE | Hypothetical Document Embeddings, Gao et al. 2023 (p96) |
 | IDF | inverse document frequency (p20) |
 | InfoNCE | a contrastive loss; NCE: noise-contrastive estimation (p36) |
+| IRCoT | Interleaving Retrieval with Chain-of-Thought, Trivedi et al. 2023 (named p84) |
 | IVF-PQ | inverted file with product quantization: an ANN index (named p25) |
+
+## Acronyms in this deck, K–P
+
+| | |
+|:----|:----------------|
 | kNN-LM | $k$-nearest-neighbour language model (p13) |
 | KV | key–value (cache) (W3) |
 | LIMIT | the dataset of Weller et al. 2026; a name, not an acronym (p43) |
 | LLM | large language model (W1) |
 | MLP | multi-layer perceptron: the feed-forward half of a block (W4) |
 | MMTEB | Massive Multilingual Text Embedding Benchmark (p47) |
+| MS MARCO | Microsoft MAchine Reading COmprehension: a dataset built from Bing queries; 8.8 million passages (p26) |
 | MTEB | Massive Text Embedding Benchmark (p47) |
 | PMI | pointwise mutual information (W1; p37) |
 
@@ -1562,6 +1573,7 @@ reading (1): p48 · reading (2): p75
 | | |
 |:----|:----------------|
 | RAG | retrieval-augmented generation (p15) |
+| Ragas | Retrieval Augmented Generation Assessment, Es et al. 2024 (named p74) |
 | RAT | the evaluation model of von Däniken et al. 2026: a name from the paper's title (named p74) |
 | RL | reinforcement learning (W9) |
 | RoPE | rotary position embedding (W5) |

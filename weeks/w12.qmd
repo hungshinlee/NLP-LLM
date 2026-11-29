@@ -85,7 +85,7 @@ The second week of Part III. Of the six places a capability can come from (the t
 **Evaluating embeddings**
 - Muennighoff et al., **MTEB: Massive Text Embedding Benchmark**, EACL 2023 (arXiv:2210.07316) — the standard leaderboard for text embeddings
 - Enevoldsen et al., **MMTEB: Massive Multilingual Text Embedding Benchmark**, ICLR 2025 (arXiv:2502.13595) — more than 500 tasks in over 250 languages; **the one to use for multilingual and Traditional Chinese retrieval**
-- Verma et al., **RTEB: An Overfitting-Resistant Benchmark for Embedding Model Evaluation**, NeurIPS 2026 Evaluations and Datasets Track (<https://neurips.cc/virtual/2026/poster/139103>) — 48 retrieval datasets, 28 of them private; the abstract: the ranking of twenty models has a Spearman correlation of only 0.38 with BEIR and MTEB
+- Verma et al., **RTEB: An Overfitting-Resistant Benchmark for Embedding Model Evaluation**, NeurIPS 2026 Evaluations and Datasets Track (<https://neurips.cc/virtual/2026/poster/139103>) — 48 retrieval datasets, 28 of them private; the abstract: the rank correlation between twenty models' standing here and on BEIR and MTEB is only $\rho = 0.38$
 
 **Which step failed**
 - Barnett et al., **Seven Failure Points When Engineering a Retrieval Augmented Generation System**, CAIN 2024 (arXiv:2401.05856) — an experience report from three deployed systems: seven failure points (missing content, missed top-ranked documents, not in context, not extracted, wrong format, incorrect specificity, incomplete); **an experience report, not a controlled study**
