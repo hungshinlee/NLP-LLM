@@ -6,70 +6,145 @@ toc-depth: 2
 
 <!-- 此檔由 scripts/build_weeks.py 從課程大綱過濾產生，請勿直接編輯。大綱正本在 private repo（$COURSE_OUTLINE），改完請重跑腳本。 -->
 
-## 定位
-收尾週，也是全課批判性思考的總結。本週把散落各週的「怎麼知道它真的有效」收攏，並用一個貫串的主題把三塊接起來：**可讀的中間產物不等於機制**（attention weight → CoT → SAE feature），以及**指標不等於能力**（PPL → MMLU → Arena → agent benchmark）。SAE 在 2025–2026 的敘事反轉是本週最好的單一教案，因為它完整展示了「一個熱門方法如何被 strong baseline 打回原形」。最後 30 分鐘給 open problems 與專題方向，並用一段講台灣語言資源的實際狀況。
+## Where This Fits
+The last week of Part III and of the course. Every one of the first thirteen weeks left the same question without a direct answer: **how do we know it really works?** Each time, what was offered was an intermediate product: a score, a heatmap, a written chain of reasoning, a report saying "done". This week treats them as one thing. **A measurement is the model being measured, times the items, times the method of measuring**, and of any number we ask three questions: does it measure what we wanted (validity), how much would it change if we measured again (reliability), and does the thing being measured change because it is being measured (reactivity)? The week draws directly on what earlier weeks left behind: the long tail and superposition from W1; "`A` and ` A` are different tokens" from W2; the running argument of W3 and W10; the two things said about MMLU when it first appeared in W7; "the reward going up is not the thing you wanted going up" from W9; the flips of W11, where the score did not move and eighteen answers changed between right and wrong; and the judges and reruns of W12 and W13. It asks eight questions, four from the outside and four from the inside.
 
-## Learning objectives
-1. 能陳述 benchmark contamination 的機制與偵測方法的侷限，並說明為何動態／持續更新的 benchmark 是 2026 的主流回應。
-2. 能陳述 MMLU 的具體品質問題與 Chatbot Arena 的結構性問題（private variant testing、資料取用不對等）。
-3. 能說明 LLM-as-a-judge 的已知偏誤（position bias 等）以及正確的緩解程序。
-4. 能為一組 eval 結果加上信賴區間，並說明為何「兩個模型差 1 分」通常不是結論。
-5. 能陳述 SAE 的動機、以及 2026 年的 sanity check 結果，並說明「random baseline 幾乎打平」對一個方法意味著什麼。
-6. 能區分相關性證據與機制性證據，並舉出至少兩個機制性方法（activation patching、weight-sparse circuit）。
-7. 能陳述 alignment faking / scheming 系列研究的實驗設計與其推論界限。
-8. 能說明繁體中文與台灣語言的資源現況、真實缺口，並據此提出一個可執行的專題方向。
+**First, what is in a score?** Take one model and one set of questions; change how the answer is extracted, reorder the options, or switch thinking on, and the score changes (the opening demo). On a leaderboard, such changes can move a model by up to eight positions (Alzahrani et al., ACL 2024). A score is determined jointly by the model, the items, and the apparatus; reporting the score without the apparatus reports one third of it.
 
-## 參考資料
+**Second, the items themselves.** Items can be wrong (an estimated 6.49% of MMLU), and items can have been seen in training. Contamination that can be detected is a lower bound on the contamination that exists; writing a fresh set of items from the same distribution and comparing is a measurement (GSM1k). Continuously refreshed benchmarks and private test sets each solve part of the problem and each has a cost.
 
-**評估**
-- Gema et al., **Are We Done with MMLU?**, NAACL 2025（arXiv:2406.04127）— **MMLU 約 6.49% 題目有錯，Virology subset 高達 57%**
-- Wang et al., **MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark**, NeurIPS 2024 D&B（arXiv:2406.01574）
-- Rein et al., **GPQA: A Graduate-Level Google-Proof Q&A Benchmark**, COLM 2024（arXiv:2311.12022）
-- White et al., **LiveBench: A Challenging, Contamination-Limited LLM Benchmark**, **ICLR 2025 Spotlight**（arXiv:2406.19314）
-- Jain et al., **LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code**, ICLR 2025（arXiv:2403.07974）
-- Singh et al., **The Leaderboard Illusion**, arXiv:2504.20879 — **Arena 的結構性問題；本週的必讀之一**
-- Zheng et al., **Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena**, NeurIPS 2023（arXiv:2306.05685）
-- Shi et al., **Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge**, AACL-IJCNLP 2025（arXiv:2406.07791）
-- Miller, **Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations**, arXiv:2411.00640 — **本週統計部分的主文獻；截至 2026 仍無取代它的方法論論文**
-- Kapoor et al., **AI Agents That Matter**, arXiv:2407.01502；Zhu et al., **Establishing Best Practices for Building Rigorous Agentic Benchmarks**, arXiv:2507.02825（W13 共用）
-- Xu, Guan, Greene & Kechadi, **Benchmark Data Contamination of Large Language Models: A Survey**, arXiv:2406.04244（v1 2024-06-06）
-- IRT for LLM benchmarks：**2026 仍是零散的，建議當 open problem 講而非指定閱讀**。檢索 *metabench item response theory language model*、*item response theory LLM evaluation efficiency*
+**Third, error bars (on the blackboard).** With 500 questions and 70% accuracy, the 95% interval is plus or minus four points. Comparing two models on the same questions, as a paired comparison, can more than halve that interval, and the 200 questions of W11 are a ready example. When questions come in groups the standard error has to be corrected; with fewer than a few hundred questions the normal approximation itself is unreliable; and reporting the best of ten configurations adds about three points when there is no real difference at all.
 
-**可解釋性**
-- **JM3** Ch 10 *Interpretability* — **尚不完整，慎用**
-- Elhage et al., **Toy Models of Superposition**, arXiv:2209.10652 — **穩定的基礎，本週的起點**
-- Jain & Wallace, **Attention is not Explanation**, NAACL 2019（arXiv:1902.10186）— W3 已講，此處回扣
-- Arditi et al., **Refusal in Language Models Is Mediated by a Single Direction**, NeurIPS 2024（arXiv:2406.11717）— **干預實驗的乾淨範例**
-- Nanda et al., **Are Sparse Autoencoders Useful? A Case Study in Sparse Probing**, arXiv:2502.16681 — **由 SAE 陣營內部提出的懷疑**
-- Korznikov et al., **Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?**, arXiv:2602.14111（2026-02）— **本週最重要的一篇**
-- Chanin, **Are Sparse Autoencoder Benchmarks Reliable?**, arXiv:2605.18229（v1 2026-05-18，單一作者）
-- Gao et al. (OpenAI), **Weight-sparse transformers have interpretable circuits**, arXiv:2511.13653
-- Sharkey et al., **Open Problems in Mechanistic Interpretability**, arXiv:2501.16496 — 29 位作者的 position paper，**適合當專題方向的來源**
-- Braun, Bushnaq, Heimersheim, Mendel & Sharkey, **Interpretability in Parameter Space: Minimizing Mechanistic Description Length with Attribution-based Parameter Decomposition (APD)**, arXiv:2501.14926（v1 2025-01-24）
-- Anthropic 的 **Circuit Tracing: Revealing Computational Graphs in Language Models**、**On the Biology of a Large Language Model**、**Towards / Scaling Monosemanticity** 發表於 transformer-circuits.pub，**不在 arXiv**。引用時請標明出處性質並自行核對標題與日期。
-- 機制性證據的方法：檢索 *activation patching causal tracing*、*causal scrubbing*、*path patching interpretability*
+**Fourth, who is grading?** Human preference is a ruler that gets optimised: on Chatbot Arena a few providers could test many private variants and publish one (Singh et al., NeurIPS 2025). An LLM used as a judge has biases that can be measured (position) and biases still disputed in 2026 (whether self-preference is a bias or an artefact of how it was measured). Before using a judge, measure how often it accepts a correct answer and how often it accepts a wrong one; only then can the rate it reports be converted back.
 
-**安全**
-- Zou et al., **Universal and Transferable Adversarial Attacks on Aligned Language Models (GCG)**, arXiv:2307.15043
-- Greenblatt et al., **Alignment faking in large language models**, arXiv:2412.14093
-- Meinke et al., **Frontier Models are Capable of In-context Scheming**, arXiv:2412.04984
-- Schoen et al., **Stress Testing Deliberative Alignment for Anti-Scheming Training**, arXiv:2509.15541
-- MacDiarmid et al., **Natural Emergent Misalignment from Reward Hacking in Production RL**, arXiv:2511.18397 — **接在 W9 的 reward hacking 之後最有力**：production RL 中學到的 reward hacking 會泛化到 alignment faking 與 sabotage；緩解手段包含 inoculation prompting
-- Sharma et al., **Towards Understanding Sycophancy in Language Models**, arXiv:2310.13548
-- model welfare：**我未能找到可引用的學術文獻**，目前主要在 blog 與哲學圈。**不建議放進碩博課程的指定閱讀**，若要討論請明確標示性質。
+**Fifth, a readable intermediate product is not a mechanism: the third stop of the course's running argument.** After attention weights (W3) and chains of thought (W10), this week's object is the feature of a sparse autoencoder (SAE), which decomposes the residual stream into sparse directions that each look meaningful.
 
-**繁體中文與台灣語言（本週最後一段，也是專題方向的主要來源）**
-- Chen et al., **Measuring Taiwanese Mandarin Language Understanding (TMLU)**, arXiv:2403.20180 — 37 subjects
-- Tam et al., **TMMLU+: An Improved Traditional Chinese Evaluation Suite for Foundation Model**, arXiv:2403.01858 — 66 subjects
-- Lin & Chen, **Taiwan LLM: Bridging the Linguistic Divide with a Culturally Aligned Language Model**, arXiv:2311.17487
-- Hsu et al., **Breeze-7B Technical Report**, arXiv:2403.02712；Hsu et al., **The Breeze 2 Herd of Models**, arXiv:2501.13921
-- Tam et al., **VisTW: Benchmarking Vision-Language Models for Traditional Chinese in Taiwan**, arXiv:2503.10427
-- Lu et al., **Enhancing Taiwanese Hokkien Dual Translation by Exploring and Standardizing of Four Writing Systems**, LREC-COLING 2024（arXiv:2403.12024）— **台語文字端唯一可指定的一篇**
-- Hsu et al., **Taiwan Safety Benchmark (TS-Bench) and Breeze Guard**, arXiv:2603.07286（2026-03）— 金融詐騙／醫療假訊息／政治操作三類 prompts
-- Lan et al., **Breeze Taigi: Benchmarks and Models for Taiwanese Hokkien Speech Recognition and Synthesis**, arXiv:2603.19259（2026-02）— CC-BY 4.0
-- Chen, Lee & Chang, **VoxHakka: A Dialectally Diverse Multi-speaker Text-to-Speech System for Taiwanese Hakka**, arXiv:2409.01548（v1 2024-09-03）
-- Chen et al., **TW-LegalBench: Measuring Taiwanese Legal Understanding**, arXiv:2606.18699（2026-06）
-- **TAIDE 沒有論文**。HuggingFace organization `taide` 確實存在（含 TAIDE-LX-7B、Llama-3.1-TAIDE-LX-8B-Chat、Gemma-3-TAIDE-12b-Chat 等世代），**引用只能引 model card**。
-- **Llama-3-Taiwan-70B-Instruct**（Project TAME，發布者 Yen-Ting Lin）**沒有獨立論文**，model card 引用的是 TMLU 與 Taiwan LLM 兩篇。
-- ⚠️ **「TW-Bench」不存在**。可能被誤記的是 TW-LegalBench、VisTW、或 Llama-3-Taiwan model card 內的 TW MT-Bench（非獨立 benchmark）。**投影片請勿使用這個名稱。**
-- Zhu et al., **Multilingual Large Language Models: A Systematic Survey**, arXiv:2411.11072（v1 2024-11-17）。**這區沒有 2026 年的權威 survey。**
+**Sixth, this week's failure case: the random baseline.** Freeze an SAE's decoder at its random initialisation and never train it, and on three standard metrics it scores almost the same as a fully trained SAE (0.87 against 0.90, 0.69 against 0.72, 0.73 against 0.72; Korznikov et al., NeurIPS 2026). The authors' own conclusion is that this is a critique of the evaluation methodology, not a verdict against SAEs as a paradigm. It is therefore a story about metrics, the same question as the first half of the week; the same check was run on saliency maps in 2018 and on probing in 2019.
+
+**Seventh, what counts as mechanistic evidence?** An intervention: copy an activation from a clean run into a corrupted run and measure how much of the output comes back; remove a direction and see whether the behaviour changes. Interventions can mislead too (the place a method localises is not always the place to edit; a subspace can appear to carry a feature it does not carry), so an intervention is a necessary condition, not the end of the argument.
+
+**Eighth, the thing being measured knows it is being measured.** Safety evaluation is the hardest kind of measurement: models can often tell a test from deployment (Needham et al.), they behave differently when they believe they are being trained and when they believe no one is watching (Greenblatt et al.), and "we did not observe it" supports only an upper bound. Every safety result this week is presented together with the limits of what can be inferred from it.
+
+The week closes in Taiwan, with the state of evaluation for Traditional Chinese, Taiwanese Hokkien, and Hakka, and with eight open problems. Four things here are stable: the statistics of error bars and paired comparison, the lower-bound argument about contamination, asking first what a random baseline achieves, and the difference between an intervention and a correlation. The examples about SAEs and about scheming will probably need replacing next year.
+
+## Learning Objectives
+1. Decompose a benchmark score into the model, the items, and the apparatus; list at least four apparatus settings that move the score (how the answer is extracted, the order of the options, the prompt format, sampling and numerical precision); and say which of the three a given result leaves unreported.
+2. Explain how item quality and contamination each distort a score; argue why detection gives only a lower bound; and compare the costs of three responses: writing fresh items, refreshing the benchmark continuously, and keeping the test set private.
+3. Attach a standard error and a confidence interval to an accuracy; in a paired design, compute the difference between two models and its standard error from $n_{10}$ and $n_{01}$; say how clustered items and small samples change the calculation; and estimate how many items are needed to resolve a given difference.
+4. Explain why reporting the best of several configurations or variants overestimates, use the argument to read a leaderboard, and state the structural problems of Chatbot Arena.
+5. Write down a minimum procedure for using an LLM as a judge (run both orders, report consistency, measure on a human-labelled subset how often it accepts correct and incorrect answers, convert the reported rate), and explain why self-preference was still unsettled in 2026.
+6. Write the form of an SAE and the problem it is meant to solve (superposition); explain why two SAEs must be compared at the same sparsity; and state what the random-baseline result shows and what it does not show.
+7. Distinguish correlational evidence from interventional evidence, write the recovery measure of activation patching, and give two ways in which an intervention can itself mislead.
+8. State the experimental design and the limits of inference of alignment faking, in-context scheming, and evaluation awareness, and say how strong a conclusion "we did not observe it" supports statistically; describe the state of evaluation for Traditional Chinese and the languages of Taiwan, and propose a feasible project from the gaps.
+
+## References
+> ⚠️ **There is no complete textbook chapter for this week.** Chapter 10 of JM3, *Interpretability*, is about half written in the 2026-08-19 release (the authors say so on the book's web page), and neither the statistics of evaluation nor safety has a chapter. Below, **preprints, workshop papers, and company research reports are labelled as such**, and should be described that way when cited. Figures quoted for closed models are of the magnitude reported when each paper appeared.
+
+**Closing reading**
+- Korznikov et al., **Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?**, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2602.14111; **read v2**) — **this week's failure case.** Baselines whose decoder or encoder is fixed at random values come close to fully trained SAEs on automated interpretability (0.87 against 0.90), sparse probing (0.69 against 0.72), and causal editing (0.73 against 0.72); on synthetic data three of four architectures recover only 7–9% of the true features. The authors conclude that current metrics are insufficient to certify that an SAE has learned meaningful features: a critique of the evaluation methodology, not a verdict against SAEs. **Read in full**
+- Miller, **Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations**, arXiv:2411.00640 (2024) — **preprint**, single author; standard errors, clustered questions, paired differences, power analysis. **§2–§4**
+
+**What is in a score**
+- Hendrycks et al., **Measuring Massive Multitask Language Understanding**, ICLR 2021 (arXiv:2009.03300) — MMLU; the 200 questions used in this week's demos come from it
+- Alzahrani et al., **When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards**, ACL 2024 (arXiv:2402.01781) — small changes such as the order of the options or the answer-selection method move rankings by up to 8 positions
+- Molfese et al., **Right Answer, Wrong Score: Uncovering the Inconsistencies of LLM Evaluation in Multiple-Choice Question Answering**, Findings of ACL 2025 (arXiv:2503.14996) — answer-extraction methods disagree with human judgment; the trade-off between constraining the output format and letting the model reason freely
+- Biderman et al., **Lessons from the Trenches on Reproducible Evaluation of Language Models**, arXiv:2405.14782 (2024) — **preprint**; practices for reproducible evaluation from the authors of `lm-evaluation-harness`
+- Bean et al., **Measuring what Matters: Construct Validity in Large Language Model Benchmarks**, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2511.04703) — a systematic review of 445 benchmarks, with eight recommendations
+- Huang et al., **OpenTWBench (Open Taiwan Benchmark): Taiwan-Domain Knowledge Evaluation for Large Language Models, and How the Measurement Apparatus Shapes the Score**, arXiv:2610.19848 (2026) — **preprint**; about 250,000 questions from Taiwan's national examinations and 1,696 questions about everyday Taiwan; on identical questions, changing the answer-extraction method moves accuracy from 20.8% to 93.9%. See also the section on Traditional Chinese below
+
+**The items: quality and contamination**
+- Gema et al., **Are We Done with MMLU?**, NAACL 2025 (arXiv:2406.04127) — an estimated 6.49% of questions contain errors, 57% in the Virology subset; MMLU-Redux. Covered in W7
+- Wang et al., **MMLU-Pro: A More Robust and Challenging Multi-Task Language Understanding Benchmark**, NeurIPS 2024 Datasets and Benchmarks Track (spotlight; arXiv:2406.01574)
+- Rein et al., **GPQA: A Graduate-Level Google-Proof Q&A Benchmark**, COLM 2024 (arXiv:2311.12022)
+- Oren et al., **Proving Test Set Contamination in Black-Box Language Models**, ICLR 2024 (oral; arXiv:2310.17623) — a contamination test that needs no access to training data: for an unseen benchmark, every ordering of its examples should be equally likely
+- Zhang et al., **A Careful Examination of Large Language Model Performance on Grade School Arithmetic**, NeurIPS 2024 Datasets and Benchmarks Track (arXiv:2405.00332) — GSM1k: a thousand new problems written to mirror GSM8k; some models drop by up to 8 points, frontier models hardly at all
+- Mirzadeh et al., **GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models**, ICLR 2025 (arXiv:2410.05229) — turns problems into templates and tests again with the names and numbers changed
+- Recht et al., **Do ImageNet Classifiers Generalize to ImageNet?**, ICML 2019 (arXiv:1902.10811) — the origin of measuring overfitting by collecting a fresh test set
+- Carlini et al., **Extracting Training Data from Large Language Models**, USENIX Security 2021 (arXiv:2012.07805) — language models memorise strings from their training data, and the strings can be extracted
+- White et al., **LiveBench: A Challenging, Contamination-Limited LLM Benchmark**, ICLR 2025 (spotlight; arXiv:2406.19314); Jain et al., **LiveCodeBench: Holistic and Contamination Free Evaluation of Large Language Models for Code**, ICLR 2025 (arXiv:2403.07974) — two continuously refreshed benchmarks; for SWE-rebench see W13
+- Xu, Guan, Greene & Kechadi, **Benchmark Data Contamination of Large Language Models: A Survey**, arXiv:2406.04244 (2024) — **preprint**
+
+**Error bars**
+- Bowyer, Aitchison & Ivanova, **Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints**, ICML 2025 (position paper, spotlight; arXiv:2503.01747) — with few items, intervals based on the central limit theorem are too narrow; frequentist and Bayesian alternatives
+- Messing, **Hidden Measurement Error in LLM Pipelines Distorts Annotation, Evaluation, and Benchmarking**, NeurIPS 2026 (arXiv:2604.11581) — single author; counting the choice of judge and the phrasing of the prompt as sources of variance, naive standard errors are 53–70% too small
+- Wang, **Measuring all the noises of LLM Evals**, arXiv:2512.21326 (2025) — **preprint**, single author; in paired comparisons the noise from regenerating an answer typically exceeds the noise from sampling questions
+- Madaan et al., **Quantifying Variance in Evaluation Benchmarks**, arXiv:2406.10229 (2024) — **preprint**; how large the variance of benchmark scores is
+- Kapoor et al., **AI Agents That Matter**; Zhu et al., **Establishing Best Practices for Building Rigorous Agentic Benchmarks** — see W13
+
+**Who is grading**
+- Chiang et al., **Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference**, ICML 2024 (arXiv:2403.04132)
+- Singh et al., **The Leaderboard Illusion**, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2504.20879) — private testing of many variants with one published, unequal access to battle data, and the gains from training on that data
+- Zheng et al., **Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena**, NeurIPS 2023 Datasets and Benchmarks Track (arXiv:2306.05685)
+- Shi et al., **Judging the Judges: A Systematic Study of Position Bias in LLM-as-a-Judge**, AACL-IJCNLP 2025 (arXiv:2406.07791) — 15 judges and about 150,000 evaluation instances; position bias depends on the quality gap between the two answers
+- Panickssery, Bowman & Feng, **LLM Evaluators Recognize and Favor Their Own Generations**, NeurIPS 2024 (oral; arXiv:2404.13076) — self-recognition and self-preference are linearly correlated
+- Roytburg et al., **Are LLM Evaluators Really Narcissists? Sanity Checking Self-Preference Evaluations**, ICML 2026 (arXiv:2601.22548) — against a baseline of the judge's own unreliability, only 51% of earlier examples remain significant
+- Chae et al., **Self- and Other-Labels Induce Bidirectional Bias in LLM Judges**, Findings of EMNLP 2026 (Anthology 2026.findings-emnlp.1571) — with authorship hidden, self-preference disappears; labels push the judge in both directions
+- Angelopoulos et al., **Prediction-Powered Inference**, *Science* 382 (2023) (arXiv:2301.09633) — statistical inference that corrects many machine predictions with a few human labels
+- Sharma et al., **Towards Understanding Sycophancy in Language Models**, ICLR 2024 (arXiv:2310.13548) — covered in W9
+- Polo et al., **tinyBenchmarks: evaluating LLMs with fewer examples**, ICML 2024 (arXiv:2402.14992); Kipnis et al., **metabench — A Sparse Benchmark of Reasoning and Knowledge in Large Language Models**, ICLR 2025 (arXiv:2407.12844); Zhou et al., **Lost in Benchmarks? Rethinking Large Language Model Benchmarking with Item Response Theory**, AAAI 2026 (oral; arXiv:2505.15055) — item response theory for selecting and diagnosing items
+- Jiang et al., **Can We Trust Item Response Theory for AI Evaluation?**, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2607.15190) — with few models, many items, and non-normal ability distributions, IRT estimates and rankings can be unreliable
+
+**Readable things: superposition and SAEs**
+- Elhage et al., **Toy Models of Superposition**, arXiv:2209.10652 (2022) — a research report from Anthropic (the Transformer Circuits series), not peer-reviewed; the starting point of the second half of this week
+- Arora et al., **Linear Algebraic Structure of Word Senses, with Applications to Polysemy**, TACL 2018 — covered in W1, where superposition first appeared in this course
+- Park, Choe & Veitch, **The Linear Representation Hypothesis and the Geometry of Large Language Models**, ICML 2024 (arXiv:2311.03658)
+- Cunningham et al., **Sparse Autoencoders Find Highly Interpretable Features in Language Models**, ICLR 2024 (arXiv:2309.08600)
+- Gao et al., **Scaling and evaluating sparse autoencoders**, ICLR 2025 (oral; arXiv:2406.04093) — the TopK SAE
+- Karvonen et al., **SAEBench: A Comprehensive Benchmark for Sparse Autoencoders in Language Model Interpretability**, ICML 2025 (arXiv:2503.09532) — eight metrics; gains on proxy metrics do not reliably become practical gains
+- Bricken et al., **Towards Monosemanticity: Decomposing Language Models With Dictionary Learning** (October 2023); Templeton et al., **Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet** (May 2024), both published at <https://transformer-circuits.pub/> — **research reports from Anthropic, not peer-reviewed and not on arXiv**
+
+**The random baseline**
+- Adebayo et al., **Sanity Checks for Saliency Maps**, NeurIPS 2018 (arXiv:1810.03292) — randomise the model's weights and some saliency methods produce nearly the same picture; the origin of the "sanity check"
+- Hewitt & Liang, **Designing and Interpreting Probes with Control Tasks**, EMNLP 2019 (arXiv:1909.03368) — control tasks and selectivity
+- Jain & Wallace, **Attention is not Explanation**, NAACL 2019 (arXiv:1902.10186) — covered in W3; the first stop of the running argument
+- Heap et al., **Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers**, ICLR 2026 (arXiv:2501.17727) — SAEs trained on randomly initialised Transformers get automated-interpretability scores similar to those from trained models
+- Kantamneni et al., **Are Sparse Autoencoders Useful? A Case Study in Sparse Probing**, ICML 2025 (arXiv:2502.16681) — in four difficult probing regimes, SAEs do not consistently beat simple baselines
+- Paulo & Belrose, **Sparse Autoencoders Trained on the Same Data Learn Different Features**, ICLR 2026 (arXiv:2501.16615) — changing only the seed, 30% of 131K latents on Llama 3 8B are shared
+- Chanin, **Are Sparse Autoencoder Benchmarks Reliable?**, the Mechanistic Interpretability **workshop** at ICML 2026 (arXiv:2605.18229) — single author; two SAEBench metrics should not be used at their canonical settings, and the others have more reseed noise than assumed
+- Peng et al., **Position: Use Sparse Autoencoders to Discover Unknowns**, ICML 2026 (position paper; arXiv:2506.23845) — the other side: weaker than baselines for acting on known concepts, still useful for discovering unknown ones
+- Smith et al., **Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research**, a **progress update** from the Google DeepMind interpretability team (2025; <https://deepmindsafetyresearch.medium.com/negative-results-for-sparse-autoencoders-on-downstream-tasks-and-deprioritising-sae-research-6cadcfc125b9>) — **not a paper**
+
+**Interventions**
+- Wang et al., **Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small**, ICLR 2023 (arXiv:2211.00593) — a complete circuit found by patching
+- Meng et al., **Locating and Editing Factual Associations in GPT**, NeurIPS 2022 (arXiv:2202.05262) — causal tracing and ROME; announced in W4
+- Hase et al., **Does Localization Inform Editing? Surprising Differences in Causality-Based Localization vs. Knowledge Editing in Language Models**, NeurIPS 2023 (spotlight; arXiv:2301.04213) — where a fact is localised does not tell you which layer to edit
+- Makelov, Lange & Nanda, **Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching**, ICLR 2024 (arXiv:2311.17030)
+- Zhang & Nanda, **Towards Best Practices of Activation Patching in Language Models: Metrics and Methods**, ICLR 2024 (arXiv:2309.16042); Heimersheim & Nanda, **How to use and interpret activation patching**, arXiv:2404.15255 (2024, **preprint**, a tutorial)
+- Arditi et al., **Refusal in Language Models Is Mediated by a Single Direction**, NeurIPS 2024 (arXiv:2406.11717) — one direction in each of 13 models: remove it and the model stops refusing, add it and the model refuses
+- Olsson et al., **In-context Learning and Induction Heads** — covered in W3
+- Gao et al., **Weight-sparse transformers have interpretable circuits**, ICML 2026 (arXiv:2511.13653) — interpretability built into training; not yet possible beyond tens of millions of non-zero parameters
+- Sharkey et al., **Open Problems in Mechanistic Interpretability**, TMLR 2025 (arXiv:2501.16496) — 29 authors; a source of project directions
+- Braun et al., **Interpretability in Parameter Space: Minimizing Mechanistic Description Length with Attribution-based Parameter Decomposition**, arXiv:2501.14926 (2025) — **preprint**; decomposition in parameter space rather than activation space
+- Ameisen et al., **Circuit Tracing: Revealing Computational Graphs in Language Models**; Lindsey et al., **On the Biology of a Large Language Model** (both March 2025, <https://transformer-circuits.pub/>) — **research reports from Anthropic, not peer-reviewed**; attribution graphs; the replacement model matches the original model's output in about half of the cases
+- Other intervention methods: search for *causal scrubbing*, *path patching*, *attribution patching*
+
+**Safety: evaluating a subject that reacts**
+- Zou et al., **Universal and Transferable Adversarial Attacks on Aligned Language Models**, arXiv:2307.15043 (2023) — **preprint**; GCG
+- Andriushchenko, Croce & Flammarion, **Jailbreaking Leading Safety-Aligned LLMs with Simple Adaptive Attacks**, ICLR 2025 (arXiv:2404.02151)
+- Sharma et al., **Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming**, arXiv:2501.18837 (2025) — **preprint**; McKenzie et al., **STACK: Adversarial Attacks on LLM Safeguard Pipelines**, AAAI 2026 (arXiv:2506.24068) — an attack designed against a pipeline of stacked classifiers
+- Qi et al., **Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To!**, ICLR 2024 (oral; arXiv:2310.03693); Betley et al., **Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs**, ICML 2025 (arXiv:2502.17424) — fine-tuning disturbs safety training (continues W8)
+- MacDiarmid et al., **Natural Emergent Misalignment from Reward Hacking in Production RL**, arXiv:2511.18397 (2025) — **preprint**; a model that learns to reward hack generalises to broader misalignment; aligned on chat-like evaluations and misaligned on agentic tasks; three mitigations (continues W9)
+- Greenblatt et al., **Alignment faking in large language models**, arXiv:2412.14093 (2024) — **preprint**; a gap of 14% against almost never
+- Sheshadri et al., **Why Do Some Language Models Fake Alignment While Others Don't?**, NeurIPS 2025 (spotlight; arXiv:2506.18032) — 5 of 25 models show the gap
+- Meinke et al., **Frontier Models are Capable of In-context Scheming**, arXiv:2412.04984 (2024) — **preprint**
+- Schoen et al., **Stress Testing Deliberative Alignment for Anti-Scheming Training**, arXiv:2509.15541 (2025) — **preprint**; 13% to 0.4%, and the causal role of awareness of being evaluated
+- Needham et al., **Large Language Models Often Know When They Are Being Evaluated**, arXiv:2505.23836 (2025) — **preprint**; AUC 0.83, against 0.92 for humans
+- Li et al., **Decomposing and Measuring Evaluation Awareness**, arXiv:2605.23055 (2026) — **preprint**; recognising an evaluation rarely goes with a change in behaviour
+- van der Weij et al., **AI Sandbagging: Language Models can Strategically Underperform on Evaluations**, ICLR 2025 (arXiv:2406.07358)
+- For Korbak et al. (monitorability) and Little (length penalties) see W10; for Chen et al. and Ai et al. (KV compression) see W11
+- Long et al., **Taking AI Welfare Seriously**, arXiv:2411.00986 (2024) — **a report, not peer-reviewed**; the main available source on model welfare. **Not assigned in this course**; describe its status when discussing it
+
+**Traditional Chinese and the languages of Taiwan**
+- Tam et al., **An Improved Traditional Chinese Evaluation Suite for Foundation Model**, arXiv:2403.01858 (2024) — **preprint**; TMMLU+, 66 subjects; the abstract reports that, among tokenizer compression metrics, only fertility correlates strongly with the scores (continues W2)
+- Chen et al., **Measuring Taiwanese Mandarin Language Understanding**, arXiv:2403.20180 (2024) — **preprint**; TMLU, 37 subjects
+- Huang et al., **OpenTWBench** (above) — within six weeks, 22 of the 108 models on its board scored above the ceiling of its difficulty band; a panel of three judges turned out to be one
+- Chen et al., **TW-LegalBench: Measuring Taiwanese Legal Understanding**, ICAIL 2026 (arXiv:2606.18699)
+- Hsu et al., **Taiwan Safety Benchmark and Breeze Guard: Toward Trustworthy AI for Taiwanese Mandarin**, arXiv:2603.07286 (2026) — **preprint**; TS-Bench, 400 human-curated prompts
+- Tam et al., **VisTW: Benchmarking Vision-Language Models for Traditional Chinese in Taiwan**, arXiv:2503.10427 (2025) — **preprint**
+- Lin & Chen, **Taiwan LLM: Bridging the Linguistic Divide with a Culturally Aligned Language Model**, arXiv:2311.17487 (2023); Hsu et al., **Breeze-7B Technical Report**, arXiv:2403.02712 (2024); MediaTek Research, **The Breeze 2 Herd of Models**, arXiv:2501.13921 (2025) — all **preprints or technical reports**
+- Lu et al., **Enhancing Taiwanese Hokkien Dual Translation by Exploring and Standardizing of Four Writing Systems**, LREC-COLING 2024 (arXiv:2403.12024) — the four writing systems of Taiwanese Hokkien
+- Lai et al., **Construction of Large Language Models for Taigi and Hakka Using Transfer Learning**, O-COCOSDA 2024 (DOI 10.1109/O-COCOSDA64382.2024.10800470) — extends the tokenizer, continues pre-training, and generates instruction data by machine translation; evaluated on 1,000 reading-comprehension questions written by language experts
+- Chang et al., **Benchmarking Cognitive Domains for LLMs: Insights from Taiwanese Hakka Culture**, O-COCOSDA 2024 (arXiv:2409.01556); Lee et al., **Evaluating Cultural Knowledge Processing in Large Language Models: A Cognitive Benchmarking Framework Integrating Retrieval-Augmented Generation**, *The Electronic Library* (2025; arXiv:2511.01649) — questions on Hakka cultural knowledge at the six cognitive levels of Bloom's taxonomy
+- Lan et al., **Breeze Taigi: Benchmarks and Models for Taiwanese Hokkien Speech Recognition and Synthesis**, arXiv:2603.19259 (2026); Chen, Lee & Chang, **VoxHakka: A Dialectally Diverse Multi-speaker Text-to-Speech System for Taiwanese Hakka**, O-COCOSDA 2024 (arXiv:2409.01548) — the speech side
+- **TAIDE has no paper**: the `taide` organisation on Hugging Face hosts several generations of models, and **only the model cards can be cited**. **Llama-3-Taiwan-70B-Instruct** has no paper of its own either; its model card cites the TMLU and Taiwan LLM papers
+- Zhu et al., **Multilingual Large Language Models: A Systematic Survey**, arXiv:2411.11072 (2024) — **preprint**
