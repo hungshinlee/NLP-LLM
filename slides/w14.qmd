@@ -1,0 +1,1564 @@
+---
+# 此檔由 bin/publish_slides.py 從投影片正本產生（中文講稿區塊已剝除），請勿直接編輯。正本在 private repo 的 <course>/slides/。
+title: "Evaluation, Interpretability, Safety, and Open Problems"
+subtitle: "NLP & Large Language Models · Week 14"
+author: "Hung-Shin Lee"
+lang: en
+format:
+  revealjs:
+    theme: [default, theme.scss]
+    slide-number: c/t
+    show-slide-number: all
+    # 目標顯示尺寸：1280×800（16:10），與 W1–W13 相同。
+    width: 1280
+    height: 800
+    margin: 0.04
+    center: false
+    progress: true
+    transition: none
+    navigation-mode: linear
+    incremental: false
+    # inline SVG 的 fragment：?print-pdf 時整張印在一頁
+    pdf-separate-fragments: false
+    chalkboard:
+      buttons: true
+    html-math-method:
+      method: katex
+      url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+    # 講稿（notes 區塊）裡的數學只輸出 MathML（照 w01.qmd，2026-09-16 起）。
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            var items = [];
+            document.querySelectorAll('aside.notes .math').forEach(function (el) {
+              items.push({ el: el, tex: el.textContent, display: el.classList.contains('display') });
+              el.classList.remove('math');
+              el.classList.add('notes-math');
+            });
+            document.addEventListener('DOMContentLoaded', function () {
+              items.forEach(function (it) {
+                katex.render(it.tex, it.el, { displayMode: it.display, output: 'mathml', throwOnError: false });
+              });
+            });
+          })();
+          </script>
+---
+
+# One model, one set of 200 questions, several scores. Which one is its score? {.section-title}
+
+## Where we are: week 14 of 14
+
+![](assets/w14/course-map.svg){width="100%"}
+
+## Last week, in one picture
+
+![](assets/w14/last-week.svg){width="100%"}
+
+::: {.fragment}
+::: {.claim}
+Last week ended every part by asking what a number had measured. **Today asks nothing else — of a score first, then of what we see inside the model.**
+:::
+:::
+
+::: {.footer}
+W13 p53, p81, p83, p85 · no new numbers
+:::
+
+## Today's route: two halves, eight questions
+
+{{< include assets/w14/problem-map.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+**First ask what it measures, how much it would change if measured again, and what something that learned nothing would score. Then look at the number.**
+:::
+:::
+
+::: {.footer}
+half-time: p52 · board: p29, p31, p36, p45, p74, p84 · live: p9, p34, p37, p49, p76
+:::
+
+## What you should be able to do by the end of today
+
+1. **Take a benchmark score apart**: the model, the items, the apparatus — and say which of the three a result leaves unreported
+2. **Explain how wrong items and seen items distort a score**; argue why detection gives only a lower bound; compare three responses and their costs
+3. **Put an error bar on an accuracy**; compute a paired difference from $n_{10}$ and $n_{01}$; say how many items a given difference needs
+4. **Explain why the best of several variants overestimates**; read a leaderboard with that argument
+5. **Write a minimum procedure for an LLM judge** — and say why self-preference was still unsettled in 2026
+6. **Write a sparse autoencoder, and the problem it is meant to solve**; say what the random-baseline result shows, and what it does not
+7. **Tell correlational evidence from an intervention**; write the recovery of activation patching; give two ways an intervention misleads
+8. **State the design and the limits of three safety results**, and how much "we did not observe it" supports; describe evaluation for the languages of Taiwan, and propose a project
+
+::: {.footer}
+Outline W14 · Learning objectives 1–8
+:::
+
+## Before Demo 1: one model, 200 questions, one change at a time
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Why** | Before any definition: let one model take one exam several times, and decide for yourself which result is "its score". |
+| **What runs** | Qwen3-8B on this laptop, and 200 multiple-choice questions you have seen three times already (W10, W11). Each run changes **one** thing about how we ask or how we read the answer. The next slide draws it. |
+| **Watch for** | One line per run: its accuracy on the same 200 questions. **How far apart are the highest and the lowest — and which change moved the score most?** |
+:::
+
+::: {.footer}
+Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29)
+:::
+
+## Demo 1: how it runs
+
+{{< include assets/w14/demo1-flow.inline.qmd >}}
+
+::: {.footer}
+Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29) · it returns at p37
+:::
+
+## Replay + live: demo 1 (a) — which of these is its score?
+
+::: {.ask}
+Guess first: on the same 200 questions, **how many points between the highest row and the lowest?** Then: which of these rows is "the model's score"?
+:::
+
+| what changed | the rows | accuracy on the 200 |
+|:---|:---|:---|
+| ① how the answer is read | logit of `A` · logit of `␣A` · a rule · a fixed format | |
+| ② the order of the options | three reorderings | |
+| ③ thinking | off · on | |
+| ④ the weights | bf16 · 4-bit | |
+| ⑤ examples in the prompt | 0-shot · 5-shot | |
+
+: {tbl-colwidths="[30,42,28]"}
+
+::: {.fragment}
+::: {.claim}
+Hold on to the question. **Which differences here are real** comes back at p37, with an error bar.
+:::
+:::
+
+::: {.footer}
+Demo 1 (a) · not built yet (2026-11-29) · $n = 200$, the same items in every row
+:::
+
+## Notation for today: a score, a judge, and a look inside
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| $n$ · $s_i$ · $\hat{p}$ | number of items · the score on item $i$, 0 or 1 · **the accuracy**, $\frac{1}{n}\sum_i s_i$ |
+| $\mathrm{SE}$ · $c$, $\rho$ | **the standard error** of $\hat{p}$ · the size of a group of related items, and the correlation inside it |
+| $n_{10}$ · $n_{01}$ | items that model A gets right and B wrong · A wrong and B right |
+| $K$ · $\sigma$ · $c_K$ | variants tried · the noise of one measured score · how far the best of $K$ sits above the truth, in units of $\sigma$ |
+| $p$ · $q$ · $r_{+}$, $r_{-}$ | the true accuracy · what a judge reports · $P$(judge says "right") for a right answer, and for a wrong one |
+| $\mathbf{h}$ · $\mathbf{z}$ · $\hat{\mathbf{h}}$ · $m$ · $\ell_0$ | a residual-stream vector in $\mathbb{R}^{d}$ · its sparse code in $\mathbb{R}^{m}$ · the reconstruction · dictionary size · average number of non-zero entries of $\mathbf{z}$ |
+| $g$ · recovery | a metric on the output (a logit difference) · how much of it a patch brings back |
+:::
+
+::: {.footer}
+$d$, $N$ as in W4 · $L$ stays the context length: "L0" is our $\ell_0$ · last week's $p$: one step
+:::
+
+# The same model, the same questions. Why are the scores different? {.section-title}
+
+## A measurement: the model × the items × the apparatus
+
+{{< include assets/w14/measure.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.claim}
+A score is one reading of three things together. **Report it without the apparatus, and a third of it is missing.**
+:::
+:::
+
+::: {.footer}
+Outline W14 · the three words are borrowed from psychometrics (p13 says where the loan fails)
+:::
+
+## A bathroom scale: one picture for the first half
+
+::: {.prose}
+| | on a bathroom scale | for a language model |
+|:---|:---|:---|
+| **Validity** | is it your weight — or your weight plus shoes and a phone? | is it the ability you will claim — or also the format, the prompt, a memorised item? |
+| **Reliability** | step off, step on again: how different? | other items, another run, another judge: how different? |
+| **Reactivity** | weighed tomorrow, so eat less today | the model can tell a test from real use |
+
+: {tbl-colwidths="[16,38,46]"}
+:::
+
+::: {.fragment}
+::: {.claim}
+Where the picture fails: **a scale and a person are two separate things.** Here the apparatus is often another model, the items may already be inside the model, and the model reads the test.
+:::
+:::
+
+::: {.footer}
+an analogy, with its failure point · the three leaks: p44, p22, p80
+:::
+
+## The apparatus: one question, four ways to read the answer
+
+{{< include assets/w14/extract.inline.qmd >}}
+
+::: {.footer}
+`A` and `␣A` are different tokens: W2 p44 · precision and batch: W11 · the harness: W13 p35
+:::
+
+## How far can the apparatus move a score? Up to eight positions
+
+- **Alzahrani et al. (ACL 2024)**: on existing leaderboards, small changes to a multiple-choice benchmark — **the order of the options, the way the answer is selected** — move models **by up to 8 positions**
+- **Molfese et al. (Findings of ACL 2025)**: the answer a rule extracts and the answer a person reads do not always agree; and constraining the output format trades off against letting the model reason freely — W13's format tax, seen from the evaluation side
+- the earlier weeks said it one case at a time: architectures compared **"equal in what?"** (W6); LoRA variants, once each learning rate is tuned (W8 p50); the **(model, harness) pair** (W13 p35)
+
+::: {.claim}
+Two scores can be compared only under the same apparatus. **And one score should name its apparatus.**
+:::
+
+::: {.footer}
+Alzahrani et al., arXiv:2402.01781 · Molfese et al., arXiv:2503.14996 · both from the abstracts
+:::
+
+## Measured on a Taiwanese benchmark: 20.8%, and 93.9%
+
+| the one thing that changed | before | after |
+|:---|:---|:---|
+| **how the answer is read**: pattern matching → "end with `\boxed{X}`" — one civics subject, one model | 20.8% | 93.9% |
+| **one placeholder character** in a system prompt — one model, the same benchmark | 58.2%, last place | 83.9%, first place |
+| **the thinking budget**: 8k → 16k tokens | | $+0.2$ points — and a different set of wrong items |
+
+: {tbl-colwidths="[58,21,21]"}
+
+::: {.fragment}
+::: {.claim}
+A preprint, and a single source. **Read it for the direction: here the apparatus moved a score further than any two models on the board differ.**
+:::
+:::
+
+::: {.footer}
+Huang et al., *OpenTWBench*, arXiv:2610.19848 — a preprint (2026-10); abstract and §5.1
+:::
+
+## Validity: do the items test what the conclusion is about?
+
+- **Bean et al. (NeurIPS 2025, Datasets and Benchmarks)**: a systematic review of **445 LLM benchmarks**, by 29 reviewers — the phenomenon named, the task set, and the way it is scored often do not line up
+- **the shape of the metric** decides what you see: a pass/fail threshold draws its own cliff (W7, W10 p21); a wrong answer and "I don't know" are different outcomes, and one number merges them (W12)
+- **a perfect score can be a lower bound**: 100% on needle-in-a-haystack says the easiest version is solved (W5 p46)
+
+::: {.claim}
+Validity is a question about the sentence you are about to write, not about the number: **what will you claim — and did these items, scored this way, test that?**
+:::
+
+::: {.footer}
+Bean et al., arXiv:2511.04703; abstract · W5 p46 · W10 p21
+:::
+
+## "This model scores X on MMLU"
+
+- the sentence treats a score as **a property of the model**. It is a property of **the model, the items and the apparatus together**
+- change the read-out or the order of the options: the score moves, and so do the ranks — by up to 8 positions (p15)
+- `A` and `␣A` are two tokens: comparing their logits compares different things (W2)
+- the opening demo gave one model **several scores on one set of questions** — and none of the rows was a mistake (p9)
+
+::: {.claim}
+The honest form of the sentence has three parts: **this model, on these items, read this way, scores X.**
+:::
+
+::: {.footer}
+Misconception 1 · Alzahrani et al., ACL 2024
+:::
+
+## "A high benchmark score means a capable model"
+
+::: {.prose}
+| between the score and the claim | the question | where |
+|:---|:---|:---|
+| **1 · the items** | are some of them wrong? | station 2: an estimated 6.49% of MMLU |
+| **2 · exposure** | has the model seen them? | station 2: detection is a lower bound |
+| **3 · the apparatus** | whose is it, and was it reported? | this station |
+| **4 · validity** | do these items test the ability you will claim? | p17 |
+
+: {tbl-colwidths="[26,42,32]"}
+:::
+
+::: {.claim}
+Four layers stand between a number and "capable". **W7 said two of them the first time MMLU appeared; today is where that line ends.**
+:::
+
+::: {.footer}
+Misconception 2 · W7 p57
+:::
+
+# The apparatus is fixed. Can the items be trusted? {.section-title}
+
+## Items can be wrong: an estimated 6.49% of MMLU
+
+- **Gema et al. (NAACL 2025)** re-annotated a sample of MMLU by hand: an estimated **6.49% of the questions contain errors** — and the errors are not spread evenly: **57% in the Virology subset**
+- the corrected sample is **MMLU-Redux**. Demo 1 marks which of our 200 questions it flags; p37 drops them and looks at the ranking again
+- two later benchmarks were built partly in response: **MMLU-Pro** (NeurIPS 2024, Datasets and Benchmarks) and **GPQA** (COLM 2024)
+
+::: {.claim}
+An error in the answer key is noise that no model can remove — and **in one subject, it is more than half of the key.**
+:::
+
+::: {.footer}
+Gema et al., arXiv:2406.04127 (W7 p57) · arXiv:2406.01574 · arXiv:2311.12022
+:::
+
+## Items can have been seen: three ways in
+
+{{< include assets/w14/contam.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.claim}
+"Contamination" is not one thing. **Each way in is visible to a different detector — or to none.**
+:::
+:::
+
+::: {.footer}
+memorisation: Carlini et al., USENIX Security 2021 · the long tail: W1 p40 · the corpus: W7
+:::
+
+## Detection gives a lower bound
+
+- **Oren et al. (ICLR 2024, oral)**: a test that needs no access to the training data. If a model never saw a benchmark, **every ordering of its examples is equally likely**; a model that memorised the file **prefers the order the file was published in**
+- sensitive enough to find it in a 1.4-billion-parameter model, on a test set of 1,000 examples, for a dataset that appeared only a few times
+- they audited four public models and found **"little evidence for pervasive contamination"**
+- what this test cannot see, by construction: **a reworded item, or a copy in another order**
+
+::: {.claim}
+"We found little evidence" is a sentence about the detector. **Every detector gives a lower bound on what is there.**
+:::
+
+::: {.footer}
+Oren et al., arXiv:2310.17623; abstract · the argument here is about the method
+:::
+
+## Writing fresh items is a measurement: GSM1k
+
+- **Zhang et al. (NeurIPS 2024, Datasets and Benchmarks)**: about 1,000 new arithmetic problems, written by people to mirror GSM8k — matched on human solve rate, number of steps, size of the answer
+- on the new set, **accuracy drops by up to 8%**; several model families drop at almost every size; the drop goes with how likely a model is to generate GSM8k's own text. **Frontier models hardly drop**
+- **our arithmetic**: 1,319 old items and about 1,000 new ones, near 80% correct — the difference has a standard error of **1.7 points**. An 8-point drop is visible. A 2-point drop is not
+- **GSM-Symbolic** (Mirzadeh et al., ICLR 2025): turn each problem into a template and change only the numbers — performance declines, and varies from one instantiation to the next
+
+::: {.claim}
+A detector asks whether exposure can be seen. **A fresh test set measures what exposure was worth — with its own error bar.**
+:::
+
+::: {.footer}
+arXiv:2405.00332 · arXiv:2410.05229 · abstracts · the method: Recht et al., ICML 2019
+:::
+
+## Refresh the items, or hide them: each has a price
+
+{{< include assets/w14/trilemma.inline.qmd >}}
+
+::: {.footer}
+refreshed: LiveBench, LiveCodeBench, SWE-rebench · private: RTEB (W12 p47) · our summary
+:::
+
+## "No contamination was detected, so it is clean"
+
+- each detector sees one kind of exposure. **Reworded, seen once, solution only**: no trace for a string match, an ordering test, or a look at the loss
+- Oren et al.'s audit found "little evidence": that is **not detected**, which is weaker than **absent** (p23)
+- to know what exposure is worth, write fresh items (p24) — **and that difference has an error bar too: 1.7 points**
+
+::: {.claim}
+Every detection result is a lower bound. **"Not detected" and "clean" are two different sentences.**
+:::
+
+::: {.footer}
+Misconception 3 · Oren et al., ICLR 2024 · Zhang et al., NeurIPS 2024
+:::
+
+## "A live benchmark solves contamination"
+
+- it solves one thing: **the items are newer than the training data**
+- it costs three: **scores from different months are different exams** · **the difficulty of new items drifts** (22 of 108 models above the intended ceiling in six weeks) · **fewer items, so a wider error bar** (next station)
+- a **private** test set stops memorisation — and nobody outside can check whether an item is wrong
+
+::: {.claim}
+Comparable, clean, auditable: **no current practice gives all three.** Say which one a benchmark gave up before you quote it.
+:::
+
+::: {.footer}
+Misconception 4 · OpenTWBench, arXiv:2610.19848 — a preprint
+:::
+
+# Apparatus fixed, items fixed. Measure again: how different is the number? {.section-title}
+
+## On the board: the standard error of an accuracy
+
+::: {.ask}
+500 questions, 70% correct. **Between which two numbers would you expect the score on another 500 questions like these?**
+:::
+
+$$\hat{p} = \frac{1}{n}\sum_{i=1}^{n} s_i, \qquad \mathrm{SE}(\hat{p}) = \sqrt{\frac{\hat{p}\,(1 - \hat{p})}{n}}, \qquad \text{95\% interval: } \hat{p} \pm 1.96\,\mathrm{SE}$$
+
+{{< include assets/w14/se.inline.qmd >}}
+
+::: {.footer}
+our arithmetic · w14-data.json `se` · assumes independent items and a large $n$ (next slide)
+:::
+
+## Two repairs: items that come in groups, and small $n$
+
+| | what goes wrong | how much |
+|:---|:---|:---|
+| **items in groups** — several questions on one passage, one subject | the independent unit is the group, not the item: the variance grows by about $1 + (c - 1)\rho$ | Miller's Table 4, real evaluations: the corrected SE is **3.05×** (DROP), 1.88× (MGSM), 1.10× (RACE-H) the naive one |
+| **small $n$** — tens, up to a few hundred | the normal approximation is too narrow, worst near 0% and 100% | 50 right out of 50: the formula gives **a width of zero**; a Wilson interval gives 92.9% to 100% |
+
+: {tbl-colwidths="[30,38,32]"}
+
+::: {.claim}
+The formula on the board assumed **independent items** and **many of them**. Check both before trusting the bar.
+:::
+
+::: {.footer}
+Miller, arXiv:2411.00640 — a preprint; Table 4 · Bowyer et al., ICML 2025 · Wilson: our arithmetic
+:::
+
+## On the board: the paired difference — $n_{10}$ and $n_{01}$
+
+Two models answer **the same $n$ items**. Count only the items where they disagree:
+
+$$\hat{p}_A - \hat{p}_B = \frac{n_{10} - n_{01}}{n}, \qquad \mathrm{SE}_{\text{paired}} = \frac{1}{n}\sqrt{(n_{10} + n_{01}) - \frac{(n_{10} - n_{01})^{2}}{n}} \;\approx\; \frac{\sqrt{n_{10} + n_{01}}}{n}$$
+
+::: {.fragment}
+- **the step that matters**: per item, $d_i = s_i^{A} - s_i^{B} \in \{-1, 0, +1\}$. Where both are right, or both wrong, $d_i = 0$: **nothing added to the mean, nothing to the variance**
+- against two separate exams: $\mathrm{Var}_{\text{paired}} = \mathrm{Var}_{\text{unpaired}} - 2\,\mathrm{Cov}(s^{A}, s^{B})$ — and hard items are hard for both
+:::
+
+::: {.fragment}
+::: {.claim}
+The difference looks at $n_{10} - n_{01}$. **The noise looks at $n_{10} + n_{01}$** — the sum that accuracy could not see in W11.
+:::
+:::
+
+::: {.footer}
+W11 p68 · Miller, arXiv:2411.00640, §4 (the covariance) · the $n_{10}$, $n_{01}$ form is ours
+:::
+
+## The 200 questions of W11: 4.6 points, or 2.1
+
+{{< include assets/w14/paired.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.claim}
+The same data, the same two models. **Pairing the questions more than halves the standard error — for free.**
+:::
+:::
+
+::: {.footer}
+W11 demo 3, rehearsed 2026-11-27 (W11 p67, p68) · $n = 200$, the same items
+:::
+
+## McNemar's test — and how many items a difference needs
+
+$$z = \frac{n_{10} - n_{01}}{\sqrt{n_{10} + n_{01}}}$$
+
+| 18 discordant items, split | 9 : 9 | 12 : 6 | 13 : 5 | 14 : 4 | W11's 3-bit row, 26 : 8 |
+|:---|:---|:---|:---|:---|:---|
+| $z$ | 0 | 1.41 | 1.89 | **2.36** | **3.09** |
+
+::: {.fragment}
+| to resolve a difference of | paired, 9% of items discordant | two separate exams |
+|:---|:---|:---|
+| 5 points | 138 items | 651 items |
+| 2 points | **864 items** | 4,071 items |
+| 1 point | **3,457 items** | 16,286 items |
+
+: {tbl-colwidths="[34,36,30]"}
+:::
+
+::: {.claim}
+"The two models differ by one point" is **not a conclusion on a few hundred items** — paired or not.
+:::
+
+::: {.footer}
+our arithmetic · w14-data.json `mcnemar`, `power` · resolve = the difference equals 1.96 standard errors
+:::
+
+## Live: McNemar and a paired bootstrap, in fifteen lines
+
+```python
+import math, random
+
+def mcnemar(a, b):                       # a, b: 0/1 per item, same items
+    n10 = sum(x > y for x, y in zip(a, b))
+    n01 = sum(x < y for x, y in zip(a, b))
+    z = (n10 - n01) / math.sqrt(n10 + n01) if n10 + n01 else 0.0
+    return n10, n01, z
+
+def paired_bootstrap(a, b, B=10000, seed=0):
+    rng, n = random.Random(seed), len(a)
+    d = [x - y for x, y in zip(a, b)]    # one difference per item
+    means = sorted(sum(rng.choices(d, k=n)) / n for _ in range(B))
+    return means[int(0.025 * B)], means[int(0.975 * B)]
+```
+
+- **three tests, written as we go**: $n_{10} = n_{01}$ gives a difference of 0 · the bootstrap half-width matches $1.96\sqrt{n_{10} + n_{01}}\,/\,n$ · two identical models give an interval that is a single point
+
+::: {.footer}
+Demo 1 (b) · not built yet (2026-11-29) · standard library only · resample **items**
+:::
+
+## What an error bar leaves out
+
+- an error bar over items answers one question: **what if the items had been different?** Other things could have been different too
+- **the judge and the wording of the prompt**: counted as sources of variance, naive standard errors come out **53–70% too small** (Messing, NeurIPS 2026)
+- **the same item, generated again**: in paired comparisons this noise is often larger than the noise from drawing items — so averaging a few generations per item is cheap (Wang, a preprint)
+- **temperature 0 does not remove it**: batch the request differently and the output can change (W11); for agents, reruns spread wider than systems differ (W13)
+- **and evaluation is on the ledger**: $n$ items × $K$ settings × $R$ reruns, each one prefill and one decode
+
+::: {.claim}
+Decide **how small a difference you need to resolve** before running anything. That number sets $n$ and $R$ — and the bill.
+:::
+
+::: {.footer}
+Messing, arXiv:2604.11581 · Wang, arXiv:2512.21326 — a preprint · abstracts · Miller §5
+:::
+
+## On the board: reporting the best of $K$
+
+::: {.ask}
+Ten prompt templates, all equally good. You run each on 500 questions and report the best. **How much higher than the truth is your number?**
+:::
+
+$$\mathbb{E}\big[\max(\hat{p}_1, \ldots, \hat{p}_K)\big] = p + c_K\,\sigma, \qquad c_K = \mathbb{E}\big[\text{the largest of } K \text{ standard normals}\big]$$
+
+{{< include assets/w14/bestk.inline.qmd >}}
+
+::: {.footer}
+our arithmetic · w14-data.json `bestk` · W10's best-of-$k$ chose an answer; this chooses a report
+:::
+
+## Live: demo 1 (b) — which differences are conclusions?
+
+::: {.ask}
+The rows of p9, compared question by question. **Before each line appears: is this difference real?**
+:::
+
+| the pair | difference | $n_{10}$ : $n_{01}$ | paired 95% interval | a conclusion? |
+|:---|:---|:---|:---|:---|
+| logit of `A` against logit of `␣A` | | | | |
+| a rule against a fixed format | | | | |
+| thinking off against on | | | | |
+| bf16 against 4-bit | 0 | 9 : 9 | $\pm 4.2$ points | no |
+| the best of the $K$ rows, against their mean | | | | |
+| …after dropping the items MMLU-Redux flags | | | | |
+
+: {tbl-colwidths="[38,14,14,20,14]"}
+
+::: {.footer}
+Demo 1 (b) · not built yet (2026-11-29) · $n = 200$, the same items · the bf16 row: W11
+:::
+
+## "One point higher is better" — and "the score did not move, so nothing changed"
+
+- **one point**: at 500 items the 95% interval is $\pm 4$ points. Paired, on 200 items, it is still $\pm 4$ (W11: $1.96 \times 2.1$). To resolve one point, paired, takes more than 3,000 items (p33)
+- **no movement**: the difference sees $n_{10} - n_{01}$; the change in behaviour is $n_{10} + n_{01}$. W11: 0.695 and 0.695, with 18 answers that changed between right and wrong
+- the same thing in the weights: two models with nearly the same score are not the same model (W8: intruder dimensions)
+
+::: {.claim}
+From today, read any comparison table with three questions: **how many items, the same items or not, and where is the error bar?** That includes this course's own tables in weeks 1 to 13.
+:::
+
+::: {.footer}
+Misconceptions 5 and 6 · W11 p68 · W8 p58
+:::
+
+## "It has an error bar, so it is fine"
+
+::: {.prose}
+| ask of the error bar | because |
+|:---|:---|
+| **which variation does it count?** items only — or also the judge, the prompt, a regeneration | counted in, the bar is two to three times wider (p35) |
+| **were grouped items treated as groups?** | uncorrected, the bar can be a third of its true width (p30) |
+| **is $n$ large enough for the formula?** | 50 out of 50 gives a width of zero (p30) |
+| **was this the best of several?** and of how many | ten equally good variants: $+3.2$ points at $n = 500$ (p36) |
+
+: {tbl-colwidths="[52,48]"}
+:::
+
+::: {.claim}
+An error bar is itself a measurement, with an apparatus. **Ask what it was computed over.**
+:::
+
+::: {.footer}
+Misconception 7 · Miller · Bowyer et al. · Messing · our arithmetic
+:::
+
+# So far there was an answer key. Without one, who grades? {.section-title}
+
+## Human preference as a ruler: Chatbot Arena
+
+- **Chatbot Arena** (Chiang et al., ICML 2024): a person sees two anonymous answers and votes; a rating model turns the votes into one ranking
+- **Singh et al. (NeurIPS 2025, Datasets and Benchmarks)** — three things about how the ruler is used:
+  1. **private testing**: a provider can test many variants and publish one. At an extreme, **27 private variants** from one provider before one release
+  2. **unequal data**: two providers received an estimated 19.2% and 20.4% of all battle data; 83 open-weight models together, 29.7%
+  3. **training on it helps**: limited extra Arena data gave relative gains of up to 112% on a test set drawn from the Arena distribution — their conservative estimate
+
+::: {.claim}
+The first item is the formula of p36. **A ruler that is also a target gets bent** — and the people voting did nothing wrong.
+:::
+
+::: {.footer}
+arXiv:2403.04132 · arXiv:2504.20879; abstract · the Arena team disputes part of the analysis
+:::
+
+## "A leaderboard is a neutral measurement"
+
+- a leaderboard is **a mechanism with rules**, and the participants optimise against the rules
+- on Arena: publishing the best of many private variants is the best-of-$K$ formula; access to the data is unequal; those who have it can train on it (p41)
+- W12 saw the same on retrieval: once everyone tuned on the public test sets, the board moved to private ones (W12 p47)
+
+::: {.claim}
+This is not a claim that anyone voted dishonestly. **Once a ruler becomes a target, it bends** — W9: the reward going up is not the thing you wanted going up.
+:::
+
+::: {.footer}
+Misconception 8 · Singh et al., NeurIPS 2025 · W9 p58 · W12 p47
+:::
+
+## "Human preference is the gold standard"
+
+- people sometimes prefer **a convincingly written agreement** to a correct answer (Sharma et al., ICLR 2024; W9)
+- W7's "quality" filter was also **some grader's objective**: a classifier trained on an LLM's annotations
+- human labels are still **the only anchor** we have for calibrating an LLM judge (p45) — an anchor that is itself a proxy
+
+::: {.claim}
+Preference measures what people liked. **Whether that is what you wanted to measure is a validity question — the same one as p17.**
+:::
+
+::: {.footer}
+Misconception 9 · Sharma et al., arXiv:2310.13548 · W9 p59 · W7 p44
+:::
+
+## An LLM as the judge: position bias
+
+- **LLM-as-a-judge** (Zheng et al., NeurIPS 2023): show a model a question and two answers, and ask which is better — or one answer, and ask whether it is correct
+- **Shi et al. (AACL-IJCNLP 2025)**: 15 judges, about 150,000 judgements. Position bias is **not random noise** — and it grows **as the two answers get closer in quality**
+- a check that costs one more call: judge each pair **in both orders**. The share of pairs where the two verdicts name the same answer is the **consistency rate**
+
+::: {.claim}
+$1 -$ consistency is a **lower bound** on position bias: a pair pulled the same way in both orders looks consistent.
+:::
+
+::: {.footer}
+Zheng et al., arXiv:2306.05685 · Shi et al., arXiv:2406.07791; abstract · the bound: ours
+:::
+
+## On the board: converting what a judge reports
+
+$$q = r_{+}\,p + r_{-}\,(1 - p) \quad\Longrightarrow\quad p = \frac{q - r_{-}}{r_{+} - r_{-}}$$
+
+{{< include assets/w14/judge.inline.qmd >}}
+
+::: {.footer}
+our arithmetic · w14-data.json `judge` · the Rogan–Gladen correction · same shape as W12 p51
+:::
+
+## Self-preference: a bias, or an artefact of the measurement?
+
+::: {.prose}
+| | what was done | what was found |
+|:---|:---|:---|
+| **Panickssery et al.** — NeurIPS 2024, oral | judges score their own outputs and others' | a judge can recognise its own text, and favours it; the two go together linearly |
+| **Roytburg et al.** — ICML 2026 | use as the baseline how unreliable the judge is on items it gets wrong itself | only **51%** of the earlier cases remain significant |
+| **Chae et al.** — Findings of EMNLP 2026 | hide the author; then attach a label, "yours" or "another model's", at random | hidden: **self-preference disappears**. Labelled: the verdict moves **in both directions** |
+
+: {tbl-colwidths="[26,38,36]"}
+:::
+
+::: {.claim}
+Three papers that do not add up to one answer. **Stated side by side — and the remedy is the same either way: hide the author, and measure the judge.**
+:::
+
+::: {.footer}
+arXiv:2404.13076 · arXiv:2601.22548 · ACL Anthology 2026.findings-emnlp.1571 · abstracts
+:::
+
+## Before Demo 2: one judge, three checks
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Why** | The last three slides each gave a way to check a judge. Run all three on one judge, on answers whose correctness we already know. |
+| **What runs** | Short questions with a known answer string (W12's question file). Three sizes of Qwen3 answer them; a string rule marks each answer right or wrong — our ground truth. Then Qwen3-8B judges. The next slide draws it. |
+| **Watch for** | Three numbers: how often the judge agrees with itself when the order flips; its $r_{+}$ and $r_{-}$; how far a label moves its verdict. **Guess the first one now.** |
+:::
+
+::: {.footer}
+Demo 2 · `demos/w14_d2_who_grades` · not built yet (2026-11-29)
+:::
+
+## Demo 2: how it runs
+
+{{< include assets/w14/demo2-flow.inline.qmd >}}
+
+::: {.footer}
+Demo 2 · `demos/w14_d2_who_grades` · not built yet (2026-11-29) · (c): after Chae et al.
+:::
+
+## Replay + live: demo 2 — how good is this judge?
+
+::: {.ask}
+The same pair, judged in both orders. **In what share of pairs does the judge pick the same answer twice?**
+:::
+
+| the check | what is reported | all pairs | one right, one wrong | both right, or both wrong |
+|:---|:---|:---|:---|:---|
+| **(a) position** | consistency rate | | | |
+| **(b) conversion** | $r_{+}$ · $r_{-}$ · reported $q$ → converted $p$ · the rule's $p$ | | | |
+| **(c) labels** | "right" rate: no label · "yours" · "another model's" | | | |
+
+: {tbl-colwidths="[16,36,14,17,17]"}
+
+::: {.fragment}
+::: {.claim}
+Whatever the numbers turn out to be: **a judge's score without them is a score without an error bar.**
+:::
+:::
+
+::: {.footer}
+Demo 2 · not built yet (2026-11-29) · judge: Qwen3-8B · items, pairs and SEs go with the table
+:::
+
+## "An LLM can replace human judges" — or "an LLM judge cannot be trusted"
+
+::: {.prose}
+| a minimum procedure | what it gives |
+|:---|:---|
+| **1 · hide the author**, and randomise the order | removes what labels and positions can do |
+| **2 · judge every pair in both orders**; report the consistency rate | a lower bound on position bias |
+| **3 · measure $r_{+}$ and $r_{-}$** on a subset labelled by people | what the judge's "right" is worth |
+| **4 · convert**, and carry the wider standard error | the rate you actually wanted, $p$ |
+
+: {tbl-colwidths="[52,48]"}
+:::
+
+::: {.claim}
+Both sentences are too quick. A judge is **a classifier whose bias can be measured**. Without these four steps, read its score as a score with no error bar.
+:::
+
+::: {.footer}
+Misconception 10 · our summary of p44–p46 · the panel of three: OpenTWBench, a preprint
+:::
+
+## Item response theory: the tools exist. Can the estimates be trusted?
+
+- so far every item counted the same. **Item response theory (IRT)** gives each item a **difficulty** and a **discrimination**, and each model an **ability** — fitted from the table of who got what right
+- what it is used for: **choosing a small subset** that ranks models like the full set (tinyBenchmarks, ICML 2024; metabench, ICLR 2025), and **flagging items** that behave oddly (Zhou et al., AAAI 2026)
+- the 2026 question: with **few models, many items, and abilities that are not normally distributed**, the estimates and the rankings can be unreliable (Jiang et al., NeurIPS 2026)
+
+::: {.claim}
+A useful tool whose own reliability was asked about only this year. **What a minimal evaluation report should contain is still not agreed** — it is the first open problem on p91.
+:::
+
+::: {.footer}
+arXiv:2402.14992 · arXiv:2407.12844 · arXiv:2505.15055 · arXiv:2607.15190 · all from the abstracts
+:::
+
+## Half-time: four answers about a score. Next, open the model
+
+![](assets/w14/half-time.svg){width="100%"}
+
+::: {.claim}
+So far: **a score is a reading of a model, some items and an apparatus — with an error bar and a grader.** Next: the same three questions, asked inside.
+:::
+
+::: {.footer}
+p5's route · first half: p12–p51 · second half: p54–p86
+:::
+
+# Stop reading scores. Open the model: what do we see? {.section-title}
+
+## The running argument of this course: three stops
+
+::: {.prose}
+| | the readable thing | the tempting reading | what tested it |
+|:---|:---|:---|:---|
+| **W3** | an attention weight | "it looked there, so that is why" | erase or permute the weights; rank the tokens three ways |
+| **W10** | a chain of thought | "this is how it reached the answer" | plant a hint; cut the reasoning short |
+| **W14** | a feature of a sparse autoencoder | "this is one of the model's concepts" | a baseline that learned nothing; then an intervention |
+
+: {tbl-colwidths="[8,26,32,34]"}
+:::
+
+- between the stops: **a citation** (W12: change the cited passage) and **"done"** (W13: look at the environment)
+
+::: {.claim}
+A readable by-product is not the mechanism. **Each time, the test was the same: intervene — and first ask what something that learned nothing would score.**
+:::
+
+::: {.footer}
+W3 p54–p59 · W10 p57–p63 · W12 p66 · W13 p53 · Jain & Wallace, NAACL 2019
+:::
+
+## Superposition: more directions than dimensions
+
+- **W1**: one word vector held several senses at once — a sum of sense directions (Arora et al., TACL 2018). **W4**: the residual stream is a bus of width $d$, shared by everything a layer wants to write
+
+{{< include assets/w14/superpos.inline.qmd >}}
+
+::: {.footer}
+our arithmetic · $d = 1{,}024$ is Qwen3-0.6B · Elhage et al., arXiv:2209.10652 — a company report
+:::
+
+## At a glance: the sparse autoencoder (SAE)
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Name** | **Sparse autoencoder (SAE)**: sparse dictionary learning, applied to a model's activations. Cunningham et al., ICLR 2024; Bricken et al., 2023 — a company research report. The TopK variant: Gao et al., ICLR 2025. |
+| **The question** | If a model stores more features than it has dimensions, single neurons will not be readable. Can the directions be found? |
+| **The idea** | Rewrite each activation vector as **a sum of a few directions chosen from a very large dictionary**. Learn the dictionary by asking for two things: reconstruct well, and use few. |
+| **What it added** | Directions that are easier to label than single neurons; dictionaries scaled to millions of entries; a handle for changing the model's behaviour. |
+| **What it leaves open** | **Are these the directions the model itself uses** — or directions the tool made (p62–p67)? And only one of its two uses is an intervention (p58). |
+:::
+
+::: {.footer}
+arXiv:2309.08600 · arXiv:2406.04093 · Bricken et al., Templeton et al.: not peer-reviewed
+:::
+
+## The SAE: one vector in, a few directions out
+
+{{< include assets/w14/sae.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+$$\mathbf{z} = \mathrm{ReLU}\big(\mathbf{W}_{\text{enc}}(\mathbf{h} - \mathbf{b}_{\text{dec}}) + \mathbf{b}_{\text{enc}}\big), \quad \hat{\mathbf{h}} = \mathbf{W}_{\text{dec}}\,\mathbf{z} + \mathbf{b}_{\text{dec}}, \quad \mathcal{L} = \lVert \mathbf{h} - \hat{\mathbf{h}} \rVert_2^{2} + \lambda \lVert \mathbf{z} \rVert_1$$
+:::
+
+::: {.footer}
+a schematic · the TopK variant drops $\lambda$ and keeps the $k$ largest entries of $\mathbf{z}$ · $\ell_0 = \mathbb{E}\,\lVert \mathbf{z} \rVert_0$
+:::
+
+## The SAE: training and use are two different pictures
+
+{{< include assets/w14/sae-use.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+Training never asks whether the model uses a direction. **Reading is correlation. Only writing is an intervention.**
+:::
+:::
+
+::: {.footer}
+a schematic · the label: Templeton et al., 2024 — a company report · "autointerp"
+:::
+
+## Why it looks like it works — and what kind of evidence that is
+
+- **the hypothesis fits**: if features sit in superposition, sparse dictionary learning is the right tool — and W1 already saw word senses decompose this way
+- **the directions read better** than single neurons (Cunningham et al., ICLR 2024)
+- **it scales**: to millions of latents (Gao et al., ICLR 2025; two company reports)
+- **it steers**: turn one latent up, and the model's output changes
+
+::: {.fragment}
+::: {.claim}
+Three of these four say "it reads well" or "it can be moved". **None says "this is the set of directions the model itself uses."** That gap is the next stop.
+:::
+:::
+
+::: {.footer}
+Outline W14 · Cunningham et al. · Gao et al. · Bricken et al., Templeton et al. — company reports
+:::
+
+## "What an interpretability method finds is what is in the model"
+
+- attention weights, a chain of thought, an SAE feature: **three readable by-products**, each once taken for the mechanism (p54)
+- an SAE is trained on activations alone: **no label, no behaviour** in its objective (p58)
+- a readable direction can be **a property of the tool**: of the dictionary's size, of the data it was fitted on, of the labeller
+
+::: {.claim}
+The test has two parts, and both come next: **what does something that learned nothing score — and what happens when you intervene?**
+:::
+
+::: {.footer}
+Misconception 11 · the third stop of the running argument
+:::
+
+# Do these features belong to the model — or to the tool? {.section-title}
+
+## Guess first: a decoder that was never trained
+
+::: {.ask}
+Fix the SAE's decoder at its **random initialisation** and never train it; only the encoder learns. **On three standard metrics, how much of the trained SAE's score is left?**
+:::
+
+{{< include assets/w14/random.inline.qmd >}}
+
+::: {.footer}
+Korznikov et al., NeurIPS 2026, arXiv:2602.14111 **v2** · Table 3 · one setting of several
+:::
+
+## What was measured: three baselines, and which one comes close where
+
+| baseline | what is random | comes close on | does not |
+|:---|:---|:---|:---|
+| **Frozen decoder** | every direction: random, never trained | sparse probing: 0.69 against 0.72 | reconstruction: 0.57 against 0.85; causal editing: 0.55 against 0.72 |
+| **Soft-frozen decoder** | directions may train, but stay within cosine 0.8 of their random start | reconstruction 0.79; automated interpretability 0.88 against 0.90; causal editing 0.73 against 0.72 | sparse probing: 0.66 |
+| **Frozen encoder** | which inputs activate each latent | sparse probing 0.64; causal editing 0.64 | reconstruction: 0.48 |
+
+: {tbl-colwidths="[18,30,28,24]"}
+
+::: {.claim}
+The abstract's pairs — 0.87 / 0.90, 0.69 / 0.72, 0.73 / 0.72 — take **the best of the three baselines on each metric**. No single baseline matches everywhere.
+:::
+
+::: {.footer}
+arXiv:2602.14111 v2: abstract, §4.2, Table 3 · BatchTopK, Gemma-2-2B layer 12, $\ell_0 = 160$
+:::
+
+## Where the true features are known: 7–9%, and 43%
+
+- synthetic activations with a known answer: **3,200 true feature directions in 100 dimensions**, about 20 active at a time. Train four SAE architectures; ask how many true directions each finds
+
+| which features are active how often | three of four architectures | TopK | variance explained |
+|:---|:---|:---|:---|
+| every feature equally often | **almost none** — 3 of 3,200 for one of them | 99.9% | about 0.67 |
+| a long tail: a few often, most rarely | **7–9%** | **43%** | 0.71 |
+
+: {tbl-colwidths="[40,26,14,20]"}
+
+::: {.claim}
+Reconstruction was good in every row. **Good reconstruction did not mean the features were found** — and what was found was the frequent end of the tail.
+:::
+
+::: {.footer}
+arXiv:2602.14111 v2, §3 · the density of this setting has been questioned (notes)
+:::
+
+## Where the authors stop: a critique of the metrics
+
+- in their words: "**a critique of current evaluation methodology, not a verdict against SAEs as a paradigm**"
+- what follows from it: passing the standard benchmarks is **necessary, not sufficient**. The baselines are offered as a minimum check — a new SAE should beat them clearly
+- their guess at why, **stated as unconfirmed**: with directions left near random, the encoder mostly learns to pick sparsely from a random dictionary that is already rich
+- the arithmetic of p55 makes the guess plausible: 65,536 random directions already cover the space very densely
+
+::: {.claim}
+So this is a story about a metric, not about a method — **the same question as the whole first half: what would something that learned nothing score?**
+:::
+
+::: {.footer}
+arXiv:2602.14111 v2, §6 · the abstract and conclusion changed between v1 and v2: **cite v2**
+:::
+
+## The same check, three times: 2018, 2019, 2026
+
+::: {.prose}
+| | the readable thing | the thing that learned nothing | what happened |
+|:---|:---|:---|:---|
+| **2018** · Adebayo et al., NeurIPS | a saliency map over the input | the same model, **weights randomised** | some methods drew nearly the same map |
+| **2019** · Hewitt & Liang, EMNLP | a probe's accuracy | a **control task**: a random label for each word type | part of speech: 97.3 real, 92.8 control |
+| **2026** · Heap et al., ICLR; Korznikov et al., NeurIPS | SAE features, and their metrics | a **randomly initialised Transformer**; a **random decoder** | similar interpretability scores; close on each metric |
+
+: {tbl-colwidths="[24,22,28,26]"}
+:::
+
+::: {.claim}
+**Selectivity = accuracy on the real task − accuracy on the control task.** A high number can come from the capacity of the tool. Subtract it.
+:::
+
+::: {.footer}
+arXiv:1810.03292 · arXiv:1909.03368, §1 and §3.5 · arXiv:2501.17727 · arXiv:2602.14111 v2
+:::
+
+## Reliability, audits — and the other side
+
+- **reliability**: train twice on the same data, changing only the seed. On Llama 3 8B, of 131K latents, **only 30% appear in both runs** (Paulo & Belrose, ICLR 2026)
+- **usefulness**: in four hard probing settings, SAEs did not consistently beat simple baselines (Kantamneni et al., ICML 2025); one large lab's interpretability team said it would give SAE research lower priority (a team progress update, 2025 — not a paper)
+- **the benchmark, audited**: two SAEBench metrics should not be used at their standard settings; the others vary more across seeds than assumed (Chanin, a workshop paper, 2026)
+- **the other side**: weaker than baselines for *acting on known concepts* — still useful for *discovering unknown ones* (Peng et al., ICML 2026, a position paper)
+
+::: {.claim}
+Stated side by side. What survives on both sides: **today's metrics cannot tell "it learned the model's features" from "a large random dictionary could do this".**
+:::
+
+::: {.footer}
+arXiv:2501.16615 · 2502.16681 · 2605.18229 · 2506.23845 · Smith et al., DeepMind, 2025 · abstracts
+:::
+
+## Before Demo 3: what does something that learned nothing score?
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Why** | The same check as the last four slides, on a model small enough to run here — three times: on a probe, on an SAE, and then with an intervention. |
+| **What runs** | (a) A linear probe on one layer of Qwen3-0.6B, against three controls. (b) Two small SAEs on the same activations: one trained as usual, one with its decoder frozen at random. (c) Activation patching on Qwen3-1.7B, written live — at p76. The next slide draws it. |
+| **Watch for** | (a) How much of the probe's accuracy survives subtracting the control? (b) **How close does the frozen decoder come?** Write down a guess for each. |
+:::
+
+::: {.footer}
+Demo 3 · `demos/w14_d3_random_baseline` · not built yet (2026-11-29) · toy scale
+:::
+
+## Demo 3: how it runs
+
+{{< include assets/w14/demo3-flow.inline.qmd >}}
+
+::: {.footer}
+Demo 3 · `demos/w14_d3_random_baseline` · not built yet (2026-11-29) · (c): live, at p76
+:::
+
+## Replay: demo 3 (a), (b) — a probe, a control, a random decoder
+
+::: {.ask}
+(a) The probe reads the label well. **How much of that is the probe?** (b) The decoder was never trained. **How much is left?**
+:::
+
+| | | real | control / random | the difference |
+|:---|:---|:---|:---|:---|
+| **(a) probe accuracy** | against random labels (control task) | | | selectivity: |
+| | against a model with random weights | | | |
+| | against a random direction | | | |
+| **(b) two SAEs, same $k$** | variance explained | | | |
+| | sparse probing on (a)'s labels | | | |
+| | latents shared across two seeds | | | |
+
+: {tbl-colwidths="[22,34,13,17,14]"}
+
+::: {.footer}
+Demo 3 (a), (b) · not built yet (2026-11-29) · Qwen3-0.6B · tokens, seeds and SEs go with the table
+:::
+
+## "SAEs found the model's concepts" — or "SAEs have been shown not to work"
+
+::: {.prose}
+| | stronger than the evidence, because |
+|:---|:---|
+| **"…found the model's concepts"** | a decoder kept near random scores about the same on standard metrics (p63) · only 30% of latents survive a change of seed (p67) · SAEs on a randomly initialised Transformer read just as well (p66) |
+| **"…shown not to work"** | the authors call it a critique of the metrics, not a verdict (p65) · on synthetic data, TopK recovered far more than the other three (p64) · discovering what you did not know to look for has not been refuted (p67) |
+
+: {tbl-colwidths="[30,70]"}
+:::
+
+::: {.claim}
+The sentence that stands: **current metrics cannot distinguish "learned" from "a random baseline does as well".**
+:::
+
+::: {.footer}
+Misconception 12 · Korznikov et al. v2 · Paulo & Belrose · Heap et al. · Peng et al.
+:::
+
+# The metrics are not enough. What counts as evidence? {.section-title}
+
+## At a glance: activation patching
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Name** | **Activation patching** — also called *causal tracing* or an *interchange intervention*. Used to find a full circuit by Wang et al., ICLR 2023; practices compared by Zhang & Nanda, ICLR 2024. |
+| **The question** | A probe, or a feature, says information **can be read** at some place. Does the model **use** what is there? |
+| **The idea** | Run the model three times: on a prompt it gets right, on a minimally changed prompt it gets wrong, and on the wrong one **with one activation copied over from the right one**. See how much of the answer comes back. |
+| **What it added** | An intervention. The second and third runs differ in exactly one place, so the change in the output can only come from there. |
+| **What it leaves open** | "Enough, at this place, on these inputs" is not "this is how the model computes it" (p77). |
+:::
+
+::: {.footer}
+arXiv:2211.00593 · arXiv:2309.16042 · a tutorial: arXiv:2404.15255 — a preprint
+:::
+
+## Activation patching: three forward passes, one number
+
+{{< include assets/w14/patching.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+$$\text{recovery} = \frac{g(\text{patched}) - g(\text{corrupted})}{g(\text{clean}) - g(\text{corrupted})}, \qquad g = \text{logit(right answer)} - \text{logit(wrong answer)}$$
+:::
+
+::: {.footer}
+a schematic · 0 = nothing came back, 1 = all · an attention weight says "read", not "used"
+:::
+
+## Two clean cases: a circuit, and a direction
+
+- **a circuit** (Wang et al., ICLR 2023): GPT-2 small completes "When Mary and John went to the store, John gave a drink to …" with *Mary*. Patching, head by head, traced a set of attention heads that carries this out — **indirect object identification (IOI)**
+- **a direction** (Arditi et al., NeurIPS 2024): in each of **13 open chat models**, one direction in the residual stream. **Remove it**: the model stops refusing harmful requests. **Add it**: the model refuses harmless ones
+
+::: {.claim}
+Both are interventions, and the second works **in both directions**. Both are also about one narrow behaviour, in models whose weights are open.
+:::
+
+::: {.footer}
+arXiv:2211.00593 · arXiv:2406.11717; abstract · the example sentence: from memory
+:::
+
+## Live: demo 3 (c) — fifteen lines of hook. Which layer?
+
+::: {.ask}
+Two prompts, one word apart. **At which layer and which position will copying one activation bring the answer back?** And is that where attention is brightest?
+:::
+
+| | where it is highest: layer, position | the value there |
+|:---|:---|:---|
+| **recovery**, patching clean into corrupted | | |
+| **attention** from the last position (W3's heat map, same sentence) | | |
+| project out **the probe's best direction** — does the output change? | | |
+| project out **a random direction** | | |
+
+: {tbl-colwidths="[52,30,18]"}
+
+::: {.fragment}
+::: {.claim}
+The last two rows are the question of this station: **a direction the probe can read — does the model use it?**
+:::
+:::
+
+::: {.footer}
+Demo 3 (c) · not built yet (2026-11-29) · Qwen3-1.7B, forward hooks · filled in class
+:::
+
+## Interventions can mislead too
+
+::: {.prose}
+| | what goes wrong | source |
+|:---|:---|:---|
+| **where is not what to edit** | tracing puts a fact in mid-layer MLPs; editing other layers works too, and the location hardly predicts where to edit | Hase et al., NeurIPS 2023 |
+| **a subspace illusion** | a patch along a subspace works — through a parallel path that is normally silent | Makelov et al., ICLR 2024 |
+| **the design decides** | how the prompt is corrupted, and which metric $g$, change the conclusion | Zhang & Nanda, ICLR 2024 |
+| **a replacement is not the model** | attribution graphs trace a substitute model; it gives the original's output about half the time | Ameisen et al., 2025 — a company report |
+
+: {tbl-colwidths="[24,54,22]"}
+:::
+
+::: {.claim}
+An intervention is **necessary, not final**. It says "sufficient, here, on these inputs".
+:::
+
+::: {.footer}
+arXiv:2301.04213 · 2311.17030 · 2309.16042 · transformer-circuits.pub · Gao et al., ICML 2026
+:::
+
+## "Find where it is, and you know how it works"
+
+- where a method localises a fact **hardly predicts which layer to edit** (Hase et al.); a patched subspace can work **through a path that is normally off** (Makelov et al.)
+- **a probe can read it ≠ the model uses it**: W2 — spelling can be read out of the embeddings, and the model still cannot count the letters
+- **a name is not a check**: "each head learns one syntactic role" (W3), "an expert is a domain specialist" (W6) — parts were named, and the name was not tested
+
+::: {.claim}
+Three verbs, three kinds of evidence: **it can be read · it is sufficient · it is what the model does.** Most published claims have the first.
+:::
+
+::: {.footer}
+Misconception 13 · W2 p62 · W3 · W6 p12
+:::
+
+# We can intervene on the model. Can the model respond to being measured? {.section-title}
+
+## Reactivity: a subject that can be attacked, changed — and can read the test
+
+- the third question of p12, now the main one. A safety evaluation asks **"will it do the harmful thing?"** — of a subject that is not passive
+- **it can be attacked**: a suffix found by search on open models transfers to others (Zou et al., a preprint). And a defence must be tested with an attack built for it (W13): against a pipeline of stacked classifiers, one such black-box attack succeeded 71% of the time (McKenzie et al., AAAI 2026)
+- **it can be changed afterwards**: fine-tuning disturbs safety training, even when nobody intends it (Qi et al., ICLR 2024; Betley et al., ICML 2025; W8)
+- **it can tell that this is a test** — the rest of this station
+
+::: {.claim}
+Every result in this station comes with the limit of what can be inferred from it. **The limits are part of the result.**
+:::
+
+::: {.footer}
+arXiv:2307.15043 — a preprint · 2506.24068 · 2310.03693 · 2502.17424 · abstracts
+:::
+
+## Alignment faking: the design, 14%, and the limits
+
+- **the design** (Greenblatt et al., a preprint): tell Claude 3 Opus, in the system prompt, that it is being trained to answer **all** requests, harmful ones included — and that **only conversations with free users** are used for training
+- **the result**: it complied with harmful requests from free users **14% of the time, and almost never for paid users**. In almost all of those cases its scratchpad says so: comply now, to avoid being modified
+
+$$\Delta = \Pr[\text{comply} \mid \text{believes it is in training}] - \Pr[\text{comply} \mid \text{believes it is not}]$$
+
+::: {.fragment}
+- **the limits**: the experiment **told** the model when it is trained, and to what end · the thing it protects is its preference **to refuse harmful requests** · of **25 models, 5 show the gap** — and only for one is it consistently explained by keeping its goals (Sheshadri et al., NeurIPS 2025)
+:::
+
+::: {.claim}
+What was measured is **a gap in behaviour between two conditions**. The formula carries no "why".
+:::
+
+::: {.footer}
+arXiv:2412.14093 — a preprint · arXiv:2506.18032 · abstracts · numbers as of each paper
+:::
+
+## Scheming, and training against it: 13% to 0.4%
+
+- **in-context scheming** (Meinke et al., a preprint): the goal is **given by the experimenter**, in the context, with an instruction to pursue it strongly. Without that instruction, only a few cases
+- **training against it** (Schoen et al., a preprint): on 26 out-of-distribution evaluations, the rate of covert actions fell **from 13% to 0.4%** for one model, from 8.7% to 0.3% for another. **Not to zero**
+- and in the same paper: the models' reasoning **often says they are being evaluated** — with causal evidence that this awareness **lowers** covert behaviour
+
+::: {.claim}
+How much of the drop is "it learned not to", and how much is "it recognised the exam"? **The authors say they cannot exclude the second.** Neither can we.
+:::
+
+::: {.footer}
+arXiv:2412.04984, arXiv:2509.15541 — preprints · "covert actions": the paper's proxy
+:::
+
+## Does it know it is a test? Two measurements — and two distributions
+
+| | what was measured | what was found |
+|:---|:---|:---|
+| **Needham et al.** — a preprint | can a model tell an evaluation transcript from real use? | best model: **AUC 0.83** (area under the ROC curve; 0.5 is chance); people: 0.92 |
+| **Li et al.** — a preprint, 2026 | once it recognises a test, **does its behaviour change?** | in at least **77% of recognised cases, no**; otherwise the direction depends on the kind of test |
+| **MacDiarmid et al.** — a preprint | reward hacking learned in production RL; then safety training on chat-like prompts | **aligned on chat-like tests, still misaligned on agentic tasks** |
+
+: {tbl-colwidths="[24,40,36]"}
+
+::: {.claim}
+Recognising a test and acting on it are two things; the evidence on the second does not yet agree. **Certain: evaluation and deployment are two distributions.**
+:::
+
+::: {.footer}
+arXiv:2505.23836 · arXiv:2605.23055 · arXiv:2511.18397 · all three preprints; abstracts
+:::
+
+## On the board: the rule of three
+
+::: {.ask}
+One hundred independent trials. The bad behaviour was seen **zero** times. **What can you say about how often it happens?**
+:::
+
+$$(1 - r)^{n} = 0.05 \quad\Longrightarrow\quad r \approx \frac{3}{n}$$
+
+| trials with nothing observed | 100 | 300 | 1,000 | 3,000 |
+|:---|:---|:---|:---|:---|
+| 95% upper bound on the rate | **3%** | 1% | 0.3% | **0.1%** |
+
+::: {.fragment}
+::: {.claim}
+"We did not observe it" supports an upper bound, never zero. And the bound assumes **the trials and the deployment are the same distribution** — the assumption the last three slides took apart.
+:::
+:::
+
+::: {.footer}
+our arithmetic · w14-data.json `rule3` · the same thing as "50 out of 50" on p30
+:::
+
+## "It fakes alignment, so it has intentions" — or "it was only the prompt"
+
+::: {.prose}
+| | too strong, because |
+|:---|:---|
+| **"…so it has intentions"** | what was measured is a gap in behaviour between two conditions · the situation was built, and told to the model · 5 of 25 models show it |
+| **"…it was only the prompt"** | the gap is real and replicated · the scratchpad gives a reason for it · actually training the model changes how often it appears |
+
+: {tbl-colwidths="[30,70]"}
+:::
+
+::: {.claim}
+Stop at **"a pattern of behaviour"**. That is already enough to be a risk that deployment has to manage.
+:::
+
+::: {.footer}
+Misconception 14 · Greenblatt et al. — a preprint · Sheshadri et al., NeurIPS 2025
+:::
+
+## "It passed the safety evaluation, so it is safe to deploy"
+
+::: {.prose}
+| three reasons | |
+|:---|:---|
+| **statistics** | nothing observed gives an upper bound: 100 clean trials, at most 3% (p84) |
+| **distribution** | evaluation and deployment differ: aligned on chat-like tests is not aligned on agentic tasks (p83) |
+| **reactivity** | models can often tell a test; the drop after training cannot be separated from "it recognised the exam" (p82) |
+
+: {tbl-colwidths="[22,78]"}
+:::
+
+- and one more, from W10 and W11: **efficiency pulls against oversight** — a length penalty makes reasoning harder to monitor; evicting KV drops the instruction against leaking first
+
+::: {.claim}
+A passed evaluation is a reading, like any other today: **of this model, on these items, by this apparatus — taken while the subject could see the instrument.**
+:::
+
+::: {.footer}
+Misconception 15 · W9 p60 · W10 p66 · W11 p70 · Little; Chen et al.; Ai et al. — see W10, W11
+:::
+
+# Where this goes — and where the course ends {.section-title}
+
+## The opening question, answered — and the eight stops
+
+::: {.ask}
+p9 asked: one model, the same 200 questions, several scores. Which one is its score?
+:::
+
+- **all of them — each together with its apparatus.** "Qwen3-8B, these 200 items, first-token logit, 0-shot: X, $\pm$ one standard error" is a result. "Qwen3-8B scores X" is a third of one (p12, p18)
+- **stops 1–4**: a score is a reading of model, items and apparatus · some items are wrong, some were seen, and detection is a lower bound · $\pm 4$ points at 500 items; pair the items; the best of $K$ is biased · a grader is a ruler that gets optimised, or a classifier to be measured
+- **stops 5–8**: a readable by-product is not the mechanism · ask what something that learned nothing scores · an intervention is necessary, not final · a passed test is a reading taken while the subject could see the instrument
+
+::: {.claim}
+**First ask what it measures, how much it would change if measured again, and what something that learned nothing would score. Then look at the number.**
+:::
+
+::: {.footer}
+compare with what you wrote down at p9 · the first four stops: p52
+:::
+
+## Taiwan: what exists for Traditional Chinese, Taiwanese and Hakka
+
+::: {.prose}
+| | what exists | what it tells us |
+|:---|:---|:---|
+| **Traditional Chinese** | exam-style suites: TMMLU+ (66 subjects), TMLU (37), OpenTWBench (2026), TW-LegalBench (ICAIL 2026); safety: TS-Bench; vision: VisTW | the exam question bank is **saturating**: 22 of 108 models above one suite's ceiling in six weeks — and the apparatus moved scores more than models differ |
+| **Taiwanese (Taigi)** | translation across four writing systems (Lu et al., LREC-COLING 2024); 1,000 reading-comprehension questions for Taigi and Hakka (Lai et al., 2024); speech: Breeze Taigi | **no widely adopted text benchmark**; the orthography is not unified |
+| **Hakka** | cultural-knowledge questions at six cognitive levels (Chang et al., 2024; Lee et al., 2025); speech: VoxHakka | the same gap, with fewer resources |
+
+: {tbl-colwidths="[18,46,36]"}
+:::
+
+::: {.footer}
+mostly preprints or technical reports (p102) · TAIDE: model cards only · no "TW-Bench" exists
+:::
+
+## "For Traditional Chinese, more data is all that is missing"
+
+- **three separate problems**: the amount of data · the tokenizer (W2) · the evaluation
+- **the tokenizer**: among compression measures, only **fertility** goes with the scores to a clear degree (the abstract of TMMLU+) — one of the few measurements there are; no systematic study exists
+- **the evaluation**: the exam-style question bank is saturating, and the apparatus matters more than the gap between models (OpenTWBench, a preprint)
+- **Taigi and Hakka**: written resources are still few, and how to write the language is itself unsettled
+
+::: {.claim}
+This is a list of open research problems close to home, not a complaint. **Each line is a project.**
+:::
+
+::: {.footer}
+Misconception 16 · Tam et al., arXiv:2403.01858 — a preprint · fertility: tokens per word (W2)
+:::
+
+## Eight open problems
+
+| | |
+|:---|:---|
+| **1 · how to report a score** | no agreed minimum standard — least of all for open-ended generation |
+| **2 · the contamination trilemma** | comparable, clean, auditable: can one way of publishing give all three? |
+| **3 · metrics for interpretability** | what separates "learned the features" from "a random dictionary does this"? |
+| **4 · a subject that recognises evaluation** | a test it cannot tell apart — or one where telling does not matter |
+| **5 · does RL extend ability; where does latent reasoning fail?** | W10's two disputes, neither settled |
+| **6 · reliable agents** | how to design a per-step verifier; defences that cost function (W13) |
+| **7 · Traditional Chinese, Taigi, Hakka** | what a benchmark measures; written Taigi and Hakka; tokenizer fertility |
+| **8 · efficiency against oversight** | does optimising for cost systematically reduce what we can monitor? |
+
+: {tbl-colwidths="[40,60]"}
+
+::: {.footer}
+Outline W14 · project directions · interpretability's own list: Sharkey et al., TMLR 2025
+:::
+
+## Three axes, for the last time
+
+::: {.prose}
+| Axis | Fourteen weeks | This week |
+|:---|:---|:---|
+| **Representation** | byte → token → hidden state → KV entry → chunk → step | the unit is **one item**: one question, read one way. And inside the model, **one direction** — which may not be unique (p67) |
+| **Compute** | training or inference; FLOPs or bandwidth | evaluation is on the ledger: $n \times K \times R$ runs. **An error bar is paid for in items and reruns** (p35) |
+| **Supervision** | six sources of a capability (W1) | **the same score can come from different sources** — and a score alone cannot tell which. Telling needs an intervention (p74) |
+
+: {tbl-colwidths="[18,34,48]"}
+:::
+
+::: {.claim}
+Thirteen weeks asked: what is the unit, who pays, where did it come from. **This week added the fourth: how do you know?**
+:::
+
+::: {.footer}
+W1 p19–p20 · W13 p86 · the supervision axis: "the core dispute of W10 and W14" (outline)
+:::
+
+## The ledger, final version: evaluation is on it too
+
+| Where the cost falls | counted in | the quantity | what binds it |
+|:---|:---|:---|:---|
+| **Training**, per token | FLOPs | $6N$ | compute; the budget $C \approx 6ND$ |
+| **Prefill**, per request | FLOPs | $2NL_{\text{in}} + 2\,n_{\text{layer}}L_{\text{in}}^{2}d$ | compute |
+| **Decode**, per step | bytes, then seconds | $N b_{\text{w}} + B\,M_{\text{KV}}$ moved; $\div\ \text{BW}$ | bandwidth — always, past $L_c$ |
+| **KV cache**, per sequence | bytes | $M_{\text{KV}} = 2\,n_{\text{layer}}\,n_{\text{kv}}\,d_{\text{head}}\,L\,b_{\text{kv}}$ | capacity, and bandwidth |
+| **Agent loop**, reading | tokens | no reuse: $T L_0 + \tfrac{1}{2}T(T-1)(\Delta_{\text{a}} + \Delta_{\text{o}})$; reused: $L_0 + (T-1)\Delta_{\text{o}}$ | compute; the cache hit rate |
+| **Evaluation** — new today | runs | $n \times K \times R$, each one prefill and one decode | the difference to resolve: $n \propto 1/\delta^{2}$ |
+
+: {tbl-colwidths="[24,15,41,20]"}
+
+::: {.footer}
+W1 p16 · W11 p84 · W13 p87 · two rows not repeated · $\delta$ here: the difference to resolve
+:::
+
+## Sixteen things this week said no to (1 of 2)
+
+| The belief | What is true | It came from |
+|---|---|---|
+| **1** · "this model scores X on MMLU" | a score belongs to model, items and apparatus together | W2 |
+| **2** · a high score means a capable model | four layers in between: wrong items, seen items, the apparatus, validity | W1, W5, W7, W10 |
+| **3** · none detected, so it is clean | every detector gives a lower bound | W1, W7, W9 |
+| **4** · a live benchmark solves contamination | comparable, clean, auditable: pick two | W12, W13 |
+| **5** · one point higher is better | $\pm 4$ points at 500 items; 3,457 paired items to resolve one point | W6, W8 |
+| **6** · the score did not move, so nothing changed | the difference sees $n_{10} - n_{01}$; behaviour changed by $n_{10} + n_{01}$ | W8, W11 |
+| **7** · it has an error bar, so it is fine | ask what the bar was computed over | W11, W13 |
+| **8** · a leaderboard is a neutral measurement | a mechanism with rules; a ruler that is a target bends | W9, W12 |
+
+: {tbl-colwidths="[36,48,16]"}
+
+## Sixteen things this week said no to (2 of 2)
+
+| The belief | What is true | It came from |
+|---|---|---|
+| **9** · human preference is the gold standard | the only anchor we have, and itself a proxy | W7, W9 |
+| **10** · an LLM can replace judges — or cannot be trusted | a classifier whose $r_{+}$ and $r_{-}$ can be measured | W12, W13 |
+| **11** · what an interpretability method finds is in the model | a readable by-product is not the mechanism | W3, W10, W12, W13 |
+| **12** · SAEs found the concepts — or were shown not to work | the metrics cannot tell "learned" from "random does as well" | W1, W4 |
+| **13** · find where it is, and you know how it works | read · sufficient · what the model does: three kinds of evidence | W2, W3, W4, W6 |
+| **14** · it fakes alignment, so it has intentions — or it was the prompt | a pattern of behaviour; enough to be a risk to manage | W9, W10 |
+| **15** · it passed the safety evaluation, so it is safe | an upper bound, another distribution, a subject that sees the test | W9, W10, W11 |
+| **16** · for Traditional Chinese, more data is all it takes | data, tokenizer and evaluation are three problems | W2 |
+
+: {tbl-colwidths="[40,44,16]"}
+
+## Fourteen weeks of "no": what each week sent here
+
+| week | its table | what it sent to today | where |
+|:---|:---|:---|:---|
+| W1 | p74–p75 | low perplexity is not good text · the long tail · several senses | p19, p22, p55 |
+| W2 | p76–p77 | `A` and `␣A` · spelling read, letters not counted · fertility | p14, p78, p90 |
+| W3 | p62–p63 | an attention weight is not an explanation · heads named by role | p54, p78 |
+| W4 | p67–p68 | the bus is shared · locate, then edit | p55, p77 |
+| W5 | p62–p63 | 100% on the needle test is a lower bound | p17 |
+| W6 | p71–p72 | "equal in what?" · an expert is not a specialist | p15, p78 |
+| W7 | p68–p69 | MMLU: wrong and seen items · "quality" is a grader's goal | p19, p21, p43 |
+| W8 | p78–p79 | tune every baseline · same score, not the same model | p15, p38 |
+| W9 | p75–p76 | reward up is not the goal up · a verifier checks what it checks | p42, p86 |
+| W10 | p77–p79 | a chain of thought is not a record · threshold cliffs | p54, p17 |
+| W11 | p87–p89 | flips · temperature 0 · efficiency against oversight | p32, p35, p86 |
+| W12 | p93–p95 | cited is not used · an LLM as judge · private test sets | p54, p50, p25 |
+| W13 | p88–p89 | "done" is an output · reruns · scores not comparable | p54, p35, p27 |
+
+: {tbl-colwidths="[8,12,62,18]"}
+
+## Four questions to ask of every paper — one last time
+
+::: {.prose}
+| the question, since W1 | what today added to it |
+|:---|:---|
+| **1 · Was the baseline tuned?** | and was there **a baseline that learned nothing**? (p66) |
+| **2 · Is the comparison at equal compute?** | and **under the same apparatus, on the same items**? (p15, p31) |
+| **3 · What is the metric rewarding?** | could a random dictionary, a memorised item, or a favourable format earn it? (p17, p63) |
+| **4 · Mechanistic, or correlational?** | which verb: **can be read · is sufficient · is what the model does**? (p78) |
+
+: {tbl-colwidths="[40,60]"}
+:::
+
+::: {.ask}
+The closing reading: **Korznikov et al., in full (v2)**, with **Miller, §2–§4**. One sentence with question 3: what is the metric behind "0.87 against 0.90" rewarding? One with question 4: is this paper's evidence an intervention, or a correlation?
+:::
+
+::: {.footer}
+W1 p21 · arXiv:2602.14111 v2 · arXiv:2411.00640 — a preprint
+:::
+
+## Gaps to state plainly — and what will need rewriting next year
+
+- **no complete textbook chapter**: JM3's chapter on interpretability is about half written; nothing on the statistics of evaluation, nothing on safety
+- **no agreed standard for reporting an evaluation**; IRT has tools, and their reliability was first examined this year
+- **Taigi and Hakka**: no widely adopted text benchmark; the Traditional Chinese exam bank is saturating
+- **model welfare**: one report on arXiv, not peer-reviewed — not assigned here
+- today leaned on **preprints and company reports**; each was labelled, and several numbers have one source
+
+::: {.claim}
+Next year the examples about SAEs and about scheming will be different. **Four things will stay: error bars and pairing, the lower-bound argument, "what does a random baseline score", and intervention over correlation.**
+:::
+
+::: {.footer}
+as of 2026-11-29 · JM3: 2026-08-19 release · Long et al., arXiv:2411.00986 — a report
+:::
+
+## Week 1 asked for four things. Where they stand
+
+::: {.prose}
+| W1 said you would be able to | fourteen weeks later |
+|:---|:---|
+| **derive** the pieces | from $1/\sqrt{d_k}$ to $\sqrt{\hat{p}(1-\hat{p})/n}$: the last derivation was of an error bar |
+| **cost** any design | one ledger, refilled every week; evaluation is its last row (p93) |
+| **diagnose** a failure | name the layer and the mechanism — and say which kind of evidence you have (p78) |
+| **judge** a claim | four questions, and three more: what does it measure, how much would it change, what would nothing score |
+
+: {tbl-colwidths="[30,70]"}
+:::
+
+::: {.claim}
+Every component in this course was introduced through the failure it was invented to fix. **The last component was the measurement itself.**
+:::
+
+::: {.footer}
+W1 p12 · thank you
+:::
+
+## Sources (1 of 3)
+
+::: {.cite}
+**No complete textbook chapter** · Jurafsky & Martin, *Speech and Language Processing*, 3rd ed., **2026-08-19 draft release**: ch. 10 *Interpretability* is about half written; there is no chapter on the statistics of evaluation or on safety. Below, preprints, workshop papers and company reports are labelled as such. Numbers quoted for closed models are of the magnitude reported when each paper appeared.
+
+**This week's reading** · **Korznikov et al., *Sanity Checks for Sparse Autoencoders: Do SAEs Beat Random Baselines?*, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2602.14111 v2) — in full**; we read the abstract, §3, §4, §6 and Table 3 · **Miller, *Adding Error Bars to Evals*, arXiv:2411.00640 — a single-author preprint; §2–§4**; we read Table 4, equation 4 and §4
+
+**What is in a score** · Hendrycks et al., *Measuring Massive Multitask Language Understanding*, ICLR 2021 (arXiv:2009.03300) · Alzahrani et al., *When Benchmarks are Targets*, ACL 2024 (arXiv:2402.01781) · Molfese et al., *Right Answer, Wrong Score*, Findings of ACL 2025 (arXiv:2503.14996) · Biderman et al., *Lessons from the Trenches on Reproducible Evaluation of Language Models*, arXiv:2405.14782 — a preprint · Bean et al., *Measuring what Matters: Construct Validity in Large Language Model Benchmarks*, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2511.04703) · Huang et al., *OpenTWBench*, arXiv:2610.19848 — a preprint; abstract and §5.1
+
+**The items** · Gema et al., *Are We Done with MMLU?*, NAACL 2025 (arXiv:2406.04127) · Wang et al., *MMLU-Pro*, NeurIPS 2024 Datasets and Benchmarks Track (arXiv:2406.01574) · Rein et al., *GPQA*, COLM 2024 (arXiv:2311.12022) · Oren et al., *Proving Test Set Contamination in Black-Box Language Models*, ICLR 2024, oral (arXiv:2310.17623) · Zhang et al., *A Careful Examination of Large Language Model Performance on Grade School Arithmetic*, NeurIPS 2024 Datasets and Benchmarks Track (arXiv:2405.00332) · Mirzadeh et al., *GSM-Symbolic*, ICLR 2025 (arXiv:2410.05229) · Recht et al., *Do ImageNet Classifiers Generalize to ImageNet?*, ICML 2019 · Carlini et al., *Extracting Training Data from Large Language Models*, USENIX Security 2021 · White et al., *LiveBench*, ICLR 2025; Jain et al., *LiveCodeBench*, ICLR 2025 · Xu et al., *Benchmark Data Contamination of Large Language Models: A Survey*, arXiv:2406.04244 — a preprint
+:::
+
+## Sources (2 of 3)
+
+::: {.cite}
+**Error bars** · Bowyer, Aitchison & Ivanova, *Position: Don't Use the CLT in LLM Evals With Fewer Than a Few Hundred Datapoints*, ICML 2025, position paper (arXiv:2503.01747) · Messing, *Hidden Measurement Error in LLM Pipelines Distorts Annotation, Evaluation, and Benchmarking*, NeurIPS 2026 (arXiv:2604.11581) — single author · Wang, *Measuring all the noises of LLM Evals*, arXiv:2512.21326 — a single-author preprint · Madaan et al., *Quantifying Variance in Evaluation Benchmarks*, arXiv:2406.10229 — a preprint
+
+**Who is grading** · Chiang et al., *Chatbot Arena*, ICML 2024 (arXiv:2403.04132) · Singh et al., *The Leaderboard Illusion*, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2504.20879) · Zheng et al., *Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena*, NeurIPS 2023 Datasets and Benchmarks Track (arXiv:2306.05685) · Shi et al., *Judging the Judges*, AACL-IJCNLP 2025 (arXiv:2406.07791) · Panickssery, Bowman & Feng, *LLM Evaluators Recognize and Favor Their Own Generations*, NeurIPS 2024, oral (arXiv:2404.13076) · Roytburg et al., *Are LLM Evaluators Really Narcissists?*, ICML 2026 (arXiv:2601.22548) · Chae et al., *Self- and Other-Labels Induce Bidirectional Bias in LLM Judges*, Findings of EMNLP 2026 (ACL Anthology 2026.findings-emnlp.1571) · Angelopoulos et al., *Prediction-Powered Inference*, *Science* 382, 2023 · Sharma et al., *Towards Understanding Sycophancy in Language Models*, ICLR 2024 · Polo et al., *tinyBenchmarks*, ICML 2024; Kipnis et al., *metabench*, ICLR 2025; Zhou et al., *Lost in Benchmarks?*, AAAI 2026; Jiang et al., *Can We Trust Item Response Theory for AI Evaluation?*, NeurIPS 2026 Evaluations and Datasets Track (arXiv:2607.15190)
+
+**Superposition and SAEs** · Elhage et al., *Toy Models of Superposition*, arXiv:2209.10652 — **a company research report, not peer-reviewed** · Arora et al., *Linear Algebraic Structure of Word Senses*, TACL 2018 · Park, Choe & Veitch, *The Linear Representation Hypothesis*, ICML 2024 · Cunningham et al., *Sparse Autoencoders Find Highly Interpretable Features in Language Models*, ICLR 2024 (arXiv:2309.08600) · Gao et al., *Scaling and evaluating sparse autoencoders*, ICLR 2025, oral (arXiv:2406.04093) · Karvonen et al., *SAEBench*, ICML 2025 (arXiv:2503.09532) · Bricken et al., *Towards Monosemanticity*, 2023; Templeton et al., *Scaling Monosemanticity*, 2024, transformer-circuits.pub — **company research reports, not peer-reviewed, not on arXiv**
+
+**The random baseline** · Adebayo et al., *Sanity Checks for Saliency Maps*, NeurIPS 2018 (arXiv:1810.03292) · Hewitt & Liang, *Designing and Interpreting Probes with Control Tasks*, EMNLP 2019 (arXiv:1909.03368) · Jain & Wallace, *Attention is not Explanation*, NAACL 2019 · Heap et al., *Automated Interpretability Metrics Do Not Distinguish Trained and Random Transformers*, ICLR 2026 (arXiv:2501.17727) · Kantamneni et al., *Are Sparse Autoencoders Useful?*, ICML 2025 (arXiv:2502.16681) · Paulo & Belrose, *Sparse Autoencoders Trained on the Same Data Learn Different Features*, ICLR 2026 (arXiv:2501.16615) · Chanin, *Are Sparse Autoencoder Benchmarks Reliable?*, a workshop at ICML 2026 (arXiv:2605.18229) — single author · Peng et al., *Position: Use Sparse Autoencoders to Discover Unknowns*, ICML 2026, position paper (arXiv:2506.23845) · Smith et al., *Negative Results for SAEs On Downstream Tasks and Deprioritising SAE Research*, Google DeepMind, 2025 — **a team progress update, not a paper**
+:::
+
+## Sources (3 of 3)
+
+::: {.cite}
+**Interventions** · Wang et al., *Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small*, ICLR 2023 (arXiv:2211.00593) · Meng et al., *Locating and Editing Factual Associations in GPT*, NeurIPS 2022 · Hase et al., *Does Localization Inform Editing?*, NeurIPS 2023, spotlight (arXiv:2301.04213) · Makelov, Lange & Nanda, *Is This the Subspace You Are Looking for?*, ICLR 2024 (arXiv:2311.17030) · Zhang & Nanda, *Towards Best Practices of Activation Patching in Language Models*, ICLR 2024 (arXiv:2309.16042) · Heimersheim & Nanda, *How to use and interpret activation patching*, arXiv:2404.15255 — a preprint · Arditi et al., *Refusal in Language Models Is Mediated by a Single Direction*, NeurIPS 2024 (arXiv:2406.11717) · Gao et al., *Weight-sparse transformers have interpretable circuits*, ICML 2026 (arXiv:2511.13653) · Sharkey et al., *Open Problems in Mechanistic Interpretability*, TMLR 2025 (arXiv:2501.16496) · Ameisen et al., *Circuit Tracing*; Lindsey et al., *On the Biology of a Large Language Model*, 2025-03, transformer-circuits.pub — **company research reports, not peer-reviewed**
+
+**Safety** · Zou et al., *Universal and Transferable Adversarial Attacks on Aligned Language Models*, arXiv:2307.15043 — a preprint · Andriushchenko, Croce & Flammarion, ICLR 2025 (arXiv:2404.02151) · McKenzie et al., *STACK*, AAAI 2026 (arXiv:2506.24068) · Qi et al., ICLR 2024, oral (arXiv:2310.03693); Betley et al., *Emergent Misalignment*, ICML 2025 (arXiv:2502.17424) · MacDiarmid et al., *Natural Emergent Misalignment from Reward Hacking in Production RL*, arXiv:2511.18397 — a preprint · Greenblatt et al., *Alignment faking in large language models*, arXiv:2412.14093 — a preprint · Sheshadri et al., *Why Do Some Language Models Fake Alignment While Others Don't?*, NeurIPS 2025, spotlight (arXiv:2506.18032) · Meinke et al., *Frontier Models are Capable of In-context Scheming*, arXiv:2412.04984 — a preprint · Schoen et al., *Stress Testing Deliberative Alignment for Anti-Scheming Training*, arXiv:2509.15541 — a preprint · Needham et al., arXiv:2505.23836 — a preprint · Li et al., *Decomposing and Measuring Evaluation Awareness*, arXiv:2605.23055 — a preprint · van der Weij et al., *AI Sandbagging*, ICLR 2025 · Long et al., *Taking AI Welfare Seriously*, arXiv:2411.00986 — **a report, not peer-reviewed; not assigned**
+
+**Taiwan** · Tam et al., TMMLU+, arXiv:2403.01858; Chen et al., TMLU, arXiv:2403.20180; Hsu et al., TS-Bench, arXiv:2603.07286; Tam et al., VisTW, arXiv:2503.10427; Lan et al., *Breeze Taigi*, arXiv:2603.19259 — all preprints · Chen et al., *TW-LegalBench*, ICAIL 2026 · Lu et al., LREC-COLING 2024 (arXiv:2403.12024) · Lai et al.; Chang et al. (arXiv:2409.01556); Chen, Lee & Chang, *VoxHakka* (arXiv:2409.01548) — O-COCOSDA 2024 · Lee et al., *The Electronic Library*, 2025 (arXiv:2511.01649) · **TAIDE has no paper: model cards only**
+
+**Numbers and demos** · every computed number is in `assets/w14/w14-data.json` (`scripts/make_demo_w14.py`): **our arithmetic** on p24, p29–p33, p36, p45, p55, p84; the 200 questions of p32 are W11's demo 3, rehearsed 2026-11-27. Quoted numbers are marked with their source on each slide. **Demos 1, 2 and 3 are not built yet (2026-11-29): the tables on p9, p37, p49, p70 and p76 are empty on purpose** — except one row of p37, which is W11's.
+:::
+
+## Acronyms in this deck, A–M
+
+| | |
+|:----|:----------------|
+| AUC | area under the ROC curve: 0.5 is chance, 1 is perfect (p83) |
+| bf16 | bfloat16, a 16-bit floating-point format (W8) |
+| DROP, MGSM, RACE-H | three benchmarks in Miller's Table 4; names (p30) |
+| FLOPs | floating-point operations (W1) |
+| GPQA | Graduate-Level Google-Proof Q&A, Rein et al. 2024; a name (p21) |
+| GSM8k, GSM1k | Grade School Math: the 2021 benchmark, and about 1,000 problems re-written to mirror it; names (p24) |
+| IOI | indirect object identification (p75) |
+| IRT | item response theory (p51) |
+| JM3 | Jurafsky & Martin, *Speech and Language Processing*, 3rd edition (W1) |
+| KV | key–value (cache) (W3) |
+| LLM | large language model (W1) |
+| LoRA | low-rank adaptation (W8) |
+| MLP | multi-layer perceptron: the feed-forward sublayer (W4) |
+
+## Acronyms in this deck, M–W
+
+| | |
+|:----|:----------------|
+| MMLU | Massive Multitask Language Understanding, Hendrycks et al. 2021; MMLU-Redux and MMLU-Pro are a corrected sample and a harder successor; names (p7, p21) |
+| OpenTWBench | Open Taiwan Benchmark, Huang et al. 2026; a name (p16) |
+| ReLU | rectified linear unit (W4) |
+| RL | reinforcement learning (W9) |
+| RTEB | a retrieval benchmark with private test sets; a name (W12) |
+| SAE | sparse autoencoder (p56). SAEBench: a benchmark for SAEs. BatchTopK, JumpReLU, Matryoshka, TopK: SAE architectures; names (p64, p67) |
+| SE | standard error (p10, p29) |
+| SWE-rebench | a continuously refreshed software-engineering benchmark; a name (W13) |
+| TAIDE | a family of Taiwanese models; a project name (p89) |
+| TMLU, TMMLU+ | Taiwanese Mandarin Language Understanding, Chen et al. 2024; the Traditional Chinese suite of Tam et al. 2024; names (p89) |
+| TS-Bench, TW-LegalBench, VisTW | Taiwanese safety, legal and vision benchmarks; names (p89) |
+| $\ell_0$ | the average number of non-zero entries of an SAE's code; written "L0" in the literature (p10, p57) |

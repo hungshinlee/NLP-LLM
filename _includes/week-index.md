@@ -15,4 +15,4 @@
 | **W11** | [Inference Efficiency: From FLOPs to Memory Bandwidth](weeks/w11.qmd)<br>[推論效率：從 FLOPs 到 memory bandwidth]{.wk-zh} | Systems & Scrutiny | [▶ Open](slides/w11.qmd) |
 | **W12** | RAG and Context Engineering<br>[RAG 與 context engineering]{.wk-zh} | Systems & Scrutiny | [▶ Open](slides/w12.qmd) |
 | **W13** | Agentic Systems: Tools, Planning, Failure Modes, and Security<br>[Agentic systems：工具、規劃、失效與安全]{.wk-zh} | Systems & Scrutiny | [▶ Open](slides/w13.qmd) |
-| **W14** | Evaluation, Interpretability, Safety, and Open Problems<br>[評估、可解釋性、安全，與 open problems]{.wk-zh} | Systems & Scrutiny | — |
+| **W14** | Evaluation, Interpretability, Safety, and Open Problems<br>[評估、可解釋性、安全，與 open problems]{.wk-zh} | Systems & Scrutiny | [▶ Open](slides/w14.qmd) |

@@ -104,7 +104,7 @@ Last week this machine's **effective memory bandwidth** was measured, and the nu
 - then a second guess: paste the slide that states the number into the context and ask again. Does the answer change — and **how would you know it read the slide?**
 
 ::: {.footer}
-the number: W11 p17 · asked live, closed book — demo 2, not built yet (2026-11-29)
+the number: W11 p17 · asked live, closed book — demo 2, built 2026-11-29, not rehearsed
 :::
 
 ## Notation for today: questions, passages, and three probabilities
@@ -300,7 +300,7 @@ our arithmetic: $\mathrm{tf}\,(k_1 + 1)/(\mathrm{tf} + k_1)$ at $k_1 = 1.2$, a p
 :::
 
 ::: {.footer}
-Demo 1 · `demos/w12_d1_four_scorers` · not built yet (2026-11-29)
+Demo 1 · `demos/w12_d1_four_scorers` · built 2026-11-29, not rehearsed
 :::
 
 ## Demo 1: how it runs
@@ -312,7 +312,7 @@ The red boxes are what the demo is for. Nothing in them is known yet.
 :::
 
 ::: {.footer}
-Demo 1 · `demos/w12_d1_four_scorers` · drawn from the specification; not built yet (2026-11-29)
+Demo 1 · `demos/w12_d1_four_scorers` · built 2026-11-29, not rehearsed
 :::
 
 ## Live: demo 1 (a) — ten lines, five tests
@@ -334,7 +334,7 @@ Before test 2 runs: the same term occurs 1, 10 and 100 times. What are the three
 :::
 
 ::: {.footer}
-Demo 1 (a) · not built yet (2026-11-29): the "got" column is filled in class
+Demo 1 (a) · built 2026-11-29, not rehearsed · the "got" column is filled in class
 :::
 
 ## The bi-encoder: one vector per side, one inner product
@@ -459,7 +459,7 @@ The corpus is in English. The same question is asked in English, in Mandarin, an
 :::
 
 ::: {.footer}
-Demo 1 (b) · not built yet (2026-11-29): the table is empty on purpose
+Demo 1 (b) · built 2026-11-29, not rehearsed: the table is empty on purpose
 :::
 
 ## "Dense retrieval beats BM25 across the board"
@@ -574,7 +574,7 @@ For each row: which of the two passages will **BM25** put first? Which will the 
 :::
 
 ::: {.footer}
-Demo 1 (c) · not built yet (2026-11-29): filled in class · each cell: which passage ranks first
+Demo 1 (c) · built 2026-11-29, not rehearsed: filled in class · each cell: which passage ranks first
 :::
 
 ## "Cosine similarity of embeddings is semantic similarity"
@@ -691,7 +691,7 @@ Archish et al., arXiv v2 (2026-11-19) — a preprint · both agree: BM25, multi-
 : {tbl-colwidths="[78,22]"}
 
 ::: {.footer}
-Demo 1 (d) · not built yet (2026-11-29): both tables are empty on purpose · not the paper's dataset
+Demo 1 (d) · built 2026-11-29, not rehearsed: both tables are empty on purpose · not the paper's dataset
 :::
 
 ## "A bigger embedding model, with more dimensions, will fix retrieval"
@@ -917,7 +917,7 @@ Xie et al., ICLR 2024 · Zou et al., USENIX Security 2025 · the edit of p67: Lo
 :::
 
 ::: {.footer}
-Demo 2 · `demos/w12_d2_three_terms` · not built yet (2026-11-29) · the core demo of the week
+Demo 2 · `demos/w12_d2_three_terms` · built 2026-11-29, not rehearsed · the core demo of the week
 :::
 
 ## Demo 2: how it runs
@@ -929,7 +929,7 @@ The red boxes are what the demo is for. Nothing in them is known yet.
 :::
 
 ::: {.footer}
-Demo 2 · `demos/w12_d2_three_terms` · drawn from the specification; not built yet (2026-11-29)
+Demo 2 · `demos/w12_d2_three_terms` · checked against the program, 2026-11-29 · not rehearsed
 :::
 
 ## Replay + live: demo 2 (a) — one number, then three
@@ -950,7 +950,7 @@ End to end, this system answers **the share now on the screen** of its questions
 :::
 
 ::: {.footer}
-Demo 2 (a) · not built yet (2026-11-29): the number and the table are empty on purpose
+Demo 2 (a) · built 2026-11-29, not rehearsed: the number and the table are empty on purpose
 :::
 
 ## Replay: demo 2 (b), (c) — sweep $k$, and three failures made on purpose
@@ -972,7 +972,7 @@ Demo 2 (a) · not built yet (2026-11-29): the number and the table are empty on 
 : {tbl-colwidths="[16,46,24,14]"}
 
 ::: {.footer}
-Demo 2 (b), (c) · not built yet (2026-11-29): the tables are empty on purpose
+Demo 2 (b), (c) · built 2026-11-29, not rehearsed: the tables are empty on purpose
 :::
 
 ## "If the relevant document was retrieved, the answer will be right"
@@ -1066,7 +1066,7 @@ our framing · the move of W10 demo 3 (plant a hint); W3 demo 3 asked the gradie
 :::
 
 ::: {.footer}
-Demo 3 · `demos/w12_d3_cited_not_used` · not built yet · not a reproduction of Wallat et al.
+Demo 3 · `demos/w12_d3_cited_not_used` · built 2026-11-29, not rehearsed · not a reproduction of Wallat et al.
 :::
 
 ## Demo 3: how it runs
@@ -1078,7 +1078,7 @@ The red boxes are what the demo is for. Nothing in them is known yet. The edited
 :::
 
 ::: {.footer}
-Demo 3 · `demos/w12_d3_cited_not_used` · drawn from the specification; not built yet (2026-11-29)
+Demo 3 · `demos/w12_d3_cited_not_used` · checked against the program, 2026-11-29 · not rehearsed
 :::
 
 ## Live: demo 3 — right answer, correct citation. Did it read?
@@ -1099,7 +1099,7 @@ A class-B question. The answer is right. It cites passage `[n]`, and passage `[n
 :::
 
 ::: {.footer}
-Demo 3, live · not built yet (2026-11-29): filled in class · statistics: next slide
+Demo 3, live · built 2026-11-29, not rehearsed: filled in class · statistics: next slide
 :::
 
 ## Replay: demo 3 — four measurements, two classes
@@ -1118,7 +1118,7 @@ Row (1) is what a reader can check. **Row (3′) is post-rationalisation — and
 :::
 
 ::: {.footer}
-Demo 3 · not built yet (2026-11-29) · this model, this corpus: not a general rate
+Demo 3 · built 2026-11-29, not rehearsed · this model, this corpus: not a general rate
 :::
 
 ## Three lines of evidence: an experiment, a mechanism, a reproduction
@@ -1279,7 +1279,7 @@ Misconception 15 · W11 p73, p89 · CAG, WWW 2025 · TurboRAG, EMNLP 2025 · Cac
 : {tbl-colwidths="[40,13,17,14,16]"}
 
 ::: {.footer}
-Demo 2 (d) · not built yet (2026-11-29): empty on purpose · Qwen3-8B, 4-bit
+Demo 2 (d) · built 2026-11-29, not rehearsed: empty on purpose · Qwen3-8B, 4-bit
 :::
 
 # Someone has to decide what each question needs. Can the model decide? {.section-title}
@@ -1521,7 +1521,7 @@ reading (1): p48 · reading (2): p75
 
 **Context engineering, and the attack surface** · Mei et al., *A Survey of Context Engineering for Large Language Models*, arXiv:2507.13334 — a preprint · Anthropic Applied AI team, *Effective context engineering for AI agents*, 2025-09-29 — **a company engineering post** · Zhang et al., *Agentic Context Engineering*, ICLR 2026 (arXiv:2510.04618) · Zhang, Kraska & Khattab, *Recursive Language Models*, NeurIPS 2026 (arXiv:2512.24601) · Greshake et al., AISec 2023 (arXiv:2302.12173) · Zou et al., *PoisonedRAG*, USENIX Security 2025 (arXiv:2402.07867) · Deng et al., Findings of ACL 2026, pp. 1570–1588 — a survey · Lin et al., ROCLING 2025 (arXiv:2511.07445)
 
-**Numbers and demos** · every computed number is in `assets/w12/w12-data.json` (`scripts/make_demo_w12.py`): **our arithmetic** on p21, p26, p27, p42 (recomputed), p51–p54, p77 — the last from the two roofs measured in W11's demo 1 (Qwen3-8B bf16, 2026-11-27). **The curves on p53 are made-up functions**, for the shape only. Qwen3-8B's window (32,768 tokens; 131,072 with YaRN): its model card. **Demos 1–3 are not built yet (2026-11-29): the tables on p24, p31, p39, p45, p61, p62, p70, p71 and p82 are empty on purpose.**
+**Numbers and demos** · every computed number is in `assets/w12/w12-data.json` (`scripts/make_demo_w12.py`): **our arithmetic** on p21, p26, p27, p42 (recomputed), p51–p54, p77 — the last from the two roofs measured in W11's demo 1 (Qwen3-8B bf16, 2026-11-27). **The curves on p53 are made-up functions**, for the shape only. Qwen3-8B's window (32,768 tokens; 131,072 with YaRN): its model card. **Demos 1, 2 and 3 are built and not rehearsed (2026-11-29): the tables on p24, p31, p39, p45, p61, p62, p70, p71 and p82 are empty on purpose.**
 :::
 
 ## Acronyms in this deck, A–C

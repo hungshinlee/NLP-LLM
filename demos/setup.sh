@@ -53,7 +53,10 @@ uv pip install --python .venv/bin/python \
   "transformers==${TRANSFORMERS_VERSION}" \
   "mlx-lm @ git+${MLX_LM_REPO}@${MLX_LM_COMMIT}" \
   "torch==${TORCH_VERSION}" \
-  tiktoken opencc-python-reimplemented   # W2 demo 1：GPT-2／o200k 的 tokenizer、繁→簡；版本記在 requirements.lock.txt（2026-09-20 加，未釘）
+  tiktoken opencc-python-reimplemented \
+  bm25s
+# tiktoken、opencc：W2 demo 1（GPT-2／o200k 的 tokenizer、繁→簡；2026-09-20 加，未釘）
+# bm25s：W12 demo 1 測試 5 的對照實作（連帶裝 scipy；2026-11-29 加，未釘）；版本都記在 requirements.lock.txt
 
 # 寫回鎖定檔（保留各 demo fetch 寫進去的 MODEL_REVISION__*）。
 # 格式與 common.py 的 write_lock 完全相同（一行註解 + 依鍵排序），內容沒變時重跑不會產生 git 變更。

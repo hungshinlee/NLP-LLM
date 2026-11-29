@@ -1,0 +1,800 @@
+{
+ "se": {
+  "p": 0.7,
+  "n": 500,
+  "se": 0.020493901531919198,
+  "ci95": 0.04016730922210648,
+  "n_for_pm1": 8067.0636507216,
+  "curve": [
+   {
+    "n": 50,
+    "se": 0.06480740698407861,
+    "ci95": 0.12702018462214265
+   },
+   {
+    "n": 100,
+    "se": 0.045825756949558406,
+    "ci95": 0.0898168338938843
+   },
+   {
+    "n": 200,
+    "se": 0.032403703492039304,
+    "ci95": 0.06351009231107133
+   },
+   {
+    "n": 500,
+    "se": 0.020493901531919198,
+    "ci95": 0.04016730922210648
+   },
+   {
+    "n": 1000,
+    "se": 0.014491376746189439,
+    "ci95": 0.028402576732968438
+   },
+   {
+    "n": 2000,
+    "se": 0.010246950765959599,
+    "ci95": 0.02008365461105324
+   },
+   {
+    "n": 5000,
+    "se": 0.006480740698407861,
+    "ci95": 0.012702018462214264
+   },
+   {
+    "n": 10000,
+    "se": 0.0045825756949558405,
+    "ci95": 0.008981683389388428
+   },
+   {
+    "n": 20000,
+    "se": 0.0032403703492039303,
+    "ci95": 0.006351009231107132
+   }
+  ],
+  "marks": [
+   {
+    "n": 200,
+    "ci95": 0.06351009231107133
+   },
+   {
+    "n": 500,
+    "ci95": 0.04016730922210648
+   },
+   {
+    "n": 1319,
+    "ci95": 0.024730639345155164
+   },
+   {
+    "n": 8067,
+    "ci95": 0.010000039451218573
+   }
+  ],
+  "design_effect_example": {
+   "c": 5,
+   "rho": 0.5,
+   "deff": 3.0,
+   "se_ratio": 1.7320508075688772
+  },
+  "src": "our arithmetic (outline W14, key maths 1)"
+ },
+ "wilson": {
+  "cases": [
+   {
+    "k": 45,
+    "n": 50,
+    "wald": [
+     0.8168457698831094,
+     0.9831542301168906
+    ],
+    "wilson": [
+     0.7863976845138676,
+     0.956524235343241
+    ]
+   },
+   {
+    "k": 50,
+    "n": 50,
+    "wald": [
+     1.0,
+     1.0
+    ],
+    "wilson": [
+     0.9286523998213857,
+     0.9999999999999999
+    ]
+   },
+   {
+    "k": 140,
+    "n": 200,
+    "wald": [
+     0.6364899076889287,
+     0.7635100923110713
+    ],
+    "wilson": [
+     0.6332093157249852,
+     0.7592525536074295
+    ]
+   }
+  ],
+  "src": "our arithmetic; the argument is Bowyer et al., ICML 2025"
+ },
+ "paired": {
+  "n": 200,
+  "bf16_accuracy": 0.695,
+  "se_single": 0.03255572146336186,
+  "pairs": [
+   {
+    "row": "8",
+    "acc_a": 0.695,
+    "acc_b": 0.695,
+    "n10": 0,
+    "n01": 0,
+    "n11": 139,
+    "n00": 61,
+    "flips": 0,
+    "answers_changed": 0,
+    "diff": 0.0,
+    "se_paired": 0.0,
+    "se_unpaired": 0.046040742826327204,
+    "corr": 1.0,
+    "z": null,
+    "ci95_paired": 0.0,
+    "ci95_unpaired": 0.09023819847285958
+   },
+   {
+    "row": "6",
+    "acc_a": 0.695,
+    "acc_b": 0.705,
+    "n10": 3,
+    "n01": 5,
+    "n11": 136,
+    "n00": 56,
+    "flips": 8,
+    "answers_changed": 8,
+    "diff": -0.01,
+    "se_paired": 0.014124446891825536,
+    "se_unpaired": 0.045823029144743364,
+    "corr": 0.9050297442679326,
+    "z": -0.7071067811865475,
+    "ci95_paired": 0.027683407427889946,
+    "ci95_unpaired": 0.08981148749464779
+   },
+   {
+    "row": "4",
+    "acc_a": 0.695,
+    "acc_b": 0.695,
+    "n10": 9,
+    "n01": 9,
+    "n11": 130,
+    "n00": 52,
+    "flips": 18,
+    "answers_changed": 25,
+    "diff": 0.0,
+    "se_paired": 0.021213203435596423,
+    "se_unpaired": 0.046040742826327204,
+    "corr": 0.7877108149545937,
+    "z": 0.0,
+    "ci95_paired": 0.04157711505844531,
+    "ci95_unpaired": 0.09023819847285958
+   },
+   {
+    "row": "3",
+    "acc_a": 0.695,
+    "acc_b": 0.605,
+    "n10": 26,
+    "n01": 8,
+    "n11": 113,
+    "n00": 53,
+    "flips": 34,
+    "answers_changed": 61,
+    "diff": 0.09,
+    "se_paired": 0.02845171348091359,
+    "se_unpaired": 0.04748420790115383,
+    "corr": 0.6421321594725092,
+    "z": 3.0869745325651587,
+    "ci95_paired": 0.05576433416090532,
+    "ci95_unpaired": 0.09306733805477707
+   }
+  ],
+  "src": "W11 demo 3, runs/rehearsal/{det,bits,evict}.json (2026-11-27T14:51 to 16:59; Apple M5 Max; mlx 0.32.2, mlx-lm 872ae88)",
+  "note": "A = bf16, B = the quantized row; n10 = A right and B wrong. Qwen3-8B, thinking off, greedy, 200 MMLU questions."
+ },
+ "mcnemar": {
+  "flips": 18,
+  "cases": [
+   {
+    "n10": 9,
+    "n01": 9,
+    "z": 0.0,
+    "exact_p": 1.0
+   },
+   {
+    "n10": 12,
+    "n01": 6,
+    "z": 1.4142135623730951,
+    "exact_p": 0.237884521484375
+   },
+   {
+    "n10": 13,
+    "n01": 5,
+    "z": 1.885618083164127,
+    "exact_p": 0.09625244140625
+   },
+   {
+    "n10": 14,
+    "n01": 4,
+    "z": 2.3570226039551585,
+    "exact_p": 0.0308837890625
+   },
+   {
+    "n10": 15,
+    "n01": 3,
+    "z": 2.8284271247461903,
+    "exact_p": 0.007537841796875
+   }
+  ],
+  "src": "our arithmetic"
+ },
+ "power": {
+  "discordant_rate": 0.09,
+  "rows": [
+   {
+    "delta": 0.05,
+    "paired": 138.29251972665602,
+    "unpaired": 651.4345970901759
+   },
+   {
+    "delta": 0.02,
+    "paired": 864.3282482916,
+    "unpaired": 4071.4662318135984
+   },
+   {
+    "delta": 0.01,
+    "paired": 3457.3129931664,
+    "unpaired": 16285.864927254393
+   }
+  ],
+  "note": "smallest n at which a difference delta equals 1.96 standard errors; the discordant rate is held at W11's 9%",
+  "src": "our arithmetic"
+ },
+ "bestk": {
+  "sigma_points": 2.04939015319192,
+  "table": [
+   {
+    "K": 1,
+    "cK": 6.757218112152743e-17,
+    "points": 1.3848176262015926e-16
+   },
+   {
+    "K": 2,
+    "cK": 0.5641895835477455,
+    "points": 1.1562445770561995
+   },
+   {
+    "K": 3,
+    "cK": 0.8462843753216264,
+    "points": 1.734366865584316
+   },
+   {
+    "K": 5,
+    "cK": 1.1629644736405038,
+    "points": 2.3833679407908726
+   },
+   {
+    "K": 10,
+    "cK": 1.538752730835143,
+    "points": 3.1535046947707186
+   },
+   {
+    "K": 20,
+    "cK": 1.8674750597982974,
+    "points": 3.8271849988821223
+   },
+   {
+    "K": 27,
+    "cK": 1.998269302006556,
+    "points": 4.095233430957927
+   },
+   {
+    "K": 50,
+    "cK": 2.249073629389821,
+    "points": 4.609229349875112
+   }
+  ],
+  "curve": [
+   {
+    "K": 1,
+    "cK": 6.757218112152743e-17
+   },
+   {
+    "K": 2,
+    "cK": 0.5641895835477455
+   },
+   {
+    "K": 3,
+    "cK": 0.8462843753216264
+   },
+   {
+    "K": 4,
+    "cK": 1.029375373003939
+   },
+   {
+    "K": 5,
+    "cK": 1.1629644736405038
+   },
+   {
+    "K": 6,
+    "cK": 1.267206360611446
+   },
+   {
+    "K": 7,
+    "cK": 1.3521783756068788
+   },
+   {
+    "K": 8,
+    "cK": 1.423600306045256
+   },
+   {
+    "K": 9,
+    "cK": 1.4850131622092162
+   },
+   {
+    "K": 10,
+    "cK": 1.538752730835143
+   },
+   {
+    "K": 11,
+    "cK": 1.586436351907977
+   },
+   {
+    "K": 12,
+    "cK": 1.6292276398718875
+   },
+   {
+    "K": 13,
+    "cK": 1.6679901770491126
+   },
+   {
+    "K": 14,
+    "cK": 1.7033815540999684
+   },
+   {
+    "K": 15,
+    "cK": 1.7359134449410074
+   },
+   {
+    "K": 16,
+    "cK": 1.7659913930547582
+   },
+   {
+    "K": 17,
+    "cK": 1.7939419808826822
+   },
+   {
+    "K": 18,
+    "cK": 1.8200318789687104
+   },
+   {
+    "K": 19,
+    "cK": 1.8444815116037971
+   },
+   {
+    "K": 20,
+    "cK": 1.8674750597982974
+   },
+   {
+    "K": 21,
+    "cK": 1.8891679149212912
+   },
+   {
+    "K": 22,
+    "cK": 1.9096923216814
+   },
+   {
+    "K": 23,
+    "cK": 1.9291617116424782
+   },
+   {
+    "K": 24,
+    "cK": 1.9476740742256624
+   },
+   {
+    "K": 25,
+    "cK": 1.9653146097535328
+   },
+   {
+    "K": 26,
+    "cK": 1.9821578397612958
+   },
+   {
+    "K": 27,
+    "cK": 1.998269302006556
+   },
+   {
+    "K": 28,
+    "cK": 2.013706924123248
+   },
+   {
+    "K": 29,
+    "cK": 2.028522146047575
+   },
+   {
+    "K": 30,
+    "cK": 2.042760844171489
+   },
+   {
+    "K": 31,
+    "cK": 2.0564640976381576
+   },
+   {
+    "K": 32,
+    "cK": 2.0696688279288624
+   },
+   {
+    "K": 33,
+    "cK": 2.082408335970135
+   },
+   {
+    "K": 34,
+    "cK": 2.0947127557684673
+   },
+   {
+    "K": 35,
+    "cK": 2.1066094396039206
+   },
+   {
+    "K": 36,
+    "cK": 2.1181232867564486
+   },
+   {
+    "K": 37,
+    "cK": 2.1292770253731677
+   },
+   {
+    "K": 38,
+    "cK": 2.140091455235169
+   },
+   {
+    "K": 39,
+    "cK": 2.150585657728725
+   },
+   {
+    "K": 40,
+    "cK": 2.160777178174971
+   },
+   {
+    "K": 41,
+    "cK": 2.1706821847534257
+   },
+   {
+    "K": 42,
+    "cK": 2.1803156075193515
+   },
+   {
+    "K": 43,
+    "cK": 2.189691260421302
+   },
+   {
+    "K": 44,
+    "cK": 2.198821948742433
+   },
+   {
+    "K": 45,
+    "cK": 2.207719563998415
+   },
+   {
+    "K": 46,
+    "cK": 2.2163951680004548
+   },
+   {
+    "K": 47,
+    "cK": 2.2248590675294646
+   },
+   {
+    "K": 48,
+    "cK": 2.233120880845776
+   },
+   {
+    "K": 49,
+    "cK": 2.2411895970791624
+   },
+   {
+    "K": 50,
+    "cK": 2.249073629389821
+   }
+  ],
+  "src": "our arithmetic: E[max of K standard normals], numerical integration; independent noise assumed"
+ },
+ "judge": {
+  "r_plus": 0.9,
+  "r_minus": 0.2,
+  "q": 0.7,
+  "p": 0.7142857142857143,
+  "se_inflation": 1.4285714285714286,
+  "line": [
+   {
+    "p": 0.0,
+    "q": 0.2
+   },
+   {
+    "p": 0.1,
+    "q": 0.27
+   },
+   {
+    "p": 0.2,
+    "q": 0.34
+   },
+   {
+    "p": 0.3,
+    "q": 0.41000000000000003
+   },
+   {
+    "p": 0.4,
+    "q": 0.48
+   },
+   {
+    "p": 0.5,
+    "q": 0.55
+   },
+   {
+    "p": 0.6,
+    "q": 0.6200000000000001
+   },
+   {
+    "p": 0.7,
+    "q": 0.6900000000000001
+   },
+   {
+    "p": 0.8,
+    "q": 0.76
+   },
+   {
+    "p": 0.9,
+    "q": 0.83
+   },
+   {
+    "p": 1.0,
+    "q": 0.9
+   }
+  ],
+  "weak": {
+   "r_plus": 0.6,
+   "r_minus": 0.4,
+   "se_inflation": 5.0
+  },
+  "src": "our arithmetic; the correction is Rogan-Gladen (epidemiology), borrowed"
+ },
+ "fresh": {
+  "n_old": 1319,
+  "n_new": 1000,
+  "p": 0.8,
+  "se_old": 0.0110138103395511,
+  "se_new": 0.012649110640673518,
+  "se_diff": 0.016772120265357113,
+  "src": "our arithmetic; n from GSM8k's test set and GSM1k (Zhang et al.), accuracy 0.8 is a round figure"
+ },
+ "superpos": {
+  "d": 1024,
+  "m": 65536,
+  "typical": 0.03125,
+  "max_pair": 0.20813865278942442,
+  "rows": [
+   {
+    "d": 64,
+    "typical": 0.125,
+    "max_pair": 0.8325546111576977
+   },
+   {
+    "d": 256,
+    "typical": 0.0625,
+    "max_pair": 0.41627730557884884
+   },
+   {
+    "d": 1024,
+    "typical": 0.03125,
+    "max_pair": 0.20813865278942442
+   },
+   {
+    "d": 4096,
+    "typical": 0.015625,
+    "max_pair": 0.10406932639471221
+   }
+  ],
+  "src": "our arithmetic; the max is the order of magnitude under a Gaussian approximation, not a bound. d = 1024 is Qwen3-0.6B"
+ },
+ "rule3": {
+  "rows": [
+   {
+    "n": 30,
+    "approx": 0.1,
+    "exact": 0.09503385285530419
+   },
+   {
+    "n": 100,
+    "approx": 0.03,
+    "exact": 0.029513049607039932
+   },
+   {
+    "n": 300,
+    "approx": 0.01,
+    "exact": 0.00993608194445772
+   },
+   {
+    "n": 1000,
+    "approx": 0.003,
+    "exact": 0.0029912495450953314
+   },
+   {
+    "n": 3000,
+    "approx": 0.001,
+    "exact": 0.0009980790119965555
+   }
+  ],
+  "src": "our arithmetic: (1 - r)^n = 0.05"
+ },
+ "quotes": {
+  "korznikov": {
+   "src": "Korznikov et al., NeurIPS 2026 Evaluations and Datasets Track, arXiv:2602.14111 v2 (2026-11-02)",
+   "read": "PDF v2: abstract, §3, §4, §6, Table 3 (Appendix D)",
+   "headline": {
+    "reconstruction": [
+     0.79,
+     0.85
+    ],
+    "autointerp": [
+     0.87,
+     0.9
+    ],
+    "sparse_probing": [
+     0.69,
+     0.72
+    ],
+    "causal_editing": [
+     0.73,
+     0.72
+    ]
+   },
+   "headline_note": "each pair is the best of the three frozen baselines on that metric against the fully trained SAE",
+   "table3": {
+    "setting": "BatchTopK, Gemma-2-2B layer 12, L0 = 160, mean of 3 seeds",
+    "rows": [
+     [
+      "Fully trained",
+      0.852,
+      0.721,
+      0.72
+     ],
+     [
+      "Soft-frozen decoder",
+      0.785,
+      0.659,
+      0.728
+     ],
+     [
+      "Frozen decoder (cov init)",
+      0.57,
+      0.692,
+      0.554
+     ],
+     [
+      "Frozen encoder (iso init)",
+      0.475,
+      0.638,
+      0.641
+     ]
+    ],
+    "cols": [
+     "explained variance",
+     "sparse probing (top-1)",
+     "causal editing (RAVEL)"
+    ]
+   },
+   "autointerp": {
+    "soft_frozen_batchtopk": 0.88,
+    "fully_trained": 0.9,
+    "note": "§4.2; single run"
+   },
+   "synthetic": {
+    "n": 100,
+    "features": 3200,
+    "active": 20,
+    "constant": {
+     "three": "almost none (BatchTopK: 3 of 3200 above cosine 0.8)",
+     "topk": 0.999,
+     "ev": 0.67
+    },
+    "variable": {
+     "three": [
+      0.07,
+      0.09
+     ],
+     "topk": 0.43,
+     "ev": 0.71
+    }
+   },
+   "conclusion": "a critique of current evaluation methodology, not a verdict against SAEs as a paradigm (§6)"
+  },
+  "miller_table4": {
+   "src": "Miller, arXiv:2411.00640, Table 4 (non-fictional numbers, Anthropic models)",
+   "rows": [
+    [
+     "DROP",
+     3.05
+    ],
+    [
+     "RACE-H",
+     1.1
+    ],
+    [
+     "MGSM",
+     1.88
+    ]
+   ]
+  },
+  "hewitt": {
+   "src": "Hewitt & Liang, EMNLP 2019, §1 (results from §3.5)",
+   "task": "part-of-speech tagging, MLP probe",
+   "accuracy": 97.3,
+   "control": 92.8,
+   "selectivity": 4.5
+  },
+  "opentwbench": {
+   "src": "Huang et al., arXiv:2610.19848 — a preprint, one source; abstract and §5.1",
+   "pattern": 20.8,
+   "box": 93.9,
+   "scope": "one civics subject, one model; Twinkle Eval's pattern strategy against its box strategy",
+   "placeholder": [
+    58.2,
+    83.9
+   ],
+   "above_ceiling": [
+    22,
+    108
+   ]
+  },
+  "singh": {
+   "src": "Singh et al., NeurIPS 2025 Datasets and Benchmarks Track, arXiv:2504.20879; abstract",
+   "meta_private": 27,
+   "google": 19.2,
+   "openai": 20.4,
+   "open83": 29.7,
+   "gain": "up to 112% relative, on ArenaHard — a test set from the arena distribution; their conservative estimate"
+  },
+  "oren": {
+   "src": "Oren et al., ICLR 2024; abstract",
+   "audited": 4,
+   "phrase": "little evidence for pervasive contamination"
+  },
+  "greenblatt": {
+   "src": "Greenblatt et al., arXiv:2412.14093 — a preprint; abstract",
+   "free": 14,
+   "paid": "almost never",
+   "af_reasoning_prompted": 12,
+   "af_reasoning_after_rl": 78
+  },
+  "sheshadri": {
+   "src": "Sheshadri et al., NeurIPS 2025 (spotlight), arXiv:2506.18032; abstract",
+   "models": 25,
+   "with_gap": 5
+  },
+  "schoen": {
+   "src": "Schoen et al., arXiv:2509.15541 — a preprint; abstract",
+   "o3": [
+    13,
+    0.4
+   ],
+   "o4mini": [
+    8.7,
+    0.3
+   ],
+   "evals": 26
+  },
+  "needham": {
+   "src": "Needham et al., arXiv:2505.23836 — a preprint; abstract",
+   "auc_best": 0.83,
+   "model": "Gemini-2.5-Pro",
+   "human": 0.92
+  }
+ }
+}
