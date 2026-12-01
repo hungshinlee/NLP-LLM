@@ -1,5 +1,5 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W9 demo 3（投影片 p63 前導頁、p64 示意圖、p65–p67「Replay: demo 3」）的設定
+# W9 demo 3（投影片 p63 前導頁、p64 示意圖、p65–p68「Replay: demo 3」）的設定
 #
 # 模型、adapter、旁路、題目的級別、prompt、取樣、eval 的題目都讀 demo 2 的 demo_config.toml
 #（../w09_d2_grpo_scratch/）——同一個任務、同一個迴圈，這裡只決定「用哪個 verifier 訓練」與每批更新幾步。
@@ -28,8 +28,8 @@ count  = { reward = "count" }
 [rehearse]
 runs = ["leaky", "strict", "coin_1", "coin_k"]
 
-# p65–p67 各自用哪個 run：main＝漏洞版（p65、p66 中間一欄）、control＝嚴格版的對照（p65 藍線、p66 最後一欄、p67 最後一列）、
-# random＝硬幣兩列（p67）、fallback＝備案 count（2026-12-02 沒跑；有了 replay 自動多印一段）。
+# p65–p68 各自用哪個 run：main＝漏洞版（p65、p66 中間一欄）、control＝嚴格版的對照（p65 藍線、p66 最後一欄、p68 最後一列）、
+# random＝硬幣兩列（p68）、fallback＝備案 count（p67；2026-12-02 補跑）。
 [tables]
 main = "leaky"
 control = "strict"

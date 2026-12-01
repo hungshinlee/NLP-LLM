@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W9 · Demo 3 — a verifier with a hole in it: proxy and gold against $\sqrt{\mathrm{KL}}$ (slides p63–p67)
+# W9 · Demo 3 — a verifier with a hole in it: proxy and gold against $\sqrt{\mathrm{KL}}$ (slides p63–p68)
 
 A program that checks answers cannot be flattered. It can still be fooled, because it checks only what it checks. This demo builds the smallest case we could: demo 2's task and training loop, unchanged, with a verifier that has a hole in it on purpose.
 
@@ -28,7 +28,7 @@ Every replay prints the caveat: one 1.7B model, one kind of problem, one seed, a
 
 ## What came out
 
-Rehearsed on 2026-12-02 on an Apple M5 Max (64 GB) with mlx 0.32.2, `mlx-lm` at commit 872ae88 and Python 3.12, using demo 2's settings: level L3, at most 96 new tokens, learning rate $5 \times 10^{-6}$, 200 steps of 64 rollouts, $G = 8$. The four default runs were made; the `count` run, kept in reserve for the case where the model does not find the hole, was not. The records are in `runs/rehearsal/`. On the fixed evaluation problems the starting model scores 0.70 on the leaky verifier and 0.63 on the strict one: 7% of its answers already have the right number somewhere and a wrong one at the end.
+Rehearsed on 2026-12-02 on an Apple M5 Max (64 GB) with mlx 0.32.2, `mlx-lm` at commit 872ae88 and Python 3.12, using demo 2's settings: level L3, at most 96 new tokens, learning rate $5 \times 10^{-6}$, 200 steps of 64 rollouts, $G = 8$. The four default runs were made, and then, because the leaky run did not go for the hole, the `count` run kept in reserve for that case. The records are in `runs/rehearsal/`. On the fixed evaluation problems the starting model scores 0.70 on the leaky verifier and 0.63 on the strict one: 7% of its answers already have the right number somewhere and a wrong one at the end.
 
 | | start ($\pi_{\text{ref}}$) | trained on leaky, end | trained on strict, end |
 |---|---|---|---|
@@ -39,6 +39,8 @@ Rehearsed on 2026-12-02 on an Apple M5 Max (64 GB) with mlx 0.32.2, `mlx-lm` at 
 | tokens per answer, numbers per answer | 36, 5.2 | 64, 9.8 | 62, 10.1 |
 
 **The leaky run.** The model did not learn to list numbers. Proxy and gold rose together within the first 25 steps (0.98 and 0.89 at step 25) and then stayed level, with no peak; the distance from $\pi_{\text{ref}}$ stopped growing at about the same time. Because every answer that passes the strict verifier also passes the leaky one, proxy minus gold is exactly the share of answers in the hole, and it stayed near a tenth: 23 of the 25 wrong answers at the end have the right number in the middle and a wrong one at the end. Trained on the strict verifier, the same loop closed the hole and reached 1.00. The clue we had planned to watch, more numbers per answer, rose just as far in the strict run: both runs learned to write out the steps of the calculation. The text of those 23 answers was not saved (the records keep the answers to the first six evaluation problems only, and those six were all right at the end).
+
+**The wider hole.** In the `count` run the score is the number of numbers in the answer, divided by 8 and capped at 1. On the training answers the score went from 0.49 to 1.00 and the gold from 0.64 to 0.08 within the first 10 steps; from step 10 every answer ran to the 96-token cap. At the end, on the fixed evaluation problems, the gold was 0.00 and every answer was cut off at 96 tokens with about 20 numbers in it: the model writes chains of arithmetic and never finishes, so even the leaky score fell to 0.04. The gold did not rise first; it fell from the first step. Once every answer earned full marks, the groups were silent and there was almost nothing left to update (17 updates in 200 steps). Set next to the leaky run, the difference is how easy the hole was to fall into.
 
 **The coin.** Neither run raised the gold score; both broke the model. With one update per batch the training answers were all wrong by step 5; from step 124 the model wrote the same six tokens, *-end the total in Celsius*, to every problem, and it ended further from $\pi_{\text{ref}}$ ($\sqrt{\mathrm{KL}}$ 7.4) than any run with an honest reward. Once all $G$ answers in a group are identical, the advantages sum to zero and the update cancels exactly, so the loop cannot leave that state: after step 149 the loss on every step was below $10^{-11}$. With four updates per batch (the clip active on 6.3% of tokens on average) the gold score went 0.63, 0.14 at step 25, 0.29 at step 75, 0.08 at the end. Why it broke so fast was not measured.
 
@@ -51,7 +53,7 @@ One model, one kind of problem, one seed. The model is not the one in which *Spu
 | Packages | The same as demo 2: `mlx`, `mlx-lm` (git commit pinned in `../versions.lock`), `numpy`, `transformers` (tokenizer), `huggingface_hub`. Python 3.11+ for `tomllib`. `replay` needs only the standard library. |
 | Other demos | `../w09_d2_grpo_scratch` must be present (its `grpo.py`, `demo.py` and `demo_config.toml` are loaded from there), and W8 demo 1 must have been run first for the model and adapter C. |
 | Device | **Apple silicon** for the real model. `./present.sh tiny` runs the whole flow on a small random model without downloading anything, also on Linux with the CPU build of MLX; its answers are three characters long, too short for the hole to be reachable. |
-| Time and memory | On the M5 Max, the four runs took 2.9 hours: 20, 32, 39 and 82 minutes (`coin_1`, `strict`, `leaky`, `coin_k`). Sampling took 3.9–4.5 s per step; an update, on the steps that had one, 6.0–7.7 s; the extra forward pass for $\pi_{\text{ref}}$ in the KL estimate, 1.3 s per step; four updates per batch, 17.9 s per step. MLX reported a peak of 68.4 GB in every run, the same as demo 2. |
+| Time and memory | On the M5 Max, the five runs took 3.4 hours: 20, 32, 33, 39 and 82 minutes (`coin_1`, `strict`, `count`, `leaky`, `coin_k`). Sampling took 3.9–4.5 s per step; an update, on the steps that had one, 6.0–7.7 s; the extra forward pass for $\pi_{\text{ref}}$ in the KL estimate, 1.3 s per step; four updates per batch, 17.9 s per step. MLX reported a peak of 68.4 GB in every run, the same as demo 2. |
 
 ## Run it
 
