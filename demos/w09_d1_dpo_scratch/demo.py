@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W9 demo 1：DPO——幾行 loss、五個測試、一次真的訓練（投影片 p33 前導頁、p35 (a)、p36 (b)）。
+"""W9 demo 1：DPO——幾行 loss、五個測試、一次真的訓練（投影片 p33 前導頁、p34 示意圖、p35 (a)、p36–p37 (b)）。
 
     ./present.sh live         課堂 (a)：dpo_live.py 的函數本體寫好之後跑；五個測試，Enter 一個（--ref 用參考實作；不載模型）
     ./present.sh replay-a     現場 (a) 失敗：印彩排的 tests.json
@@ -904,6 +904,18 @@ def bar(x, lo: float, hi: float, width: int = 18) -> str:
     return "█" * k + "·" * (width - k)
 
 
+def gold_prompt_text(cfg: dict, s: dict, i: int):
+    """replay 第六段：第 i 個沒看過的 prompt 的文字（上週 demo 1 的 Dolly 切分）。檔不在、或當時有 prompt 因為太長被丟掉（索引會錯開）就不印。"""
+    if s.get("tiny") or (s.get("pairs", {}).get("prompts", {}).get("dropped_too_long", {}).get("gold", 1) != 0):
+        return None
+    p = HERE / cfg["data"]["dir"] / cfg["data"]["heldout_file"]
+    if not p.exists():
+        return None
+    rows = [line for line in open(p, encoding="utf-8") if line.strip()]
+    k = int(cfg["data"]["n_heldout_pair_prompts"]) + i
+    return json.loads(rows[k])["messages"][0]["content"] if k < len(rows) else None
+
+
 def cmd_replay(args, cfg):
     p = out_dir(args) / "summary.json"
     if not p.exists():
@@ -984,9 +996,18 @@ def cmd_replay(args, cfg):
             print(f"  {r['label']:<44}{r['bpb']:>9.4f}" + "".join(f"{runs[n]['ruler_end'][k]['bpb']:>11.4f}" for n in rows))
     if cv and cv.get("examples"):
         pause("\n  one unseen prompt, before and after  [Enter] ")
-        a, b = cv["examples"]["start"][0], cv["examples"]["end"][0]
+        i = int(cfg["tables"].get("example", 0))
+        i = i if i < len(cv["examples"]["start"]) else 0
+        q = gold_prompt_text(cfg, s, i)
+        if q:
+            print(f"\n  {GREY}prompt:{RESET} {q[:200]}")
+        a = cv["examples"]["start"][i]
         print(f"\n  {GREY}before ({a['tokens']} tokens, {a['finish']}):{RESET} {a['answer'][:300]}")
-        print(f"  {GREY}after, beta = {cv['summary']['beta']:g} ({b['tokens']} tokens, {b['finish']}):{RESET} {b['answer'][:300]}")
+        for n in rows:                       # the "before" is the same for every run: one π_ref, one sampling seed
+            ex = runs[n].get("examples") or {}
+            if len(ex.get("end") or []) > i:
+                b = ex["end"][i]
+                print(f"  {GREY}after, beta = {runs[n]['summary']['beta']:g} ({b['tokens']} tokens, {b['finish']}):{RESET} {b['answer'][:300]}")
 
     pause("\n  how many models were in memory  [Enter] ")
     w = s["weights"]

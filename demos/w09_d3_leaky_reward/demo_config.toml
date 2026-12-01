@@ -1,5 +1,5 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W9 demo 3（投影片 p63 前導頁、p64 示意圖、p65–p68「Replay: demo 3」）的設定
+# W9 demo 3（投影片 p64 前導頁、p65 示意圖、p66–p69「Replay: demo 3」）的設定
 #
 # 模型、adapter、旁路、題目的級別、prompt、取樣、eval 的題目都讀 demo 2 的 demo_config.toml
 #（../w09_d2_grpo_scratch/）——同一個任務、同一個迴圈，這裡只決定「用哪個 verifier 訓練」與每批更新幾步。
@@ -28,8 +28,8 @@ count  = { reward = "count" }
 [rehearse]
 runs = ["leaky", "strict", "coin_1", "coin_k"]
 
-# p65–p68 各自用哪個 run：main＝漏洞版（p65、p66 中間一欄）、control＝嚴格版的對照（p65 藍線、p66 最後一欄、p68 最後一列）、
-# random＝硬幣兩列（p68）、fallback＝備案 count（p67；2026-12-02 補跑）。
+# p66–p69 各自用哪個 run：main＝漏洞版（p66、p67 中間一欄）、control＝嚴格版的對照（p66 藍線、p67 最後一欄、p69 最後一列）、
+# random＝硬幣兩列（p69）、fallback＝備案 count（p68；2026-12-02 補跑）。
 [tables]
 main = "leaky"
 control = "strict"
@@ -40,5 +40,5 @@ fallback = "count"
 # 訓練前後各留幾題的回答（eval 的前幾題，每題兩段；同一個取樣種子）。
 n_problems = 6
 max_chars = 300
-# replay 印 eval 的第幾題（0 起算）訓練前後的回答。2026-12-02 彩排後定 2（57 × 8 + 14：訓練前兩段有一段答錯，p66 用的就是它）。
+# replay 印 eval 的第幾題（0 起算）訓練前後的回答。2026-12-02 彩排後定 2（57 × 8 + 14：訓練前兩段有一段答錯，p67 用的就是它）。
 replay_problem = 2

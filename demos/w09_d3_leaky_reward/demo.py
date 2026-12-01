@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W9 demo 3：刻意留漏洞的 verifier——proxy 與 gold 對 √KL（投影片 p63 前導頁、p64 示意圖、p65–p68 replay）。
+"""W9 demo 3：刻意留漏洞的 verifier——proxy 與 gold 對 √KL（投影片 p64 前導頁、p65 示意圖、p66–p69 replay）。
 
     ./present.sh test         不載權重：verifier 的性質、硬幣、clip 的目標函數、亂數小模型上的梯度與 KL
     ./present.sh inspect      課前：沿用了 demo 2 的哪些設定；π_ref 在兩個 verifier 下各幾分（訓練前漏洞有多寬）；B = 0 時 KL 是 0
     ./present.sh rehearse     彩排：[rehearse] runs 的每個 run 各一個子行程（做過的跳過）→ 彙整
                               --only count 只跑一個；--force 重跑
-    ./present.sh replay       課堂：讀 runs/rehearsal/summary.json，Enter 逐段印 p65–p68 的內容（不載模型；順序照投影片）
+    ./present.sh replay       課堂：讀 runs/rehearsal/summary.json，Enter 逐段印 p66–p69 的內容（不載模型；順序照投影片）
     ./present.sh tiny         亂數權重的小模型走一遍真的流程（不下載任何東西；寫到 runs/smoke/）
 
 任務、模型（Qwen3-1.7B-Base 加上週的 adapter C ＝ π_ref）、旁路、取樣、advantage、loss 都是 demo 2 的：
@@ -544,7 +544,7 @@ def show_examples(ex: list[dict], which: int, limit: int = 230) -> None:
 
 
 def proxy_gold_rows(name: str, r: dict, ctl: dict | None = None) -> None:
-    """起點與終點；ctl（嚴格版訓練的 run）給了就多一欄它的終點（p66 的表）。"""
+    """起點與終點；ctl（嚴格版訓練的 run）給了就多一欄它的終點（p67 的表）。"""
     s = r["summary"]
     a, b = s["start"], s["end"]
     c = ctl["summary"]["end"] if ctl else None
@@ -568,7 +568,7 @@ def proxy_gold_rows(name: str, r: dict, ctl: dict | None = None) -> None:
 
 
 def curve(r: dict, ctl: dict | None = None) -> None:
-    """每 25 步一列（p65 那張圖的文字版）；ctl 給了就多兩欄：嚴格版訓練的 run 在同一步的 √KL 與 gold。"""
+    """每 25 步一列（p66 那張圖的文字版）；ctl 給了就多兩欄：嚴格版訓練的 run 在同一步的 √KL 與 gold。"""
     pk = r["summary"]["proxy_key"] or "proxy_leaky"
     ce = {e["step"]: e for e in ctl["evals"]} if ctl else {}
     head = f"   {'strict run: √KL':>16} {'gold':>6}" if ctl else ""
@@ -590,7 +590,7 @@ def cmd_replay(args, cfg):
     print(f"  {GREY}{s['caveat']}{RESET}")
     if not s.get("settings_consistent", True):
         print(f"  {RED}the runs in this summary were not made with the same settings{RESET}")
-    # 順序照投影片（2026-12-02 彩排後改）：p65 曲線 → p66 起點與終點（加嚴格版那一欄）與同一題訓練前後 → p67 備案 count → p68 硬幣
+    # 順序照投影片（2026-12-02 彩排後改）：p66 曲線 → p67 起點與終點（加嚴格版那一欄）與同一題訓練前後 → p68 備案 count → p69 硬幣
     main, ctl = runs.get(t["main"]), runs.get(t["control"])
     which = int(cfg["examples"].get("replay_problem", 0))
     if main:

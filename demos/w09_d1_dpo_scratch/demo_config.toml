@@ -1,5 +1,5 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W9 demo 1（投影片 p33 前導頁、p35「Live: demo 1 (a)」、p36「Replay: demo 1 (b)」）的設定
+# W9 demo 1（投影片 p33 前導頁、p34 示意圖、p35「Live: demo 1 (a)」、p36–p37「Replay: demo 1 (b)」）的設定
 #
 # 改這個檔就能換 β 的網格、規則的門檻、取樣幾段、訓練幾步，不必動程式。
 # 模型、adapter、旁路（rank、scale、接在哪些層）讀 demo 2 的 demo_config.toml（../w09_d2_grpo_scratch/）——三個 demo 同一個 π_ref。
@@ -54,10 +54,13 @@ max_chars = 400
 # 一步 = batch_pairs 對 = 2 × batch_pairs 條序列一次前向、一次反向、Adam 一步。常數 LR，不做 gradient clipping。
 batch_pairs = 4
 steps = 200
-# **初稿，沒量過**：probe 的 LR 小掃描之後改。
-learning_rate = 3e-6
+# **2026-12-02 定案**：probe（β = 0.1、40 步、64 對）三個 LR 都讓 loss 下降、數字都有限。3e-6 在 40 步內就把 loss 壓到 0.012、
+# log π(y_w) 掉約 30 nats，200 步的大半會是過度訓練；1e-6 在 40 步是 loss 0.27、log π(y_w) 不動、log π(y_l) 掉約 16 nats。
+learning_rate = 1e-6
 # π_ref 的兩個 log 機率：precomputed = pairs 那一步事先算好存檔（訓練時 π_ref 不必前向）；
 # online = 每一步把旁路關掉、同一個 batch 再前向一次（第 0 步的 loss 逐位元是 log 2；多一次前向，不多一份權重）。
+# **2026-12-02 定案 precomputed**：pairs 量到兩種分批的最大差 1.87 nats（平均 0.24），但 eval 的分批與存檔時相同、chunk 邊界對齊，
+# 第 0 步的 eval loss 仍逐位元是 log 2；這個差只進訓練 batch 的參照值（β = 0.1 時 margin 平均約差 0.03，粗估）。
 ref = "precomputed"
 # 每隔幾步量一次：全部訓練偏好對與沒訓過的偏好對上的 loss 與兩個 log 機率；沒看過的 prompt 上取樣的長度與 KL。
 eval_every = 25
@@ -76,6 +79,8 @@ rows = ["beta005", "beta01", "beta05"]
 curve = "beta01"
 # p36 最後一欄用哪一段文字的 bits per byte。
 ruler_key = "wikipedia"
+# replay 第六段（p37 底下那一行）印第幾個沒看過的 prompt：0 起算；2026-12-02 彩排後定 1（What is Kefir?——第 0 題訓練前的回答本身就是錯的）。
+example = 1
 
 [eval]
 # 沒看過的 prompt 上每個取樣幾段；固定取樣種子，所以不同 run、不同步數之間是配對的比較。

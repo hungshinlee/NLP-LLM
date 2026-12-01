@@ -1,0 +1,85 @@
+{
+ "date": "2026-12-02T05:19:27",
+ "versions": {
+  "python": "3.12.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "mlx": "0.32.2",
+  "mlx-lm": "0.32.0",
+  "mlx-metal": "0.32.2",
+  "transformers": "5.17.0",
+  "huggingface-hub": "1.31.0",
+  "mlx_lm_commit": "872ae88d1fac77350db23c8c04fe8dd372a9e3e8"
+ },
+ "device": {
+  "device_name": "Apple M5 Max",
+  "max_recommended_working_set_size": 55662788608,
+  "memory_size": 68719476736,
+  "architecture": "applegpu_g17s",
+  "max_buffer_length": 41747087360,
+  "resource_limit": 499000
+ },
+ "tiny": false,
+ "beta": 0.1,
+ "steps": 40,
+ "watched_train_pairs": 64,
+ "rows": [
+  {
+   "lr": 1e-06,
+   "loss_start": 0.693147,
+   "loss_end": 0.266752,
+   "ranked_right_end": 0.96875,
+   "change_w": {
+    "mean": -0.000452489,
+    "se": 0.441701,
+    "fell": 0.40625
+   },
+   "change_l": {
+    "mean": -15.6573,
+    "se": 1.27113,
+    "fell": 1.0
+   },
+   "t_update_per_step": 0.8973,
+   "peak_gb": 34.8,
+   "finite": true
+  },
+  {
+   "lr": 3e-06,
+   "loss_start": 0.693147,
+   "loss_end": 0.012202,
+   "ranked_right_end": 1.0,
+   "change_w": {
+    "mean": -30.2701,
+    "se": 3.83116,
+    "fell": 0.921875
+   },
+   "change_l": {
+    "mean": -148.168,
+    "se": 9.8231,
+    "fell": 1.0
+   },
+   "t_update_per_step": 0.9967,
+   "peak_gb": 34.8,
+   "finite": true
+  },
+  {
+   "lr": 1e-05,
+   "loss_start": 0.693147,
+   "loss_end": 0.00344639,
+   "ranked_right_end": 1.0,
+   "change_w": {
+    "mean": -332.931,
+    "se": 33.5513,
+    "fell": 1.0
+   },
+   "change_l": {
+    "mean": -983.301,
+    "se": 61.3351,
+    "fell": 1.0
+   },
+   "t_update_per_step": 1.123,
+   "peak_gb": 34.8,
+   "finite": true
+  }
+ ],
+ "estimated_update_minutes": 10.06
+}
