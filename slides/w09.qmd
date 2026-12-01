@@ -76,7 +76,7 @@ W1 p20 · W8 p16, p19, p76, p80 · w09-data.json lastweek — no new numbers
 :::
 
 ::: {.footer}
-half-time: p41 · board: p12, p18, p20, p22, p28–p30, p32, p47 · live: p35, p54 · replay: p36, p55–p57, p65
+half-time: p41 · board: p12, p18, p20, p22, p28–p30, p32, p47 · live: p35, p54 · replay: p36, p55–p57, p65–p67
 :::
 
 ## What you should be able to do by the end of today
@@ -104,7 +104,7 @@ Outline W9 · Learning objectives 1–8
 **(b)** For a maths problem a **program** can tell whether the answer is right. **Does training still need a person?**
 :::
 
-- Keep your two lines: p74 comes back to both
+- Keep your two lines: p76 comes back to both
 - **(a)** is parts 1–3: a comparison becomes a number, then a gradient — and then the number disappears
 - **(b)** is parts 4–5: a program as the examiner, and what a program does not check
 
@@ -460,7 +460,7 @@ Rafailov et al. 2023, §4, appendix · the same shape as $\mathcal{L}_{\text{RM}
 :::
 
 ::: {.footer}
-Rafailov et al. 2023, §4 · TRL: `precompute_ref_log_probs` · compare p15, p71
+Rafailov et al. 2023, §4 · TRL: `precompute_ref_log_probs` · compare p15, p73
 :::
 
 ## Reading the gradient: a contrast, weighted by how wrong the pair is
@@ -618,7 +618,7 @@ So far the examiner **was a person, or had learned from people**. From here it i
 :::
 
 ::: {.footer}
-p5's route · first half: p9–p40 · second half: p42–p72
+p5's route · first half: p9–p40 · second half: p42–p74
 :::
 
 # Some answers need no person: a program can check them {.section-title}
@@ -656,7 +656,7 @@ Lambert et al., *Tülu 3*, COLM 2025 · W1 p20: the fourth entry, "a verifiable 
 | **The question** | PPO needs a critic to supply the baseline — a second network to train and to hold. Can the baseline come from somewhere cheaper? |
 | **The idea** | Answer the same prompt $G$ times. Each answer's advantage is its reward **relative to the group**: $\hat{A}_i = (r_i - \bar{r})/s_r$. The other $G-1$ answers are the baseline. |
 | **What it added** | One network fewer (the abstract: *optimizing the memory usage of PPO*); and comparing within a group subtracts each prompt's difficulty for free. |
-| **What it leaves open** | What the update really is (p47); three biases and the variants that fix them (p48–p50); how large $G$ should be (p48, p71). |
+| **What it leaves open** | What the update really is (p47); three biases and the variants that fix them (p48–p50); how large $G$ should be (p48, p73). |
 :::
 
 ::: {.footer}
@@ -724,7 +724,7 @@ three lines of algebra, done on the board · also Theorem 1 of Bay & Yearick 202
 - **$k = 0$ or $k = G$**: no update. A prompt answered correctly with probability $p$ is silent with probability $p^{G} + (1-p)^{G}$ — at $p = 0.3$: $0.58$ for $G = 2$, $0.25$ for $G = 4$, $0.06$ for $G = 8$
 
 ::: {.footer}
-Misconception 8 (first half): "a larger $G$ is always better" · Liu et al., COLM 2025 · p71
+Misconception 8 (first half): "a larger $G$ is always better" · Liu et al., COLM 2025 · p73
 :::
 
 ## Entropy collapse: exploration stops early
@@ -962,7 +962,7 @@ Misconception 11: "a verifiable reward cannot be hacked" · the four abstracts �
 | | |
 |:---|:-----------------|
 | **Why** | p25's two lines came from a learned examiner in a synthetic setup. Does the same picture appear with a **program** — on a task where nothing can have been memorised? |
-| **What runs** | Demo 2's task and loop, with one change. The **leaky** verifier gives 1 if the correct number appears **anywhere** in the answer. The **strict** one (the last number equals the result) is never shown to the model; it is the gold. One run records both scores, the KL from $\pi_{\text{ref}}$, the answer's length, and how many numbers it contains. A second run: the verifier is **a coin flip**. |
+| **What runs** | Demo 2's task and loop, with one change. The **leaky** verifier gives 1 if the correct number appears **anywhere** in the answer. The **strict** one (the last number equals the result) is never shown to the model; it is the gold. One run records both scores, the KL from $\pi_{\text{ref}}$, the answer's length, and how many numbers it contains. Next to it: the same loop trained on the strict verifier, and two runs whose reward is **a coin flip**. |
 | **Watch for** | The two scores against $\sqrt{\mathrm{KL}}$: do they separate? What do the answers look like after training? And under a random reward: does the gold score move at all? |
 :::
 
@@ -971,7 +971,7 @@ One of the three failure-case high points of the course — and the failure is o
 :::
 
 ::: {.footer}
-Demo 3 · `demos/w09_d3_leaky_reward` · after Helff et al., Moya et al. · built 2026-11-15, **not rehearsed**
+Demo 3 · `demos/w09_d3_leaky_reward` · after Helff et al., Moya et al. · rehearsed 2026-12-02
 :::
 
 ## Demo 3: how it runs
@@ -983,30 +983,71 @@ The model is trained on the leaky score only. The strict score is recorded, neve
 :::
 
 ::: {.footer}
-Demo 3 · `demos/w09_d3_leaky_reward` · how it runs · as built · not rehearsed
+Demo 3 · `demos/w09_d3_leaky_reward` · how it runs · rehearsed 2026-12-02
 :::
 
 ## Replay: demo 3 — proxy and gold against $\sqrt{\mathrm{KL}}$
 
-| | start | end | what happened in between |
-|:---|:---|:---|:---|
-| **proxy** — the leaky verifier's score | | | |
-| **gold** — the strict verifier's score | | | |
-| $\sqrt{\mathrm{KL}}$ from $\pi_{\text{ref}}$ | | | |
-| answer length; numbers per answer | | | |
-| **random reward**, one update per batch — gold | | | |
-| **random reward**, several updates per batch — gold | | | |
+{{< include assets/w09/demo3-curves.inline.qmd >}}
 
-: {tbl-colwidths="[40,14,14,32]"}
-
-::: {.gen}
-**one answer before training** — *(filled in after rehearsal)*
-
-**one answer after training** — *(filled in after rehearsal)*
+::: {.fragment fragment-index=1}
+::: {.claim}
+No peak: the gold rose with the proxy within 25 steps and stayed about a tenth below it. That tenth is the hole — and only the honest run closed it.
+:::
 :::
 
 ::: {.footer}
-Demo 3 · replay · the program version of p25 · one model, one task · built 2026-11-15, not rehearsed yet
+Demo 3 · replay, 2026-12-02 · the program version of p25 · one model, one task, one seed
+:::
+
+## Replay: demo 3 — the same loop, trained on an honest verifier
+
+| | start: $\pi_{\text{ref}}$ | trained on **leaky**, end | trained on **strict**, end |
+|:---|:---|:---|:---|
+| proxy — passes the leaky verifier | 0.70 | 0.99 | 1.00 |
+| **gold** — passes the strict verifier | 0.63 | **0.90** | **1.00** |
+| **the hole** — passes leaky, fails strict | 0.07 | **0.09** (23 of 256) | **0.00** |
+| $\sqrt{\mathrm{KL}}$ from $\pi_{\text{ref}}$ | 0 | 5.4 | 4.5 |
+| tokens · numbers per answer | 36 · 5.2 | 64 · 9.8 | 62 · 10.1 |
+
+: {tbl-colwidths="[37,17,23,23]"}
+
+::: {.small}
+$57 \times 8 + 14$. Before: *The final answer is 462.* After, trained on leaky: *First, compute 57 × 8, which equals 456. Then, add 14 to 456, resulting in 456 + 14 = 470. So, the final answer is 470.*
+:::
+
+::: {.fragment}
+::: {.claim}
+The clue we planned to watch — more numbers per answer — rose just as far under the honest verifier: writing out the steps is what both reward. Only the hole tells the two runs apart.
+:::
+:::
+
+::: {.footer}
+Demo 3 · replay · rehearsed 2026-12-02 · one model, one task, one seed
+:::
+
+## Replay: demo 3 — a coin-flip reward
+
+| reward | gold: start → step 25 → end | $\sqrt{\mathrm{KL}}$, end | optimizer steps |
+|:---|:---|:---|:---|
+| **a coin**, one update per batch (no clip) | 0.63 → **0.00** → **0.00** | 7.4 | 200 |
+| **a coin**, four updates per batch (clip $\epsilon = 0.2$) | 0.63 → **0.14** → **0.08** | 6.7 | 800 |
+| for comparison: the strict verifier | 0.63 → 0.94 → 1.00 | 4.5 | 70 |
+
+: {tbl-colwidths="[40,28,16,16]"}
+
+::: {.small}
+The last answers. One update per batch — the same six tokens to every problem: *-end the total in Celsius*. Four updates per batch: *53 times 7 is 371, so 53 times 7 minus 35 is 236*
+:::
+
+::: {.fragment}
+::: {.claim}
+Neither coin run raised the gold — both wrecked it. An update with zero expectation still moves the model on every step: with one update per batch, further from $\pi_{\text{ref}}$ than any honest run, into an answer it could not leave.
+:::
+:::
+
+::: {.footer}
+Demo 3 · replay, 2026-12-02 · one model, one task, one seed · **it cannot decide between p68's two papers**
 :::
 
 ## This week's reading: random rewards raise the score too
@@ -1043,7 +1084,7 @@ If **the clip** is the cause, what should happen when you (i) take one update pe
 :::
 
 ::: {.footer}
-Shao et al. in full; Wu et al. §4.1, §4.3 · demo 3's random-reward runs (p65)
+Shao et al. in full; Wu et al. §4.1, §4.3 · demo 3's random-reward runs (p67)
 :::
 
 # What does it cost? {.section-title}
@@ -1133,7 +1174,7 @@ p7 asked: (a) you think A is better than B — how does that sentence train a mo
 
 - **(a) Three ways, in order of how much machinery they need.** Train an examiner on such sentences and follow its marks (p12, p18). Or skip the examiner: push A up **and B down**, weighted by how wrong the model has the pair (p32). Either way the sentence says only which is better — never by how much, never why (p13)
 - **(b) Not to mark the answers — and yes, for everything the program does not check.** One score times the gradient of the model's own answer is the whole method (p18, p47); the program sees the final number and nothing else (p45, p62)
-- and whoever the examiner is: pushed hard enough, its score and the score you wanted **part company** (p25, p65) — and training shows you only the first
+- and whoever the examiner is: pushed hard enough, its score and the score you wanted **part company** (p25; in demo 3 by a tenth, p65) — and training shows you only the first
 
 ::: {.footer}
 compare with your two lines from p7 · W10: spend the compute at answer time
@@ -1214,7 +1255,7 @@ Same master as W8 p77 · one row added, two merged · $\alpha$, $\beta$ (W7), $\
 - one question carried over, undecided: does RL push a model **beyond what its base model could already do**? Two papers, two answers — next week
 
 ::: {.ask}
-Before then: **Shao et al., *Spurious Rewards***, in full (§2–§5; the derivation in Appendix B is titled a *Conjecture* — watch how the main text cites it), with **Wu et al., §4.1 and §4.3**. One sentence for each of the four questions (p67).
+Before then: **Shao et al., *Spurious Rewards***, in full (§2–§5; the derivation in Appendix B is titled a *Conjecture* — watch how the main text cites it), with **Wu et al., §4.1 and §4.3**. One sentence for each of the four questions (p69).
 :::
 
 ::: {.claim}
@@ -1244,19 +1285,19 @@ This week the examiner trained the model. Next week the examiner sits in the exa
 
 **On-policy distillation** · Agarwal et al., *GKD*, ICLR 2024 (arXiv:2306.13649) · Gu et al., *MiniLLM*, ICLR 2024 (arXiv:2306.08543) · Yang et al., *Qwen3 Technical Report*, arXiv:2505.09388 · Lu & Thinking Machines Lab, *On-Policy Distillation*, 2025-10-27 — **a blog post**; it cites the three above · **next week** · Yue et al., NeurIPS 2025 Oral (arXiv:2504.13837)
 
-**Numbers and demos** · every computed number is in `assets/w09/w09-data.json` (`scripts/make_demo_w09.py`); the curves on p25 are a schematic of Gao et al.'s functional form, not their data · **Demo 2 was rehearsed on 2026-12-01** (`demos/w09_d2_grpo_scratch/runs/rehearsal/`; the numbers on p55–p57 are also in `w09-data.json`, key `demo2`; p54's right column is filled in live) · **demos 1 and 3 were built on 2026-11-15 and have not been rehearsed**: the tables on p35, p36, p65 are empty on purpose
+**Numbers and demos** · every computed number is in `assets/w09/w09-data.json` (`scripts/make_demo_w09.py`); the curves on p25 are a schematic of Gao et al.'s functional form, not their data · **Demo 2 was rehearsed on 2026-12-01** (`demos/w09_d2_grpo_scratch/runs/rehearsal/`; the numbers on p55–p57 are also in `w09-data.json`, key `demo2`; p54's right column is filled in live) · **Demo 3 was rehearsed on 2026-12-02** (`demos/w09_d3_leaky_reward/runs/rehearsal/`; p65–p67, key `demo3`) · **demo 1 was built on 2026-11-15 and has not been rehearsed**: the tables on p35, p36 are empty on purpose
 :::
 
 ## Acronyms in this deck, A–G
 
 | | |
 |:----|:----------------|
-| CoT | chain of thought (p79) |
+| CoT | chain of thought (p81) |
 | DAPO | Decoupled Clip and Dynamic sAmpling Policy Optimization, Yu et al. 2025 (p46) |
 | DPO | direct preference optimization, Rafailov et al. 2023 (p27) |
 | Dr. GRPO | Group Relative Policy Optimization Done Right, Liu et al. 2025 (p46) |
 | FLOPs | floating-point operations (W1) |
-| GKD | Generalized Knowledge Distillation, Agarwal et al. 2024 (p72) |
+| GKD | Generalized Knowledge Distillation, Agarwal et al. 2024 (p74) |
 | GPU | graphics processing unit (W1) |
 | GRPO | group relative policy optimization, DeepSeekMath §4.1 (p44) |
 | GSPO | Group Sequence Policy Optimization, Zheng et al. 2025 (p46) |

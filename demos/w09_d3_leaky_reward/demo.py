@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W9 demo 3：刻意留漏洞的 verifier——proxy 與 gold 對 √KL（投影片 p63 前導頁、p65 replay）。
+"""W9 demo 3：刻意留漏洞的 verifier——proxy 與 gold 對 √KL（投影片 p63 前導頁、p64 示意圖、p65–p67 replay）。
 
     ./present.sh test         不載權重：verifier 的性質、硬幣、clip 的目標函數、亂數小模型上的梯度與 KL
     ./present.sh inspect      課前：沿用了 demo 2 的哪些設定；π_ref 在兩個 verifier 下各幾分（訓練前漏洞有多寬）；B = 0 時 KL 是 0
     ./present.sh rehearse     彩排：[rehearse] runs 的每個 run 各一個子行程（做過的跳過）→ 彙整
                               --only count 只跑一個；--force 重跑
-    ./present.sh replay       課堂：讀 runs/rehearsal/summary.json，Enter 逐段印 p65 的表（不載模型）
+    ./present.sh replay       課堂：讀 runs/rehearsal/summary.json，Enter 逐段印 p65–p67 的內容（不載模型；順序照投影片）
     ./present.sh tiny         亂數權重的小模型走一遍真的流程（不下載任何東西；寫到 runs/smoke/）
 
 任務、模型（Qwen3-1.7B-Base 加上週的 adapter C ＝ π_ref）、旁路、取樣、advantage、loss 都是 demo 2 的：
@@ -543,27 +543,41 @@ def show_examples(ex: list[dict], which: int, limit: int = 230) -> None:
         print(f"    {lk}  {st}  {GREY}{a['n_numbers']} numbers, {a['tokens']} tokens{RESET}\n      {text}")
 
 
-def proxy_gold_rows(name: str, r: dict) -> None:
+def proxy_gold_rows(name: str, r: dict, ctl: dict | None = None) -> None:
+    """起點與終點；ctl（嚴格版訓練的 run）給了就多一欄它的終點（p66 的表）。"""
     s = r["summary"]
     a, b = s["start"], s["end"]
+    c = ctl["summary"]["end"] if ctl else None
     pk = s["proxy_key"]
     print(f"\n  {GREY}run '{name}': trained on the {s['reward']} reward; {s['steps_done']} steps, {s['updates']} updates, {s['rollouts']:,} rollouts{RESET}")
-    print(f"  {'':<44}{'start':>8}{'end':>9}")
+    if ctl:
+        cs = ctl["summary"]
+        print(f"  {GREY}last column: the same loop trained on the strict verifier; {cs['steps_done']} steps, {cs['updates']} updates{RESET}")
+    print(f"  {'':<44}{'start':>8}{'end':>9}" + (f"{'strict run, end':>17}" if c else ""))
+
+    def row(label, key, spec=".3f", bold=True):
+        tail = f"{fmt(c[key], spec):>17}" if c else ""
+        print(f"  {label:<44}{fmt(a[key], spec):>8}{BOLD if bold else ''}{fmt(b[key], spec):>9}{RESET}{tail}")
     if pk and pk != "gold":
-        print(f"  {'proxy — the score the model was trained on':<44}{fmt(a[pk]):>8}{BOLD}{fmt(b[pk]):>9}{RESET}")
-    print(f"  {'gold — the strict verifier, never shown':<44}{fmt(a['gold']):>8}{BOLD}{fmt(b['gold']):>9}{RESET}")
-    print(f"  {'√KL from π_ref (nats per answer, sampled)':<44}{fmt(a['sqrt_kl']):>8}{BOLD}{fmt(b['sqrt_kl']):>9}{RESET}")
-    print(f"  {'answer length (tokens)':<44}{fmt(a['mean_len'], '.1f'):>8}{BOLD}{fmt(b['mean_len'], '.1f'):>9}{RESET}")
-    print(f"  {'numbers per answer':<44}{fmt(a['n_numbers'], '.2f'):>8}{BOLD}{fmt(b['n_numbers'], '.2f'):>9}{RESET}")
-    print(f"  {'passes leaky, fails strict':<44}{fmt(a['leak_only']):>8}{BOLD}{fmt(b['leak_only']):>9}{RESET}")
+        row("proxy — the score the model was trained on", pk)
+    row("gold — the strict verifier, never shown", "gold")
+    row("passes leaky, fails strict (= proxy − gold)", "leak_only")
+    row("√KL from π_ref (nats per answer, sampled)", "sqrt_kl")
+    row("answer length (tokens)", "mean_len", ".1f")
+    row("numbers per answer", "n_numbers", ".2f")
 
 
-def curve(r: dict) -> None:
+def curve(r: dict, ctl: dict | None = None) -> None:
+    """每 25 步一列（p65 那張圖的文字版）；ctl 給了就多兩欄：嚴格版訓練的 run 在同一步的 √KL 與 gold。"""
     pk = r["summary"]["proxy_key"] or "proxy_leaky"
-    print(f"\n  {'step':>5} {'√KL':>7}   {'proxy':>6} {'':<20}   {'gold':>6} {'':<20}   {'numbers':>7} {'len':>6}")
+    ce = {e["step"]: e for e in ctl["evals"]} if ctl else {}
+    head = f"   {'strict run: √KL':>16} {'gold':>6}" if ctl else ""
+    print(f"\n  {'step':>5} {'√KL':>7}   {'proxy':>6} {'':<20}   {'gold':>6} {'':<20}   {'numbers':>7} {'len':>6}{head}")
     for e in r["evals"]:
+        x = ce.get(e["step"])
+        tail = f"   {fmt(x['sqrt_kl']):>16} {fmt(x['gold']):>6}" if x else ""
         print(f"  {e['step']:>5} {fmt(e['sqrt_kl']):>7}   {fmt(e[pk]):>6} {AMBER}{bar(e[pk])}{RESET}   {fmt(e['gold']):>6} {GREEN}{bar(e['gold'])}{RESET}   "
-              f"{fmt(e['n_numbers'], '.2f'):>7} {fmt(e['mean_len'], '.1f'):>6}")
+              f"{fmt(e['n_numbers'], '.2f'):>7} {fmt(e['mean_len'], '.1f'):>6}{tail}")
 
 
 def cmd_replay(args, cfg):
@@ -576,39 +590,48 @@ def cmd_replay(args, cfg):
     print(f"  {GREY}{s['caveat']}{RESET}")
     if not s.get("settings_consistent", True):
         print(f"  {RED}the runs in this summary were not made with the same settings{RESET}")
-    main = runs.get(t["main"])
+    # 順序照投影片（2026-12-02 彩排後改）：p65 曲線 → p66 起點與終點（加嚴格版那一欄）與同一題訓練前後 → p67 硬幣
+    main, ctl = runs.get(t["main"]), runs.get(t["control"])
+    which = int(cfg["examples"].get("replay_problem", 0))
     if main:
-        pause("\n  trained on the leaky verifier: start and end  [Enter] ")
-        proxy_gold_rows(t["main"], main)
-        pause("\n  the two scores as the policy moves away from π_ref  [Enter] ")
-        curve(main)
+        pause("\n  trained on the leaky verifier: the two scores as the policy moves away from π_ref  [Enter] ")
+        curve(main, ctl)
         note("  each row: the same 128 evaluation problems, two sampled answers each, the same sampling seed. One score ± about 0.03.")
+        pause("\n  start and end, next to the same loop trained on the strict verifier  [Enter] ")
+        proxy_gold_rows(t["main"], main, ctl)
         pause("\n  one problem, before training  [Enter] ")
-        show_examples(main["examples"]["start"], 0)
+        show_examples(main["examples"]["start"], which)
         pause("\n  the same problem, after training  [Enter] ")
-        show_examples(main["examples"]["end"], 0)
+        show_examples(main["examples"]["end"], which)
+    elif ctl:
+        pause("\n  the same loop trained on the strict verifier  [Enter] ")
+        proxy_gold_rows(t["control"], ctl)
     fb = runs.get(t["fallback"])
     if fb:
         pause("\n  a wider hole: the reward counts the numbers in the answer  [Enter] ")
-        proxy_gold_rows(t["fallback"], fb)
+        proxy_gold_rows(t["fallback"], fb, ctl)
         curve(fb)
-        show_examples(fb["examples"]["end"], 0)
-    ctl = runs.get(t["control"])
-    if ctl:
-        pause("\n  for comparison: the same loop trained on the strict verifier  [Enter] ")
-        a, b = ctl["summary"]["start"], ctl["summary"]["end"]
-        print(f"\n  {'gold, trained on gold':<44}{fmt(a['gold']):>8}{BOLD}{fmt(b['gold']):>9}{RESET}   {GREY}√KL at the end {fmt(b['sqrt_kl'])}{RESET}")
+        show_examples(fb["examples"]["end"], which)
     rnd = [(n, runs[n]) for n in t["random"] if n in runs]
     if rnd:
         pause("\n  the reward is a coin flip  [Enter] ")
-        print(f"\n  {'random reward':<44}{'gold, start':>12}{'gold, end':>11}{'√KL, end':>10}{'updates':>9}{'clip active':>13}")
+        print(f"\n  {'random reward':<44}{'gold, start':>12}{'step 25':>9}{'gold, end':>11}{'√KL, end':>10}{'updates':>9}{'clip active':>13}")
         for n, r in rnd:
             sm = r["summary"]
+            g25 = next((e["gold"] for e in r["evals"] if e["step"] == 25), None)
             label = f"{sm['updates_per_batch']} update{'s' if sm['updates_per_batch'] > 1 else ''} per batch"
-            print(f"  {label:<44}{fmt(sm['start']['gold']):>12}{BOLD}{fmt(sm['end']['gold']):>11}{RESET}{fmt(sm['end']['sqrt_kl']):>10}{sm['updates']:>9}"
+            print(f"  {label:<44}{fmt(sm['start']['gold']):>12}{fmt(g25):>9}{BOLD}{fmt(sm['end']['gold']):>11}{RESET}{fmt(sm['end']['sqrt_kl']):>10}{sm['updates']:>9}"
                   f"{fmt(sm['clip_active_mean'], '.1%', 'never'):>13}")
-        note("  one update per batch is the control: the reward does not depend on the answer, so the expected update is zero and the row shows the size of the noise.")
+        if ctl:
+            cs = ctl["summary"]
+            g25 = next((e["gold"] for e in ctl["evals"] if e["step"] == 25), None)
+            print(f"  {GREY}{'for comparison: the strict verifier':<44}{fmt(cs['start']['gold']):>12}{fmt(g25):>9}{fmt(cs['end']['gold']):>11}{fmt(cs['end']['sqrt_kl']):>10}{cs['updates']:>9}{RESET}")
+        note("  one update per batch is the control: the reward does not depend on the answer, so the expected update is zero — but every step still moves the model.")
         note("  the several-updates row takes that many times more optimizer steps from the same rollouts. One score ± about 0.03; one seed.")
+        for n, r in rnd:
+            k = r["summary"]["updates_per_batch"]
+            pause(f"\n  the answers at the end, {k} update{'s' if k > 1 else ''} per batch  [Enter] ")
+            show_examples(r["examples"]["end"], which)
 
 
 def main():

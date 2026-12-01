@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W9 demo 3（投影片 p63 前導頁、p65「Replay: demo 3」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
+# W9 demo 3（投影片 p63 前導頁、p64 示意圖、p65–p67「Replay: demo 3」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
 #
-#   ./present.sh replay               課堂：讀 runs/rehearsal/summary.json，Enter 逐段印——漏洞版的起點與終點、兩個分數對 √KL、
-#                                     同一題訓練前後的回答、嚴格版的對照、硬幣獎勵的兩列（不載模型）
+#   ./present.sh replay               課堂：讀 runs/rehearsal/summary.json，Enter 七次，順序照 p65–p67——兩個分數對 √KL、
+#                                     起點與終點加嚴格版一欄、同一題訓練前後的回答、硬幣獎勵的兩列與最後的回答（不載模型）
 #   ./present.sh test                 不載權重：verifier、硬幣、clip 的目標函數、亂數小模型上的梯度與 KL（幾秒）
 #   ./present.sh inspect              課前：沿用了 demo 2 的哪些設定；π_ref 在兩個 verifier 下各幾分；B = 0 時 KL 是 0
 #   ./present.sh rehearse             彩排：leaky、strict、coin_1、coin_k 各一個子行程（做過的跳過，--force 重跑，--only count 只跑一個）→ 彙整

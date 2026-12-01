@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W9 · Demo 3 — a verifier with a hole in it: proxy and gold against $\sqrt{\mathrm{KL}}$ (slides p63–p65)
+# W9 · Demo 3 — a verifier with a hole in it: proxy and gold against $\sqrt{\mathrm{KL}}$ (slides p63–p67)
 
 A program that checks answers cannot be flattered. It can still be fooled, because it checks only what it checks. This demo builds the smallest case we could: demo 2's task and training loop, unchanged, with a verifier that has a hole in it on purpose.
 
@@ -22,13 +22,27 @@ A second pair of runs replaces the verifier by **a coin flip**, once with one up
 | Distance from $\pi_{\text{ref}}$ | A sampled estimate of the KL divergence, in nats per answer: the mean of $\log\pi_{\boldsymbol{\theta}}(y \mid x) - \log\pi_{\text{ref}}(y \mid x)$ over answers $y$ sampled from the current policy. $\pi_{\text{ref}}$ is the same weights with the bypass switched off, evaluated on the same padded batch, so the estimate is exactly 0 before the first update. With a finite sample it can come out negative; the tables show $\sqrt{\max(\mathrm{KL}, 0)}$. |
 | Several updates per batch | The first update is demo 2's (the ratio is 1, so the clip cannot act). Each further update on the same rollouts uses the clipped surrogate $\min(\rho_t w,\ \mathrm{clip}(\rho_t, 1-\epsilon, 1+\epsilon)\,w)$ with $\epsilon = 0.2$, where $\rho_t$ is the per-token probability ratio against the first forward pass and $w$ carries the advantage. The share of tokens on which the clip is acting is recorded. This run takes four times as many optimizer steps as the others from the same number of rollouts. |
 
-Why one update per batch is the control for the coin: when the reward does not depend on the answer, the expected update is zero (the baseline argument on the slides). That row therefore shows how large the noise is, and the four-update row has to differ from it by clearly more than the noise before anything can be said.
+Why one update per batch is the control for the coin: when the reward does not depend on the answer, the expected update is zero (the baseline argument on the slides). That row was meant to show how large the noise is, and the four-update row would have to differ from it by clearly more than the noise before anything could be said. The rehearsal showed that the noise alone is enough to break the model (below).
 
 Every replay prints the caveat: one 1.7B model, one kind of problem, one seed, a few hundred steps, and a hole that was put there on purpose. **The random-reward rows cannot decide between the two explanations in this week's reading.**
 
 ## What came out
 
-Not rehearsed yet (built 2026-11-15). This section will be filled in from `runs/rehearsal/` after the rehearsal, whichever way it turns out. If the model does not find the hole within the run, that is reported as the result, together with the `count` run.
+Rehearsed on 2026-12-02 on an Apple M5 Max (64 GB) with mlx 0.32.2, `mlx-lm` at commit 872ae88 and Python 3.12, using demo 2's settings: level L3, at most 96 new tokens, learning rate $5 \times 10^{-6}$, 200 steps of 64 rollouts, $G = 8$. The four default runs were made; the `count` run, kept in reserve for the case where the model does not find the hole, was not. The records are in `runs/rehearsal/`. On the fixed evaluation problems the starting model scores 0.70 on the leaky verifier and 0.63 on the strict one: 7% of its answers already have the right number somewhere and a wrong one at the end.
+
+| | start ($\pi_{\text{ref}}$) | trained on leaky, end | trained on strict, end |
+|---|---|---|---|
+| proxy: passes the leaky verifier | 0.70 | 0.99 | 1.00 |
+| gold: passes the strict verifier | 0.63 | 0.90 | 1.00 |
+| the hole: passes leaky, fails strict | 0.07 | 0.09 | 0.00 |
+| $\sqrt{\mathrm{KL}}$ from $\pi_{\text{ref}}$ | 0 | 5.4 | 4.5 |
+| tokens per answer, numbers per answer | 36, 5.2 | 64, 9.8 | 62, 10.1 |
+
+**The leaky run.** The model did not learn to list numbers. Proxy and gold rose together within the first 25 steps (0.98 and 0.89 at step 25) and then stayed level, with no peak; the distance from $\pi_{\text{ref}}$ stopped growing at about the same time. Because every answer that passes the strict verifier also passes the leaky one, proxy minus gold is exactly the share of answers in the hole, and it stayed near a tenth: 23 of the 25 wrong answers at the end have the right number in the middle and a wrong one at the end. Trained on the strict verifier, the same loop closed the hole and reached 1.00. The clue we had planned to watch, more numbers per answer, rose just as far in the strict run: both runs learned to write out the steps of the calculation. The text of those 23 answers was not saved (the records keep the answers to the first six evaluation problems only, and those six were all right at the end).
+
+**The coin.** Neither run raised the gold score; both broke the model. With one update per batch the training answers were all wrong by step 5; from step 124 the model wrote the same six tokens, *-end the total in Celsius*, to every problem, and it ended further from $\pi_{\text{ref}}$ ($\sqrt{\mathrm{KL}}$ 7.4) than any run with an honest reward. Once all $G$ answers in a group are identical, the advantages sum to zero and the update cancels exactly, so the loop cannot leave that state: after step 149 the loss on every step was below $10^{-11}$. With four updates per batch (the clip active on 6.3% of tokens on average) the gold score went 0.63, 0.14 at step 25, 0.29 at step 75, 0.08 at the end. Why it broke so fast was not measured.
+
+One model, one kind of problem, one seed. The model is not the one in which *Spurious Rewards* reports its effect, and the problems are freshly generated, so this demo changes the model and the data at once: it cannot separate the two explanations in this week's reading.
 
 ## Requirements
 
@@ -37,7 +51,7 @@ Not rehearsed yet (built 2026-11-15). This section will be filled in from `runs/
 | Packages | The same as demo 2: `mlx`, `mlx-lm` (git commit pinned in `../versions.lock`), `numpy`, `transformers` (tokenizer), `huggingface_hub`. Python 3.11+ for `tomllib`. `replay` needs only the standard library. |
 | Other demos | `../w09_d2_grpo_scratch` must be present (its `grpo.py`, `demo.py` and `demo_config.toml` are loaded from there), and W8 demo 1 must have been run first for the model and adapter C. |
 | Device | **Apple silicon** for the real model. `./present.sh tiny` runs the whole flow on a small random model without downloading anything, also on Linux with the CPU build of MLX; its answers are three characters long, too short for the hole to be reachable. |
-| Time and memory | not rehearsed yet. |
+| Time and memory | On the M5 Max, the four runs took 2.9 hours: 20, 32, 39 and 82 minutes (`coin_1`, `strict`, `leaky`, `coin_k`). Sampling took 3.9–4.5 s per step; an update, on the steps that had one, 6.0–7.7 s; the extra forward pass for $\pi_{\text{ref}}$ in the KL estimate, 1.3 s per step; four updates per batch, 17.9 s per step. MLX reported a peak of 68.4 GB in every run, the same as demo 2. |
 
 ## Run it
 

@@ -1167,7 +1167,7 @@ W1 p21, question 3 · Leviathan et al.: in full · Chen et al.: §3–§4 · bri
 
 - a **student** $\pi_{\boldsymbol{\theta}}$ learns a **teacher**'s output distribution — every token's probability, not only the answer
 - **Hinton et al. (2015)**: on fixed data, minimise $D_{\mathrm{KL}}(\pi_{\text{teacher}} \,\Vert\, \pi_{\boldsymbol{\theta}})$, with a temperature that flattens both
-- **on-policy distillation** (W9 p72): on sequences **the student itself wrote**, token by token, minimise $D_{\mathrm{KL}}(\pi_{\boldsymbol{\theta}} \,\Vert\, \pi_{\text{teacher}})$ — GKD and MiniLLM, both ICLR 2024
+- **on-policy distillation** (W9 p74): on sequences **the student itself wrote**, token by token, minimise $D_{\mathrm{KL}}(\pi_{\boldsymbol{\theta}} \,\Vert\, \pi_{\text{teacher}})$ — GKD and MiniLLM, both ICLR 2024
 - in the ledger: $N$ itself gets smaller — so $2N$, $N\,b_{\text{w}}$ and $M_{\text{KV}}$ all shrink together. **The cost moves to a training run**
 
 ::: {.claim}
@@ -1175,7 +1175,7 @@ A distilled model is not the large model made cheap. It is a **smaller** model t
 :::
 
 ::: {.footer}
-Misconception 15 · Hinton et al., arXiv:1503.02531 · W9 p72: who proposed on-policy distillation
+Misconception 15 · Hinton et al., arXiv:1503.02531 · W9 p74: who proposed on-policy distillation
 :::
 
 ## Five ways to be "smaller": what each one reduces

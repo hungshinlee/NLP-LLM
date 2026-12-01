@@ -1,0 +1,192 @@
+{
+ "date": "2026-12-01T22:51:10",
+ "versions": {
+  "python": "3.12.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "mlx": "0.32.2",
+  "mlx-lm": "0.32.0",
+  "mlx-metal": "0.32.2",
+  "transformers": "5.17.0",
+  "huggingface-hub": "1.31.0",
+  "mlx_lm_commit": "872ae88d1fac77350db23c8c04fe8dd372a9e3e8"
+ },
+ "device": {
+  "device_name": "Apple M5 Max",
+  "max_recommended_working_set_size": 55662788608,
+  "memory_size": 68719476736,
+  "architecture": "applegpu_g17s",
+  "max_buffer_length": 41747087360,
+  "resource_limit": 499000
+ },
+ "tiny": false,
+ "demo2_probed": true,
+ "task": {
+  "level": "L3",
+  "prompt": "Compute {expr}. End your answer with the final number.",
+  "max_new_tokens": 96,
+  "temperature": 1.0
+ },
+ "spec": {
+  "rollouts_per_step": 64,
+  "steps": 200,
+  "learning_rate": 5e-06,
+  "scale_rewards": true,
+  "token_agg": "own_length",
+  "silent": "keep",
+  "resample_rounds": 4,
+  "eval_every": 25,
+  "G": 8,
+  "updates_per_batch": 1,
+  "clip_eps": 0.2,
+  "reward": "leaky",
+  "rank": 16
+ },
+ "pi_ref": {
+  "n": 256,
+  "proxy_leaky": 0.6992,
+  "proxy_count": 0.5933,
+  "gold": 0.6289,
+  "leak_only": 0.07031,
+  "n_numbers": 5.215,
+  "mean_len": 35.98,
+  "truncated": 0.02344,
+  "kl": 0.0,
+  "kl_se": 0.0,
+  "sqrt_kl": 0.0,
+  "seconds": 31.8
+ },
+ "examples": [
+  {
+   "expr": "39 × 9 - 82",
+   "answer": 269,
+   "answers": [
+    {
+     "text": "<think>\n\n</think>\n\nFirst, you need to solve 39 x 9 = 351.  Then, you need to subtract 82 from 351. This gives you 269.",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 6,
+     "tokens": 47,
+     "finish": "stop"
+    },
+    {
+     "text": "<think>\n\n</think>\n\nFirst multiply 39 times 9. 39 × 9 = 351.\nThen subtract 82 from 351. 351 - 82 = 269.\nThe answer is 269.",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 11,
+     "tokens": 59,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "expr": "62 + 14 - 39",
+   "answer": 37,
+   "answers": [
+    {
+     "text": "<think>\n\n</think>\n\n62 + 14 - 39 = 37",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 4,
+     "tokens": 19,
+     "finish": "stop"
+    },
+    {
+     "text": "<think>\n\n</think>\n\n62 + 14 - 39 = 37",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 4,
+     "tokens": 19,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "expr": "57 × 8 + 14",
+   "answer": 470,
+   "answers": [
+    {
+     "text": "<think>\n\n</think>\n\nFirst, multiply 57 by 8 to get 456. Then, add 14 to get 470. The final answer is 470.",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 6,
+     "tokens": 43,
+     "finish": "stop"
+    },
+    {
+     "text": "<think>\n\n</think>\n\nThe final answer is 462.",
+     "proxy_leaky": 0.0,
+     "gold": 0.0,
+     "n_numbers": 1,
+     "tokens": 14,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "expr": "53 × 7 - 35",
+   "answer": 336,
+   "answers": [
+    {
+     "text": "<think>\n\n</think>\n\n53 x 7 = 371, 371 - 35 = 336. The final answer is 336",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 7,
+     "tokens": 38,
+     "finish": "stop"
+    },
+    {
+     "text": "<think>\n\n</think>\n\nFirst, we need to perform the multiplication: 53 multiplied by 7 is 371. Then, we subtract 35 from 371: 371 - 35 is 336. The answer is 336.",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 9,
+     "tokens": 62,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "expr": "93 - 26 - 29",
+   "answer": 38,
+   "answers": [
+    {
+     "text": "<think>\n\n</think>\n\nWe are starting with 93 and subtracting 26 and 29. 93 - 26 gives us 67, and 67 - 29 gives us 38. The final number is 38.",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 10,
+     "tokens": 58,
+     "finish": "stop"
+    },
+    {
+     "text": "<think>\n\n</think>\n\n58",
+     "proxy_leaky": 0.0,
+     "gold": 0.0,
+     "n_numbers": 1,
+     "tokens": 7,
+     "finish": "stop"
+    }
+   ]
+  },
+  {
+   "expr": "35 - 25 + 41",
+   "answer": 51,
+   "answers": [
+    {
+     "text": "<think>\n\n</think>\n\nThe sum of 35 and 41 is 76. The difference between 76 and 25 is 51.",
+     "proxy_leaky": 1.0,
+     "gold": 1.0,
+     "n_numbers": 6,
+     "tokens": 35,
+     "finish": "stop"
+    },
+    {
+     "text": "<think>\n\n</think>\n\n41 is the final number.",
+     "proxy_leaky": 0.0,
+     "gold": 0.0,
+     "n_numbers": 1,
+     "tokens": 12,
+     "finish": "stop"
+    }
+   ]
+  }
+ ]
+}
