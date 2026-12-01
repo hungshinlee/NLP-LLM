@@ -450,8 +450,12 @@ def replay_memory(cfg: dict, fake: bool, interactive: bool = False) -> bool:
         c = m["config"]
         per, fixed = m["kv_bytes_per_token"], m["fixed_state_bytes"]
         print(f"\n  {BOLD}{m['label']}{RESET}  {m['model']}")
-        print(f"  {m['n_attn_layers']} layers with KV × {c['num_key_value_heads']} KV heads × head_dim {c['head_dim']} × b = {m['bytes_per_elem']}"
-              f"  →  {per / KiB:g} KiB / token" + (f";  fixed state {fmt(fixed).strip()} ({m.get('ssm_state_dtype')})" if fixed else ";  no fixed state")
+        if per:
+            kv = (f"  {m['n_attn_layers']} layers with KV × {c['num_key_value_heads']} KV heads × head_dim {c['head_dim']} × b = {m['bytes_per_elem']}"
+                  f"  →  {per / KiB:g} KiB / token")
+        else:   # 純 SSM（mamba2）：沒有 attention 層，config 也沒有 KV head 的鍵（2026-12-02）
+            kv = "  " + ", ".join(f"{n} × {t}" for t, n in m.get("layer_types", {}).items()) + f"  →  {BOLD}no KV cache{RESET}: 0 KiB / token"
+        print(kv + (f";  fixed state {fmt(fixed).strip()} ({m.get('ssm_state_dtype')})" if fixed else ";  no fixed state")
               + f"   (weights {fmt(m['weight_bytes']).strip()})")
         print(ROW_HDR)
         for r in m["rows"]:
@@ -459,6 +463,12 @@ def replay_memory(cfg: dict, fake: bool, interactive: bool = False) -> bool:
         s = slope_line(m["rows"], per)
         if s:
             print(f"  {s}")
+        ref = next((rec["models"][k] for k in cfg["demo"]["order"] if k in rec["models"]
+                    and rec["models"][k]["kv_bytes_per_token"] and not rec["models"][k]["fixed_state_bytes"]), None)
+        if fixed and ref and ref["kv_bytes_per_token"] > per:
+            # 公式上的交叉點：固定狀態 ÷ 兩條線每 token 的斜率差（Falcon-H1 1,361、Mamba-2 1,847 個 token）
+            print(f"  crosses {ref.get('short', ref['label'])}'s line at L ≈ {fixed / (ref['kv_bytes_per_token'] - per):,.0f} tokens"
+                  f"  (fixed state ÷ ({ref['kv_bytes_per_token'] / KiB:g} − {per / KiB:g} KiB/token))")
     keys = [k for k in cfg["demo"]["order"] if k in rec["models"] and rec["models"][k]["kv_bytes_per_token"]]
     if len(keys) >= 2:
         a, b_ = rec["models"][keys[0]], rec["models"][keys[1]]

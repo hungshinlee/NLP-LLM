@@ -66,12 +66,13 @@ short = "Falcon-H1-7B"
 note = "44 層每層 attention（2 個 KV head、head_dim 128）+ Mamba-2（24 head × 128 × d_state 256）並聯；attn_layer_indices null；每 token 44 KiB + 固定狀態；名義長度 262144。第一次要 fetch（約 4.3 GB）"
 revision = ""
 
-# 若時間：純 Mamba-2，才會是平線。只做 (a)（base 模型、沒有 chat template，(b) 不適用）；能不能載待實測。
+# 若時間：純 Mamba-2，才會是平線。只做 (a)（base 模型、沒有 chat template，(b) 不適用）。
+# 2026-12-02 載得動、(a) 量過（revision 鎖在 ../versions.lock）：五列 cache 都是 272,367,616 B（fp32 SSM 狀態 256 MiB + fp16 conv 3.75 MiB），沒有 KV。
 [models.mamba2]
 repo = "mlx-community/Mamba-Codestral-7B-v0.1-4bit"
 label = "Mamba-Codestral-7B (4-bit MLX, pure Mamba-2)"
 short = "Mamba-Codestral-7B"
-note = "mlx-lm 的 mamba2.py；每層 ArraysCache(size=2)、沒有 KV；約 4.1 GB。optional：fetch --only mamba2、rehearse --model mamba2 --part memory"
+note = "mlx-lm 的 mamba2.py；64 層每層 ArraysCache(size=2)、沒有 KV；SSM 狀態 128 head × 64 × d_state 128（fp32）；權重 4.10 GB。optional：fetch --only mamba2、rehearse --model mamba2 --part memory"
 revision = ""
 optional = true
 parts = ["memory"]

@@ -855,7 +855,7 @@ Demo 4 · `demos/w06_d4_hybrid_vs_full` · how it runs · as rehearsed
 
 {{< include assets/w06/hybrid-measured.inline.qmd >}}
 
-::: {.fragment fragment-index=2}
+::: {.fragment fragment-index=3}
 | exact match / 20 · $K = 81$ ($\approx$ 5.6k tok) · $K = 326$ ($\approx$ 22k tok) | first | $\lfloor K/4 \rfloor$ | $\lfloor K/2 \rfloor$ | $\lfloor 3K/4 \rfloor$ | last |
 |:---|:---|:---|:---|:---|:---|
 | Qwen3-8B (full attention) | 15 · 16 | 16 · 5 | 17 · 3 | 17 · 3 | 20 · 19 |
