@@ -333,7 +333,7 @@ w07-data.json chinchilla.points · arithmetic on Eq. (10), not a measurement · 
 
 ## Kaplan's 0.73 vs. Chinchilla's 0.50: two accountings
 
-![](assets/w07/embed-share.svg){width="100%"}
+{{< include assets/w07/embed-share.inline.qmd >}}
 
 | cause (Porian et al.; Pearce & Song) | what Kaplan did | why it tilts the slope |
 |:---|:---|:---|
@@ -454,7 +454,7 @@ Kumar et al., ICLR 2025 Oral (abstract) · $g(P)$'s form is in the body, not quo
 
 ## Data: $D_{\text{eff}}$ saturates with epochs; four are nearly free
 
-![](assets/w07/deff.svg){width="100%"}
+{{< include assets/w07/deff.inline.qmd >}}
 
 - Put $D^{\prime}$ for $D$ in p18's loss and re-derive: once unique data run out, extra compute buys **$N$ or more epochs** — and past ~4 epochs the value of added compute decays toward zero (abstract)
 - The same form holds for $N$ (Eq. 6), with $R^{*}_{N} < R^{*}_{D}$ · this is why 15T-token runs make the ceiling real, and why synthetic data (p63) is taken seriously
@@ -514,7 +514,7 @@ Kricheli et al., NeurIPS 2026 (abstract) · TPP = tokens per parameter · explai
 
 ## Re-tune at every size; a schedule that does not tie the length
 
-![](assets/w07/wsd.svg){width="100%"}
+{{< include assets/w07/wsd.inline.qmd >}}
 
 | reason | the fix | why it matters for a fit |
 |:---|:---|:---|
@@ -571,7 +571,7 @@ Demo 2 · `demos/w07_d2_scaling_fit` · how it runs · as rehearsed
 
 ## Replay: demo 2 — five points, one ray, the extrapolation error
 
-![](assets/w07/scaling-fit.svg){width="100%"}
+{{< include assets/w07/scaling-fit.inline.qmd >}}
 
 ::: {.fragment fragment-index=1}
 | fit | $E$ | $A$ | $\alpha$ | predicted at $N_{4}$ / measured | predicted at $N_{5}$ / measured |
@@ -740,7 +740,7 @@ Demo 3 · `demos/w07_d3_quality_filter` · how it runs · as rehearsed
 :::
 
 ::: {.fragment fragment-index=2}
-![](assets/w07/quality-fit.svg){width="100%"}
+{{< include assets/w07/quality-fit.inline.qmd >}}
 :::
 
 ::: {.footer}

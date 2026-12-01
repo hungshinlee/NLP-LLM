@@ -342,7 +342,7 @@ Hu §5.1: $\mathbf{W}_q$, $\mathbf{W}_v$ only · mlx-lm: all Linears, last 16 bl
 
 ## Series or parallel: an adapter is a box, LoRA is a road
 
-![](assets/w08/adapter-lora.svg){width="100%"}
+{{< include assets/w08/adapter-lora.inline.qmd >}}
 
 ::: {.claim}
 An adapter **sits on** the stream; LoRA **runs beside** a gate — and because it is linear, it can be folded into the gate.
@@ -558,7 +558,7 @@ Dettmers et al. §3 · mlx affine, group 64 (mlx-community/Qwen3-8B-4bit)
 
 ## Stored in 4 bits, computed in bf16
 
-![](assets/w08/qlora-forward.svg){width="100%"}
+{{< include assets/w08/qlora-forward.inline.qmd >}}
 
 $$\mathbf{Y}^{\text{BF16}} = \mathbf{X}^{\text{BF16}}\,\mathrm{doubleDequant}\big(c_1^{\text{FP32}}, c_2^{\text{k-bit}}, \mathbf{W}^{\text{NF4}}\big) + \mathbf{X}^{\text{BF16}}\mathbf{L}_1^{\text{BF16}}\mathbf{L}_2^{\text{BF16}}$$
 
@@ -960,14 +960,14 @@ Misconception 10: "forgetting means erasing" · Kotha 2024 · Zheng 2025 · CapT
 - **Lin et al.** (ICLR 2026): in domain-specific SFT, a **smaller learning rate** substantially reduces the loss of general ability — the learning rate, for the second time today — though no method removes the trade-off entirely
 - a cost bits per byte does not see: **calibration** — whether the model's confidence matches how often it is right
 - GPT-4's technical report, Fig. 8 — **a technical report, not peer-reviewed**: the pre-trained model is well calibrated (expected calibration error 0.007); after post-training, much less so (0.074)
-- calibration returns when we deploy (W11) and evaluate (W14)
+- calibration returns when we deploy (W11)
 
 ::: {.claim}
 The learning rate is the cheapest knob against forgetting. **Confidence** is the cost no bits-per-byte shows.
 :::
 
 ::: {.footer}
-Lin et al., ICLR 2026 · OpenAI, GPT-4 Technical Report, Fig. 8 · W11 · W14
+Lin et al., ICLR 2026 · OpenAI, GPT-4 Technical Report, Fig. 8 · W11
 :::
 
 ## Why RL forgets less: two explanations, one bridge to W9

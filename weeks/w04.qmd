@@ -66,6 +66,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.0, Pyt
 - Liu et al., **Muon is Scalable for LLM Training**, arXiv:2502.16982 (2025) — Moonshot's scaling of Muon to LLM size
 - Bai et al., **Kimi K2: Open Agentic Intelligence**, arXiv:2507.20534 (2025, technical report) — MuonClip and QK-clip; the abstract claims zero loss spikes over 15.5T tokens
 - DeepSeek, **DeepSeek V4 Technical Documentation** (model card, 2026-04-27) — **a specification document, not a paper**; states that Muon is used, and that the residual connection is modified by mHC
+- DeepSeek-AI, **DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence**, arXiv:2606.19348 (2026) — a technical report (a preprint, not peer-reviewed); its abstract lists manifold-constrained hyper-connections (mHC), which enhance the conventional residual connection, and the Muon optimizer
 - Hyper-connections (several learnable, mixed residual streams): search *Hyper-Connections residual stream*, *manifold-constrained hyper-connections*
 - Qwen3 dropping the QKV bias and adding QK-norm: search *Qwen3 technical report QK-Norm*
 - The Adam-side reason for warmup: search *RAdam variance of the adaptive learning rate warmup*
