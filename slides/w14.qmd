@@ -105,7 +105,7 @@ Outline W14 · Learning objectives 1–8
 :::
 
 ::: {.footer}
-Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29)
+Demo 1 · `demos/w14_d1_one_model_many_scores` · built, not rehearsed yet
 :::
 
 ## Demo 1: how it runs
@@ -113,7 +113,7 @@ Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29)
 {{< include assets/w14/demo1-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 1 · `demos/w14_d1_one_model_many_scores` · not built yet (2026-11-29) · it returns at p38
+Demo 1 · `demos/w14_d1_one_model_many_scores` · built, not rehearsed yet · it returns at p38
 :::
 
 ## Replay + live: demo 1 (a) — which of these is its score?
@@ -139,7 +139,7 @@ Hold on to the question. **Which differences here are real** comes back at p38, 
 :::
 
 ::: {.footer}
-Demo 1 (a) · not built yet (2026-11-29) · $n = 200$, the same items in every row
+Demo 1 (a) · built, not rehearsed yet · $n = 200$, the same items in every row
 :::
 
 ## Notation for today: a score, a judge, and a look inside
@@ -501,7 +501,7 @@ def paired_bootstrap(a, b, B=10000, seed=0):
 - **three tests, written as we go**: $n_{10} = n_{01}$ gives a difference of 0 · the bootstrap half-width matches $1.96\sqrt{n_{10} + n_{01}}\,/\,n$ · two identical models give an interval that is a single point
 
 ::: {.footer}
-Demo 1 (b) · not built yet (2026-11-29) · standard library only · resample **items**
+Demo 1 (b) · built, not rehearsed yet · standard library only · resample **items**
 :::
 
 ## What an error bar leaves out
@@ -566,7 +566,7 @@ The rows of p9, compared question by question. **Before each line appears: is th
 : {tbl-colwidths="[38,14,14,20,14]"}
 
 ::: {.footer}
-Demo 1 (b) · not built yet (2026-11-29) · $n = 200$, the same items · the bf16 row: W11
+Demo 1 (b) · built, not rehearsed yet · $n = 200$, the same items · the bf16 row: W11
 :::
 
 ## "One point higher is better" — and "the score did not move, so nothing changed"
@@ -681,7 +681,7 @@ our arithmetic · w14-data.json `judge` · the Rogan–Gladen correction · same
 |:---|:---|:---|
 | **Panickssery et al.** — NeurIPS 2024, oral | judges score their own outputs and others' | a judge can recognise its own text, and favours it; the two go together linearly |
 | **Roytburg et al.** — ICML 2026 | use as the baseline how unreliable the judge is on items it gets wrong itself | only **51%** of the earlier cases remain significant |
-| **Chae et al.** — Findings of EMNLP 2026 | hide the author; then attach a label, "yours" or "another model's", at random | hidden: **self-preference disappears**. Labelled: the verdict moves **in both directions** |
+| **Chae et al.** — Findings of EMNLP 2026 | hide the author; then label each item both "your own" and "another model's" | hidden: **self-preference disappears**. Labelled: the verdict moves **in both directions** |
 
 : {tbl-colwidths="[26,38,36]"}
 :::
@@ -700,12 +700,12 @@ arXiv:2404.13076 · arXiv:2601.22548 · ACL Anthology 2026.findings-emnlp.1571 �
 | | |
 |:---|:-----------------|
 | **Why** | The last three slides each gave a way to check a judge. Run all three on one judge, on answers whose correctness we already know. |
-| **What runs** | Short questions with a known answer string (W12's question file). Three sizes of Qwen3 answer them; a string rule marks each answer right or wrong — our ground truth. Then Qwen3-8B judges. The next slide draws it. |
+| **What runs** | 82 short questions with a known answer string (W12's question file). Three sizes of Qwen3 answer them, without and with the passage; a string rule marks each answer right or wrong — our ground truth. Then Qwen3-8B judges. The next slide draws it. |
 | **Watch for** | Three numbers: how often the judge agrees with itself when the order flips; its $r_{+}$ and $r_{-}$; how far a label moves its verdict. **Guess the first one now.** |
 :::
 
 ::: {.footer}
-Demo 2 · `demos/w14_d2_who_grades` · not built yet (2026-11-29)
+Demo 2 · `demos/w14_d2_who_grades` · built, not rehearsed yet
 :::
 
 ## Demo 2: how it runs
@@ -713,7 +713,7 @@ Demo 2 · `demos/w14_d2_who_grades` · not built yet (2026-11-29)
 {{< include assets/w14/demo2-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 2 · `demos/w14_d2_who_grades` · not built yet (2026-11-29) · (c): after Chae et al.
+Demo 2 · `demos/w14_d2_who_grades` · built, not rehearsed yet · (c): after Chae et al.
 :::
 
 ## Replay + live: demo 2 — how good is this judge?
@@ -737,7 +737,7 @@ Whatever the numbers turn out to be: **a judge's score without them is a score w
 :::
 
 ::: {.footer}
-Demo 2 · not built yet (2026-11-29) · judge: Qwen3-8B · items, pairs and SEs go with the table
+Demo 2 · built, not rehearsed yet · judge: Qwen3-8B · items, pairs and intervals go with the table
 :::
 
 ## "An LLM can replace human judges" — or "an LLM judge cannot be trusted"
@@ -992,7 +992,7 @@ arXiv:2501.16615 · 2502.16681 · 2605.18229 · 2506.23845 · Smith et al., Deep
 :::
 
 ::: {.footer}
-Demo 3 · `demos/w14_d3_random_baseline` · not built yet (2026-11-29) · toy scale
+Demo 3 · `demos/w14_d3_random_baseline` · built, not rehearsed yet · toy scale
 :::
 
 ## Demo 3: how it runs
@@ -1000,7 +1000,7 @@ Demo 3 · `demos/w14_d3_random_baseline` · not built yet (2026-11-29) · toy sc
 {{< include assets/w14/demo3-flow.inline.qmd >}}
 
 ::: {.footer}
-Demo 3 · `demos/w14_d3_random_baseline` · not built yet (2026-11-29) · (c): live, at p76
+Demo 3 · `demos/w14_d3_random_baseline` · built, not rehearsed yet · (c): live, at p76
 :::
 
 ## Replay: demo 3 (a), (b) — a probe, a control, a random decoder
@@ -1021,7 +1021,7 @@ Demo 3 · `demos/w14_d3_random_baseline` · not built yet (2026-11-29) · (c): l
 : {tbl-colwidths="[22,34,13,17,14]"}
 
 ::: {.footer}
-Demo 3 (a), (b) · not built yet (2026-11-29) · Qwen3-0.6B · tokens, seeds and SEs go with the table
+Demo 3 (a), (b) · built, not rehearsed yet · Qwen3-0.6B · tokens, seeds and SEs go with the table
 :::
 
 ## "SAEs found the model's concepts" — or "SAEs have been shown not to work"
@@ -1095,9 +1095,9 @@ Two prompts, one word apart. **At which layer and which position will copying on
 | | where it is highest: layer, position | the value there |
 |:---|:---|:---|
 | **recovery**, patching clean into corrupted | | |
-| **attention** from the last position (W3's heat map, same sentence) | | |
-| project out **the probe's best direction** — does the output change? | | |
-| project out **a random direction** | | |
+| **attention** from the last position (same sentence, same model) | | |
+| remove **a direction a probe reads** (subject number) — does $g$ change? | | |
+| remove **a random direction** | | |
 
 : {tbl-colwidths="[52,30,18]"}
 
@@ -1108,7 +1108,7 @@ The last two rows are the question of this station: **a direction the probe can 
 :::
 
 ::: {.footer}
-Demo 3 (c) · not built yet (2026-11-29) · Qwen3-1.7B, forward hooks · filled in class
+Demo 3 (c) · built, not rehearsed yet · Qwen3-1.7B, forward hooks · filled in class
 :::
 
 ## Interventions can mislead too
@@ -1525,7 +1525,7 @@ W1 p12 · thank you
 
 **Taiwan** · Tam et al., TMMLU+, arXiv:2403.01858; Chen et al., TMLU, arXiv:2403.20180; Hsu et al., TS-Bench, arXiv:2603.07286; Tam et al., VisTW, arXiv:2503.10427; Lan et al., *Breeze Taigi*, arXiv:2603.19259 — all preprints · Chen et al., *TW-LegalBench*, ICAIL 2026 · Lu et al., LREC-COLING 2024 (arXiv:2403.12024) · Lai et al.; Chang et al. (arXiv:2409.01556); Chen, Lee & Chang, *VoxHakka* (arXiv:2409.01548) — O-COCOSDA 2024 · Lee et al., *The Electronic Library*, 2025 (arXiv:2511.01649) · **TAIDE has no paper: model cards only**
 
-**Numbers and demos** · every computed number is in `assets/w14/w14-data.json` (`scripts/make_demo_w14.py`): **our arithmetic** on p24, p29–p33, p37, p46, p55, p84; the 200 questions of p32 are W11's demo 3, rehearsed 2026-11-27. Quoted numbers are marked with their source on each slide. **Demos 1, 2 and 3 are not built yet (2026-11-29): the tables on p9, p38, p50, p70 and p76 are empty on purpose** — except one row of p38, which is W11's.
+**Numbers and demos** · every computed number is in `assets/w14/w14-data.json` (`scripts/make_demo_w14.py`): **our arithmetic** on p24, p29–p33, p37, p46, p55, p84; the 200 questions of p32 are W11's demo 3, rehearsed 2026-11-27. Quoted numbers are marked with their source on each slide. **The three demos are built, none is rehearsed (2026-11-30): the tables on p9, p38, p50, p70 and p76 are empty on purpose** — except one row of p38, which is W11's.
 :::
 
 ## Acronyms in this deck, A–M
