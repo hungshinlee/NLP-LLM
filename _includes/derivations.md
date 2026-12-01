@@ -2,7 +2,7 @@
 
 ## Derivations and Hand-Built Components
 
-One board derivation and one component per week. Everything is demonstrated in class. The last column says **what each component needs to run on**, not how long it takes: the demo machine has no CUDA. Measured run times for the rehearsed demos — W1–W8, demos 1 and 3 of W10, and W11 (one Apple M5 Max, 64 GB) — are in each demo's README under `demos/`, next to the rehearsal records; nothing here is an estimate.
+One board derivation and one component per week. Everything is demonstrated in class. The last column says **what each component needs to run on**, not how long it takes: the demo machine has no CUDA. Measured run times for the rehearsed demos — W1–W8, demo 2 of W9, demos 1 and 3 of W10, and W11 (one Apple M5 Max, 64 GB) — are in each demo's README under `demos/`, next to the rehearsal records; nothing here is an estimate.
 
 | Week | At the board | Built by hand | Runs on |
 |:--|:--------------------------------|:----------------------------|:------|

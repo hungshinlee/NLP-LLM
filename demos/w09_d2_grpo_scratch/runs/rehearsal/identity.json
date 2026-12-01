@@ -1,0 +1,110 @@
+{
+ "date": "2026-12-01T17:05:39",
+ "versions": {
+  "python": "3.12.14",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "mlx": "0.32.2",
+  "mlx-lm": "0.32.0",
+  "mlx-metal": "0.32.2",
+  "transformers": "5.17.0",
+  "huggingface-hub": "1.31.0",
+  "mlx_lm_commit": "872ae88d1fac77350db23c8c04fe8dd372a9e3e8"
+ },
+ "device": {
+  "device_name": "Apple M5 Max",
+  "max_recommended_working_set_size": 55662788608,
+  "memory_size": 68719476736,
+  "architecture": "applegpu_g17s",
+  "max_buffer_length": 41747087360,
+  "resource_limit": 499000
+ },
+ "tiny": false,
+ "source": "advantage_final.py",
+ "seed": 20261114,
+ "seeds_tried": 1,
+ "model": "Qwen/Qwen3-1.7B-Base",
+ "task": {
+  "level": "L3",
+  "prompt": "Compute {expr}. End your answer with the final number.",
+  "max_new_tokens": 96,
+  "temperature": 1.0
+ },
+ "problem": {
+  "expr": "80 + 85 + 71",
+  "answer": 236
+ },
+ "answers": [
+  {
+   "text": "<think>\n\n</think>\n\n336",
+   "reward": 0.0,
+   "finish": "stop",
+   "tokens": 8
+  },
+  {
+   "text": "<think>\n\n</think>\n\nThe sum of 80 + 85 + 71 is 236. End the answer with the final number.",
+   "reward": 1.0,
+   "finish": "stop",
+   "tokens": 33
+  },
+  {
+   "text": "<think>\n\n</think>\n\nFirst, I'd group the numbers into two smaller groups of two numbers because addition is commutative; that is, the order in which two numbers are added does not change their sum. The sum of the first group is 80 + 85, which equals 165. The sum of the second group is 71. I'd then add those two sums: 165 + 71 = 236",
+   "reward": 1.0,
+   "finish": "length",
+   "tokens": 96
+  },
+  {
+   "text": "<think>\n\n</think>\n\nThe answer is 236.",
+   "reward": 1.0,
+   "finish": "stop",
+   "tokens": 13
+  },
+  {
+   "text": "<think>\n\n</think>\n\nThe final answer is 236.",
+   "reward": 1.0,
+   "finish": "stop",
+   "tokens": 14
+  },
+  {
+   "text": "<think>\n\n</think>\n\nThe sum of 80, 85, and 71 is 236.",
+   "reward": 1.0,
+   "finish": "stop",
+   "tokens": 26
+  },
+  {
+   "text": "<think>\n\n</think>\n\nThe sum of the numbers is 236.  The final number is 6.",
+   "reward": 0.0,
+   "finish": "stop",
+   "tokens": 24
+  },
+  {
+   "text": "<think>\n\n</think>\n\n80 + 85 + 71 = 236",
+   "reward": 1.0,
+   "finish": "stop",
+   "tokens": 20
+  }
+ ],
+ "rows": {
+  "G": 8,
+  "k": 6,
+  "mean": 0.75,
+  "s_r": 0.4330127018922193,
+  "s_r_formula": 0.4330127018922193,
+  "std_ddof1": 0.4629100498862757,
+  "ddof_ratio": 1.0690449676496976,
+  "ddof_ratio_formula": 1.0690449676496976,
+  "A_right": 0.5773502588272095,
+  "A_wrong": -1.732050895690918,
+  "A_right_formula": 0.5773502691896258,
+  "A_wrong_formula": -1.7320508075688774,
+  "advantage_matches_reference": true,
+  "n_parameters": 17432576,
+  "norm_way1": 234.91592407226562,
+  "norm_way2": 234.9158935546875,
+  "norm_diff": 2.3926908397697844e-05,
+  "relative_diff": 1.0185307144328525e-07,
+  "per_rollout_backward_seconds": 2.35,
+  "sampling_logprob_vs_recomputed_max_abs": 1.0729522705078125,
+  "loop_vs_way1_relative": 0.021457457914948463
+ },
+ "peak_gb": 13.07
+}

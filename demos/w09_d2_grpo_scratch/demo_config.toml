@@ -1,5 +1,5 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W9 demo 2（投影片 p52 前導頁、p54「Live: demo 2 (a)」、p55「Replay: demo 2 (b)」）的設定
+# W9 demo 2（投影片 p52 前導頁、p54「Live: demo 2 (a)」、p55–p57「Replay: demo 2 (b)」）的設定
 #
 # 改這個檔就能換模型、換題目難度、換 G 的網格與開關，不必動程式。
 
@@ -30,9 +30,9 @@ keys = ["self_attn.q_proj", "self_attn.k_proj", "self_attn.v_proj", "self_attn.o
 # user 那一輪的文字；{expr} 換成算式。走 tokenizer 自己的 chat template。
 prompt = "Compute {expr}. End your answer with the final number."
 # probe 會把 [task.levels] 的每一級都量一次 π_ref 的正確率；level 填正確率落在三到五成的那一級。
-# **初稿，沒量過**：probe 之後改這一行。
+# **2026-12-01 定案**：probe 量到 L3 0.54（L4、L5 0.50）；留在 L3。改級別之後 demo 3 要 rehearse --force。
 level = "L3"
-max_new_tokens = 48
+max_new_tokens = 96
 temperature = 1.0
 
 # terms：運算元個數；lo／hi：加減的運算元範圍；乘號右邊那個數另外取 mul_lo–mul_hi。
@@ -56,7 +56,7 @@ max_tries = 30
 # 每一步的 rollout 總數固定；題數 = rollouts_per_step / G。
 rollouts_per_step = 64
 steps = 200
-# Adam、常數 LR、不做 gradient clipping。**初稿，沒量過**：probe 的 LR 小掃描之後改。
+# Adam、常數 LR、不做 gradient clipping。**2026-12-01 定案**：probe 的四個 LR 在 45 步內都動，照初稿。
 learning_rate = 5e-6
 # 預設值 = GRPO 原式：除以 s_r、每段除以自己的長度、沉默的組留著（它們的更新是零）。
 scale_rewards = true
@@ -84,7 +84,7 @@ const_len = { G = 8, token_agg = "constant" }
 resample  = { G = 8, silent = "resample" }
 rank1     = { G = 8, rank = 1 }
 
-# p55 的兩張表各自用哪些 run。
+# p55、p57 的兩張表各自用哪些 run。
 [tables]
 sweep = ["G2", "G4", "G8", "G16"]
 base = "G8"
