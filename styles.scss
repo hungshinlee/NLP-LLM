@@ -70,7 +70,9 @@ main table {
   td:nth-child(2) {
     width: 31%;
     text-align: center;
-    white-space: nowrap;
+    // 2026-12-02 拿掉 white-space: nowrap：retrieval／agent loop 那幾列的式子一長，
+    // 整張表撐到約 1450 px、內容欄只有 858 px，右邊被「On this page」蓋住。
+    // 現在 KaTeX 在運算子處折行，1280 寬的視窗量過整張表不再超出內容欄。
     .katex { font-size: 1.08em; }
   }
   td:nth-child(3) { width: 48%; }

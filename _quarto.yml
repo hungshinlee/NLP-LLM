@@ -7,8 +7,8 @@ project:
     - resources.qmd
     - slides.qmd
     - supplements.qmd
-    # 目前開放 W1–W11。build_weeks.py 仍會產生 weeks/w12–w14.qmd（內容照樣過濾、
-    # 跟著大綱更新），但不 render，站上就沒有那些頁面。
+    # 目前開放 W1–W14（2026-12-02 起十四週全開）。未開放的週次 build_weeks.py 仍會產生 weeks/wNN.qmd
+    # （內容照樣過濾、跟著大綱更新），但不 render，站上就沒有那些頁面。
     # **要開放某一週：這裡加一行，並同步改 build_weeks.py 的 PUBLISHED_WEEKS
     # 與下面 sidebar 的註解區塊。**
     - weeks/w01.qmd
@@ -22,6 +22,9 @@ project:
     - weeks/w09.qmd
     - weeks/w10.qmd
     - weeks/w11.qmd
+    - weeks/w12.qmd
+    - weeks/w13.qmd
+    - weeks/w14.qmd
     - slides/*.qmd
     - supplements/*.qmd
   resources:
@@ -109,9 +112,9 @@ website:
       - section: "Part III — Systems & Scrutiny"
         contents:
           - href: weeks/w11.qmd
-      #     - href: weeks/w12.qmd
-      #     - href: weeks/w13.qmd
-      #     - href: weeks/w14.qmd
+          - href: weeks/w12.qmd
+          - href: weeks/w13.qmd
+          - href: weeks/w14.qmd
       - href: resources.qmd
         text: Resources
       # sidebar 是手維護的：新增一份補充教材時要在這裡加一行 href

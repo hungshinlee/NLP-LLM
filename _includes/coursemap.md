@@ -24,9 +24,9 @@
 <div class="cm-col">
 <div class="cm-part">Part III — Systems &amp; Scrutiny</div>
 <a class="cm-wk" href="weeks/w11.html"><span class="cm-n">W11</span><span class="cm-t">Inference efficiency</span></a>
-<div class="cm-wk cm-soon"><span class="cm-n">W12</span><span class="cm-t">RAG</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W13</span><span class="cm-t">Agentic systems</span></div>
-<div class="cm-wk cm-soon"><span class="cm-n">W14</span><span class="cm-t">Evaluation &amp; interp.</span></div>
+<a class="cm-wk" href="weeks/w12.html"><span class="cm-n">W12</span><span class="cm-t">RAG</span></a>
+<a class="cm-wk" href="weeks/w13.html"><span class="cm-n">W13</span><span class="cm-t">Agentic systems</span></a>
+<a class="cm-wk" href="weeks/w14.html"><span class="cm-n">W14</span><span class="cm-t">Evaluation &amp; interp.</span></a>
 </div>
 </div>
 <p class="cm-note"><strong>W3 and W4 are the hinge.</strong> Everything in Part III reads from two objects built there — the <em>residual stream</em> and the <em>KV cache</em> — so those two weeks are the ones not to miss.</p>

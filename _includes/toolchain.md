@@ -10,9 +10,9 @@
 | Building components by hand | Plain `torch` (MPS backend, or CPU) | The hand-built labs in W3, W4, W6 and W9 are small enough that MPS — or even CPU — finishes them in minutes |
 | Tokenizer experiments | `tokenizers`, `sentencepiece`, `tiktoken` | Pure CPU, hardware-independent. The W2 fertility table |
 | Fine-tuning demos | **`mlx_lm.lora`** | W8. QLoRA is not a flag: point `--model` at an already-quantized model and that *is* QLoRA. Adapters are merged back with `mlx_lm.fuse` |
-| Evaluation | **`mlx_lm.evaluate`** | W14. The harness itself has **no MLX backend** — the integration lives on the MLX side and registers itself into lm-eval. The workshop looks at per-item results, not just aggregate scores |
-| RAG | BM25 written by hand; a small embedding model and re-ranker (backend not yet tested on this machine); plain numpy for the index | W12. The corpus is a few thousand passages — the course's own published slides and pages — so brute-force search is enough: no approximate index and no vector database |
-| Interpretability | `transformer-lens` (**runs on CPU in practice**) | Activation patching in W14. The library declines to auto-select MPS unless `TRANSFORMERLENS_ALLOW_MPS=1`, and currently marks no torch version as MPS-safe. CPU is fine at these model sizes |
+| Evaluation | A small apparatus of our own (plain Python) on top of MLX | W14. Every setting stores a 0 or 1 per item, so two scores can be compared item by item, and the apparatus — prompt, answer extraction, item order — is changed one piece at a time. `lm-evaluation-harness` has **no MLX backend**; the integration lives on the MLX side (`mlx_lm.evaluate`), and the demos do not need it |
+| RAG | BM25 written by hand (`bm25s` as the reference in the tests); Qwen3-Embedding-0.6B and Qwen3-Reranker-0.6B through `transformers` (not yet run on this machine); plain numpy for the index | W12. The corpus is a few thousand passages — the course's own published slides and pages — so brute-force search is enough: no approximate index and no vector database |
+| Interpretability | Plain `torch` forward hooks on a `transformers` model | W14: probes and activation patching on Qwen3-0.6B / 1.7B (probes and sparse autoencoders on MPS, patching on CPU); the hook is written live in about a dozen lines. `transformer-lens` is not used: it declines to auto-select MPS unless `TRANSFORMERLENS_ALLOW_MPS=1`, and currently marks no torch version as MPS-safe |
 
 ### What cannot be demonstrated on this hardware
 

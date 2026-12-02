@@ -30,14 +30,14 @@ Three threads run through all fourteen weeks and are asked of every layer: **Rep
 
 ## What is published so far
 
-Weeks are opened on the site as they are taught. As of late November 2026, **W1–W11** are open: week pages and slides for every week, and the demo code for W1–W11 (all three W11 demos were rehearsed on the day they were built). In W10, demos 1 and 3 are published with their rehearsal records; demo 2 has not been built yet, and the slides say so on each of its slides. The W9 demos were published before their rehearsal; all three were rehearsed on 2026-12-01 and 2026-12-02, and their records are in their folders. The remaining weeks appear on the course map as greyed-out placeholders; their pages are generated but not rendered, so there are no dead links.
+Weeks are opened on the site as they are taught. As of 2 December 2026, **all fourteen weeks** are open: week pages and slides for every week. Demo code is published for W1–W11. In W10, demos 1 and 3 are published with their rehearsal records; demo 2 has not been built yet, and the slides say so on each of its slides. The W9 demos were published before their rehearsal; all three were rehearsed on 2026-12-01 and 2026-12-02, and their records are in their folders. **The W12–W14 demos have been built but not yet rehearsed, so their code is not published yet**; the slides mark each demo slide as built but not rehearsed and leave its results tables empty.
 
-| | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 | W12–W14 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Week page (positioning, learning objectives, references, demos) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | generated, not yet published |
-| Slides (`slides/wNN.qmd`, reveal.js) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Demo code (`demos/wNN_dK_*/`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (demos 1 and 3; demo 2 not built yet) | ✓ | — |
-| Handout | [Mathematical prerequisites (PDF)](handouts/w01-math-prerequisites.pdf) | | | | | | | | | | | |
+| | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 | W12 | W13 | W14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Week page (positioning, learning objectives, references, demos) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (no demos section yet) | ✓ (no demos section yet) | ✓ (no demos section yet) |
+| Slides (`slides/wNN.qmd`, reveal.js) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Demo code (`demos/wNN_dK_*/`) | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ (demos 1 and 3; demo 2 not built yet) | ✓ | not yet | not yet | not yet |
+| Handout | [Mathematical prerequisites (PDF)](handouts/w01-math-prerequisites.pdf) | | | | | | | | | | | | | |
 
 The **Syllabus** page carries the compute ledger (the shared coordinate system of the course), the four questions to ask of any paper, and a **half-life map** that says which weeks are stable for years and which need to be re-scanned against arXiv `cs.CL` / `cs.LG` and the latest ACL / EMNLP / NeurIPS / ICLR / ICML / COLM programmes before each offering. The **Resources** page lists the core textbooks, one paper per week, the derivations and hand-built components, and the toolchain the demos run on. **Supplements** holds four guides (in Chinese) for the midterm proof-of-concept report, the final paper, paper writing, and a set of problem cards for choosing a research question, sized for a single 16 GB GPU.
 
