@@ -459,7 +459,7 @@ Misconception 5: "the longer it thinks, the better" · s1 itself reports a plate
 ::: {.prose}
 | Operation | What it does to $p$ |
 |:---|:---|
-| sample $k$ times, keep any right one | $p \;\to\; 1 - (1 - p)^{k}$ |
+| sample $k$ times, keep any right one | $p \;\to\; 1 - (1 - p)^{k}$ — at $k = 16$, $0.1 \to 0.81$ |
 | majority vote | asks: is the right answer the **most common** one? |
 | a verifier | picks the right one out of the $k$, if it is there |
 | RL (last week) | pushes $p$ toward 1 — or toward 0 |
@@ -510,7 +510,7 @@ $$
 $$
 
 - in words: draw $k$ of the $n$ answers **without replacement**; the fraction is the chance that all $k$ are wrong
-- the tempting shortcut $1 - (1 - c/n)^{k}$ is **biased**
+- the tempting shortcut $1 - (1 - c/n)^{k}$ is **biased**: with $n = 4$, $c = 1$, $k = 2$ the formula gives $1 - \tfrac{3}{6} = 0.50$; the shortcut gives $0.44$
 - one pool of $n$ answers serves **every** $k$ on the curve — so neighbouring points are highly correlated. Part 5 needs this
 
 ::: {.footer}
