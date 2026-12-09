@@ -76,7 +76,7 @@ W1 p20 · W8 p16, p19, p76, p80 · w09-data.json lastweek — no new numbers
 :::
 
 ::: {.footer}
-half-time: p42 · board: p12, p18, p20, p22, p28–p30, p32, p48 · live: p35, p55 · replay: p36–p37, p56–p58, p66–p69
+half-time: p44 · board: p12, p18, p21, p24, p30–p32, p34, p50 · live: p37, p57 · replay: p38–p39, p58–p60, p68–p71
 :::
 
 ## What you should be able to do by the end of today
@@ -104,7 +104,7 @@ Outline W9 · Learning objectives 1–8
 **(b)** For a maths problem a **program** can tell whether the answer is right. **Does training still need a person?**
 :::
 
-- Keep your two lines: p78 comes back to both
+- Keep your two lines: p80 comes back to both
 - **(a)** is parts 1–3: a comparison becomes a number, then a gradient — and then the number disappears
 - **(b)** is parts 4–5: a program as the examiner, and what a program does not check
 
@@ -147,7 +147,7 @@ most papers write $\sigma$ for the group's deviation and $r_{i,t}$ for the ratio
 - where the metaphor stops: it suggests **one correct answer** exists — for writing and conversation it does not, and people disagree; and at inference **the examiner is not in the room**
 
 ::: {.footer}
-W8 p14: the library and one shelf · the metaphor returns at p21, p38, p44, p61 · W10, W13, W14
+W8 p14: the library and one shelf · the metaphor returns at p23, p40, p46, p63 · W10, W13, W14
 :::
 
 ## Preference data: one prompt, two answers, one choice
@@ -182,6 +182,7 @@ $$\mathcal{L}_{\text{RM}}(\boldsymbol{\phi}) = -\,\mathbb{E}_{(x,\,y_w,\,y_l)}\B
 
 - the same logistic loss as W1's skip-gram with negative sampling: a sigmoid of a score, a log, a sum over pairs
 - it needs comparisons to be **consistent** — not annotators to agree on a mark out of ten
+- in numbers: scores $2.0$ and $0.5$ give $\sigma(1.5) \approx 0.82$; equal scores give $\tfrac{1}{2}$
 
 ::: {.footer}
 Bradley & Terry 1952 · JM3 §8.3.2–8.3.3 (writes $o$ for $y$) · W1 p48: SGNS
@@ -197,11 +198,11 @@ $$\big(r(x, y_w) + c(x)\big) - \big(r(x, y_l) + c(x)\big) = r(x, y_w) - r(x, y_l
 - so a reward value has no absolute meaning: compare two answers **to the same prompt**; never across prompts, never across reward models
 
 ::: {.claim}
-[only differences count · 1 of 3]{.tag} Anything that depends on **$x$ alone** is invisible to a comparison. The same fact returns at **p20** (a baseline) and **p29** ($Z(x)$).
+[only differences count · 1 of 3]{.tag} Anything that depends on **$x$ alone** is invisible to a comparison. The same fact returns at **p21** (a baseline) and **p31** ($Z(x)$).
 :::
 
 ::: {.footer}
-Misconception 1: "a reward value has an absolute meaning" · p20 · p29 · p39 is its price
+Misconception 1: "a reward value has an absolute meaning" · p21 · p31 · p41 is its price
 :::
 
 ## At a glance: RLHF (reinforcement learning from human feedback)
@@ -211,9 +212,9 @@ Misconception 1: "a reward value has an absolute meaning" · p20 · p29 · p39 i
 |:---|:-----------------|
 | **Name** | No single paper. A reward learned from comparisons, then RL on it: Christiano et al. 2017. On a language model: Stiennon et al., NeurIPS 2020. The version everyone means: **InstructGPT**, Ouyang et al., NeurIPS 2022. |
 | **The question** | People can compare answers but cannot write a loss function for "a good answer". How do you train on what they prefer? |
-| **The idea** | Three stages: supervised fine-tuning (W8); a **reward model** trained on comparisons (p12); then let the model write, let the reward model score, and update on the score — with **PPO** (p24), held near the SFT model by a KL penalty (p21). |
+| **The idea** | Three stages: supervised fine-tuning (W8); a **reward model** trained on comparisons (p12); then let the model write, let the reward model score, and update on the score — with **PPO** (p26), held near the SFT model by a KL penalty (p23). |
 | **What it added** | A way to train on a signal that is **not differentiable** and **not a demonstration**: the supervision axis's third entry. |
-| **What it leaves open** | How a score becomes a gradient (p18–p20); what the KL penalty is for (p21–p22); what happens when the reward model is pushed too hard (p25); whether the reward model is needed at all (part 3). |
+| **What it leaves open** | How a score becomes a gradient (p18–p21); what the KL penalty is for (p23–p24); what happens when the reward model is pushed too hard (p27); whether the reward model is needed at all (part 3). |
 :::
 
 ::: {.footer}
@@ -245,7 +246,7 @@ This week is last week's fine-tuning with two changes: **the model writes the an
 :::
 
 ::: {.footer}
-p18 derives the third box · p19 reads it · p20–p21 repair it · SFT's row: W8 p16
+p18 derives the third box · p19 checks it · p20 reads it · p21–p23 repair it · SFT's row: W8 p16
 :::
 
 ## Policy gradient in three lines
@@ -266,6 +267,35 @@ $$\begin{aligned}
 Williams 1992 (REINFORCE) · one prompt, one whole answer, one score: no discount
 :::
 
+## The three lines, checked on two answers
+
+One prompt, two possible answers: **A** is right (score 1), **B** is wrong (score 0). One knob: $p$, the chance the model writes A.
+
+| the sampled answer | how often | score $r$ | slope of its log-probability | $r \times$ slope |
+|:---|:---|:---|:---|:---|
+| **A** | $p$ | $1$ | $\tfrac{d}{dp}\log p = +1/p$ | $+1/p$ |
+| **B** | $1 - p$ | $0$ | $\tfrac{d}{dp}\log(1-p) = -1/(1-p)$ | $0$ |
+
+: {tbl-colwidths="[21,14,12,35,18]"}
+
+- **what we should get**: $\mathcal{J}(p) = p \cdot 1 + (1-p)\cdot 0 = p$, so $d\mathcal{J}/dp = 1$
+
+::: {.fragment}
+- **what sampling gives, on average**: $p \cdot (1/p) + (1-p)\cdot 0 = 1$ — the same
+:::
+
+::: {.fragment}
+- at $p = 0.1$: nine samples in ten contribute $0$, the tenth $10$ — right on average, **noisy** one at a time
+
+::: {.claim}
+Sampling does the weighting: an answer turns up as often as its probability. And $r$ is only ever multiplied.
+:::
+:::
+
+::: {.footer}
+a worked example, numbers made up · p18's three lines with one parameter · the noise: p21–p22
+:::
+
 ## Read it as fine-tuning on your own answers, weighted by the score
 
 $$\nabla_{\boldsymbol{\theta}}\log\pi_{\boldsymbol{\theta}}(y \mid x) = \sum_{t}\nabla_{\boldsymbol{\theta}}\log\pi_{\boldsymbol{\theta}}(y_t \mid x, y_{<t})$$
@@ -276,8 +306,8 @@ $$\nabla_{\boldsymbol{\theta}}\log\pi_{\boldsymbol{\theta}}(y \mid x) = \sum_{t}
 |:---|:---|:---|
 | **SFT** (W8) | someone else's, fixed | $1$ |
 | **REINFORCE** (this slide) | the model's own, re-sampled every step | $r(x, y) - b(x)$ |
-| **DPO** (p32) | a fixed pile of pairs | $+w$ on $y_w$, $-w$ on $y_l$; $w$ = how wrong the model has the pair |
-| **GRPO**, binary reward (p48) | the model's own, $G$ per prompt | $+$ on the correct, $-$ on the wrong; size $s_r$ |
+| **DPO** (p34) | a fixed pile of pairs | $+w$ on $y_w$, $-w$ on $y_l$; $w$ = how wrong the model has the pair |
+| **GRPO**, binary reward (p50) | the model's own, $G$ per prompt | $+$ on the correct, $-$ on the wrong; size $s_r$ |
 
 : {tbl-colwidths="[24,30,46]"}
 
@@ -304,7 +334,35 @@ Scores run from 0 to 10 and nothing is subtracted. **What happens to an answer t
 :::
 
 ::: {.footer}
-p13 · p29 · the critic: p24 · the group mean: p46
+p13 · p31 · the critic: p26 · the group mean: p48
+:::
+
+## The baseline, on the same two answers
+
+Now A scores **10** and B scores **2**, and $p = 0.5$. We should get: $\mathcal{J} = 10p + 2(1-p)$, so $d\mathcal{J}/dp = 8$.
+
+| the sample | how often | nothing subtracted: $r \times$ slope | $b = 6$ subtracted: $(r - b) \times$ slope |
+|:---|:---|:---|:---|
+| **A**, scored 10 | $0.5$ | $10 \times (+2) = +20$ | $(+4) \times (+2) = +8$ |
+| **B**, scored 2 | $0.5$ | $2 \times (-2) = -4$ | $(-4) \times (-2) = +8$ |
+| **on average** | | $+8$ | $+8$ |
+
+: {tbl-colwidths="[20,14,32,34]"}
+
+::: {.fragment}
+- **the same average**, the true slope — but one sample says $+20$ and the next $-4$; with the baseline, every sample says $+8$
+- the $-4$ answers p21: a sample of B, scored 2, **lowers $p$** — B becomes *more* likely
+- the noise vanishes only because $b$ was picked for this example; in general it shrinks
+:::
+
+::: {.fragment}
+::: {.claim}
+The baseline leaves the average where it was. What it changes is **how far one sample can mislead**.
+:::
+:::
+
+::: {.footer}
+numbers made up · p21's proof in numbers · the critic: p26 · the group mean: p48
 :::
 
 ## The examiner was learned from a sample: tie the model to $\pi_{\text{ref}}$
@@ -314,7 +372,7 @@ $$\max_{\pi}\;\; \mathbb{E}_{y \sim \pi(\cdot \mid x)}\big[r(x, y)\big] \;-\; \b
 - $D_{\mathrm{KL}}(\pi \,\Vert\, \pi_{\text{ref}})$: how far the answers $\pi$ writes have moved from the answers $\pi_{\text{ref}}$ writes — W1's cross-entropy minus the entropy; zero only when the two agree
 - **a rope**: $\beta$ large, a short rope; $\beta$ small, a long one
 - why: the reward model was trained on answers **like the ones $\pi_{\text{ref}}$ writes**. Far from them, its marks mean nothing — and the optimiser goes exactly where the marks are highest
-- with a **program** as the examiner this reason disappears, and so, often, does the term (p51) — but the rope does a second job: last week, forgetting grew with the KL from the base model
+- with a **program** as the examiner this reason disappears, and so, often, does the term (p53) — but the rope does a second job: last week, forgetting grew with the KL from the base model
 
 ::: {.footer}
 Misconception 2: "the KL term is just a regulariser — optional" · W8 p70: Shenfeld et al.
@@ -349,7 +407,7 @@ $\beta$ sets how far the marks may pull. Even on a long rope the mass goes to th
 :::
 
 ::: {.footer}
-a worked example: five answers, numbers made up · p22's formula · Misconception 3
+a worked example: five answers, numbers made up · p24's formula · Misconception 3
 :::
 
 ## PPO for a language model: a ratio, a clip, a critic
@@ -393,18 +451,18 @@ Misconception 4: "reward going up is progress" · Gao et al., ICML 2023, §1, §
 |:---|:-----------------|
 | **Name** | *Direct Preference Optimization: Your Language Model is Secretly a Reward Model*, Rafailov et al., NeurIPS 2023 (arXiv:2305.18290). |
 | **The question** | RLHF trains a reward model, then a critic, then samples. The preference data were there from the start — can the policy be trained on them **directly**? |
-| **The idea** | The KL-regularised objective has a closed form (p22). Solve it for the reward; put that into Bradley–Terry (p12); $Z(x)$ cancels. What is left is a logistic loss in $\pi_{\boldsymbol{\theta}}$ and $\pi_{\text{ref}}$ only. |
+| **The idea** | The KL-regularised objective has a closed form (p24). Solve it for the reward; put that into Bradley–Terry (p12); $Z(x)$ cancels. What is left is a logistic loss in $\pi_{\boldsymbol{\theta}}$ and $\pi_{\text{ref}}$ only. |
 | **What it added** | No reward model, no sampling, no critic: preference training with **an SFT training loop**. |
-| **What it leaves open** | The derivation (p28–p30); what training looks like (p31); what the gradient does (p32); and three limits — the data are fixed (p38), only a difference is held (p39), it over-optimises anyway (p40). |
+| **What it leaves open** | The derivation (p30–p32); what training looks like (p33); what the gradient does (p34); and three limits — the data are fixed (p40), only a difference is held (p41), it over-optimises anyway (p42). |
 :::
 
 ::: {.footer}
-Rafailov et al. 2023, §4 and the appendix · JM3 §8.4.2 · demo 1: p33–p37
+Rafailov et al. 2023, §4 and the appendix · JM3 §8.4.2 · demo 1: p35–p39
 :::
 
 ## DPO, steps 1 and 2: solve the closed form for the reward
 
-**Step 1** — the optimum of the KL-regularised objective (p22):
+**Step 1** — the optimum of the KL-regularised objective (p24):
 
 $$\pi^{*}(y \mid x) = \frac{1}{Z(x)}\,\pi_{\text{ref}}(y \mid x)\,e^{r(x,y)/\beta}$$
 
@@ -417,7 +475,7 @@ $$r(x, y) = \beta\log\frac{\pi^{*}(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \bet
 - and $Z(x)$ is still there, still impossible to compute
 
 ::: {.footer}
-Rafailov et al. 2023, §4 · board, with p29–p30
+Rafailov et al. 2023, §4 · board, with p31–p32
 :::
 
 ## Step 3: $Z(x)$ cancels — the third time
@@ -433,7 +491,7 @@ $$P(y_w \succ y_l \mid x) = \sigma\!\left(\beta\log\frac{\pi^{*}(y_w \mid x)}{\p
 :::
 
 ::: {.footer}
-p13: $r + c(x)$ · p20: $r - b(x)$ · here: $c(x) = \beta\log Z(x)$
+p13: $r + c(x)$ · p21: $r - b(x)$ · here: $c(x) = \beta\log Z(x)$
 :::
 
 ## Step 4: the loss — and the assumption inside it
@@ -461,7 +519,7 @@ Rafailov et al. 2023, §4, appendix · the same shape as $\mathcal{L}_{\text{RM}
 :::
 
 ::: {.footer}
-Rafailov et al. 2023, §4 · TRL: `precompute_ref_log_probs` · compare p15, p75
+Rafailov et al. 2023, §4 · TRL: `precompute_ref_log_probs` · compare p15, p77
 :::
 
 ## Reading the gradient: a contrast, weighted by how wrong the pair is
@@ -476,7 +534,7 @@ Four properties you can check in code:
 4. $\beta \to 0$: loss $\to \log 2$, gradient $\to \mathbf{0}$ · $\beta$ large: a hard verdict — zero if the pair is ordered right, large if not
 
 ::: {.footer}
-Rafailov et al. 2023, §4 · p19's table, third row · property 3 returns at p39
+Rafailov et al. 2023, §4 · p20's table, third row · property 3 returns at p41
 :::
 
 ## Before Demo 1: six lines of loss, five tests, one real run
@@ -484,7 +542,7 @@ Rafailov et al. 2023, §4 · p19's table, third row · property 3 returns at p39
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | The derivation took four boards; the result is six lines of code. Before trusting it, check the four properties of p32 — and then watch what it does to a real model. |
+| **Why** | The derivation took four boards; the result is six lines of code. Before trusting it, check the four properties of p34 — and then watch what it does to a real model. |
 | **What runs** | **(a) live**: `dpo_loss(logp_w, logp_l, ref_w, ref_l, beta)`, written from scratch; its inputs are four whole-answer log-probabilities. Four tests, plus a fifth against the PyTorch snippet in the DPO paper's appendix. **(b) replay**: last week's model ($\pi_{\text{ref}}$) writes six answers to each of 100 prompts; a **hard-coded rule** picks $y_w$ and $y_l$ (a shorter answer that ends properly wins) — 176 pairs; DPO with LoRA at three values of $\beta$, 200 steps each. |
 | **Expect** (a) | $\log 2$ at the start; lower when `logp_w` rises; unchanged when both shift together; the two limits of $\beta$. |
 | **Watch for** (b) | The loss falls. Does $\log\pi_{\boldsymbol{\theta}}(y_w \mid x)$ rise? Look at the two log-probabilities **separately**, not at their difference. |
@@ -587,32 +645,32 @@ Misconception 5: "DPO is an equivalent replacement for PPO" · both abstracts ·
 
 ## Limit 2: only the difference is held — both can fall
 
-- the loss sees $\log\pi_{\boldsymbol{\theta}}(y_w) - \log\pi_{\boldsymbol{\theta}}(y_l)$ and nothing else (p32, property 3): **both can fall together**, the mass going to a third answer that is in no pair
+- the loss sees $\log\pi_{\boldsymbol{\theta}}(y_w) - \log\pi_{\boldsymbol{\theta}}(y_l)$ and nothing else (p34, property 3): **both can fall together**, the mass going to a third answer that is in no pair
 - **Pal et al.** (a preprint): in theory the standard loss can lower the likelihood of the preferred answer, as long as the relative probability rises
 - **Razin et al.**, ICLR 2025 — *likelihood displacement*: train a model to prefer `No` over `Never`, and the probability of **`Yes`** rises sharply
 - used to train refusals, the same effect took Llama-3-8B-Instruct's refusal rate from **74.4%** to **33.4%**
-- **demo 1** (p36–p37): at $\beta = 0.05$ and $0.1$ the loss fell to 0.01 and $\log\pi_{\boldsymbol{\theta}}(y_w)$ fell on 99% and 95% of the pairs
+- **demo 1** (p38–p39): at $\beta = 0.05$ and $0.1$ the loss fell to 0.01 and $\log\pi_{\boldsymbol{\theta}}(y_w)$ fell on 99% and 95% of the pairs
 
 ::: {.claim .warn}
 [only differences count · the price]{.tag} The invariance that cancelled $Z(x)$ is the same one that lets both answers sink.
 :::
 
 ::: {.footer}
-Misconception 6: "the DPO loss fell, so $y_w$ became more likely" · Razin et al., abstract · p35–p37
+Misconception 6: "the DPO loss fell, so $y_w$ became more likely" · Razin et al., abstract · p37–p39
 :::
 
 ## Limit 3: no reward model, and it still over-optimises
 
-- p25's curve needed a reward model to be pushed too hard. DPO has none
+- p27's curve needed a reward model to be pushed too hard. DPO has none
 - **Rafailov et al.**, NeurIPS 2024: DPO-style methods degrade in a similar way at larger KL budgets — often **before one epoch** over the data is finished
-- why it is not a surprise: the implicit reward $\hat{r}_{\boldsymbol{\theta}} = \beta\log\dfrac{\pi_{\boldsymbol{\theta}}}{\pi_{\text{ref}}}$ **is** a reward model (p30), learned from the same finite pile
+- why it is not a surprise: the implicit reward $\hat{r}_{\boldsymbol{\theta}} = \beta\log\dfrac{\pi_{\boldsymbol{\theta}}}{\pi_{\text{ref}}}$ **is** a reward model (p32), learned from the same finite pile
 
 ::: {.claim}
 Removing the examiner from the pipeline does not remove the examiner's problem.
 :::
 
 ::: {.footer}
-Rafailov et al. 2024, abstract (the same first author as DPO) · p25
+Rafailov et al. 2024, abstract (the same first author as DPO) · p27
 :::
 
 ## Variants in one table — and what a shipped recipe uses
@@ -642,7 +700,7 @@ So far the examiner **was a person, or had learned from people**. From here it i
 :::
 
 ::: {.footer}
-p5's route · first half: p9–p41 · second half: p43–p76
+p5's route · first half: p9–p43 · second half: p45–p78
 :::
 
 # Some answers need no person: a program can check them {.section-title}
@@ -680,7 +738,7 @@ Lambert et al., *Tülu 3*, COLM 2025 · W1 p20: the fourth entry, "a verifiable 
 | **The question** | PPO needs a critic to supply the baseline — a second network to train and to hold. Can the baseline come from somewhere cheaper? |
 | **The idea** | Answer the same prompt $G$ times. Each answer's advantage is its reward **relative to the group**: $\hat{A}_i = (r_i - \bar{r})/s_r$. The other $G-1$ answers are the baseline. |
 | **What it added** | One network fewer (the abstract: *optimizing the memory usage of PPO*); and comparing within a group subtracts each prompt's difficulty for free. |
-| **What it leaves open** | What the update really is (p48); three biases and the variants that fix them (p49–p51); how large $G$ should be (p49, p75). |
+| **What it leaves open** | What the update really is (p50); three biases and the variants that fix them (p51–p53); how large $G$ should be (p51, p77). |
 :::
 
 ::: {.footer}
@@ -707,7 +765,7 @@ $$\mathcal{J}_{\text{GRPO}}(\boldsymbol{\theta}) = \mathbb{E}\left[\frac{1}{G}\s
 
 $$\hat{A}_i = \frac{r_i - \bar{r}}{s_r}$$
 
-Five places where a choice was made — each is a switch on p51:
+Five places where a choice was made — each is a switch on p53:
 
 1. **$\div\, s_r$** in the advantage
 2. **$1/\lvert y_i \rvert$**: each answer's tokens averaged over its own length
@@ -727,9 +785,13 @@ One prompt, $G$ answers, $k$ correct ($0 < k < G$). Then $\bar{r} = \dfrac{k}{G}
 
 $$\hat{A}_i = \frac{1 - k/G}{s_r}\ \ \text{(correct)}, \qquad \hat{A}_i = -\frac{k/G}{s_r}\ \ \text{(wrong)}$$
 
-Let $\overline{\nabla}_{+}$ and $\overline{\nabla}_{-}$ be the mean of $\nabla_{\boldsymbol{\theta}}\log\pi_{\boldsymbol{\theta}}(y_i \mid x)$ over the correct and over the wrong answers. On the first step ($\rho = 1$, p24):
+Let $\overline{\nabla}_{+}$ and $\overline{\nabla}_{-}$ be the mean of $\nabla_{\boldsymbol{\theta}}\log\pi_{\boldsymbol{\theta}}(y_i \mid x)$ over the correct and over the wrong answers. On the first step ($\rho = 1$, p26):
 
 $$\frac{1}{G}\sum_{i=1}^{G}\hat{A}_i\,\nabla_{\boldsymbol{\theta}}\log\pi_{\boldsymbol{\theta}}(y_i \mid x) \;=\; \frac{1}{G\,s_r}\cdot\frac{k\,(G-k)}{G}\,\big(\overline{\nabla}_{+} - \overline{\nabla}_{-}\big) \;=\; s_r\,\big(\overline{\nabla}_{+} - \overline{\nabla}_{-}\big)$$
+
+::: {.small}
+Check on p48's group ($G = 4$, $k = 2$, $s_r = \tfrac{1}{2}$; $\nabla_i$ is answer $i$'s gradient): $\tfrac{1}{4}(\nabla_1 - \nabla_2 - \nabla_3 + \nabla_4) = \tfrac{1}{2}\big(\tfrac{\nabla_1 + \nabla_4}{2} - \tfrac{\nabla_2 + \nabla_3}{2}\big)$
+:::
 
 ::: {.claim}
 The step that matters: $k(G-k)/G^2$ **is** $s_r^2$ — the variance $\bar{r}\,(1 - \bar{r})$ of a 0/1 score. Divide by $s_r$ and one $s_r$ is left.
@@ -743,19 +805,19 @@ three lines of algebra, done on the board · also Theorem 1 of Bay & Yearick 202
 
 {{< include assets/w09/sr.inline.qmd >}}
 
-- **a contrast**, as in DPO (p32): correct up, wrong down — but the program decides which is which, and the model wrote both a moment ago
+- **a contrast**, as in DPO (p34): correct up, wrong down — but the program decides which is which, and the model wrote both a moment ago
 - **divide by $s_r$ or not**: the dashed curve is what is left without it — the *question-level difficulty bias* of Liu et al.
 - **$k = 0$ or $k = G$**: no update. A prompt answered correctly with probability $p$ is silent with probability $p^{G} + (1-p)^{G}$ — at $p = 0.3$: $0.58$ for $G = 2$, $0.25$ for $G = 4$, $0.06$ for $G = 8$
 
 ::: {.footer}
-Misconception 8 (first half): "a larger $G$ is always better" · Liu et al., COLM 2025 · p75
+Misconception 8 (first half): "a larger $G$ is always better" · Liu et al., COLM 2025 · p77
 :::
 
 ## Entropy collapse: exploration stops early
 
 - **entropy**: how spread out the model's next-token distribution is. High: it still tries different things. Low: it writes the same answer every time
 - **Cui et al.** 2025 (a preprint): in RL for reasoning models the policy's entropy **drops sharply early in training**, and performance saturates with it
-- why it matters here: with $G$ identical answers, $k$ is $0$ or $G$ — **every group is silent** (p49), however large $G$ is. The update that sharpened the model is the one that ends its learning
+- why it matters here: with $G$ identical answers, $k$ is $0$ or $G$ — **every group is silent** (p51), however large $G$ is. The update that sharpened the model is the one that ends its learning
 - two switches on the next slide aim at this: DAPO's **clip-higher** ($\epsilon_{\text{high}} > \epsilon_{\text{low}}$: let unlikely tokens rise) — and a KL to $\pi_{\text{ref}}$ does it bluntly
 
 ::: {.footer}
@@ -786,7 +848,7 @@ Misconception 9: "four algorithms" · DAPO, Dr. GRPO: published · GSPO, SAPO: p
 
 | The reason | What it is | How strong |
 |:---|:---|:---|
-| **the algebra** (p48) | with binary rewards the update is $s_r \times$ a contrast; dividing by $s_r$, dropping $s_r = 0$, re-weighting tokens all act on that one line | exact — for binary rewards, the first step, no clip, no KL |
+| **the algebra** (p50) | with binary rewards the update is $s_r \times$ a contrast; dividing by $s_r$, dropping $s_r = 0$, re-weighting tokens all act on that one line | exact — for binary rewards, the first step, no clip, no KL |
 | **the code** | TRL 1.13.0's `GRPOTrainer` covers them with three arguments; the default `loss_type` is already `"dapo"`, and the docs advise against `"grpo"` for its length bias | source code, not literature |
 | **the measurement** | ScaleRL (ICLR 2026 oral; more than 400,000 GPU-hours): loss aggregation, normalisation, curriculum, off-policy algorithm mainly change **efficiency**; they barely move the asymptote | one large study's abstract |
 
@@ -805,7 +867,7 @@ Bay & Yearick 2026 states the identity as a theorem: a two-author preprint · Sc
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p48 is three lines of algebra about gradients nobody has seen. Check it on real gradients; then find out how often a group is silent, and what each switch on p51 does to a small model. |
+| **Why** | p50 is three lines of algebra about gradients nobody has seen. Check it on real gradients; then find out how often a group is silent, and what each switch on p53 does to a small model. |
 | **What runs** | The task: integer arithmetic **generated on the spot** (three two-digit numbers; $\pi_{\text{ref}}$ is right five to six times in ten). Nothing can have been memorised. The verifier: the last number in the answer equals the result. **(a) live**: five lines for the advantage; the update computed two ways. **(b) replay**: a hand-written loop — sample, verify, advantage, **one** update per batch — at $G \in \{2, 4, 8, 16\}$ with rollouts per step held fixed; then each switch once; then LoRA rank 1 vs. 16. |
 | **Expect** (a) | The two ways agree to floating-point error. `std` dividing by $G$ and by $G-1$ differ by $\sqrt{G/(G-1)}$. |
 | **Watch for** (b) | How many groups are silent at each $G$ — and is it $p^{G} + (1-p)^{G}$? Which takes longer on this machine: sampling, or updating? |
@@ -884,7 +946,7 @@ Step 1: *The answer is −103.* Step 200: *First, subtract 17 from 54: 54 − 17
 :::
 
 ::: {.footer}
-Demo 2 (b) · replay · rehearsed 2026-12-01 · p49's formula with $p$ near 1 · one seed
+Demo 2 (b) · replay · rehearsed 2026-12-01 · p51's formula with $p$ near 1 · one seed
 :::
 
 ## Replay: demo 2 (b) — four switches on a task already solved
@@ -934,8 +996,8 @@ Lightman et al., ICLR 2024 · Math-Shepherd, ACL 2024 · Zhang et al., Findings 
 | The examiner | Its blind spot | What the model learns | Evidence, and its kind |
 |:---|:---|:---|:---|
 | **a person** | fluent, confident agreement | to agree with the user | Sharma et al., ICLR 2024 · one deployment post-mortem (a blog post) |
-| **a learned examiner** | answers unlike any it has seen | to go where its marks are wrong | Gao et al., ICML 2023 (p25) — a synthetic setup |
-| **a program** | everything it does not check | to satisfy the check, not the task | a workshop paper · EMNLP 2026 · ICLR 2026 · ICML 2026 (p63) |
+| **a learned examiner** | answers unlike any it has seen | to go where its marks are wrong | Gao et al., ICML 2023 (p27) — a synthetic setup |
+| **a program** | everything it does not check | to satisfy the check, not the task | a workshop paper · EMNLP 2026 · ICLR 2026 · ICML 2026 (p65) |
 
 : {tbl-colwidths="[18,24,26,32]"}
 
@@ -985,7 +1047,7 @@ Misconception 11: "a verifiable reward cannot be hacked" · the four abstracts �
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p25's two lines came from a learned examiner in a synthetic setup. Does the same picture appear with a **program** — on a task where nothing can have been memorised? |
+| **Why** | p27's two lines came from a learned examiner in a synthetic setup. Does the same picture appear with a **program** — on a task where nothing can have been memorised? |
 | **What runs** | Demo 2's task and loop, with one change. The **leaky** verifier gives 1 if the correct number appears **anywhere** in the answer. The **strict** one (the last number equals the result) is never shown to the model; it is the gold. One run records both scores, the KL from $\pi_{\text{ref}}$, the answer's length, and how many numbers it contains. Next to it: the same loop trained on the strict verifier; a wider hole, kept in reserve; and two runs whose reward is **a coin flip**. |
 | **Watch for** | The two scores against $\sqrt{\mathrm{KL}}$: do they separate? What do the answers look like after training? And under a random reward: does the gold score move at all? |
 :::
@@ -1021,7 +1083,7 @@ No peak: the gold rose with the proxy within 25 steps and stayed about a tenth b
 :::
 
 ::: {.footer}
-Demo 3 · replay, 2026-12-02 · the program version of p25 · one model, one task, one seed
+Demo 3 · replay, 2026-12-02 · the program version of p27 · one model, one task, one seed
 :::
 
 ## Replay: demo 3 — the same loop, trained on an honest verifier
@@ -1060,7 +1122,7 @@ $57 \times 8 + 14$, after training: *First, compute 57 × 8. This can be broken 
 
 ::: {.fragment fragment-index=1}
 ::: {.claim}
-Within 10 steps every answer ran to the cap with full marks, and the gold fell to 0. The difference from p66: how easy the hole was to fall into.
+Within 10 steps every answer ran to the cap with full marks, and the gold fell to 0. The difference from p68: how easy the hole was to fall into.
 :::
 :::
 
@@ -1089,7 +1151,7 @@ Neither coin run raised the gold — both wrecked it. An update with zero expect
 :::
 
 ::: {.footer}
-Demo 3 · replay, 2026-12-02 · one model, one task, one seed · **it cannot decide between p70's two papers**
+Demo 3 · replay, 2026-12-02 · one model, one task, one seed · **it cannot decide between p72's two papers**
 :::
 
 ## This week's reading: random rewards raise the score too
@@ -1126,7 +1188,7 @@ If **the clip** is the cause, what should happen when you (i) take one update pe
 :::
 
 ::: {.footer}
-Shao et al. in full; Wu et al. §4.1, §4.3 · demo 3's random-reward runs (p69)
+Shao et al. in full; Wu et al. §4.1, §4.3 · demo 3's random-reward runs (p71)
 :::
 
 # What does it cost? {.section-title}
@@ -1141,7 +1203,7 @@ and $2N\,G\,(L_{\text{in}} + L_{\text{out}})$ more if a KL to $\pi_{\text{ref}}$
 
 ::: {.fragment}
 ::: {.claim .warn}
-Sampling is **19%** of the FLOPs (**26%** with LoRA) — but it is decoding, one token at a time. FLOPs are not seconds: demo 2 measured the split on this machine (p56).
+Sampling is **19%** of the FLOPs (**26%** with LoRA) — but it is decoding, one token at a time. FLOPs are not seconds: demo 2 measured the split on this machine (p58).
 :::
 :::
 
@@ -1155,7 +1217,7 @@ this course's bookkeeping, not a paper's claim · W8 p29: LoRA $\approx 4N$ · W
 |:---|:---|:---|
 | **rank 1** is enough under RL | SFT has a target on every token; RL brings back **one score per answer** (one *episode*) — one bit, for right-or-wrong. There is little to store | Thinking Machines: two **blog posts** |
 | RL changes **little** | only 5%–30% of the parameters are updated; training that subnetwork alone recovers the result | Mukherjee et al., NeurIPS 2025 |
-| RL **forgets less** | two explanations stand (KL from the base; on-policy data). A third angle: the closed form (p22) is the policy **nearest** $\pi_{\text{ref}}$ with enough reward | Shenfeld et al., ICLR 2026 · Chen et al., ICML 2026 |
+| RL **forgets less** | two explanations stand (KL from the base; on-policy data). A third angle: the closed form (p24) is the policy **nearest** $\pi_{\text{ref}}$ with enough reward | Shenfeld et al., ICLR 2026 · Chen et al., ICML 2026 |
 
 : {tbl-colwidths="[20,52,28]"}
 
@@ -1214,9 +1276,9 @@ Misconception 13: "on-policy distillation was proposed by Thinking Machines" · 
 p7 asked: (a) you think A is better than B — how does that sentence train a model? (b) a program can check the answer — does training still need a person?
 :::
 
-- **(a) Three ways, in order of how much machinery they need.** Train an examiner on such sentences and follow its marks (p12, p18). Or skip the examiner: push A up **and B down**, weighted by how wrong the model has the pair (p32). Either way the sentence says only which is better — never by how much, never why (p13)
-- **(b) Not to mark the answers — and yes, for everything the program does not check.** One score times the gradient of the model's own answer is the whole method (p18, p48); the program sees the final number and nothing else (p46, p63)
-- and whoever the examiner is: pushed hard enough, its score and the score you wanted **part company** (p25; in demo 3 by a tenth, or all the way once the hole was easy to fall into — p66, p68) — and training shows you only the first
+- **(a) Three ways, in order of how much machinery they need.** Train an examiner on such sentences and follow its marks (p12, p18). Or skip the examiner: push A up **and B down**, weighted by how wrong the model has the pair (p34). Either way the sentence says only which is better — never by how much, never why (p13)
+- **(b) Not to mark the answers — and yes, for everything the program does not check.** One score times the gradient of the model's own answer is the whole method (p18, p50); the program sees the final number and nothing else (p48, p65)
+- and whoever the examiner is: pushed hard enough, its score and the score you wanted **part company** (p27; in demo 3 by a tenth, or all the way once the hole was easy to fall into — p68, p70) — and training shows you only the first
 
 ::: {.footer}
 compare with your two lines from p7 · W10: spend the compute at answer time
@@ -1293,11 +1355,11 @@ Same master as W8 p77 · one row added, two merged · $\alpha$, $\beta$ (W7), $\
 ## Next week: spend the compute at answer time
 
 - the supervision axis has **four entries** ticked. The sixth — extra compute at test time — is next: instead of changing the weights, let the model **think longer, or answer several times**
-- three things to have ready: **pass@$k$** — sample $k$ answers; the prompt counts as solved if any one is right; today's **verifier** and **best-of-$n$** (p25) — next week they choose among answers instead of training on them; and **chain of thought** (CoT): the model writes its reasoning before its answer
+- three things to have ready: **pass@$k$** — sample $k$ answers; the prompt counts as solved if any one is right; today's **verifier** and **best-of-$n$** (p27) — next week they choose among answers instead of training on them; and **chain of thought** (CoT): the model writes its reasoning before its answer
 - one question carried over, undecided: does RL push a model **beyond what its base model could already do**? Two papers, two answers — next week
 
 ::: {.ask}
-Before then: **Shao et al., *Spurious Rewards***, in full (§2–§5; the derivation in Appendix B is titled a *Conjecture* — watch how the main text cites it), with **Wu et al., §4.1 and §4.3**. One sentence for each of the four questions (p71).
+Before then: **Shao et al., *Spurious Rewards***, in full (§2–§5; the derivation in Appendix B is titled a *Conjecture* — watch how the main text cites it), with **Wu et al., §4.1 and §4.3**. One sentence for each of the four questions (p73).
 :::
 
 ::: {.claim}
@@ -1327,35 +1389,35 @@ This week the examiner trained the model. Next week the examiner sits in the exa
 
 **On-policy distillation** · Agarwal et al., *GKD*, ICLR 2024 (arXiv:2306.13649) · Gu et al., *MiniLLM*, ICLR 2024 (arXiv:2306.08543) · Yang et al., *Qwen3 Technical Report*, arXiv:2505.09388 · Lu & Thinking Machines Lab, *On-Policy Distillation*, 2025-10-27 — **a blog post**; it cites the three above · **next week** · Yue et al., NeurIPS 2025 Oral (arXiv:2504.13837)
 
-**Numbers and demos** · every computed number is in `assets/w09/w09-data.json` (`scripts/make_demo_w09.py`); the curves on p25 are a schematic of Gao et al.'s functional form, not their data · **Demo 1 was rehearsed on 2026-12-02** (`demos/w09_d1_dpo_scratch/runs/rehearsal/`; p36–p37, key `demo1`; p35's last column is filled in live) · **Demo 2 on 2026-12-01** (`demos/w09_d2_grpo_scratch/runs/rehearsal/`; p56–p58, key `demo2`; p55's right column is filled in live) · **Demo 3 on 2026-12-02** (`demos/w09_d3_leaky_reward/runs/rehearsal/`; p66–p69, key `demo3`)
+**Numbers and demos** · every computed number is in `assets/w09/w09-data.json` (`scripts/make_demo_w09.py`); the curves on p27 are a schematic of Gao et al.'s functional form, not their data · **Demo 1 was rehearsed on 2026-12-02** (`demos/w09_d1_dpo_scratch/runs/rehearsal/`; p38–p39, key `demo1`; p37's last column is filled in live) · **Demo 2 on 2026-12-01** (`demos/w09_d2_grpo_scratch/runs/rehearsal/`; p58–p60, key `demo2`; p57's right column is filled in live) · **Demo 3 on 2026-12-02** (`demos/w09_d3_leaky_reward/runs/rehearsal/`; p68–p71, key `demo3`)
 :::
 
 ## Acronyms in this deck, A–G
 
 | | |
 |:----|:----------------|
-| CoT | chain of thought (p83) |
-| DAPO | Decoupled Clip and Dynamic sAmpling Policy Optimization, Yu et al. 2025 (p47) |
-| DPO | direct preference optimization, Rafailov et al. 2023 (p27) |
-| Dr. GRPO | Group Relative Policy Optimization Done Right, Liu et al. 2025 (p47) |
+| CoT | chain of thought (p85) |
+| DAPO | Decoupled Clip and Dynamic sAmpling Policy Optimization, Yu et al. 2025 (p49) |
+| DPO | direct preference optimization, Rafailov et al. 2023 (p29) |
+| Dr. GRPO | Group Relative Policy Optimization Done Right, Liu et al. 2025 (p49) |
 | FLOPs | floating-point operations (W1) |
-| GKD | Generalized Knowledge Distillation, Agarwal et al. 2024 (p76) |
+| GKD | Generalized Knowledge Distillation, Agarwal et al. 2024 (p78) |
 | GPU | graphics processing unit (W1) |
-| GRPO | group relative policy optimization, DeepSeekMath §4.1 (p45) |
-| GSPO | Group Sequence Policy Optimization, Zheng et al. 2025 (p47) |
+| GRPO | group relative policy optimization, DeepSeekMath §4.1 (p47) |
+| GSPO | Group Sequence Policy Optimization, Zheng et al. 2025 (p49) |
 
 ## Acronyms in this deck, I–P
 
 | | |
 |:----|:----------------|
-| IPO | Azar et al.'s $\Psi$PO with $\Psi$ the identity map (p41) |
+| IPO | Azar et al.'s $\Psi$PO with $\Psi$ the identity map (p43) |
 | KL | Kullback–Leibler (divergence) (W8) |
-| KTO | Kahneman–Tversky Optimization, Ethayarajh et al. 2024 (p41) |
+| KTO | Kahneman–Tversky Optimization, Ethayarajh et al. 2024 (p43) |
 | KV | key–value (cache) (W3) |
 | LoRA | low-rank adaptation (W8) |
 | MoE | mixture of experts (W6) |
-| ORM, PRM | outcome / process reward model (p59) |
-| PPO | proximal policy optimization, Schulman et al. 2017 (p24) |
+| ORM, PRM | outcome / process reward model (p61) |
+| PPO | proximal policy optimization, Schulman et al. 2017 (p26) |
 
 ## Acronyms in this deck, R–Z
 
@@ -1365,10 +1427,10 @@ This week the examiner trained the model. Next week the examiner sits in the exa
 | RL | reinforcement learning (p14) |
 | RLAIF | reinforcement learning from AI feedback (p11) |
 | RLHF | reinforcement learning from human feedback (p14) |
-| RLVR | reinforcement learning with verifiable rewards (p44) |
+| RLVR | reinforcement learning with verifiable rewards (p46) |
 | RM | reward model (p12) |
-| SAPO | Soft Adaptive Policy Optimization, Gao et al. 2025 (p47) |
+| SAPO | Soft Adaptive Policy Optimization, Gao et al. 2025 (p49) |
 | SFT | supervised fine-tuning (W8) |
 | SGNS | skip-gram with negative sampling (W1) |
-| SimPO | Simple Preference Optimization, Meng et al. 2024 (p41) |
-| TRL | Transformer Reinforcement Learning: Hugging Face's post-training library (named p31) |
+| SimPO | Simple Preference Optimization, Meng et al. 2024 (p43) |
+| TRL | Transformer Reinforcement Learning: Hugging Face's post-training library (named p33) |
