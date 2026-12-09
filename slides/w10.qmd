@@ -597,7 +597,7 @@ Misconception 8: "it cannot be gamed" · Gao et al., ICML 2023, §2 · Snell et 
 :::
 
 ::: {.footer}
-Demo 2 · `demos/w10_d2_many_samples` · **not built yet** · (b) waits for W9's demo 2
+Demo 2 · `demos/w10_d2_many_samples` · **not built yet**
 :::
 
 ## Demo 2: how it runs
@@ -799,7 +799,7 @@ Misconception 11: "RL adds" / "RL only redistributes" · also Wu (Fang); Matsuta
 | generated arithmetic, 200 problems, $n = 256$ | pass@1 | pass@16 | pass@256 | share with $\hat{p} = 0$ |
 |:---|:---|:---|:---|:---|
 | $\pi_{\text{ref}}$, trained level | | | | |
-| after GRPO (W9 demo 2), trained level | | | | |
+| after GRPO (W9 demo 2's loop), trained level | | | | |
 | $\pi_{\text{ref}}$, one level harder | | | | |
 | after GRPO, one level harder | | | | |
 
@@ -809,11 +809,11 @@ Misconception 11: "RL adds" / "RL only redistributes" · also Wu (Fang); Matsuta
 - **not controlled**: one small model · arithmetic only · two hundred RL steps
 
 ::: {.claim .warn}
-Not measured yet — it waits for last week's demo 2. A crossover or none: either way it is **one row in the table**, not a verdict.
+Not measured yet: this demo is not built. A crossover or none: either way it is **one row in the table**, not a verdict.
 :::
 
 ::: {.footer}
-Demo 2 (b) · replay · not built · needs the weights of `w09_d2_grpo_scratch`
+Demo 2 (b) · replay · not built yet · trains with the loop of `w09_d2_grpo_scratch`
 :::
 
 ## This week's reading: one curve, two readings
