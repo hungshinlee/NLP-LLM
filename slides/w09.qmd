@@ -354,12 +354,13 @@ a worked example: five answers, numbers made up · p22's formula · Misconceptio
 
 ## PPO for a language model: a ratio, a clip, a critic
 
-For answers sampled from $\pi_{\text{old}}$, with advantage $\hat{A} = r - b$:
+For answers sampled from $\pi_{\text{old}}$, with advantage $\hat{A} = r - b$; $\rho_{i,t}$ is the ratio for token $t$ of answer $i$:
 
 $$\mathcal{J}_{\text{PPO}}(\boldsymbol{\theta}) = \mathbb{E}\Big[\min\big(\rho\,\hat{A},\;\; \operatorname{clip}(\rho,\,1-\epsilon,\,1+\epsilon)\,\hat{A}\big)\Big], \qquad \rho_{i,t} = \frac{\pi_{\boldsymbol{\theta}}(y_{i,t} \mid x, y_{i,<t})}{\pi_{\text{old}}(y_{i,t} \mid x, y_{i,<t})}$$
 
 - **the ratio** $\rho$: the answers were written by $\pi_{\text{old}}$; after one update $\pi_{\boldsymbol{\theta}}$ is no longer that model. $\rho$ corrects for it
 - **the clip**: hold $\rho$ inside $[1-\epsilon,\,1+\epsilon]$ so that one batch cannot drag the model far
+- **the $\min$**: take the smaller — a gain from leaving that range is not counted; a loss is
 - at $\boldsymbol{\theta} = \boldsymbol{\theta}_{\text{old}}$: $\rho = 1$, the clip does nothing, and the gradient is $\hat{A}\,\nabla\log\pi_{\boldsymbol{\theta}}$ — **the first step is REINFORCE with a baseline**. The clip matters only from the second step on the same batch
 - **the critic**: one more network to train and to hold in memory
 
@@ -731,7 +732,7 @@ Let $\overline{\nabla}_{+}$ and $\overline{\nabla}_{-}$ be the mean of $\nabla_{
 $$\frac{1}{G}\sum_{i=1}^{G}\hat{A}_i\,\nabla_{\boldsymbol{\theta}}\log\pi_{\boldsymbol{\theta}}(y_i \mid x) \;=\; \frac{1}{G\,s_r}\cdot\frac{k\,(G-k)}{G}\,\big(\overline{\nabla}_{+} - \overline{\nabla}_{-}\big) \;=\; s_r\,\big(\overline{\nabla}_{+} - \overline{\nabla}_{-}\big)$$
 
 ::: {.claim}
-The step that matters: $k(G-k)/G^2$ **is** $s_r^2$. Divide by $s_r$ and one $s_r$ is left.
+The step that matters: $k(G-k)/G^2$ **is** $s_r^2$ — the variance $\bar{r}\,(1 - \bar{r})$ of a 0/1 score. Divide by $s_r$ and one $s_r$ is left.
 :::
 
 ::: {.footer}
@@ -1152,7 +1153,7 @@ this course's bookkeeping, not a paper's claim · W8 p29: LoRA $\approx 4N$ · W
 
 | W8 left open | This week's reading of it | Evidence, and its kind |
 |:---|:---|:---|
-| **rank 1** is enough under RL | SFT has a target on every token; RL brings back **one score per answer** — one bit, for right-or-wrong. There is little to store | Thinking Machines: two **blog posts** |
+| **rank 1** is enough under RL | SFT has a target on every token; RL brings back **one score per answer** (one *episode*) — one bit, for right-or-wrong. There is little to store | Thinking Machines: two **blog posts** |
 | RL changes **little** | only 5%–30% of the parameters are updated; training that subnetwork alone recovers the result | Mukherjee et al., NeurIPS 2025 |
 | RL **forgets less** | two explanations stand (KL from the base; on-policy data). A third angle: the closed form (p22) is the policy **nearest** $\pi_{\text{ref}}$ with enough reward | Shenfeld et al., ICLR 2026 · Chen et al., ICML 2026 |
 
