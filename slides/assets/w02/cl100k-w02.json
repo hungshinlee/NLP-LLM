@@ -1,0 +1,173 @@
+{
+ "made_by": "slides/scripts/measure_cl100k_w02.py",
+ "tiktoken": "0.14.0",
+ "encoding": "cl100k_base",
+ "n_vocab": 100277,
+ "mergeable_ranks_sha256": "19c9c3a081405345fdf7a8745a68ae2564f183f1372609e9788514a122c27450",
+ "encoding_for_model": {
+  "gpt-4": "cl100k_base",
+  "gpt-3.5-turbo": "cl100k_base"
+ },
+ "texts_from": "demos/w02_d1_fertility/runs/rehearsal/table.json",
+ "texts_time": "2026-09-20T14:07:16",
+ "crosscheck": "gpt2 and o200k recomputed here equal the rehearsal on every row",
+ "counts": {
+  "zh_city": {
+   "row": "zh_city",
+   "part": "",
+   "cl100k": 319,
+   "chars": 209,
+   "bytes": 627
+  },
+  "zh_city_en": {
+   "row": "zh_city_en",
+   "part": "",
+   "cl100k": 165,
+   "chars": 753,
+   "bytes": 753
+  },
+  "zh_city_hans": {
+   "row": "zh_city_hans",
+   "part": "",
+   "cl100k": 274,
+   "chars": 209,
+   "bytes": 627
+  },
+  "taigi": {
+   "row": "taigi",
+   "part": "",
+   "cl100k": 102,
+   "chars": 61,
+   "bytes": 184
+  },
+  "tailo_nfc": {
+   "row": "tailo",
+   "part": "NFC",
+   "cl100k": 25,
+   "chars": 42,
+   "bytes": 51
+  },
+  "tailo_nfd": {
+   "row": "tailo",
+   "part": "NFD",
+   "cl100k": 39,
+   "chars": 51,
+   "bytes": 60
+  },
+  "hakka": {
+   "row": "hakka",
+   "part": "",
+   "cl100k": 26,
+   "chars": 15,
+   "bytes": 47
+  },
+  "python": {
+   "row": "python",
+   "part": "",
+   "cl100k": 89,
+   "chars": 260,
+   "bytes": 260
+  },
+  "numbers_3.14159265358979": {
+   "row": "numbers",
+   "part": "3.14159265358979",
+   "cl100k": 7,
+   "chars": 16,
+   "bytes": 16
+  },
+  "numbers_1234567": {
+   "row": "numbers",
+   "part": "1234567",
+   "cl100k": 3,
+   "chars": 7,
+   "bytes": 7
+  }
+ },
+ "variants": {
+  "tailo_nfd": {
+   "label": "Tâi-lô sentence, NFC -> NFD",
+   "visible_to_reader": "no",
+   "cl100k_base_text": 25,
+   "cl100k_changed": 39,
+   "ratio": 1.56,
+   "chars_shown_base": 42,
+   "chars_shown_changed": 42,
+   "codepoints_changed": 51,
+   "cl100k_after_fix": 25,
+   "fix_restores": true
+  },
+  "zh_nfd": {
+   "label": "paragraph, NFC -> NFD (no effect on Han characters)",
+   "visible_to_reader": "no",
+   "cl100k_base_text": 319,
+   "cl100k_changed": 319,
+   "ratio": 1.0,
+   "chars_shown_base": 209,
+   "chars_shown_changed": 209,
+   "codepoints_changed": 209,
+   "cl100k_after_fix": 319,
+   "fix_restores": true
+  },
+  "zh_zwsp": {
+   "label": "paragraph, a zero-width space (U+200B) after every character",
+   "visible_to_reader": "no",
+   "cl100k_base_text": 319,
+   "cl100k_changed": 529,
+   "ratio": 1.66,
+   "chars_shown_base": 209,
+   "chars_shown_changed": 209,
+   "codepoints_changed": 418,
+   "cl100k_after_fix": 319,
+   "fix_restores": true
+  },
+  "zh_ivs": {
+   "label": "paragraph, a variation selector (U+E0100) after every Han character",
+   "visible_to_reader": "glyph may change",
+   "cl100k_base_text": 319,
+   "cl100k_changed": 1072,
+   "ratio": 3.36,
+   "chars_shown_base": 209,
+   "chars_shown_changed": 209,
+   "codepoints_changed": 397,
+   "cl100k_after_fix": 319,
+   "fix_restores": true
+  },
+  "zh_dup": {
+   "label": "paragraph published twice (two documents)",
+   "visible_to_reader": "only if someone looks",
+   "cl100k_base_text": 319,
+   "cl100k_changed": 638,
+   "ratio": 2.0,
+   "chars_shown_base": 209,
+   "chars_shown_changed": 209,
+   "codepoints_changed": 418,
+   "cl100k_after_fix": 319,
+   "fix_restores": true
+  }
+ },
+ "fix": {
+  "steps": [
+   "NFC",
+   "drop Unicode category Cf and variation selectors",
+   "drop exact duplicate documents"
+  ],
+  "nfkc_on_paragraph": {
+   "chars_changed": 16,
+   "which": [
+    "， U+FF0C -> ,",
+    "： U+FF1A -> :",
+    "； U+FF1B -> ;"
+   ],
+   "cl100k_before": 319,
+   "cl100k_after": 319
+  }
+ },
+ "compress": {
+  "zlib9_paragraph": 448,
+  "zlib9_paragraph_twice": 460,
+  "zlib9_paragraph_zwsp": 540,
+  "utf8_paragraph": 627,
+  "utf8_paragraph_twice": 1254,
+  "utf8_paragraph_zwsp": 1254
+ }
+}

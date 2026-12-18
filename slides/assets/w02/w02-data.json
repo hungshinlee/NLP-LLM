@@ -1369,5 +1369,195 @@
    }
   },
   "qwen_over_mistral_bytes_per_token": 1.93
+ },
+ "moda": {
+  "reported": {
+   "start_e8": 6,
+   "now_e8": 65,
+   "largest_contributor_e8": 35,
+   "source": "MODA press release 2026-12-07 (taic.moda.gov.tw/news/2); award rules 2026-07, §貳.一.(四)",
+   "ruler_named_in_release": false,
+   "ruler_in_award_rules": "OpenAI tokenizer, GPT-4/GPT-3.5 version",
+   "encoding_for_model": {
+    "gpt-4": "cl100k_base",
+    "gpt-3.5-turbo": "cl100k_base"
+   }
+  },
+  "bars": [
+   {
+    "key": "gpt2",
+    "label": "GPT-2",
+    "zh": 468,
+    "en": 164
+   },
+   {
+    "key": "cl100k",
+    "label": "cl100k",
+    "zh": 319,
+    "en": 165
+   },
+   {
+    "key": "mistral",
+    "label": "Mistral",
+    "zh": 272,
+    "en": 176
+   },
+   {
+    "key": "o200k",
+    "label": "o200k",
+    "zh": 193,
+    "en": 162
+   },
+   {
+    "key": "llama3",
+    "label": "Llama 3",
+    "zh": 190,
+    "en": 165
+   },
+   {
+    "key": "gemma4",
+    "label": "Gemma 4",
+    "zh": 164,
+    "en": 160
+   },
+   {
+    "key": "breeze",
+    "label": "Breeze",
+    "zh": 146,
+    "en": 176
+   },
+   {
+    "key": "qwen38",
+    "label": "Qwen3.8",
+    "zh": 141,
+    "en": 164
+   }
+  ],
+  "spread": {
+   "zh_max_over_min_without_gpt2": 2.26,
+   "en_max_over_min": 1.1,
+   "cl100k_rank_zh": 2,
+   "n_tokenizers": 8,
+   "cl100k_tokens_per_char_zh": 1.53,
+   "cl100k_tokens_per_char_en": 0.22
+  },
+  "readings_assume_like_p10": [
+   {
+    "unit": "cl100k tokens (as reported)",
+    "e8": 65
+   },
+   {
+    "unit": "o200k tokens",
+    "e8": 39.3
+   },
+   {
+    "unit": "Llama 3 tokens",
+    "e8": 38.7
+   },
+   {
+    "unit": "Gemma 4 tokens",
+    "e8": 33.4
+   },
+   {
+    "unit": "Breeze tokens",
+    "e8": 29.7
+   },
+   {
+    "unit": "Qwen3.8 tokens",
+    "e8": 28.7
+   },
+   {
+    "unit": "characters",
+    "e8": 42.6
+   },
+   {
+    "unit": "UTF-8 bytes",
+    "e8": 127.8
+   }
+  ],
+  "board": [
+   {
+    "key": "tailo_nfd",
+    "before": 25,
+    "after": 39,
+    "ratio": 1.56,
+    "after_fix": 25,
+    "visible": "no"
+   },
+   {
+    "key": "zh_zwsp",
+    "before": 319,
+    "after": 529,
+    "ratio": 1.66,
+    "after_fix": 319,
+    "visible": "no"
+   },
+   {
+    "key": "zh_dup",
+    "before": 319,
+    "after": 638,
+    "ratio": 2.0,
+    "after_fix": 319,
+    "visible": "only if someone looks"
+   },
+   {
+    "key": "zh_ivs",
+    "before": 319,
+    "after": 1072,
+    "ratio": 3.36,
+    "after_fix": 319,
+    "visible": "glyph may change"
+   },
+   {
+    "key": "zh_nfd",
+    "before": 319,
+    "after": 319,
+    "ratio": 1.0,
+    "after_fix": 319,
+    "visible": "no"
+   }
+  ],
+  "lang": {
+   "mandarin_tokens_per_char": 1.53,
+   "taigi_tokens_per_char": 1.67,
+   "hakka_tokens_per_char": 1.73,
+   "taigi_over_mandarin": 1.09,
+   "hakka_over_mandarin": 1.13,
+   "traditional_tokens": 319,
+   "simplified_tokens": 274,
+   "traditional_over_simplified": 1.16
+  },
+  "fix": {
+   "steps": [
+    "NFC",
+    "drop Unicode category Cf and variation selectors",
+    "drop exact duplicate documents"
+   ],
+   "nfkc_on_paragraph": {
+    "chars_changed": 16,
+    "which": [
+     "， U+FF0C -> ,",
+     "： U+FF1A -> :",
+     "； U+FF1B -> ;"
+    ],
+    "cl100k_before": 319,
+    "cl100k_after": 319
+   }
+  },
+  "compress": {
+   "zlib9_paragraph": 448,
+   "zlib9_paragraph_twice": 460,
+   "zlib9_paragraph_zwsp": 540,
+   "utf8_paragraph": 627,
+   "utf8_paragraph_twice": 1254,
+   "utf8_paragraph_zwsp": 1254
+  },
+  "measured_with": {
+   "tiktoken": "0.14.0",
+   "encoding": "cl100k_base",
+   "texts_time": "2026-09-20T14:07:16",
+   "cl100k_from": "assets/w02/cl100k-w02.json",
+   "others_from": "demos/w02_d1_fertility/runs/rehearsal/table.json"
+  }
  }
 }
