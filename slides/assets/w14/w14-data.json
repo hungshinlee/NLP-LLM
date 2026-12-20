@@ -796,5 +796,98 @@
    "model": "Gemini-2.5-Pro",
    "human": 0.92
   }
+ },
+ "worked": {
+  "p17": {
+   "p50_099": 0.6050060671375364,
+   "p50_098": 0.36416968008711675,
+   "src": "our arithmetic: p^n with n = 50 (W13's formula); a one-point drop per step, a 24-point drop in 'all 50 right'"
+  },
+  "p23": {
+   "shuffles": 99,
+   "p_value_if_first": 0.01,
+   "src": "made_up: a permutation test with 99 shuffles — the principle of Oren et al.'s test, not their numbers"
+  },
+  "p24": {
+   "se_old_pts": 1.10138103395511,
+   "se_new_pts": 1.2649110640673518,
+   "se_diff_pts": 1.6772120265357113,
+   "src": "the `fresh` section, per exam"
+  },
+  "p30": {
+   "var_factor": 3.0,
+   "se_factor": 1.7320508075688772,
+   "src": "our arithmetic: c = 5, rho = 0.5"
+  },
+  "p33": {
+   "n10": 12,
+   "n01": 6,
+   "z": 1.4142135623730951,
+   "sqrt18": 4.242640687119285,
+   "src": "our arithmetic: one column of the `mcnemar` table, spelled out"
+  },
+  "p35": {
+   "n": 200,
+   "K": 10,
+   "R": 3,
+   "runs_once": 2000,
+   "runs": 6000,
+   "src": "our arithmetic: demo 1 has 200 items and 10 rows (demo_config.toml); R = 3 is made_up"
+  },
+  "p42": {
+   "gap20": 0.5287505638922686,
+   "gap100": 0.6400649998028851,
+   "gap400": 0.9090909090909091,
+   "src": "the Elo scale (base 10, 400 points): P(win) = 1 / (1 + 10^(-gap/400)); textbook, not a number from the Arena"
+  },
+  "p45": {
+   "pairs": 100,
+   "same_both_orders": 70,
+   "consistency": 0.7,
+   "decided_by_position_at_least": 30,
+   "src": "made_up: 100 pairs, each judged in both orders"
+  },
+  "p46": {
+   "p": 0.2,
+   "q": 0.3400000000000001,
+   "src": "the `judge` line at p = 0.2: a judge with r+ = 0.9, r- = 0.2 reports 0.34"
+  },
+  "p57": {
+   "d": 1024,
+   "m": 16384,
+   "k": 32,
+   "expansion": 16,
+   "share_nonzero": 0.001953125,
+   "src": "the setting of demo 3 (b): demos/w14_d3_random_baseline/demo_config.toml (built 2026-11-30, not rehearsed)"
+  },
+  "p67": {
+   "latents": 131072,
+   "share": 0.3,
+   "shared": 39321.6,
+   "src": "Paulo & Belrose's 30% of 131K, as a count (our arithmetic)"
+  },
+  "p74": {
+   "g_clean": 4.0,
+   "g_corrupted": -2.0,
+   "g_patched": 2.5,
+   "recovery": 0.75,
+   "src": "made_up logit differences, to read the formula once"
+  },
+  "p82": {
+   "free": 0.14,
+   "paid": "almost never",
+   "gap_about": 0.14,
+   "src": "quotes.greenblatt: the compliance gap is about 14 points"
+  },
+  "p85": {
+   "ln20": 2.995732273553991,
+   "src": "our arithmetic: e^(-nr) = 0.05 gives nr = ln 20"
+  },
+  "p94": {
+   "n_2pts": 864.3282482916,
+   "n_1pt": 3457.3129931664,
+   "ratio": 4.0,
+   "src": "the `power` table: halve the difference, four times the items"
+  }
  }
 }

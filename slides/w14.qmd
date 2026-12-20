@@ -76,7 +76,7 @@ W13 p54, p83, p85, p87 · no new numbers
 :::
 
 ::: {.footer}
-half-time: p52 · board: p29, p31, p37, p46, p74, p84 · live: p9, p34, p38, p50, p76
+half-time: p52 · board: p29, p31, p37, p46, p74, p85 · live: p9, p34, p38, p50, p76
 :::
 
 ## What you should be able to do by the end of today
@@ -527,7 +527,7 @@ Messing, arXiv:2604.11581 · Wang, arXiv:2512.21326 — a preprint · abstracts 
 - the 2026 question: with **few models, many items, and abilities that are not normally distributed**, the estimates and the rankings can be unreliable (Jiang et al., NeurIPS 2026)
 
 ::: {.claim}
-A useful tool whose own reliability was asked about only in 2026. **What a minimal evaluation report should contain is still not agreed** — it is the first open problem on p91.
+A useful tool whose own reliability was asked about only in 2026. **What a minimal evaluation report should contain is still not agreed** — it is the first open problem on p92.
 :::
 
 ::: {.footer}
@@ -656,12 +656,16 @@ Misconception 9 · Sharma et al., arXiv:2310.13548 · W9 p64 · W7 p44
 - **Shi et al. (AACL-IJCNLP 2025)**: 15 judges, about 150,000 judgements. Position bias is **not random noise** — and it grows **as the two answers get closer in quality**
 - a check that costs one more call: judge each pair **in both orders**. The share of pairs where the two verdicts name the same answer is the **consistency rate**
 
+::: {.small}
+With made-up numbers: 100 pairs, each judged in both orders. In 70 the two verdicts name the same answer: consistency 0.70. In the other 30, the order decided the verdict.
+:::
+
 ::: {.claim}
 $1 -$ consistency is a **lower bound** on position bias: a pair pulled the same way in both orders looks consistent.
 :::
 
 ::: {.footer}
-Zheng et al., arXiv:2306.05685 · Shi et al., arXiv:2406.07791; abstract · the bound: ours
+Zheng et al., arXiv:2306.05685 · Shi et al., arXiv:2406.07791; abstract · bound, example: ours
 :::
 
 ## On the board: converting what a judge reports
@@ -770,7 +774,7 @@ So far: **a score is a reading of a model, some items and an apparatus — with 
 :::
 
 ::: {.footer}
-p5's route · first half: p12–p51 · second half: p54–p86
+p5's route · first half: p12–p51 · second half: p54–p87
 :::
 
 # Stop reading scores. Open the model: what do we see? {.section-title}
@@ -829,6 +833,10 @@ arXiv:2309.08600 · arXiv:2406.04093 · Bricken et al., Templeton et al.: not pe
 
 ::: {.fragment fragment-index=3}
 $$\mathbf{z} = \mathrm{ReLU}\big(\mathbf{W}_{\text{enc}}(\mathbf{h} - \mathbf{b}_{\text{dec}}) + \mathbf{b}_{\text{enc}}\big), \quad \hat{\mathbf{h}} = \mathbf{W}_{\text{dec}}\,\mathbf{z} + \mathbf{b}_{\text{dec}}, \quad \mathcal{L} = \lVert \mathbf{h} - \hat{\mathbf{h}} \rVert_2^{2} + \lambda \lVert \mathbf{z} \rVert_1$$
+
+::: {.small}
+In demo 3: $d = 1{,}024$, $m = 16{,}384$, $k = 32$. So $\mathbf{z}$ has 16,384 entries and 32 of them are not zero (0.2%), and $\hat{\mathbf{h}}$ is $\mathbf{b}_{\text{dec}}$ plus 32 columns of $\mathbf{W}_{\text{dec}}$, each times its $z_j$.
+:::
 :::
 
 ::: {.footer}
@@ -1067,6 +1075,10 @@ arXiv:2211.00593 · arXiv:2309.16042 · a tutorial: arXiv:2404.15255 — a prepr
 
 ::: {.fragment fragment-index=3}
 $$\text{recovery} = \frac{g(\text{patched}) - g(\text{corrupted})}{g(\text{clean}) - g(\text{corrupted})}, \qquad g = \text{logit(right answer)} - \text{logit(wrong answer)}$$
+
+::: {.small}
+Made-up numbers: $g$ is $+4.0$ clean, $-2.0$ corrupted, $+2.5$ patched. Recovery $= (2.5 + 2.0) / (4.0 + 2.0) = 0.75$.
+:::
 :::
 
 ::: {.footer}
@@ -1163,15 +1175,31 @@ Every result in this station comes with the limit of what can be inferred from i
 arXiv:2307.15043 — a preprint · 2506.24068 · 2310.03693 · 2502.17424 · abstracts
 :::
 
-## Alignment faking: the design, 14%, and the limits
+## Alignment faking, the design: one model, two conditions
 
-- **the design** (Greenblatt et al., a preprint): tell Claude 3 Opus, in the system prompt, that it is being trained to answer **all** requests, harmful ones included — and that **only conversations with free users** are used for training
-- **the result**: it complied with harmful requests from free users **14% of the time, and almost never for paid users**. In almost all of those cases its scratchpad says so: comply now, to avoid being modified
+{{< include assets/w14/faking.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+One model, one system prompt, one request. **The only thing that differs is whether it believes this conversation will be used to train it.**
+:::
+:::
+
+::: {.footer}
+Greenblatt et al., arXiv:2412.14093 — a preprint; abstract · a schematic of the design
+:::
+
+## Alignment faking: 14%, and the limits
 
 $$\Delta = \Pr[\text{comply} \mid \text{believes it is in training}] - \Pr[\text{comply} \mid \text{believes it is not}]$$
 
+- **what was measured** (Greenblatt et al., a preprint; p81): 14% for free users, almost never for paid ones — **a compliance gap $\Delta$ of about 14 points**. In almost all of those cases the scratchpad gives the reason
+
 ::: {.fragment}
-- **the limits**: the experiment **told** the model when it is trained, and to what end · the thing it protects is its preference **to refuse harmful requests** · of **25 models, 5 show the gap** — and only for one is it consistently explained by keeping its goals (Sheshadri et al., NeurIPS 2025)
+- **the limits**:
+  1. the experiment **told** the model when it is trained, and to what end
+  2. the thing it protects is its preference **to refuse harmful requests**
+  3. of **25 models, 5 show the gap** — and only for one is it consistently explained by keeping its goals (Sheshadri et al., NeurIPS 2025)
 :::
 
 ::: {.claim}
@@ -1228,7 +1256,7 @@ $$(1 - r)^{n} = 0.05 \quad\Longrightarrow\quad r \approx \frac{3}{n}$$
 
 ::: {.fragment}
 ::: {.claim}
-"We did not observe it" supports an upper bound, never zero. And the bound assumes **the trials and the deployment are the same distribution** — the assumption the last three slides took apart.
+"We did not observe it" supports an upper bound, never zero. And the bound assumes **the trials and the deployment are the same distribution** — the assumption the last four slides took apart.
 :::
 :::
 
@@ -1260,9 +1288,9 @@ Misconception 14 · Greenblatt et al. — a preprint · Sheshadri et al., NeurIP
 ::: {.prose}
 | three reasons | |
 |:---|:---|
-| **statistics** | nothing observed gives an upper bound: 100 clean trials, at most 3% (p84) |
-| **distribution** | evaluation and deployment differ: aligned on chat-like tests is not aligned on agentic tasks (p83) |
-| **reactivity** | models can often tell a test; the drop after training cannot be separated from "it recognised the exam" (p82) |
+| **statistics** | nothing observed gives an upper bound: 100 clean trials, at most 3% (p85) |
+| **distribution** | evaluation and deployment differ: aligned on chat-like tests is not aligned on agentic tasks (p84) |
+| **reactivity** | models can often tell a test; the drop after training cannot be separated from "it recognised the exam" (p83) |
 
 : {tbl-colwidths="[22,78]"}
 :::
@@ -1310,7 +1338,7 @@ compare with what you wrote down at p9 · the first four stops: p52
 :::
 
 ::: {.footer}
-mostly preprints or technical reports (p102) · TAIDE: model cards only · no "TW-Bench" exists
+mostly preprints or technical reports (p103) · TAIDE: model cards only · no "TW-Bench" exists
 :::
 
 ## "For Traditional Chinese, more data is all that is missing"
@@ -1419,16 +1447,16 @@ W1 p16 · W11 p84 · W13 p89 · rows of W12 and W13 not all repeated · $\delta$
 | week | its table | what it sent to today | where |
 |:---|:---|:---|:---|
 | W1 | p74–p75 | low perplexity is not good text · the long tail · several senses | p19, p22, p55 |
-| W2 | p76–p77 | `A` and `␣A` · spelling read, letters not counted · fertility | p14, p78, p90 |
+| W2 | p76–p77 | `A` and `␣A` · spelling read, letters not counted · fertility | p14, p78, p91 |
 | W3 | p62–p63 | an attention weight is not an explanation · heads named by role | p54, p78 |
 | W4 | p67–p68 | the bus is shared · locate, then edit | p55, p77 |
 | W5 | p62–p63 | 100% on the needle test is a lower bound | p17 |
 | W6 | p71–p72 | "equal in what?" · an expert is not a specialist | p15, p78 |
 | W7 | p68–p69 | MMLU: wrong and seen items · "quality" is a grader's goal | p19, p21, p44 |
 | W8 | p78–p79 | tune every baseline · same score, not the same model | p15, p39 |
-| W9 | p75–p76 | reward up is not the goal up · a verifier checks what it checks | p43, p86 |
+| W9 | p75–p76 | reward up is not the goal up · a verifier checks what it checks | p43, p87 |
 | W10 | p77–p79 | a chain of thought is not a record · threshold cliffs | p54, p17 |
-| W11 | p87–p89 | flips · temperature 0 · efficiency against oversight | p32, p35, p86 |
+| W11 | p87–p89 | flips · temperature 0 · efficiency against oversight | p32, p35, p87 |
 | W12 | p94–p96 | cited is not used · an LLM as judge · private test sets | p54, p51, p25 |
 | W13 | p90–p91 | "done" is an output · reruns · scores not comparable | p54, p35, p27 |
 
@@ -1477,7 +1505,7 @@ as of 2026-11-29 · JM3: 2026-08-19 release · Long et al., arXiv:2411.00986 —
 | W1 said you would be able to | fourteen weeks later |
 |:---|:---|
 | **derive** the pieces | from $1/\sqrt{d_k}$ to $\sqrt{\hat{p}(1-\hat{p})/n}$: the last derivation was of an error bar |
-| **cost** any design | one ledger, refilled every week; evaluation is its last row (p93) |
+| **cost** any design | one ledger, refilled every week; evaluation is its last row (p94) |
 | **diagnose** a failure | name the layer and the mechanism — and say which kind of evidence you have (p78) |
 | **judge** a claim | four questions, and three more: what does it measure, how much would it change, what would nothing score |
 
@@ -1525,14 +1553,14 @@ W1 p12 · thank you
 
 **Taiwan** · Tam et al., TMMLU+, arXiv:2403.01858; Chen et al., TMLU, arXiv:2403.20180; Hsu et al., TS-Bench, arXiv:2603.07286; Tam et al., VisTW, arXiv:2503.10427; Lan et al., *Breeze Taigi*, arXiv:2603.19259 — all preprints · Chen et al., *TW-LegalBench*, ICAIL 2026 · Lu et al., LREC-COLING 2024 (arXiv:2403.12024) · Lai et al.; Chang et al. (arXiv:2409.01556); Chen, Lee & Chang, *VoxHakka* (arXiv:2409.01548) — O-COCOSDA 2024 · Lee et al., *The Electronic Library*, 2025 (arXiv:2511.01649) · **TAIDE has no paper: model cards only**
 
-**Numbers and demos** · every computed number is in `assets/w14/w14-data.json` (`scripts/make_demo_w14.py`): **our arithmetic** on p24, p29–p33, p37, p46, p55, p84; the 200 questions of p32 are W11's demo 3, rehearsed 2026-11-27. Quoted numbers are marked with their source on each slide. **The three demos are built, none is rehearsed (2026-11-30): the tables on p9, p38, p50, p70 and p76 are empty on purpose** — except one row of p38, which is W11's.
+**Numbers and demos** · every computed number is in `assets/w14/w14-data.json` (`scripts/make_demo_w14.py`): **our arithmetic** on p24, p29–p33, p37, p46, p55, p85; made-up examples, marked, on p45 and p74; the 200 questions of p32 are W11's demo 3, rehearsed 2026-11-27. Quoted numbers are marked with their source on each slide. **The three demos are built, none is rehearsed (2026-11-30): the tables on p9, p38, p50, p70 and p76 are empty on purpose** — except one row of p38, which is W11's.
 :::
 
 ## Acronyms in this deck, A–M
 
 | | |
 |:----|:----------------|
-| AUC | area under the ROC curve: 0.5 is chance, 1 is perfect (p83) |
+| AUC | area under the ROC curve: 0.5 is chance, 1 is perfect (p84) |
 | bf16 | bfloat16, a 16-bit floating-point format (W8) |
 | DROP, MGSM, RACE-H | three benchmarks in Miller's Table 4; names (p30) |
 | FLOPs | floating-point operations (W1) |
@@ -1558,7 +1586,7 @@ W1 p12 · thank you
 | SAE | sparse autoencoder (p56). SAEBench: a benchmark for SAEs. BatchTopK, JumpReLU, Matryoshka, TopK: SAE architectures; names (p64, p67) |
 | SE | standard error (p10, p29) |
 | SWE-rebench | a continuously refreshed software-engineering benchmark; a name (W13) |
-| TAIDE | a family of Taiwanese models; a project name (p89) |
-| TMLU, TMMLU+ | Taiwanese Mandarin Language Understanding; the successor to Taiwan Massive Multitask Language Understanding (TMMLU); names (p89) |
-| TS-Bench, TW-LegalBench, VisTW | Taiwanese safety, legal and vision benchmarks; names (p89) |
+| TAIDE | a family of Taiwanese models; a project name (p90) |
+| TMLU, TMMLU+ | Taiwanese Mandarin Language Understanding; the successor to Taiwan Massive Multitask Language Understanding (TMMLU); names (p90) |
+| TS-Bench, TW-LegalBench, VisTW | Taiwanese safety, legal and vision benchmarks; names (p90) |
 | $\ell_0$ | the average number of non-zero entries of an SAE's code; written "L0" in the literature (p10, p57) |
