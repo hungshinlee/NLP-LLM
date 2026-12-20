@@ -334,7 +334,7 @@ You already used question 3 today: the $n = 4$ sample read best, and scored wors
 | $C(\cdot)$ · $c$, $N_c$, $c^{*}$ · $\beta_n$ | a **count** in the training text (**not** compute) · a count, how many types were seen $c$ times, the adjusted count · Heaps' exponent for $n$-grams |
 | $\mathbf{v}_c$, $\mathbf{u}_o$ · $K$, $P_n$ · $\sigma(\cdot)$ · $\mathrm{PMI}$ | word2vec: a centre and a context vector · negatives per pair, their distribution · the sigmoid · pointwise mutual information |
 | $\mathbf{x}_t$, $\mathbf{h}_t$ · $\mathbf{W}$, $\mathbf{U}$ · $\phi$, $\gamma$, $\sigma_{\max}$ | an RNN at step $t$: input, hidden state · its two matrices · the nonlinearity, the bound on its slope, $\mathbf{W}$'s largest singular value (**not** the sigmoid) |
-| $\mathbf{c}_t$ · $\alpha_{ti}$ | the LSTM's cell state — and, from p65, attention's context vector · the weight output step $t$ puts on input $i$ |
+| $\mathbf{c}_t$ · $\alpha_{ti}$ | the LSTM's cell state — and, from p66, attention's context vector · the weight output step $t$ puts on input $i$ |
 
 : {tbl-colwidths="[30,70]"}
 
@@ -353,7 +353,7 @@ One thread: **a model that only counts cannot share what it has seen.** Every st
 :::
 
 ::: {.footer}
-the cold open (p3–p10) is why question 1 comes first · half-time: p57
+the cold open (p3–p10) is why question 1 comes first · half-time: p58
 :::
 
 # What does the training loss actually measure? A language model is a compressor {.section-title}
@@ -363,6 +363,10 @@ the cold open (p3–p10) is why question 1 comes first · half-time: p57
 Give me a distribution over the next token and I can build a code. Arithmetic coding reaches the entropy of that distribution, to within a couple of bits over the whole message.
 
 $$H(p,q) = -\mathbb{E}_{x\sim p}\big[\log_2 q(x)\big] = H(p) + D_{\mathrm{KL}}(p\,\|\,q) \quad\text{bits per symbol}$$
+
+::: {.small}
+A made-up example: four symbols with $p = (\tfrac12, \tfrac14, \tfrac18, \tfrac18)$ cost $H(p) = 1.75$ bits each at best. A model that thinks all four equally likely spends $2$ bits each; the $0.25$ it wastes is $D_{\mathrm{KL}}(p\,\|\,q)$.
+:::
 
 So the training objective of every model in this course is *literally* a compression rate — and training can only ever shrink the second term.
 
@@ -504,11 +508,11 @@ The MLE assigns zero to 95% of the 4-grams you will actually meet. Any usable mo
 | **The question** | A sample from "a population of animals of various species" — or "literary vocabulary". Seen $r$ times, "$r/N$ is not a good estimate of the population frequency, $p$, when $r$ is small"; and how much is never seen at all? (His $r, N$: our $c, D$.) |
 | **The idea** | Use the *frequencies of frequencies*: how many types were seen once, twice, three times. A type seen $c$ times is re-counted as $c^* = (c+1)\,N_{c+1}/N_c$; everything never seen shares $N_1/D$, the singletons' mass. |
 | **What it added** | An estimate of the unseen that never asks *what* is unseen — only how many singletons the sample has. The floor under every smoothing method (p37–p39) and, over facts instead of words, under hallucination (p42). |
-| **What it leaves open** | Splitting the unseen share among the unseen (backoff, Kneser–Ney); $N_{c+1} = 0$ (p37's footer); whether the new text is from the same population (p37). |
+| **What it leaves open** | Splitting the unseen share among the unseen (backoff, Kneser–Ney); $N_{c+1} = 0$ (p38's footer); whether the new text is from the same population (p37). |
 :::
 
 ::: {.footer}
-Good (1953) · the derivation and the held-out check: p37 · the same count over facts: p42
+Good (1953) · the held-out check: p37 · the derivation: p38 · the same count over facts: p42
 :::
 
 ## Good–Turing: count $c$ borrows its mass from count $c+1$
@@ -682,11 +686,11 @@ So "just a bigger n-gram" is wrong about the mechanism — and still a surprisin
 | **The question** | Skip-gram is "an efficient method for learning high-quality distributed vector representations" — but its softmax over the whole vocabulary is paid at every step. How do you fit it to billions of words? |
 | **The idea** | Two vectors per word, $\mathbf{v}$ as centre, $\mathbf{u}$ as context. Pull the centre toward a word that really appears in its window; push it from $K$ words drawn from the corpus — "a simple alternative to the hierarchical softmax called negative sampling". |
 | **What it added** | A vector for every word from raw text alone, at a cost that no longer depends on $V$. Phrase vectors too, since "Canada" and "Air" cannot be combined into "Air Canada" — a stated limit, with "indifference to word order". |
-| **What it leaves open** | What the objective converges to — a probability, or something else (p50–p51); what "similar" therefore means (p52–p54); one vector per word, and nothing for a word never seen (p55–p56). |
+| **What it leaves open** | What the objective converges to — a probability, or something else (p50–p52); what "similar" therefore means (p53–p55); one vector per word, and nothing for a word never seen (p56–p57). |
 :::
 
 ::: {.footer}
-Mikolov et al. 2013 · the loss: p49 · what it optimizes: p50–p51 · what the space looks like: p52–p55
+Mikolov et al. 2013 · the loss: p49 · what it optimizes: p50–p52 · what the space looks like: p53–p56
 :::
 
 ## The hypothesis becomes a loss function
@@ -734,6 +738,36 @@ Valid only if the dimension is large enough that every $x_{wc}$ can be set indep
 
 ::: {.footer}
 Levy & Goldberg (2014) · with $P_n \propto$ unigram$^{3/4}$, $P(c)$ in the ratio becomes $P_n(c)$
+:::
+
+## Three pairs from this corpus: a count means little until you divide by chance
+
+::: {.ask}
+Within four words of *love*: *you* 45 times, *juliet* 13 times. Which pair will the model pull together harder?
+:::
+
+::: {.fragment fragment-index=1}
+| pair $(w, c)$ | seen, $\#(w,c)$ | by chance, $\frac{\#(w)\,\#(c)}{\lvert\mathcal{D}\rvert}$ | ratio | $\mathrm{PMI} = \log$ ratio | $x = \mathrm{PMI} - \log 3$ |
+|:---|---:|---:|---:|---:|---:|
+| *love*, *you* | $45$ | $46.21$ | $0.97$ | $-0.03$ | $-1.13$ |
+| *love*, *juliet* | $13$ | $2.86$ | $4.55$ | $+1.52$ | $+0.42$ |
+| *love*, *coriolanus* | $0$ | $3.07$ | $0$ | $-\infty$ | $-\infty$ |
+
+: {tbl-colwidths="[21,13,22,10,17,17]"}
+
+::: {.small}
+Training split, lower-cased, the 4,000 most frequent words, four words either side: $\lvert\mathcal{D}\rvert = 1{,}304{,}348$ pairs, $\#(\textit{love}) = 2{,}858$ of them. Natural log; $K = 3$, as in p49's picture.
+:::
+:::
+
+::: {.fragment fragment-index=2}
+::: {.claim}
+PMI is the count divided by what chance predicts, on a log scale. **Every word owns a row of 4,000 such cells — and that row is all its vector is asked to reproduce.**
+:::
+:::
+
+::: {.footer}
+Same co-occurrence table as Demo 3 · chance from the plain unigram, not its $3/4$ power
 :::
 
 ## Demo 3: the nearest neighbour of `love` in this corpus
@@ -827,7 +861,7 @@ So far: **what is learned, and from what.** From here: how a model carries **mor
 :::
 
 ::: {.footer}
-p23's route · first half: p24–p56 · second half: p58–p72
+p23's route · first half: p24–p57 · second half: p59–p73
 :::
 
 # What does one cell carry, and what does its gradient do? Recurrence and the additive path {.section-title}
@@ -902,14 +936,14 @@ Jacobians ignore the gates' own dependencies · our framing, not the papers' cla
 | | |
 |:---|:-----------------|
 | **Name** | **Attention**, in its first working form — Bahdanau, Cho & Bengio, *Neural Machine Translation by Jointly Learning to Align and Translate*, ICLR 2015 (arXiv:1409.0473). The title says *align*; *attention* is the field's word. |
-| **The question** | The 2014 encoder–decoder "encodes a source sentence into a fixed-length vector"; the authors "conjecture that the use of a fixed-length vector is a bottleneck". Cho et al. measured it: quality collapses with length (p66). |
+| **The question** | The 2014 encoder–decoder "encodes a source sentence into a fixed-length vector"; the authors "conjecture that the use of a fixed-length vector is a bottleneck". Cho et al. measured it: quality collapses with length (p67). |
 | **The idea** | Let the decoder "(soft-)search for parts of a source sentence" at every output step: a weight $\alpha_{ti}$ over every encoder state, and $\mathbf{c}_t = \sum_i \alpha_{ti}\mathbf{h}_i$ rebuilt for each target word. No hard alignment is ever chosen. |
 | **What it added** | One neural model "comparable to the existing state-of-the-art phrase-based system" on English-to-French; and "(soft-)alignments found by the model agree well with our intuition" — the sentence a decade of misreading grew from (W3). |
-| **What it leaves open** | Attention *between two sequences* (p68–p69); the dot-product form, one matrix multiply (Luong, p70); what is left once the recurrence is removed (p70–p72). |
+| **What it leaves open** | Attention *between two sequences* (p69–p70); the dot-product form, one matrix multiply (Luong, p71); what is left once the recurrence is removed (p71–p73). |
 :::
 
 ::: {.footer}
-Bahdanau et al. 2015 · symptom p66 · pictures p67, p69 · cross vs. self p68 · lineage p70
+Bahdanau et al. 2015 · symptom p67 · pictures p68, p70 · cross vs. self p69 · lineage p71
 :::
 
 ## Then seq2seq squeezed everything through one vector
@@ -1092,14 +1126,14 @@ Nothing to install. Every demo in this course runs at the front of the room.
 | | |
 |:----|:----------------|
 | BPB | bits per byte: total code length in bits over the UTF-8 bytes of the same text (p29) |
-| BPE | Byte Pair Encoding: next week's dictionary-building algorithm (p77; W2) |
-| BPTT | backpropagation through time: the gradient product across the unrolled chain (p60) |
+| BPE | Byte Pair Encoding: next week's dictionary-building algorithm (p78; W2) |
+| BPTT | backpropagation through time: the gradient product across the unrolled chain (p61) |
 | CUDA | NVIDIA's GPU computing platform; first expanded as Compute Unified Device Architecture, a name NVIDIA no longer uses (p9) |
 | DPO | Direct Preference Optimization, W9: the loss whose partition function cancels (p12) |
-| ELMo | Embeddings from Language Models, Peters et al. 2018: one vector per word *in context* (p56) |
+| ELMo | Embeddings from Language Models, Peters et al. 2018: one vector per word *in context* (p57) |
 | FLOPs | floating-point operations: a multiply-add counts as 2 (p16–p17) |
 | GPU | graphics processing unit: the one 16 GB card of the in-class estimate (p18) |
-| GRU | gated recurrent unit: the LSTM's lighter sibling, minimal versions of both train in parallel (p72) |
+| GRU | gated recurrent unit: the LSTM's lighter sibling, minimal versions of both train in parallel (p73) |
 | GT | Good–Turing, the frequency-of-frequencies estimate (p36–p37) |
 
 ## Acronyms in this deck, K–P
@@ -1109,7 +1143,7 @@ Nothing to install. Every demo in this course runs at the front of the room.
 | KL | Kullback–Leibler divergence $D_{\mathrm{KL}}(p\,\|\,q)$: the part of the loss training can shrink (p25) |
 | KV | key–value: the cache a Transformer carries at inference, W3's first number (p14, p16) |
 | LLM, LM | (large) language model (p9, p27) |
-| LSTM | Long Short-Term Memory, Hochreiter & Schmidhuber 1997; the forget gate is Gers et al. 2000 (p62) |
+| LSTM | Long Short-Term Memory, Hochreiter & Schmidhuber 1997; the forget gate is Gers et al. 2000 (p63) |
 | MLE | maximum likelihood estimate: for an n-gram, a count ratio (p35) |
 | MLX | Apple's array framework for Apple silicon; its authors do not expand the name: demo 2's runtime (p30) |
 | MoE | mixture of experts, W6: memory $\propto N_{\text{total}}$, FLOPs $\propto N_{\text{active}}$ (p9, p16) |
@@ -1117,7 +1151,7 @@ Nothing to install. Every demo in this course runs at the front of the room.
 | NLP | natural language processing (title) |
 | NPLM | neural probabilistic language model, Bengio et al. 2003 (p44) |
 | PEFT | parameter-efficient fine-tuning, W8 (p13) |
-| PMI, PPMI | pointwise mutual information, and its positive part with negatives set to zero (p50, p52) |
+| PMI, PPMI | pointwise mutual information, and its positive part with negatives set to zero (p50, p53) |
 | PPL | perplexity, $\exp$ of the mean negative log-likelihood per token (p29) |
 
 ## Acronyms in this deck, R–Z
@@ -1125,14 +1159,14 @@ Nothing to install. Every demo in this course runs at the front of the room.
 | | |
 |:----|:----------------|
 | RAG | retrieval-augmented generation, W12: refuses to compress, looks things up (p25) |
-| ResNet | residual network, He et al. 2015: $\mathbf{x}_{l+1} = \mathbf{x}_l + F(\mathbf{x}_l)$ (p62) |
+| ResNet | residual network, He et al. 2015: $\mathbf{x}_{l+1} = \mathbf{x}_l + F(\mathbf{x}_l)$ (p63) |
 | RL | reinforcement learning, W9 (p13) |
-| RNN | recurrent neural network: one cell applied once per token (p59) |
-| seq2seq | sequence to sequence, Sutskever, Vinyals & Le 2014: encoder, one vector, decoder (p66) |
+| RNN | recurrent neural network: one cell applied once per token (p60) |
+| seq2seq | sequence to sequence, Sutskever, Vinyals & Le 2014: encoder, one vector, decoder (p67) |
 | SFT | supervised fine-tuning, W8: human demonstrations (p13, p20) |
 | SGNS | skip-gram with negative sampling, the word2vec objective (p48–p49) |
 | SSM | state-space model, W6 (p13) |
-| SVD | singular value decomposition: how demo 3 reduces PPMI to 200 dimensions (p52) |
+| SVD | singular value decomposition: how demo 3 reduces PPMI to 200 dimensions (p53) |
 | TTC | test-time compute, W10 (p13) |
 | `UNK` | the unknown-word token: a vocabulary's single id for everything it cannot represent (p33) |
 | UTF-8 | Unicode Transformation Format, 8-bit: 1 byte for a Latin letter, 3 for a common Chinese character (p33) |
