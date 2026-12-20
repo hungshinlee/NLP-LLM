@@ -4624,5 +4624,162 @@
     }
    }
   }
+ },
+ "worked": {
+  "p20": {
+   "B": 1,
+   "L": 1024,
+   "gamma": 0,
+   "flops_weights": 16381470720,
+   "flops_attention": 603979776,
+   "bytes_weights": 16381470720.0,
+   "bytes_kv": 150994944,
+   "I": 1.0273997140660265
+  },
+  "p26_moe_union": {
+   "n_experts": 128,
+   "per_token": 8,
+   "config": "assets/w06/configs/Qwen--Qwen3-30B-A3B.json (num_experts, num_experts_per_tok)",
+   "rows": [
+    {
+     "B": 1,
+     "experts_read": 8.0,
+     "expert_bytes_per_token_vs_B1": 1.0,
+     "dense_bytes_per_token_vs_B1": 1.0
+    },
+    {
+     "B": 2,
+     "experts_read": 15.5,
+     "expert_bytes_per_token_vs_B1": 0.96875,
+     "dense_bytes_per_token_vs_B1": 0.5
+    },
+    {
+     "B": 8,
+     "experts_read": 51.61990734934807,
+     "expert_bytes_per_token_vs_B1": 0.8065610523335636,
+     "dense_bytes_per_token_vs_B1": 0.125
+    },
+    {
+     "B": 16,
+     "experts_read": 82.42251130217052,
+     "expert_bytes_per_token_vs_B1": 0.6439258695482072,
+     "dense_bytes_per_token_vs_B1": 0.0625
+    },
+    {
+     "B": 64,
+     "experts_read": 125.94234926707806,
+     "expert_bytes_per_token_vs_B1": 0.24598115091226183,
+     "dense_bytes_per_token_vs_B1": 0.015625
+    }
+   ],
+   "note": "a toy: tokens choose independently and uniformly; expected size of the union = n_E (1 - (1 - k/n_E)^B). Real routing is neither uniform nor independent (Ranjan et al.), and the non-expert weights are shared as in a dense model."
+  },
+  "p29": {
+   "prefill_1024_seconds": 0.2497484169434756,
+   "step_ms": {
+    "1": 30.379666946828365,
+    "8": 32.64879109337926,
+    "16": 54.90925000049174
+   },
+   "src": "W11 demo 1 (a), (b): Qwen3-8B bf16"
+  },
+  "p35": {
+   "B_star_bf16": 124.62455685622025,
+   "example": {
+    "decoding": 16,
+    "chunk_tokens_at_ridge": 108.62455685622025
+   },
+   "note": "our reading of I(B, L, γ): a prefill position costs 2N FLOPs like a decode position and the weights are read once; an upper bound that ignores the long prompt's own KV. Measured steps leave the bound at B = 16 (demo 1 (b))."
+  },
+  "p43_p44": {
+   "kept": [
+    0.4,
+    0.3,
+    0.1,
+    0.05
+   ],
+   "rejected_mass": 0.15000000000000002,
+   "redraw": [
+    0.6666666666666666,
+    0.0,
+    0.3333333333333333,
+    0.0
+   ],
+   "output": [
+    0.5,
+    0.3,
+    0.15000000000000002,
+    0.05
+   ],
+   "abs_diff": [
+    0.09999999999999998,
+    0.10000000000000003,
+    0.04999999999999999,
+    0.05
+   ],
+   "half_l1": 0.15,
+   "pq_terms": [
+    0.2,
+    0.12,
+    0.015,
+    0.005000000000000001
+   ],
+   "sum_pq": 0.34
+  },
+  "p51": {
+   "gamma": 4,
+   "numerator": 1.0399999999999998,
+   "denominator": 0.6723199999999999,
+   "factor": 1.5468824369347929,
+   "omega": 3.3616,
+   "reads_per_token": 0.2974773917182294
+  },
+  "p52": {
+   "gamma": 1,
+   "omega": 1.7999999999999998,
+   "denominator": 2.05,
+   "S": 0.8780487804878049
+  },
+  "p59": {
+   "range": 2.0,
+   "levels": 16,
+   "step": 0.13333333333333333,
+   "max_error": 0.06666666666666667
+  },
+  "p60": {
+   "channels": 100,
+   "large": 10.0,
+   "sum_x2": 199.0,
+   "share_of_the_large_channel": 0.5025125628140703,
+   "note": "made-up magnitudes: 99 input channels of size 1 and one of size 10"
+  },
+  "p61": {
+   "total_bits": 128000000000.0,
+   "splits": [
+    {
+     "N": 8000000000.0,
+     "bits": 16
+    },
+    {
+     "N": 16000000000.0,
+     "bits": 8
+    },
+    {
+     "N": 32000000000.0,
+     "bits": 4
+    }
+   ],
+   "GB": 16.0,
+   "note": "what 'fix the total bits' means; the three sizes are an illustration, not Dettmers & Zettlemoyer's model list"
+  },
+  "p36": {
+   "bytes": 4294967296.0,
+   "link_Gbit_per_s": 100,
+   "seconds": 0.34359738368,
+   "memory_GB_per_s": 614.0,
+   "link_GB_per_s": 12.5,
+   "note": "the 100 Gbit/s link is an assumption for the arithmetic, not a measurement or a citation"
+  },
+  "note": "worked examples for the notes (and three body lines: p20, p26, p43), added 2026-12-20; arithmetic on existing formulas or declared toys"
  }
 }

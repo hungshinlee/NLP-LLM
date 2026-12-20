@@ -281,6 +281,10 @@ $$I(B, L, \gamma) \;=\; \frac{B\,(\gamma + 1)\,\big(2N + 4\,n_{\text{layer}}\,L\
 - **$b_{\text{w}}$** — bytes per weight. **Quantization** shrinks the first term below
 - **$M_{\text{KV}}$** — each sequence's own cache. GQA, MLA, KV quantization, eviction, sparse attention all act here
 - **$\gamma$** — positions checked in one pass beyond the first. **Speculative decoding**: the top grows, the bottom does not
+
+::: {.small}
+Check, $B = 1$, $\gamma = 0$, $L = 1{,}024$: $\;(16.38 + 0.60) \times 10^{9}$ FLOPs over $(16.38 + 0.15) \times 10^{9}$ bytes: $\;I = 1.03$ (p12's dot)
+:::
 :::
 
 ::: {.footer}
@@ -385,12 +389,19 @@ Demo 1 (b), (c) · rehearsed 2026-11-27, median of three runs · "—": not run
 - but a batch of tokens uses **different experts**: the bytes moved are the **union** — between $N_{\text{active}}\,b_{\text{w}}$ and $N_{\text{total}}\,b_{\text{w}}$
 - so at small $B$ batching shares almost nothing; it starts to pay only when the union is nearly the whole model
 
+| tokens in one step, $B$ | 1 | 2 | 8 | 16 | 64 |
+|:---|---:|---:|---:|---:|---:|
+| a dense model: weight bytes moved per token | $1$ | $0.50$ | $0.13$ | $0.06$ | $0.02$ |
+| 128 experts, 8 per token: expert bytes moved per token | $1$ | $0.97$ | $0.81$ | $0.64$ | $0.25$ |
+
+: {tbl-colwidths="[50,10,10,10,10,10]"}
+
 ::: {.claim}
 The formula assumed that every byte is moved once and the belt runs full. **On MoE models that assumption is the thing to check.**
 :::
 
 ::: {.footer}
-the union argument is our arithmetic · Ranjan et al., NeurIPS 2026: ten sparse MoE models
+our arithmetic; the table is a toy (uniform routing) · Ranjan et al., NeurIPS 2026
 :::
 
 ## Four knobs, one picture
@@ -501,12 +512,16 @@ Misconception 6 · block: 16 tokens (§7.2) · the paged kernel: 20–26% slower
 
 ## Chunked prefill: one long prompt must not stall everyone
 
-- a prefill of $L_{\text{in}}$ tokens takes about $2NL_{\text{in}}/F_{\max}$ seconds — on this machine, **17 s for 32k tokens** (W3)
-- it is one step of the batch: **everyone already writing waits for all of it**
+- a prefill of $L_{\text{in}}$ tokens takes about $2NL_{\text{in}}/F_{\max}$ seconds — on this machine, **17 s for 32k tokens** (W3) — and it is **one step of the batch**: everyone already writing waits for all of it
+
+{{< include assets/w11/chunked.inline.qmd >}}
+
+::: {.fragment fragment-index=1}
 - **chunked prefill**: cut the prompt into pieces of a fixed number of tokens, and carry **one piece per step** alongside the decodes
 
 ::: {.claim}
 The long prompt takes slightly longer to read. Nobody else's next token arrives 17 seconds late.
+:::
 :::
 
 ::: {.footer}
@@ -610,6 +625,12 @@ $$p'(x') = \frac{\max\!\big(0,\ p(x') - q(x')\big)}{\sum_{x}\max\!\big(0,\ p(x) 
 
 ::: {.fragment}
 $$\Pr[\text{output} = x'] \;=\; \min(p, q) + \max(0,\ p - q) \;=\; p(x')$$
+:::
+
+::: {.fragment}
+::: {.small}
+On p42's numbers — token 1: $\;0.4 + 0.15 \times \tfrac{0.10}{0.15} = 0.5$ · token 2: $\;0.3 + 0.15 \times 0 = 0.3$. Each is $p$.
+:::
 :::
 
 ::: {.footer}
