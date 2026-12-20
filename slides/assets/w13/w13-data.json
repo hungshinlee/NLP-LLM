@@ -2278,5 +2278,93 @@
    "gap_closed_pp": 20,
    "where": "Buchanan et al., arXiv:2611.08417 v1, abstract"
   }
+ },
+ "worked": {
+  "p26": {
+   "calls": 100,
+   "well_formed": 80,
+   "right": 72,
+   "product": 0.7200000000000001,
+   "with_mask_if_second_term_unchanged": 0.9,
+   "src": "made-up counts for Pr[right] = Pr[well formed] x Pr[right | well formed]"
+  },
+  "p39": {
+   "T": 3,
+   "L0": 100,
+   "delta_a": 10,
+   "delta_o": 40,
+   "L_t": [
+    100,
+    150,
+    200
+   ],
+   "reread": 450,
+   "formula": 450.0,
+   "reuse": 180,
+   "src": "made-up, small enough for mental arithmetic"
+  },
+  "p40": {
+   "approx_ratio": 18.75,
+   "exact_ratio": 20.0381679389313,
+   "src": "the claim's approximation T/2 x (da + do)/do against the exact ratio of the same example"
+  },
+  "p41": {
+   "demo1_tools": 3,
+   "demo1_tokens": 309,
+   "demo2_tools": 12,
+   "demo2_tokens": 1302,
+   "paper_tools": 120,
+   "paper_tokens_over": 166000,
+   "paper_per_tool": 1383.3333333333333,
+   "paper_tool_vs_demo1_all": 4.47680690399137,
+   "src": "309 and 1,302: Qwen3's tokenizer on the demo tool descriptions (read 2026-11-29); 166k: Li et al., ATC 2026, §2 ('over 166k'); ratios are our arithmetic"
+  },
+  "p50": {
+   "steps": 1000,
+   "p": 0.95,
+   "delta": 0.5,
+   "right": 950,
+   "wrong": 50,
+   "caught": 25,
+   "passed_wrong": 25,
+   "p_eff": 0.9743589743589743,
+   "src": "made-up head count; equals peff.rows[delta = 0.5]"
+  },
+  "p52": {
+   "S_const": {
+    "0.5": 0.7071067811865476,
+    "1": 0.5,
+    "2": 0.25,
+    "4": 0.0625
+   },
+   "S_kappa0.6": {
+    "0.5": 0.6329862405010438,
+    "1": 0.5,
+    "2": 0.34972272085483336,
+    "4": 0.20342984975849565
+   },
+   "src": "S(t) = 2^-(t/T50)^kappa; T50 = 1 hour in the notes is an assumption"
+  },
+  "p56": {
+   "G": 4,
+   "rewards": [
+    1,
+    1,
+    0,
+    0
+   ],
+   "b": 0.5,
+   "rounds_in_failed": 23,
+   "R_minus_b": -0.5,
+   "src": "made-up; baseline = group mean (W9)"
+  },
+  "p67": {
+   "half_k": {
+    "0.05": 13.513407333964874,
+    "0.01": 68.96756393652842
+   },
+   "b0.03_k100": 0.9524474920745943,
+   "src": "our arithmetic; 0.03 borrows the order of magnitude of 60,000 / 1,800,000 (p66) and is nobody's beta"
+  }
  }
 }
