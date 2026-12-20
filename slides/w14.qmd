@@ -355,7 +355,7 @@ arXiv:2405.00332 · arXiv:2410.05229 · abstracts · the method: Recht et al., I
 {{< include assets/w14/trilemma.inline.qmd >}}
 
 ::: {.footer}
-refreshed: LiveBench, LiveCodeBench, SWE-rebench · private: RTEB (W12 p47) · our summary
+refreshed: LiveBench, LiveCodeBench, SWE-rebench · private: RTEB (W12 p48) · our summary
 :::
 
 ## "No contamination was detected, so it is clean"
@@ -626,14 +626,14 @@ arXiv:2403.04132 · arXiv:2504.20879; abstract · the Arena team disputes part o
 
 - a leaderboard is **a mechanism with rules**, and the participants optimise against the rules
 - on Arena: publishing the best of many private variants is the best-of-$K$ formula; access to the data is unequal; those who have it can train on it (p42)
-- W12 saw the same on retrieval: once everyone tuned on the public test sets, the board moved to private ones (W12 p47)
+- W12 saw the same on retrieval: once everyone tuned on the public test sets, the board moved to private ones (W12 p48)
 
 ::: {.claim}
 This is not a claim that anyone voted dishonestly. **Once a ruler becomes a target, it bends** — W9: the reward going up is not the thing you wanted going up.
 :::
 
 ::: {.footer}
-Misconception 8 · Singh et al., NeurIPS 2025 · W9 p63 · W12 p47
+Misconception 8 · Singh et al., NeurIPS 2025 · W9 p63 · W12 p48
 :::
 
 ## "Human preference is the gold standard"
@@ -671,7 +671,7 @@ $$q = r_{+}\,p + r_{-}\,(1 - p) \quad\Longrightarrow\quad p = \frac{q - r_{-}}{r
 {{< include assets/w14/judge.inline.qmd >}}
 
 ::: {.footer}
-our arithmetic · w14-data.json `judge` · the Rogan–Gladen correction · same shape as W12 p51
+our arithmetic · w14-data.json `judge` · the Rogan–Gladen correction · same shape as W12 p52
 :::
 
 ## Self-preference: a bias, or an artefact of the measurement?
@@ -794,7 +794,7 @@ A readable by-product is not the mechanism. **Each time, the test was the same: 
 :::
 
 ::: {.footer}
-W3 p54–p59 · W10 p57–p63 · W12 p66 · W13 p53 · Jain & Wallace, NAACL 2019
+W3 p54–p59 · W10 p57–p63 · W12 p67 · W13 p53 · Jain & Wallace, NAACL 2019
 :::
 
 ## Superposition: more directions than dimensions
@@ -1429,7 +1429,7 @@ W1 p16 · W11 p84 · W13 p87 · rows of W12 and W13 not all repeated · $\delta$
 | W9 | p75–p76 | reward up is not the goal up · a verifier checks what it checks | p43, p86 |
 | W10 | p77–p79 | a chain of thought is not a record · threshold cliffs | p54, p17 |
 | W11 | p87–p89 | flips · temperature 0 · efficiency against oversight | p32, p35, p86 |
-| W12 | p93–p95 | cited is not used · an LLM as judge · private test sets | p54, p51, p25 |
+| W12 | p94–p96 | cited is not used · an LLM as judge · private test sets | p54, p51, p25 |
 | W13 | p88–p89 | "done" is an output · reruns · scores not comparable | p54, p35, p27 |
 
 : {tbl-colwidths="[8,12,62,18]"}

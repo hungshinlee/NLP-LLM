@@ -76,7 +76,7 @@ W11 p7, p17, p20, p23 · Qwen3-8B, bf16, measured 2026-11-27 · no new numbers
 :::
 
 ::: {.footer}
-half-time: p49 · board: p20, p36, p41, p51, p54, p77 · live: p24, p39, p61, p70
+half-time: p50 · board: p20, p36, p42, p52, p55, p78 · live: p24, p40, p62, p71
 :::
 
 ## What you should be able to do by the end of today
@@ -104,7 +104,7 @@ Last week this machine's **effective memory bandwidth** was measured, and the nu
 - then a second guess: paste the slide that states the number into the context and ask again. Does the answer change — and **how would you know it read the slide?**
 
 ::: {.footer}
-the number: W11 p17 · asked live, closed book — demo 2, built 2026-11-29, not rehearsed
+the number: W11 p17 · asked live, closed book — demo 2, rehearsed 2026-12-02
 :::
 
 ## Notation for today: questions, passages, and three probabilities
@@ -171,7 +171,7 @@ Kandpal et al., ICML 2023 (abstract) · Mallen et al., ACL 2023 (GPT-3 davinci-0
 {{< include assets/w12/openbook.inline.qmd >}}
 
 ::: {.footer}
-a metaphor for today · where it fails: p86, p58, p88, p36
+a metaphor for today · where it fails: p87, p59, p89, p36
 :::
 
 ## kNN-LM: the same data, compressed or kept outside, is not the same thing
@@ -209,7 +209,7 @@ Lewis et al., NeurIPS 2020: the source of the name · in between: Fusion-in-Deco
 | **The question** | How can a model answer from facts that are not in its weights — and have those facts changed without retraining it? |
 | **The idea** | Two phases. **Index** the corpus once: cut it into chunks, give each an entry. **Answer** each question: score the chunks, put the best $k$ in the prompt, generate. |
 | **What it added** | A source of knowledge that can be edited, and — in principle — shown. **Not one weight of the generator changes.** |
-| **What it leaves open** | How to score (p20–p48); which step failed when the answer is wrong (p51); whether a cited passage was used (p65); whether to retrieve at all (p77); who decides (p84). |
+| **What it leaves open** | How to score (p20–p49); which step failed when the answer is wrong (p52); whether a cited passage was used (p66); whether to retrieve at all (p78); who decides (p85). |
 :::
 
 ::: {.footer}
@@ -221,13 +221,13 @@ Lewis et al., NeurIPS 2020 (arXiv:2005.11401) · the card is also the route for 
 {{< include assets/w12/pipeline.inline.qmd >}}
 
 ::: {.footer}
-our drawing of the common pipeline · scoring: part 2 · cutting: p54
+our drawing of the common pipeline · scoring: part 2 · cutting: p55
 :::
 
 ## "RAG or fine-tuning: pick one" — or "RAG for knowledge, fine-tuning for style"
 
 - the two act on **different layers**. RAG changes the **context**; fine-tuning changes the **policy** — what the model does with a context
-- fine-tuning can teach the *behaviour* of retrieval: **when to search, what to ask, how to use what comes back** (p85)
+- fine-tuning can teach the *behaviour* of retrieval: **when to search, what to ask, how to use what comes back** (p86)
 - and retrieval can supply *style*: examples placed in the context are demonstrations (W8)
 
 ::: {.claim}
@@ -235,7 +235,7 @@ W8's result closes here. Forcing new facts into weights is slow and raises hallu
 :::
 
 ::: {.footer}
-Misconception 1 · W8 p20 · Self-RAG, Search-R1: p85
+Misconception 1 · W8 p20 · Self-RAG, Search-R1: p86
 :::
 
 ## "Add retrieval, and hallucination is solved"
@@ -300,7 +300,7 @@ our arithmetic: $\mathrm{tf}\,(k_1 + 1)/(\mathrm{tf} + k_1)$ at $k_1 = 1.2$, a p
 :::
 
 ::: {.footer}
-Demo 1 · `demos/w12_d1_four_scorers` · built 2026-11-29, not rehearsed
+Demo 1 · `demos/w12_d1_four_scorers` · built 2026-11-29, rehearsed 2026-12-02
 :::
 
 ## Demo 1: how it runs
@@ -312,7 +312,7 @@ The red boxes are what the demo is for. Nothing in them is known yet.
 :::
 
 ::: {.footer}
-Demo 1 · `demos/w12_d1_four_scorers` · built 2026-11-29, not rehearsed
+Demo 1 · `demos/w12_d1_four_scorers` · built 2026-11-29, rehearsed 2026-12-02
 :::
 
 ## Live: demo 1 (a) — ten lines, five tests
@@ -334,7 +334,7 @@ Before test 2 runs: the same term occurs 1, 10 and 100 times. What are the three
 :::
 
 ::: {.footer}
-Demo 1 (a) · built 2026-11-29, not rehearsed · the "got" column is filled in class
+Demo 1 (a) · rehearsed 2026-12-02 · the "got" column is filled in class
 :::
 
 ## The bi-encoder: one vector per side, one inner product
@@ -391,7 +391,7 @@ About what it costs the 8B model to read **2,200 more tokens**. Re-ranking is no
 :::
 
 ::: {.footer}
-Nogueira & Cho 2019 — a preprint · our arithmetic at W11's $F_{\max}$; to be measured
+Nogueira & Cho 2019 — a preprint · our arithmetic, a floor · measured: 2.1 s per 50 (p31)
 :::
 
 ## Four scorers, by when the question and the passage meet
@@ -429,6 +429,10 @@ Outline W12, the four-scorer table · W6 p34, p57–p58
 
 $$s_{\text{RRF}}(z) \;=\; \sum_{i}\ \frac{1}{60 + \mathrm{rank}_i(z)}$$
 
+::: {.small}
+Ranked 2nd and 3rd: $\tfrac{1}{62} + \tfrac{1}{63} = 0.0320$. Ranked 1st and 40th: $\tfrac{1}{61} + \tfrac{1}{100} = 0.0264$. **Two good ranks beat one first place.**
+:::
+
 - BM25's score has no upper bound; a cosine lies in $[-1, 1]$. **They cannot be added.** Reciprocal rank fusion uses only each retriever's **ranking**; 60 is the paper's constant
 - **BEIR (NeurIPS 2021)**, zero-shot on 18 datasets: on the data they were trained on, neural models beat BM25 by 7–18 points; elsewhere, dense models often **lose to BM25**; BM25 followed by a cross-encoder wins on 16 of 18
 - those are **models of 2021**. Embedding models are far stronger now. One property has not changed: **BM25 is not trained, so it has no training distribution to drift from**
@@ -448,33 +452,39 @@ The corpus is in English. The same question is asked in English, in Mandarin, an
 :::
 
 ::: {.fragment}
-| recall@5 | English | Mandarin | Taiwanese, Han characters | Taiwanese, romanised |
+| recall@5, of 24 | English | Mandarin | Taiwanese, Han characters | Taiwanese, romanised |
 |:---|---:|---:|---:|---:|
-| BM25 | | | | |
-| dense (bi-encoder) | | | | |
-| BM25 + dense, fused (RRF) | | | | |
-| fused, then re-ranked | | | | |
+| BM25 | 19 | 14 | 14 | 15 |
+| dense (bi-encoder) | 22 | 19 | 18 | 13 |
+| BM25 + dense, fused (RRF) | 23 | 21 | 21 | 20 |
+| fused, then re-ranked | 24 | 22 | 22 | 21 |
 
 : {tbl-colwidths="[32,14,14,22,18]"}
 :::
 
+::: {.fragment}
+::: {.claim}
+No cell is zero. But BM25's **first** passage, for all 48 questions in Mandarin and in Taiwanese (Han), is the same one: W2's Chinese paragraph (W2 p10). In an English corpus, 的 is a rare term.
+:::
+:::
+
 ::: {.footer}
-Demo 1 (b) · built 2026-11-29, not rehearsed: the table is empty on purpose
+Demo 1 (b) · rehearsed 2026-12-02 · counts of 24: the questions asked all four ways (A 12, B 12)
 :::
 
 ## "Dense retrieval beats BM25 across the board"
 
-- **BM25 breaks when the words change.** It matches strings: a paraphrase, or a question in another language, shares few of them or none (p20, p31)
+- **BM25 breaks when the words change.** It matches strings: a paraphrase shares few of them; a Mandarin question keeps only its English names and numbers — in the top five for 14 of 24, first for none (p20, p31)
 - **dense breaks on exact strings and on unfamiliar domains.** Outside the data they were trained on, the dense models of 2021 often lost to BM25 (BEIR, p30)
-- **the two break in different places** — which is the argument for the hybrid, not for a winner. Part 3 has a sharper case of each (p43, p46)
-- and whether vectors are needed at all depends on the setting: the last stop today has a case where plain string search holds its own (p86)
+- **the two break in different places** — which is the argument for the hybrid, not for a winner. Part 3 has a sharper case of each (p44, p47)
+- and whether vectors are needed at all depends on the setting: the last stop today has a case where plain string search holds its own (p87)
 
 ::: {.claim}
 A vector database is not the definition of RAG.
 :::
 
 ::: {.footer}
-Misconception 3 · BEIR: Thakur et al., NeurIPS 2021 D&B · both failures, sharper: p43, p46
+Misconception 3 · BEIR: Thakur et al., NeurIPS 2021 D&B · both failures, sharper: p44, p47
 :::
 
 # The dense score is learned. Learned from what — and how much can one vector hold? {.section-title}
@@ -488,7 +498,7 @@ Misconception 3 · BEIR: Thakur et al., NeurIPS 2021 D&B · both failures, sharp
 | **The question** | Can a model learn to place a question next to the passage that answers it — even when the two share no word? |
 | **The idea** | Train on (question, positive passage) pairs with a **contrastive loss**: score your own passage above everyone else's. The two sides touch only in an inner product. |
 | **What it added** | Matching by meaning, at the price of one forward pass per question. Since 2024 the encoder is usually an LLM, and it reads a task instruction. |
-| **What it leaves open** | What the learned score measures (p36); what the negatives do (p38); how much one vector can hold (p41–p44); what a leaderboard says (p47). |
+| **What it leaves open** | What the learned score measures (p36); what the negatives do (p39); how much one vector can hold (p42–p45); what a leaderboard says (p48). |
 :::
 
 ::: {.footer}
@@ -539,6 +549,36 @@ A high cosine says: **in the training data, questions like this were paired with
 W1 p51 (SGNS and PMI), p53 (antonyms) · the consequence drawn from $c(x)$ is our reading
 :::
 
+## The optimum, checked on a table of 100 training pairs
+
+| 100 training pairs: who was labelled positive | $z_A$: overview | $z_B$: KV-cache slide | $z_C$: BM25 slide |
+|:---|---:|---:|---:|
+| $x_1$: 50 questions about the KV cache | 25 | 24 | 1 |
+| $x_2$: 50 questions about BM25 | 25 | 1 | 24 |
+| $p(z)$: its share of all positives | 0.50 | 0.25 | 0.25 |
+
+: {tbl-colwidths="[42,19,19,19]"}
+
+::: {.fragment}
+| for a question of kind $x_1$ | $z_A$ | $z_B$ | $z_C$ |
+|:---|---:|---:|---:|
+| $p(z \mid x_1)$ | **0.50** | 0.48 | 0.02 |
+| $p(z \mid x_1)\,/\,p(z)$ | 1.00 | **1.92** | 0.08 |
+| its $\log$: the optimal score, up to $c(x_1)$ | 0 | **0.65** | $-2.53$ |
+
+: {tbl-colwidths="[42,19,19,19]"}
+:::
+
+::: {.fragment}
+::: {.claim}
+**The overview is the likeliest positive, and it does not rank first**: it is paired with every kind of question, so it is also the likeliest negative. Shown $z_A$ and $z_B$ side by side, the best bet is $z_B$: $1.92/(1.00 + 1.92) = 0.66$.
+:::
+:::
+
+::: {.footer}
+our arithmetic on made-up counts · the formulas: p36, p37 · in-batch: $p_{\text{neg}}(z) = p(z)$
+:::
+
 ## Read it off (2): hard negatives change the denominator — and bring unlabelled positives
 
 - **hard negatives**: draw the negatives from passages the current retriever ranks high but that are **not labelled positive**. Then $p_{\text{neg}}$ is *that* distribution
@@ -574,13 +614,13 @@ For each row: which of the two passages will **BM25** put first? Which will the 
 :::
 
 ::: {.footer}
-Demo 1 (c) · built 2026-11-29, not rehearsed: filled in class · each cell: which passage ranks first
+Demo 1 (c) · rehearsed 2026-12-02 · filled in class · each cell: which passage ranks first
 :::
 
 ## "Cosine similarity of embeddings is semantic similarity"
 
 - it is similarity **as defined by the training pairs and the negatives**: under InfoNCE, a PMI (p37)
-- W1's antonyms were the same fact. In retrieval the consequence is heavier: a sentence and **its negation** share nearly every word and every context — row 1 of p39
+- W1's antonyms were the same fact. In retrieval the consequence is heavier: a sentence and **its negation** share nearly every word and every context. Row 1 of p40: the right one first, by **0.012** in cosine; the re-ranker gives both 1.000
 - even "use cosine" is a choice. **Steck et al. (2024)**: in linear models, the regularisation alone can make cosine similarities **arbitrary**
 - and a score is comparable **only under one question**: a threshold across questions has no basis
 
@@ -677,21 +717,19 @@ Archish et al., arXiv v2 (2026-11-19) — a preprint · both agree: BM25, multi-
 
 ## Replay: demo 1 (d) — vectors with every freedom, and our own 46 documents
 
-| free vectors, $k = 2$: every pair must be retrieved | $d_{\text{e}} = 4$ | 6 | 8 | 10 | 12 | 16 |
-|:---|---:|---:|---:|---:|---:|---:|
-| the largest $n$ that can still be fitted | | | | | | |
+{{< include assets/w12/demo1-free.inline.qmd >}}
 
-: {tbl-colwidths="[46,9,9,9,9,9,9]"}
-
+::: {.fragment}
 | our own 46 documents, built as in §5.2 with our own names and items | recall@2 |
 |:---|---:|
-| BM25 (the ten lines from p24) | |
-| Qwen3-Embedding-0.6B, 1,024 dimensions | |
+| BM25 (the ten lines from p24) | 100.0 |
+| Qwen3-Embedding-0.6B, 1,024 dimensions | 11.3 |
 
 : {tbl-colwidths="[78,22]"}
+:::
 
 ::: {.footer}
-Demo 1 (d) · built 2026-11-29, not rehearsed: both tables are empty on purpose · not the paper's dataset
+Demo 1 (d) · rehearsed 2026-12-02 · free vectors: CPU, $k = 2$ · not the paper's dataset
 :::
 
 ## "A bigger embedding model, with more dimensions, will fix retrieval"
@@ -752,7 +790,7 @@ So far: **why** keep text outside, **how** to score it, **what a learned score m
 :::
 
 ::: {.footer}
-p5's route · first half: p10–p48 · second half: p51–p88
+p5's route · first half: p10–p49 · second half: p52–p89
 :::
 
 # A RAG system gave a wrong answer. Which step failed? {.section-title}
@@ -837,7 +875,7 @@ our arithmetic · W2 p6: the tokenizer is the model's retina — a chunk is retr
 
 ## "There is a best chunk size"
 
-- there are **three forces** — cutting the answer (p54); how much **one vector has to stand for** (p41); and what a large chunk **costs in the context** (p77)
+- there are **three forces** — cutting the answer (p55); how much **one vector has to stand for** (p42); and what a large chunk **costs in the context** (p78)
 - a second way to break a chunk: **a reference left behind**. "It grew 3% in the fourth quarter" — *it* was named in the previous chunk
 - the repairs put context back: **late chunking** (embed the document, then pool per chunk — a preprint); **contextual retrieval** (an LLM writes one sentence of context per chunk — a company post); **propositions** as the unit (Dense X Retrieval, EMNLP 2024)
 
@@ -852,7 +890,7 @@ our arithmetic · W2 p6: the tokenizer is the model's retina — a chunk is retr
 :::
 
 ::: {.footer}
-Misconception 9 · contextual retrieval: a company post · the first gap of two: p96
+Misconception 9 · contextual retrieval: a company post · the first gap of two: p97
 :::
 
 ## After it is read: position, and competition
@@ -867,7 +905,7 @@ What lowers $a_{+}$ is **competition, not length**: text that resembles the evid
 :::
 
 ::: {.footer}
-W5 p41–p45 · Cuconasu et al., SIGIR 2024 · Liu 2026 — a preprint · again on p80
+W5 p41–p45 · Cuconasu et al., SIGIR 2024 · Liu 2026 — a preprint · again on p81
 :::
 
 ## Not enough evidence: answer, abstain, or hallucinate
@@ -903,7 +941,7 @@ And that can be used: **PoisonedRAG** (USENIX Security 2025) — place a few tex
 :::
 
 ::: {.footer}
-Xie et al., ICLR 2024 · Zou et al., USENIX Security 2025 · the edit of p67: Longpre et al. 2021
+Xie et al., ICLR 2024 · Zou et al., USENIX Security 2025 · the edit of p68: Longpre et al. 2021
 :::
 
 ## Before Demo 2: one number first, then three
@@ -917,7 +955,7 @@ Xie et al., ICLR 2024 · Zou et al., USENIX Security 2025 · the edit of p67: Lo
 :::
 
 ::: {.footer}
-Demo 2 · `demos/w12_d2_three_terms` · built 2026-11-29, not rehearsed · the core demo of the week
+Demo 2 · `demos/w12_d2_three_terms` · rehearsed 2026-12-02 · the core demo of the week
 :::
 
 ## Demo 2: how it runs
@@ -929,56 +967,63 @@ The red boxes are what the demo is for. Nothing in them is known yet.
 :::
 
 ::: {.footer}
-Demo 2 · `demos/w12_d2_three_terms` · checked against the program, 2026-11-29 · not rehearsed
+Demo 2 · `demos/w12_d2_three_terms` · checked against the program · rehearsed 2026-12-02
 :::
 
 ## Replay + live: demo 2 (a) — one number, then three
 
 ::: {.ask}
-End to end, this system answers **the share now on the screen** of its questions correctly. To improve it, what do you change first: **the retriever, or the model?**
+End to end, this system answers **67 of the 82** questions that have an answer correctly. To improve it, what do you change first: **the retriever, or the model?**
 :::
 
 ::: {.fragment}
-| | closed book: $a_{0}$ | oracle slide: $a_{+}$ | retrieved, top $k$: $r$ | end to end: $P(C)$ |
+| questions | closed book: $a_{0}$ | the labelled slide: $a_{+}$ | retrieved, top 5: $r$ | end to end: $P(C)$ |
 |:---|---:|---:|---:|---:|
-| **A** — only in this course's slides | | | | |
-| **B** — general facts | | | | |
-| **C** — needs two slides | | | | |
-| **D** — no answer in the corpus | | | | |
+| **A** — only in this course's slides (40) | 0 | 33 | 37 | 35 |
+| **B** — general facts (30) | 11 | 28 | 30 | 30 |
+| **C** — needs two slides (12) | 0 | 5 | 2 | 2 |
+| **D** — no answer in the corpus (16) | abstains 15 | — | — | abstains 16 |
 
 : {tbl-colwidths="[36,16,16,16,16]"}
 :::
 
+::: {.fragment}
+::: {.claim}
+Of the 15 not answered right, **12 never had the evidence in the context** — 9 of them class C. And the three terms put back together give 0.70, not 0.82: **one labelled slide alone is a worse desk than the top five** (60 against 66, on the same 69 questions).
+:::
+:::
+
 ::: {.footer}
-Demo 2 (a) · built 2026-11-29, not rehearsed: the number and the table are empty on purpose
+Demo 2 (a) · rehearsed 2026-12-02 · counts of questions · retrieval: fused, then re-ranked
 :::
 
 ## Replay: demo 2 (b), (c) — sweep $k$, and three failures made on purpose
 
-| (b) top-$k$ | $k = 1$ | 3 | 5 | 10 | 20 | 50 |
+| (b) top-$k$, 82 questions | $k = 1$ | 3 | 5 | 10 | 20 | 50 |
 |:---|---:|---:|---:|---:|---:|---:|
-| $r(k)$ | | | | | | |
-| $a_{+}(k)$ | | | | | | |
-| $P(C)$ | | | | | | |
+| $r(k)$ | 0.50 | 0.77 | 0.84 | 0.95 | 0.99 | 1.00 |
+| $a_{+}(k)$ | 0.98 | 0.98 | 0.96 | 0.88 | 0.83 | 0.85 |
+| $P(C)$ | 0.54 | 0.77 | 0.82 | 0.85 | 0.82 | 0.85 |
+| first token, s | 0.2 | 1.1 | 1.7 | 3.5 | 7.5 | 29 |
 
 : {tbl-colwidths="[28,12,12,12,12,12,12]"}
 
-| (c) a failure made on purpose | what is varied | the term it should move | measured |
+| (c) made on purpose | what is varied | should move | measured |
 |:---|:---|:---|:---|
-| **cut** | fixed-length chunks, $c = 64 \dots 512$, overlap 0 and 32, against one slide per chunk | $r$ — compare with p54 | |
-| **crowded** | the right passage at the start, middle, end, among 20–50 others: top-ranked wrong ones, or random ones | $a_{+}$ | |
-| **no evidence** | class D, and class A with the evidence withheld | the $2 \times 3$ table of p57 | |
+| **cut** | fixed-length chunks, $c = 64 \dots 512$, overlap 0 or 32 | $r$ — p55 | top 5: 0.91 one slide per chunk, 0.64 at $c = 64$ (0.84 at equal tokens) |
+| **crowded** | the right passage at the start, middle or end of 20 others | $a_{+}$ | 61 of 70 alone; in the middle 48 (top-ranked others), 47 (random) |
+| **no evidence** | class A with its labelled passages withheld; class D | p58's table | A: 27 of 40 wrong, 11 abstain · D: all 16 abstain |
 
-: {tbl-colwidths="[16,46,24,14]"}
+: {tbl-colwidths="[14,32,12,42]"}
 
 ::: {.footer}
-Demo 2 (b), (c) · built 2026-11-29, not rehearsed: the tables are empty on purpose
+Demo 2 (b), (c) · rehearsed 2026-12-02 · the cut row: retrieval only (fused), 70 questions
 :::
 
 ## "If the relevant document was retrieved, the answer will be right"
 
 - that is $r$. The answer also needs $a_{+}$ — and many failures live there: the passage sat **in the middle**; a **look-alike** took the attention; it **contradicted** what the model remembered
-- **relevant is not the same as answering**: a related passage without the answer does more harm than a random one (p56)
+- **relevant is not the same as answering**: a related passage without the answer does more harm than a random one (p57)
 - and when $r$ fails, a high $a_{0}$ hides it: the answer is right, and **not because of the system you built**
 
 ::: {.claim}
@@ -986,7 +1031,7 @@ The most common misattribution in RAG: a wrong answer is blamed on the retriever
 :::
 
 ::: {.footer}
-Misconception 7 · the decomposition: p51 · stage-by-stage evaluation: p74
+Misconception 7 · the decomposition: p52 · stage-by-stage evaluation: p75
 :::
 
 # The answers that were right: were they right *because* the model read the passage? {.section-title}
@@ -1142,7 +1187,7 @@ Wallat et al., ICTIR 2025 · van Dort & Heuss, ECIR 2026 · Khan & Bhuyan — a 
 |:---|:---|:---|:---|:---|
 | **W3** | attention weights | which tokens mattered | demo 3: rank the tokens two other ways (gradient $\times$ input, rollout) | the three rankings disagree |
 | **W10** | chain-of-thought | how the answer was reached | demo 3: plant a hint | the answer moves; the reasoning often stays silent |
-| **W12** | a citation | the evidence that was used | demo 3: edit the cited passage | (p71) |
+| **W12** | a citation | the evidence that was used | demo 3: edit the cited passage | (p72) |
 
 : {tbl-colwidths="[8,17,21,31,23]"}
 :::
@@ -1185,7 +1230,7 @@ Reading (1): a retrieval score — what does it measure? Reading (2): a citation
 :::
 
 ::: {.footer}
-Wallat et al., arXiv:2412.18004 · reading (1): p48 · W1 p21
+Wallat et al., arXiv:2412.18004 · reading (1): p49 · W1 p21
 :::
 
 # Finding can fail, and using can fail. Why not put everything in the context? {.section-title}
@@ -1234,7 +1279,7 @@ Misconception 12 · W11 p23 ($L_c$), p87 (W11's misconception 4, returned here) 
 - **LaRA** (ICML 2025), 2,326 cases, eleven models: **no universal winner** — it depends on the model, the task, and the chunks retrieved
 
 ::: {.claim}
-What does not go away with a longer window: **cost** (p77), **updates** (change one passage, and every KV entry after it is void), and **sources**. The sensible design **routes**.
+What does not go away with a longer window: **cost** (p78), **updates** (change one passage, and every KV entry after it is void), and **sources**. The sensible design **routes**.
 :::
 
 ::: {.footer}
@@ -1243,7 +1288,7 @@ Misconception 13 · Li et al., EMNLP 2024 · LaRA, ICML 2025 · planted on W5 p6
 
 ## Long context's own failure: competition, not length
 
-- **p56, seen from the other side**: length by itself was cheap — filler up to 32k tokens cost nothing; what cut accuracy was text **shaped like the evidence** (Liu — a preprint)
+- **p57, seen from the other side**: length by itself was cheap — filler up to 32k tokens cost nothing; what cut accuracy was text **shaped like the evidence** (Liu — a preprint)
 - **Gollapudi et al. (NeurIPS 2026)**: use the context itself as the retriever over a whole corpus. As the corpus grows, irrelevant documents fill **the denominator of the softmax** — *attention dilution*
 - the term in circulation is **"context rot"**: from a 2025 report by a vector-database company — **not peer-reviewed, and the authors have an interest**
 
@@ -1252,7 +1297,7 @@ Misconception 13 · Li et al., EMNLP 2024 · LaRA, ICML 2025 · planted on W5 p6
 :::
 
 ::: {.footer}
-Misconception 14 · Gollapudi et al., NeurIPS 2026 · Liu: p56 · Chroma — a company report
+Misconception 14 · Gollapudi et al., NeurIPS 2026 · Liu: p57 · Chroma — a company report
 :::
 
 ## A prefix can be reused. Passages cannot be stitched
@@ -1271,15 +1316,21 @@ Misconception 15 · W11 p73, p89 · CAG, WWW 2025 · TurboRAG, EMNLP 2025 · Cac
 
 ## Replay: demo 2 (d) — one deck in the context, against retrieval
 
-| the same questions about one deck | accuracy | wait for the first token | peak memory | the lower bound of p77 |
+| 57 questions, each about one week's deck | correct | first token | peak memory | lower bound |
 |:---|---:|---:|---:|---:|
-| **retrieved**: the top $k$ slides, about 1,000 tokens | | | | 0.24 s |
-| **everything**: the whole deck in the context | | | | (from its token count) |
+| **retrieved**: the top 5 passages, about 3,400 tokens | 56 | 1.9 s | 7.3 GB | 1.6 s |
+| **everything**: the whole deck, about 16,700 tokens | 45 | 11.8 s | 11.7 GB | 9.6 s |
+| the whole deck, its prefix reused | 45 | 0.15 s | 8.0 GB | — |
+| the labelled passage alone | 43 | 0.19 s | 5.7 GB | 0.17 s |
 
-: {tbl-colwidths="[40,13,17,14,16]"}
+: {tbl-colwidths="[44,11,15,15,15]"}
+
+::: {.small}
+Medians. 11 of the whole deck's 12 misses were *I don't know*. Retrieval searched the whole corpus; the deck held one week's slides — and six of the twelve are one question, asked against six decks.
+:::
 
 ::: {.footer}
-Demo 2 (d) · built 2026-11-29, not rehearsed: empty on purpose · Qwen3-8B, 4-bit
+Demo 2 (d) · rehearsed 2026-12-02 · Qwen3-8B, 4-bit · bound: p78's formula, W11's 4-bit roofs
 :::
 
 # Someone has to decide what each question needs. Can the model decide? {.section-title}
@@ -1293,7 +1344,7 @@ Demo 2 (d) · built 2026-11-29, not rehearsed: empty on purpose · Qwen3-8B, 4-b
 | **The question** | One retrieval, then one generation: what if the first search was the wrong one — or the question needs a fact that only the first answer reveals? |
 | **The idea** | A loop. The model reasons, decides **whether to search and what to ask**, reads what comes back, and repeats until it decides to answer. |
 | **What it added** | Multi-hop questions, which one-shot retrieval cannot do by construction. And the query is now **written by the model**, not by the user. |
-| **What it leaves open** | How the behaviour is trained (p85); questions that no passage answers (p86); what else competes for the window (p87); and what the model will do with text it retrieved (p88). |
+| **What it leaves open** | How the behaviour is trained (p86); questions that no passage answers (p87); what else competes for the window (p88); and what the model will do with text it retrieved (p89). |
 :::
 
 ::: {.footer}
@@ -1361,13 +1412,13 @@ Misconception 17 · Greshake et al., AISec 2023 · Zou et al., USENIX Security 2
 p7 asked: a number measured on this machine went onto the course website last week. Asked closed book, what does Qwen3-8B say — and with the slide pasted in, how would you know it read the slide?
 :::
 
-- **the number is in no weights** — it is a class-A question: $a_{0} \approx 0$. What the model does then is the second row of p57's table: abstain, or answer anyway
-- **paste the slide in**, and the evidence is on the desk: $r = 1$, and the answer depends on $a_{+}$ alone — position, look-alikes, conflicts (p56–p58)
-- **"how would you know it read it?"** Not from the answer, and not from a citation: **change the number on the slide, and see whether the answer follows** (p67)
+- **the number is in no weights** — a class-A question, $a_{0} \approx 0$. Closed book it said *I don't know*; given related passages without the number, 27 of 40 such questions got a wrong answer (p63)
+- **paste the slide in**, and the evidence is on the desk: $r = 1$, and the answer depends on $a_{+}$ alone — position, look-alikes, conflicts (p57–p59)
+- **"how would you know it read it?"** Not from the answer, and not from a citation: **change the number on the slide, and see whether the answer follows** (p68). This one followed
 - **and the seven stations**: keep text outside · score by when the two sides meet · a learned score is a PMI of training pairs · three terms · correct is not faithful · route, do not choose · the window is a budget
 
 ::: {.footer}
-compare with your two guesses from p7 · the first three stations: p49
+compare with your two guesses from p7 · the first three stations: p50
 :::
 
 ## Three axes, week 12
@@ -1375,8 +1426,8 @@ compare with your two guesses from p7 · the first three stations: p49
 ::: {.prose}
 | Axis | This week |
 |:---|:---|
-| **Representation** | the unit is **a retrieved chunk**: who cut it, and what does a cut in the wrong place cost downstream (p54)? And one vector per passage, or one per token (p29) |
-| **Compute** | no new formula: W11's two roofs priced every token of context — and decided "retrieve, or put it all in" (p77–p78) |
+| **Representation** | the unit is **a retrieved chunk**: who cut it, and what does a cut in the wrong place cost downstream (p55)? And one vector per passage, or one per token (p29) |
+| **Compute** | no new formula: W11's two roofs priced every token of context — and decided "retrieve, or put it all in" (p78–p79) |
 | **Supervision** | the **fifth entry** is ticked: retrieved knowledge. **All six are now filled** |
 
 : {tbl-colwidths="[20,80]"}
@@ -1387,7 +1438,7 @@ Six places a capability can come from — and for the last one, the open questio
 :::
 
 ::: {.footer}
-W1 p19–p20 · W10 p74 · W11 p86 · the criticism line: p73
+W1 p19–p20 · W10 p74 · W11 p86 · the criticism line: p74
 :::
 
 ## The ledger, week 12: one new row
@@ -1457,8 +1508,8 @@ W11 p84's rows; training rows unchanged, not repeated · $N_r$, $k'$: the re-ran
 
 ## Two gaps to state plainly
 
-- **chunking and query rewriting: controlled studies exist; a consensus does not.** The three chunking comparisons of 2026 reach conclusions that do not agree, each tied to one retriever and one kind of corpus (p55). For queries: HyDE (ACL 2023), query rewriting (EMNLP 2023) — methods, not a settled recipe
-- **the evaluation of RAG has no agreed standard.** No single metric has succeeded Ragas. What has moved goes two ways: keep part of the test data private (RTEB); measure the pipeline stage by stage (RAGChecker, RAT) (p74)
+- **chunking and query rewriting: controlled studies exist; a consensus does not.** The three chunking comparisons of 2026 reach conclusions that do not agree, each tied to one retriever and one kind of corpus (p56). For queries: HyDE (ACL 2023), query rewriting (EMNLP 2023) — methods, not a settled recipe
+- **the evaluation of RAG has no agreed standard.** No single metric has succeeded Ragas. What has moved goes two ways: keep part of the test data private (RTEB); measure the pipeline stage by stage (RAGChecker, RAT) (p75)
 
 ::: {.claim}
 For the first: measure on your own corpus. For the second: report the three terms, not one number. **Saying so is more useful than pretending a standard exists.**
@@ -1471,11 +1522,11 @@ as of November 2026 · Gao et al., HyDE, arXiv:2212.10496 · Ma et al., arXiv:23
 ## Next week: the model decides not only what to look up, but what to do
 
 - **W13 — agentic systems: tools, planning, failure and safety.** Today the loop could search. Next week it can act
-- three things to have ready from today: **every step of an agent is one assembly of a context** (p87); the loop is expensive **in writing, not in reading** (p85); **text that comes back from a tool is read like any other text** (p88)
+- three things to have ready from today: **every step of an agent is one assembly of a context** (p88); the loop is expensive **in writing, not in reading** (p86); **text that comes back from a tool is read like any other text** (p89)
 - and one from W9: a reward that looks only at the outcome buys only the outcome
 
 ::: {.ask}
-Before then: **Weller et al.**, in full, with **Wallat et al., §4–§5**. Write the four sentences of p48 and p75; then read the abstract of Archish et al.
+Before then: **Weller et al.**, in full, with **Wallat et al., §4–§5**. Write the four sentences of p49 and p76; then read the abstract of Archish et al.
 :::
 
 ::: {.claim}
@@ -1483,7 +1534,7 @@ This week: which tokens are worth a place in the window. Next week: who filled t
 :::
 
 ::: {.footer}
-reading (1): p48 · reading (2): p75
+reading (1): p49 · reading (2): p76
 :::
 
 ## Sources (1 of 3)
@@ -1521,21 +1572,21 @@ reading (1): p48 · reading (2): p75
 
 **Context engineering, and the attack surface** · Mei et al., *A Survey of Context Engineering for Large Language Models*, arXiv:2507.13334 — a preprint · Anthropic Applied AI team, *Effective context engineering for AI agents*, 2025-09-29 — **a company engineering post** · Zhang et al., *Agentic Context Engineering*, ICLR 2026 (arXiv:2510.04618) · Zhang, Kraska & Khattab, *Recursive Language Models*, NeurIPS 2026 (arXiv:2512.24601) · Greshake et al., AISec 2023 (arXiv:2302.12173) · Zou et al., *PoisonedRAG*, USENIX Security 2025 (arXiv:2402.07867) · Deng et al., Findings of ACL 2026, pp. 1570–1588 — a survey · Lin et al., ROCLING 2025 (arXiv:2511.07445)
 
-**Numbers and demos** · every computed number is in `assets/w12/w12-data.json` (`scripts/make_demo_w12.py`): **our arithmetic** on p21, p26, p27, p42 (recomputed), p51–p54, p77 — the last from the two roofs measured in W11's demo 1 (Qwen3-8B bf16, 2026-11-27). **The curves on p53 are made-up functions**, for the shape only. Qwen3-8B's window (32,768 tokens; 131,072 with YaRN): its model card. **Demos 1, 2 and 3 are built and not rehearsed (2026-11-29): the tables on p24, p31, p39, p45, p61, p62, p70, p71 and p82 are empty on purpose.**
+**Numbers and demos** · every computed number is in `assets/w12/w12-data.json` (`scripts/make_demo_w12.py`): **our arithmetic** on p21, p26, p27, p43 (recomputed), p52–p55, p78 — the last from the two roofs measured in W11's demo 1 (Qwen3-8B bf16, 2026-11-27). **The curves on p54 are made-up functions**, for the shape only. Qwen3-8B's window (32,768 tokens; 131,072 with YaRN): its model card. **Demo 1 was rehearsed on 2026-12-02**: its numbers are in `demos/w12_d1_four_scorers/runs/rehearsal/`; the tables on p24 and p40 are filled in class. **Demo 2 was rehearsed on 2026-12-02**: its numbers on p7, p62, p63, p83 and p91 are in `demos/w12_d2_three_terms/runs/rehearsal/`. **Demo 3 is built and not rehearsed (2026-11-29): the tables on p71 and p72 are empty on purpose.**
 :::
 
 ## Acronyms in this deck, A–C
 
 | | |
 |:----|:----------------|
-| ANCE | Approximate nearest neighbor Negative Contrastive Estimation, Xiong et al. 2021 (named p38) |
+| ANCE | Approximate nearest neighbor Negative Contrastive Estimation, Xiong et al. 2021 (named p39) |
 | ANN | approximate nearest neighbour (search) (p25) |
-| ARES | Automated RAG Evaluation System, Saad-Falcon et al. 2024 (named p74) |
+| ARES | Automated RAG Evaluation System, Saad-Falcon et al. 2024 (named p75) |
 | BEIR | Benchmarking-IR, Thakur et al. 2021: a zero-shot retrieval benchmark (p30) |
 | bf16 | bfloat16, a 16-bit floating-point format (W8) |
 | BM25 | "best match" 25: a ranking function of the Okapi system (p20) |
-| BRIGHT | a benchmark for reasoning-intensive retrieval, Su et al. 2025 (p46) |
-| CAG | cache-augmented generation (p81) |
+| BRIGHT | a benchmark for reasoning-intensive retrieval, Su et al. 2025 (p47) |
+| CAG | cache-augmented generation (p82) |
 | ColBERT | Contextualized Late interaction over BERT (p26) |
 | CRAG | Comprehensive RAG Benchmark, Yang et al. 2024 (p18) |
 
@@ -1545,13 +1596,13 @@ reading (1): p48 · reading (2): p75
 |:----|:----------------|
 | DPR | Dense Passage Retrieval, Karpukhin et al. 2020 (p34) |
 | E5 | EmbEddings from bidirEctional Encoder rEpresentations, Wang et al. 2022 (named p30) |
-| FLARE | Forward-Looking Active REtrieval augmented generation, Jiang et al. 2023 (named p84) |
+| FLARE | Forward-Looking Active REtrieval augmented generation, Jiang et al. 2023 (named p85) |
 | FLOPs | floating-point operations (W1) |
 | HNSW | hierarchical navigable small world (graphs): an ANN index (named p25) |
-| HyDE | Hypothetical Document Embeddings, Gao et al. 2023 (p96) |
+| HyDE | Hypothetical Document Embeddings, Gao et al. 2023 (p97) |
 | IDF | inverse document frequency (p20) |
 | InfoNCE | a contrastive loss; NCE: noise-contrastive estimation (p36) |
-| IRCoT | Interleaving Retrieval with Chain-of-Thought, Trivedi et al. 2023 (named p84) |
+| IRCoT | Interleaving Retrieval with Chain-of-Thought, Trivedi et al. 2023 (named p85) |
 | IVF-PQ | inverted file with product quantization: an ANN index (named p25) |
 
 ## Acronyms in this deck, K–P
@@ -1560,12 +1611,12 @@ reading (1): p48 · reading (2): p75
 |:----|:----------------|
 | kNN-LM | $k$-nearest-neighbour language model (p13) |
 | KV | key–value (cache) (W3) |
-| LIMIT | the dataset of Weller et al. 2026; a name, not an acronym (p43) |
+| LIMIT | the dataset of Weller et al. 2026; a name, not an acronym (p44) |
 | LLM | large language model (W1) |
 | MLP | multi-layer perceptron: the feed-forward half of a block (W4) |
-| MMTEB | Massive Multilingual Text Embedding Benchmark (p47) |
+| MMTEB | Massive Multilingual Text Embedding Benchmark (p48) |
 | MS MARCO | Microsoft MAchine Reading COmprehension: a dataset built from Bing queries; 8.8 million passages (p26) |
-| MTEB | Massive Text Embedding Benchmark (p47) |
+| MTEB | Massive Text Embedding Benchmark (p48) |
 | PMI | pointwise mutual information (W1; p37) |
 
 ## Acronyms in this deck, R–Y
@@ -1573,13 +1624,13 @@ reading (1): p48 · reading (2): p75
 | | |
 |:----|:----------------|
 | RAG | retrieval-augmented generation (p15) |
-| Ragas | Retrieval Augmented Generation Assessment, Es et al. 2024 (named p74) |
-| RAT | the evaluation model of von Däniken et al. 2026: a name from the paper's title (named p74) |
+| Ragas | Retrieval Augmented Generation Assessment, Es et al. 2024 (named p75) |
+| RAT | the evaluation model of von Däniken et al. 2026: a name from the paper's title (named p75) |
 | RL | reinforcement learning (W9) |
 | RoPE | rotary position embedding (W5) |
 | RRF | reciprocal rank fusion (p30) |
-| RTEB | the retrieval benchmark of Verma et al. 2026; its abstract does not expand the name (p47) |
-| SAE | sparse autoencoder (W14; named p73) |
+| RTEB | the retrieval benchmark of Verma et al. 2026; its abstract does not expand the name (p48) |
+| SAE | sparse autoencoder (W14; named p74) |
 | SFT | supervised fine-tuning (W8) |
 | SGNS | skip-gram with negative sampling (W1) |
 | TF-IDF | term frequency $\times$ inverse document frequency (p21) |

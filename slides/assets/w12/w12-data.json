@@ -473,5 +473,169 @@
   "search_r1": "average relative improvement of 41% and 20% for two LLMs over RAG baselines (COLM 2025, §1)",
   "rrf_k": 60,
   "bm25_ranges": "0.5 < b < 0.8 and 1.2 < k1 < 2 (Robertson & Zaragoza 2009, §3.4)"
+ },
+ "worked": {
+  "knn_lm": {
+   "lambda": 0.25,
+   "p_knn": 0.8,
+   "p_lm": 0.1,
+   "p": 0.275,
+   "src": "made-up inputs (p13 notes)"
+  },
+  "rag_sum": {
+   "retriever": [
+    0.6,
+    0.3,
+    0.1
+   ],
+   "generator": [
+    0.9,
+    0.2,
+    0.1
+   ],
+   "terms": [
+    0.54,
+    0.06,
+    0.010000000000000002
+   ],
+   "p": 0.6100000000000001,
+   "src": "made-up inputs (p14 notes)"
+  },
+  "idf": {
+   "n": 1000,
+   "df_3": 5.655991810819852,
+   "df_500": 0.6931471805599453,
+   "df_1000": 0.0004996252914324798,
+   "src": "the formula of p20 at n = 1,000 (notes)"
+  },
+  "inner": {
+   "e_x": [
+    0.6,
+    0.8
+   ],
+   "z1": [
+    0.8,
+    0.6
+   ],
+   "z2": [
+    -0.6,
+    0.8
+   ],
+   "s1": 0.96,
+   "s2": 0.28000000000000014,
+   "src": "made-up unit vectors (p25 notes)"
+  },
+  "maxsim": {
+   "sims": [
+    [
+     0.9,
+     0.2,
+     0.1
+    ],
+    [
+     0.3,
+     0.4,
+     0.7
+    ]
+   ],
+   "row_max": [
+    0.9,
+    0.7
+   ],
+   "score": 1.6,
+   "src": "made-up inner products, 2 question tokens x 3 passage tokens (p26 notes)"
+  },
+  "rrf": {
+   "A_ranks": [
+    2,
+    3
+   ],
+   "A": 0.03200204813108039,
+   "B_ranks": [
+    1,
+    40
+   ],
+   "B": 0.02639344262295082,
+   "one_list_first": 0.01639344262295082,
+   "src": "made-up ranks; 60 is the paper's constant (p30)"
+  },
+  "pmi": {
+   "counts": {
+    "x1": {
+     "zA": 25,
+     "zB": 24,
+     "zC": 1
+    },
+    "x2": {
+     "zA": 25,
+     "zB": 1,
+     "zC": 24
+    }
+   },
+   "p_z": {
+    "zA": 0.5,
+    "zB": 0.25,
+    "zC": 0.25
+   },
+   "p_z_given_x1": {
+    "zA": 0.5,
+    "zB": 0.48,
+    "zC": 0.02
+   },
+   "ratio_x1": {
+    "zA": 1.0,
+    "zB": 1.92,
+    "zC": 0.08
+   },
+   "log_ratio_x1": {
+    "zA": 0.0,
+    "zB": 0.6523251860396901,
+    "zC": -2.5257286443082556
+   },
+   "bet_zB_vs_zA": 0.6575342465753424,
+   "hard": {
+    "p_neg_zB": 0.8,
+    "ratio_zB": 0.6,
+    "log_ratio_zB": -0.5108256237659907
+   },
+   "src": "made-up counts: 100 training pairs (p38); the hard-negative share 0.80 is made up too (p39 notes)"
+  },
+  "bound_1e6_10": {
+   "ln_binom": 123.0506480075419,
+   "ln_11": 2.3978952727983707,
+   "d_min": 51.31610600488837,
+   "src": "the theorem of p42 at n = 1e6, k = 10, gamma = 0.1 (p43 notes)"
+  },
+  "three_terms_counts": {
+   "of": 100,
+   "A_on_desk": 90,
+   "A_correct": 54.0,
+   "B_on_desk": 60,
+   "B_correct": 54.0,
+   "src": "p52's example as counts (notes)"
+  },
+  "bill_1k": {
+   "weights_side_flops": 16381470720000.0,
+   "attention_side_flops": 294912000000,
+   "read_s": 0.24379146701944732,
+   "src": "row 1 of p78, term by term (notes)"
+  },
+  "route": {
+   "c_rag_s": 0.24379146701944732,
+   "c_lc_s": 11.064582330023605,
+   "rho_0.2": 2.4567079330241683,
+   "rho_0.4": 4.669624399028889,
+   "saved_0.2": 0.7779665007003542,
+   "saved_0.4": 0.5779665007003543,
+   "src": "reading time on this machine as the cost; rho is made up (p80 notes)"
+  },
+  "ledger_ratio": {
+   "L_all": 30000,
+   "L_r": 1000,
+   "approx_12d": 48.310546875,
+   "actual_N": 45.385437256263685,
+   "src": "the claim of p93 at 30,000 against 1,000 tokens; 45 on p78 uses the actual N (notes)"
+  },
+  "src": "our arithmetic; made-up inputs unless a row says otherwise (2026-12-20)"
  }
 }
