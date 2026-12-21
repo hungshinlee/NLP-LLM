@@ -1559,5 +1559,219 @@
    "cl100k_from": "assets/w02/cl100k-w02.json",
    "others_from": "demos/w02_d1_fertility/runs/rehearsal/table.json"
   }
+ },
+ "worked": {
+  "note": "keys are page numbers in the 89-slide w02.qmd (2026-12-22)",
+  "p12": {
+   "src": "measured: fertility (W1 demo 2 rehearsal)",
+   "tokens_per_char_qwen": 0.675,
+   "bytes_per_token_qwen": 4.45,
+   "tokens": 141,
+   "chars": 209,
+   "bytes": 627
+  },
+  "p22": {
+   "src": "made_up bits; bytes from unicode.scripts (Tâi-lô line, NFD 26 / NFC 22)",
+   "bits": 22,
+   "bpb_over_nfd": 0.85,
+   "bpb_over_nfc": 1.0,
+   "understated_by": 0.15
+  },
+  "p39": {
+   "src": "arithmetic, ours: a binary source that repeats its last symbol with probability 0.9 (first-order Markov, stationary 1/2-1/2); unigram over fixed blocks of n symbols costs (1 + (n-1)h)/n bits per symbol",
+   "stay": 0.9,
+   "entropy_rate_bits": 0.469,
+   "unigram_symbols": 1.0,
+   "unigram_blocks": {
+    "2": 0.734,
+    "4": 0.602,
+    "8": 0.535
+   }
+  },
+  "p42": {
+   "src": "made_up unigram probabilities for the 9 lattice tokens; products and shares computed",
+   "p": {
+    "ne": 0.1,
+    "_": 0.1,
+    "e": 0.08,
+    "st_": 0.06,
+    "n": 0.05,
+    "t_": 0.05,
+    "est_": 0.05,
+    "s": 0.04,
+    "t": 0.04
+   },
+   "rows": [
+    {
+     "path": [
+      "ne",
+      "st_"
+     ],
+     "prob": 0.006,
+     "share": 0.6693
+    },
+    {
+     "path": [
+      "n",
+      "est_"
+     ],
+     "prob": 0.0025,
+     "share": 0.2789
+    },
+    {
+     "path": [
+      "n",
+      "e",
+      "st_"
+     ],
+     "prob": 0.00024,
+     "share": 0.0268
+    },
+    {
+     "path": [
+      "ne",
+      "s",
+      "t_"
+     ],
+     "prob": 0.0002,
+     "share": 0.0223
+    },
+    {
+     "path": [
+      "ne",
+      "s",
+      "t",
+      "_"
+     ],
+     "prob": 1.6e-05,
+     "share": 0.0018
+    },
+    {
+     "path": [
+      "n",
+      "e",
+      "s",
+      "t_"
+     ],
+     "prob": 8e-06,
+     "share": 0.0009
+    },
+    {
+     "path": [
+      "n",
+      "e",
+      "s",
+      "t",
+      "_"
+     ],
+     "prob": 6.4e-07,
+     "share": 0.0001
+    }
+   ],
+   "P_s": 0.008965,
+   "rest3_prob": 2.46e-05,
+   "rest3_share": 0.0028,
+   "rest5_prob": 0.000465,
+   "rest5_share": 0.0518,
+   "rest4_prob": 0.000225,
+   "rest4_share": 0.0251,
+   "canon_share": 0.6693,
+   "not_canon_share": 0.3307,
+   "bits_canon": 7.38,
+   "bits_all": 6.8,
+   "gap_bits": 0.58
+  },
+  "p51": {
+   "src": "arithmetic, ours: shapes from ledger.share (p53's figure), V from demo 1 (Mistral v0.3 tokenizer; Qwen3.8 config.json), tokens for p10's paragraph from fertility. Compute for one pass over the same text, not loss; two real tokenizers, not one family at two sizes",
+   "V_small": 32768,
+   "V_big": 248320,
+   "bytes_per_token": [
+    2.31,
+    4.45
+   ],
+   "tokens_p10": [
+    272,
+    141
+   ],
+   "rows": [
+    {
+     "shape": "125M",
+     "n_layer": 12,
+     "d_model": 768,
+     "N_nv": 84934656,
+     "N_small_V": 135266304,
+     "N_big_V": 466354176,
+     "N_ratio": 3.45,
+     "D_ratio": 0.52,
+     "C_ratio": 1.79,
+     "C_ratio_if_Vd_not_2Vd": 1.3
+    },
+    {
+     "shape": "6.7B",
+     "n_layer": 32,
+     "d_model": 4096,
+     "N_nv": 6442450944,
+     "N_small_V": 6710886400,
+     "N_big_V": 8476688384,
+     "N_ratio": 1.26,
+     "D_ratio": 0.52,
+     "C_ratio": 0.65,
+     "C_ratio_if_Vd_not_2Vd": 0.59
+    }
+   ]
+  },
+  "p52": {
+   "src": "arithmetic; batch 8 and L 4096 are made_up, V from p51, 4 bytes per float32",
+   "batch": 8,
+   "L": 4096,
+   "GiB_V_big": 30.3,
+   "GiB_V_small": 4.0
+  },
+  "p60": {
+   "src": "arithmetic on ledger.per_byte",
+   "bytes_ratio_same_tokens": 1.93
+  },
+  "p64": {
+   "src": "rule \\p{N}{1,3} applied by group_l2r / group_r2l, not a tokenizer run",
+   "a": "1234567",
+   "b": "76543",
+   "l2r": [
+    [
+     "123",
+     "456",
+     "7"
+    ],
+    [
+     "765",
+     "43"
+    ]
+   ],
+   "r2l": [
+    [
+     "1,234,567"
+    ],
+    [
+     "76,543"
+    ]
+   ]
+  },
+  "p70": {
+   "src": "measured: demos/w02_d1_fertility/runs/rehearsal/table.json premium (Traditional Chinese / English tokens, same paragraph)",
+   "premium": {
+    "gpt2": 2.85,
+    "mistral": 1.55,
+    "o200k": 1.19,
+    "llama3": 1.15,
+    "gemma4": 1.02,
+    "qwen38": 0.86,
+    "breeze": 0.83
+   }
+  },
+  "p78": {
+   "src": "measured: same table.json, zh_city row",
+   "mistral": 272,
+   "breeze": 146,
+   "ratio": 1.86
+  }
  }
 }
