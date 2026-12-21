@@ -453,5 +453,299 @@
    }
   ],
   "note": "time per decode step ≥ (N·b + M_KV) / BW；BW 是記憶體頻寬，demo 機的數字未實測，不寫。FLOPs = 2N + 4 n_layer L d（2026-10-07 起含 attention 項；舊版只有 2N，見 flop_per_byte_weights_only）"
+ },
+ "worked": {
+  "p17": {
+   "src": "made_up",
+   "d_k": 2,
+   "X": [
+    [
+     1.0,
+     0.0
+    ],
+    [
+     0.6,
+     0.8
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "W_K": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     -1.0,
+     0.0
+    ]
+   ],
+   "K": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     -0.8,
+     0.6
+    ],
+    [
+     -1.0,
+     0.0
+    ]
+   ],
+   "no_projection": {
+    "scores": [
+     [
+      1.0,
+      0.6,
+      0.0
+     ],
+     [
+      0.6,
+      1.0,
+      0.8
+     ],
+     [
+      0.0,
+      0.8,
+      1.0
+     ]
+    ],
+    "weights": [
+     [
+      0.45,
+      0.34,
+      0.22
+     ],
+     [
+      0.29,
+      0.38,
+      0.33
+     ],
+     [
+      0.21,
+      0.37,
+      0.42
+     ]
+    ],
+    "weights_exact": [
+     [
+      0.4450958654203202,
+      0.3354412986714506,
+      0.21946283590822907
+     ],
+     [
+      0.28745491959396113,
+      0.381422909798948,
+      0.33112217060709076
+     ],
+     [
+      0.2088219267346853,
+      0.3676631951582086,
+      0.4235148781071061
+     ]
+    ]
+   },
+   "with_projection": {
+    "scores": [
+     [
+      0.0,
+      -0.8,
+      -1.0
+     ],
+     [
+      0.8,
+      0.0,
+      -0.6
+     ],
+     [
+      1.0,
+      0.6,
+      0.0
+     ]
+    ],
+    "weights": [
+     [
+      0.49,
+      0.28,
+      0.24
+     ],
+     [
+      0.52,
+      0.29,
+      0.19
+     ],
+     [
+      0.45,
+      0.34,
+      0.22
+     ]
+    ],
+    "weights_exact": [
+     [
+      0.48519208237685363,
+      0.27557489249025974,
+      0.23923302513288663
+     ],
+     [
+      0.515579213133629,
+      0.292833892782193,
+      0.1915868940841781
+     ],
+     [
+      0.4450958654203202,
+      0.3354412986714506,
+      0.21946283590822907
+     ]
+    ]
+   },
+   "plus_causal_mask": {
+    "scores": [
+     [
+      0.0,
+      null,
+      null
+     ],
+     [
+      0.8,
+      0.0,
+      null
+     ],
+     [
+      1.0,
+      0.6,
+      0.0
+     ]
+    ],
+    "weights": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.64,
+      0.36,
+      0.0
+     ],
+     [
+      0.45,
+      0.34,
+      0.22
+     ]
+    ],
+    "weights_exact": [
+     [
+      1.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.6377670146125946,
+      0.3622329853874055,
+      0.0
+     ],
+     [
+      0.4450958654203202,
+      0.3354412986714506,
+      0.21946283590822907
+     ]
+    ]
+   },
+   "symmetric_without_projection": true,
+   "antisymmetric_with_quarter_turn": true,
+   "note": "三個向量與 W^K 手選（長度都是 1；W^Q = I、W^K 轉 90 度）；None 是 -inf。權重四捨五入到兩位，列和可能是 1.01"
+  },
+  "p18": {
+   "src": "arithmetic",
+   "attn_params_per_layer_4d2": 67108864,
+   "all_layers": 2147483648,
+   "N_12_nlayer_d2": 6442450944,
+   "share_of_N": 0.3333333333333333
+  },
+  "p29": {
+   "src": "arithmetic",
+   "L": 1000,
+   "positions_no_cache": 500500,
+   "positions_with_cache": 1000,
+   "ratio": 500.5
+  },
+  "p36": {
+   "src": "literature",
+   "gqa_uptraining_share_of_pretraining_compute": 0.05,
+   "where": "Ainslie et al. arXiv:2305.13245 摘要（把 MHA checkpoint 續訓成 MQA 的做法）"
+  },
+  "p39": {
+   "src": "literature",
+   "where": "DeepSeek-V2 arXiv:2405.04434v5 §3.1.2（n_h、d_h、d_c、d_h^R、60 層）、§2.1.4 與 Table 1（(d_c + d_h^R) l、等於 2.25 組的 GQA）",
+   "n_head": 128,
+   "d_head": 128,
+   "d_c": 512,
+   "d_rope_key": 64,
+   "n_layer": 60,
+   "mha_elements_per_token_per_layer": 32768,
+   "mla_elements_per_token_per_layer": 576,
+   "ratio": 0.017578125,
+   "gqa_equivalent_kv_heads": 2.25,
+   "mla_elements_per_token": 34560,
+   "mla_KiB_per_token_fp16": 67.5,
+   "opening_KiB_per_token": 512.0,
+   "note": "每個數 2 bytes 是本課的假設（Table 1 只數元素個數）；摘要的 93.3% 比的是 DeepSeek 67B，不是這個比"
+  },
+  "p38": {
+   "src": "literature",
+   "d_c": 512,
+   "all_k_and_v": 32768,
+   "ratio": 64.0,
+   "where": "同 p39"
+  },
+  "p45": {
+   "src": "arithmetic",
+   "weights_24d2": 402653184,
+   "L": 32768,
+   "attention_2Ld": 268435456,
+   "attention_over_weights": 0.6666666666666666,
+   "attention_share": 0.4
+  },
+  "p46": {
+   "src": "arithmetic",
+   "c_assumed": 20,
+   "bytes_per_element": 2,
+   "per_layer": [
+    {
+     "L": 4096,
+     "score_elements": 536870912,
+     "score_GiB": 1.0,
+     "other_elements": 335544320,
+     "other_GiB": 0.625,
+     "ratio": 1.6
+    },
+    {
+     "L": 32768,
+     "score_elements": 34359738368,
+     "score_GiB": 64.0,
+     "other_elements": 2684354560,
+     "other_GiB": 5.0,
+     "ratio": 12.8
+    }
+   ]
+  },
+  "p48": {
+   "src": "arithmetic",
+   "L": 4096,
+   "score_elements_per_layer": 536870912,
+   "online_softmax_numbers_per_layer": 262144,
+   "ratio": 2048.0
+  },
+  "p54": {
+   "src": "arithmetic",
+   "uniform_share": {
+    "t=4": 0.25,
+    "t=100": 0.01
+   }
+  }
  }
 }

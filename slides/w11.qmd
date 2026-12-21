@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W10 p44, p76, p80 · W3 p39–p40 — no new numbers
+W10 p44, p76, p80 · W3 p40–p41 — no new numbers
 :::
 
 ## Today's route: two halves, seven questions
@@ -164,7 +164,7 @@ Williams, Waterman & Patterson, *CACM* 2009: the roofline model · the numbers: 
 :::
 
 ::: {.footer}
-Misconception 1: "the bottleneck of inference is FLOPs" · the two formulas: W3 p39
+Misconception 1: "the bottleneck of inference is FLOPs" · the two formulas: W3 p40
 :::
 
 ## On the board: this machine's two roofs
@@ -267,7 +267,7 @@ This machine has room for the bf16 model almost four times over. At batch 1 it s
 :::
 
 ::: {.footer}
-Misconception 2 · W3 p5 planted it; W3 p39 gave the formula
+Misconception 2 · W3 p5 planted it; W3 p40 gave the formula
 :::
 
 # Decode sits two orders of magnitude left of the ridge. What moves it right? {.section-title}
@@ -288,7 +288,7 @@ Check, $B = 1$, $\gamma = 0$, $L = 1{,}024$: $\;(16.38 + 0.60) \times 10^{9}$ FL
 :::
 
 ::: {.footer}
-our derivation, on W3 p39's bookkeeping · FLOPs above, bytes below · $\gamma = 0$: plain decoding
+our derivation, on W3 p40's bookkeeping · FLOPs above, bytes below · $\gamma = 0$: plain decoding
 :::
 
 ## Knob one, the batch: where the roof bends
@@ -338,7 +338,7 @@ $$\lim_{B \to \infty} I = \frac{2N}{M_{\text{KV}}(L)} + \frac{2\,n_{\text{head}}
 :::
 
 ::: {.footer}
-Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p45 · W5 p49 · W10 p44
+Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p46 · W5 p49 · W10 p44
 :::
 
 ## Five ways to shrink the KV — and the factor each one changes
@@ -358,7 +358,7 @@ Each one makes $M_{\text{KV}}$ smaller, and $L_c$ longer by the same factor. **T
 :::
 
 ::: {.footer}
-W3 p35 · W5 p52, p55 · W6 p57 · KIVI: ICML 2024 · KVQuant: NeurIPS 2024 · NSA: ACL 2025
+W3 p36 · W5 p52, p55 · W6 p57 · KIVI: ICML 2024 · KVQuant: NeurIPS 2024 · NSA: ACL 2025
 :::
 
 ## Replay: demo 1 (b), (c) — the batch sweep, and a long context
