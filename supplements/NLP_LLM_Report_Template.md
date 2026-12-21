@@ -1,12 +1,12 @@
 # 期中報告與期末論文的 LaTeX 範本（ARR long paper）
 <!-- en: Report Template: Midterm Report and Final Paper -->
 <!-- order: 5 -->
-<!-- summary: The LaTeX project for both reports, in ACL Rolling Review long-paper format, with guidance written from an ARR reviewer's point of view. Download the ZIP and import it into Prism. -->
+<!-- summary: The LaTeX project for both reports, in ACL Rolling Review long-paper format, with guidance written from an ARR reviewer's point of view. Download the ZIP and write in it on Overleaf or on your own computer. -->
 <!-- 此檔由 bin/publish_report_template.py 從 private repo 的 nlp_llm/report-template/README.md 產生，請勿在公開 repo 直接編輯；zip 也是同一支腳本的產物。 -->
 
-**Download: [nlp-llm-report-template.zip](nlp-llm-report-template.zip)** (38 files, 483 KB; version `0e6be77`). Import the ZIP into Prism as a new project; the file layout and the instructions below are the template's own `README.md`.
+**Download: [nlp-llm-report-template.zip](nlp-llm-report-template.zip)** (38 files, 484 KB; version `03cb534`). Start from this ZIP, on Overleaf (upload it as a new project) or on your own computer; the file layout and the instructions below are the template's own `README.md`.
 
-This is the Prism project template for the midterm report and the final paper.
+This is the LaTeX project template for the midterm report and the final paper.
 Both use the ACL Rolling Review (ARR) long-paper format, the format of ACL, EMNLP, NAACL
 and EACL. The blue boxes in the `.tex` files contain guidance on writing and research,
 written from the point of view of an ARR reviewer; red brackets mark the places you still
@@ -39,20 +39,14 @@ have to write.
 The topic is yours to choose, as long as it is a problem in natural language processing or
 about large language models.
 
-1. Import the template (the zip file) into Prism as a new project.
-2. Rename the project to `[NLP-LLM] <title>`, where `<title>` is the English title of your
-   report (for example, `[NLP-LLM] Mainland Vocabulary in Traditional Chinese Output`). Then
-   share it with the instructor (hungshinlee@gmail.com) with edit access. One group member
-   imports the template and shares the project with the other members too; a working title is
-   fine until the topic is settled. Sharing the project is how you hand in: there is no
-   separate PDF to submit. The instructor announces each deadline; at the midterm deadline,
-   the instructor compiles `midterm/main.tex` as it stands and grades that PDF, and at the
-   final deadline `final/main.tex`, so make sure they compile. The final paper is written in
-   the same project; leave the `midterm/` folder as it was at the midterm deadline.
-3. Compile `midterm/main.tex` for the midterm report and `final/main.tex` for the final paper,
-   with pdfLaTeX (the default) and BibTeX. If your paper must show Chinese, Taiwanese Hokkien
+1. Download the template (the zip file) and write in it, either on Overleaf (create a new
+   project by uploading the zip file) or on your own computer. How to hand in the final
+   paper is in "Handing in the final paper" below.
+2. Compile `midterm/main.tex` for the midterm report and `final/main.tex` for the final paper,
+   with pdfLaTeX (the default) and BibTeX. On Overleaf, choose which of the two is compiled in
+   the Overleaf menu (Main document). If your paper must show Chinese, Taiwanese Hokkien
    or Hakka text, read "Chinese or Taiwanese text in the PDF" below first.
-4. Compile once and read every blue box in the PDF before you start writing.
+3. Compile once and read every blue box in the PDF before you start writing.
    For the midterm, start with the six "Before you write" boxes after the abstract: they cover
    how to find, investigate and choose a problem. Keep a record of your candidates, searches
    and AI-assisted steps from the first day; the midterm has an optional appendix
@@ -61,19 +55,32 @@ about large language models.
    Sections 3 to 6 carry guidance for each kind of contribution (method, resource,
    analysis): follow the parts for yours and delete the others. The checklist to go through
    before the deadline is the box between the Ethical Considerations and the Acknowledgments.
-5. Fill in the authors in `main.tex`. For each group member: the English name exactly as it
+4. Fill in the authors in `main.tex`. For each group member: the English name exactly as it
    appears on the passport, given name first (e.g. `Hung-Shin Lee`), the student ID, and an
    email address.
 
-**If you imported the template before 2026-11-29:** the `final/` folder was rewritten on
-2026-11-28 (guidance for all three contribution types, the appendix on changes since the
-midterm, the checklist before the deadline) and revised on 2026-11-29 (a code repository is
-recommended, not required; the page limit applies to the main text only; which prompts must
-be included). Download the zip again and, in your existing Prism
-project, replace the whole `final/` folder and this `README.md` with the new ones. Do not
-touch `midterm/` or `midterm/references.bib`; the three files in the project root
-(`acl.sty`, `acl_natbib.bst`, `report-guide.sty`) have not changed. If you had already
-started writing in the old `final/`, keep your text and copy the new boxes around it.
+## Handing in the final paper
+
+- **Deadline:** January 10, 2027, at 23:59.
+- **Two ways to hand in; choose one.**
+  - **By email:** compress what you wrote in the template into a ZIP file, or export it
+    directly as a PDF (the one compiled from `final/main.tex`), and email it to
+    the instructor (hslee@ntnu.edu.tw).
+  - **On Overleaf:** sign up at <https://www.overleaf.com/> and create a new project by
+    uploading the template's zip file. A free account can share a project with one person
+    only, so one member of each group creates the project and shares it with the instructor
+    (hungshinlee@gmail.com). Name the project `[NLP-LLM] <title>`, where `<title>` is the
+    English title of your paper, as you named the Prism project for the midterm.
+- **`midterm/` holds your midterm report.** Copy the report you wrote in Prism into
+  `midterm/`, and do not edit it afterwards. Prism is closing, so back up your work by
+  following the official instructions: <https://help.openai.com/en/articles/20001615>. That page (read on
+  2026-12-21) says that Prism shuts down on January 1, 2027, and that all its data is deleted
+  then and cannot be recovered: export before that date. If you had already started writing
+  in the `final/` folder of your Prism project, bring that text over too.
+- **`final/` holds your final paper.** After the deadline, the instructor grades
+  `final/main.tex`, so make sure it compiles.
+- If anything is unclear, message or email the instructor, who is glad to talk it through
+  with you; there is no need to worry.
 
 ## Four markers
 
@@ -126,7 +133,8 @@ started writing in the old `final/`, keep your text and copy the new boxes aroun
 
 ## What goes with the final paper
 
-There is nothing to hand in besides the Prism project. A code repository is not required,
+There is nothing to hand in besides the paper itself (see "Handing in the final paper").
+A code repository is not required,
 but it is recommended: put your code in a GitHub repository and give its link in the paper,
 in a footnote of the Experimental Setup section or in the appendix (Reproducibility
 Details). If you give links, make sure the instructor can open them. With or without a
@@ -230,15 +238,16 @@ Hokkien or Hakka text in Han characters (examples, error cases, a table of outpu
 4. If you use `\zh` and compile with pdfLaTeX, the compilation stops with a message telling
    you to switch to XeLaTeX.
 
-The XeLaTeX setup was tested with TeX Live 2023; it has **not** yet been tested in Prism,
+The XeLaTeX setup was tested with TeX Live 2023; it has **not** been tested on Overleaf,
 whose installed fonts may differ. If the log says that no Traditional Chinese font was found,
 ask the instructor.
 
 ## FAQ
 
 **Why are there three copies of `acl_natbib.bst`?**
-BibTeX looks for `.bst` files only in a few fixed places. Prism may run BibTeX in the project
-root or inside `midterm/` or `final/`; with a copy in each place, it is found either way.
+BibTeX looks for `.bst` files only in a few fixed places. Depending on the editor, BibTeX may
+run in the project root or inside `midterm/` or `final/`; with a copy in each place, it is
+found either way.
 The three copies are identical. Do not edit or delete any of them.
 
 **What is the `Path setup` block at the top of `main.tex`?**
@@ -249,7 +258,7 @@ in the root or inside the folder. Do not edit it.
 All citations in the untouched template are inside the blue boxes, so hiding them leaves no
 `\cite` at all. The message goes away once you add your own `\citet` or `\citep`.
 
-**Can I use Prism's built-in AI?**
+**Can I use the AI built into my editor (Overleaf's, for example)?**
 Yes, under the same rules as any other AI assistant (see the Acknowledgments section of
 either template): use it for editing and for checking, never to produce references, BibTeX
 entries, numbers or paragraphs, and say in the Acknowledgments what you used it for.

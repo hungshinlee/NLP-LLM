@@ -1,14 +1,22 @@
 # 期末論文：從研究提案走到一篇完整的論文
 <!-- en: Final Paper: From a Proposal to a Complete Paper -->
 <!-- order: 3 -->
-<!-- summary: The route from the midterm proposal to a complete ARR long paper: what changes after the midterm, the seven questions a reader must be able to answer, what each contribution type owes in every section, the 8-page limit, what travels with the paper, how to report a negative result, and a checklist before the deadline. -->
+<!-- summary: The route from the midterm proposal to a complete ARR long paper: the deadline (January 10, 2027, 23:59) and the two ways to hand in, what changes after the midterm, the seven questions a reader must be able to answer, what each contribution type owes in every section, the 8-page limit, what travels with the paper, how to report a negative result, and a checklist before the deadline. -->
 <!-- 此檔由 bin/publish_supplements.py 從 private repo 的 <course>/supplements/ 過濾產生，請勿在公開 repo 直接編輯。 -->
 
-期末論文是一篇**完整的論文**：ACL Rolling Review（ARR）long paper 的格式，寫在期中那個 Prism 專案的 `final/` 資料夾裡（〈[報告範本](report-template.qmd)〉），標準和投稿一樣。期中報告許下的承諾，期末要換成證據：每一句「我們將會」，不是變成結果，就是變成寫明的限制。**交件方式和期中相同**：同一個 Prism 專案、已經分享給授課老師，不用另交 PDF；老師公告期限，期限當下把 `final/main.tex` 編譯成 PDF 打分數，所以期限前要確認它編譯得過。`midterm/` 資料夾保持期中期限當時的樣子，不要回頭改。
-
-**範本的 `final/` 在 2026-11-28 整個改寫過、11-29 又改了一次**（11-28：三種貢獻類型都有導引、新增記錄期中之後改了什麼的附錄 A，以及截止前的檢查清單；11-29：程式碼 repo 改成建議、不必交，頁數限制寫明只算正文，寫明哪些 prompt 必附）。11-29 之前匯入專案的組：重新下載 zip，把自己 Prism 專案裡的整個 `final/` 資料夾與 `README.md` 換成新的；`midterm/` 不要動，專案根目錄的三個樣式檔沒有變。已經在舊的 `final/` 裡動筆的，文字留著，把新的導引框搬過去。
+期末論文是一篇**完整的論文**：ACL Rolling Review（ARR）long paper 的格式，寫在〈[報告範本](report-template.qmd)〉的 `final/` 資料夾裡，標準和投稿一樣。期中報告許下的承諾，期末要換成證據：每一句「我們將會」，不是變成結果，就是變成寫明的限制。**期限是 2027 年 1 月 10 日 23:59**，交件的兩種方式見下一節〈交件〉；期限過後，老師以 `final/main.tex` 打分數。
 
 這一頁是路線圖：期末要回答什麼、從期中到期末什麼會變、按什麼順序做、每一步寫進範本的哪裡。**寫作與研究的細節都在範本 `final/` 的藍色導引框裡**，這裡不重複；兩者若有出入，以範本為準，並告訴授課老師。論證怎麼組織、句子怎麼寫，見〈[論文寫作與敘事](paper-writing-and-narrative.qmd)〉；期中的路線見〈[期中報告](midterm-poc.qmd)〉。
+
+## 交件
+
+- **期限**：2027 年 1 月 10 日 23:59。
+- **交件方式，兩種選一種**：
+  - **寄 email**：把照範本寫好的內容壓成一個 ZIP 檔，或直接匯出成 PDF（`final/main.tex` 編譯出來的那一份），寄給老師（hslee@ntnu.edu.tw）。
+  - **分享 Overleaf 專案**：註冊 [Overleaf](https://www.overleaf.com/)，上傳範本的 ZIP 檔建一個新專案。免費帳號一個專案只能分享給一個人，所以每組由一位代表建立專案，分享給老師（hungshinlee@gmail.com）。專案名稱照期中的規則，取 `[NLP-LLM] <題目>`。
+- **`midterm/` 放期中報告**：把原本在 Prism 上寫的期中報告複製進範本的 `midterm/`，之後不要再改。Prism 要關閉了，請照官方的說明備份（[Prism to Codex migration guide](https://help.openai.com/en/articles/20001615)）：那一頁（2026-12-21 讀）寫 Prism 在 2027 年 1 月 1 日關閉，之後資料全部刪除、救不回來，所以**要在那之前匯出**。已經在 Prism 專案的 `final/` 裡動筆的，那些內容也一起搬過來。
+- **`final/` 放期末論文**：期限過後，老師以 `final/` 裡的 `main.tex` 打分數，所以期限前要確認它編譯得過。
+- 有任何問題，傳訊息或寫 email 給老師。老師很樂意和你們討論、一起把問題解決，不用擔心。
 
 ## 期末要回答的七個問題
 
@@ -122,7 +130,7 @@ Limitations 是 ARR 的必要章節，不計頁數，不能放新的方法或結
 
 ## 跟著論文走的東西
 
-除了 Prism 專案之外沒有別的東西要交。**程式碼 repo 不是必交的，但建議把程式放在 GitHub 的 repo，並把連結寫進論文**：§4 的註腳，或附錄 B。有附連結的話，確認授課老師打得開（公開，或分享給老師）。
+除了論文本身（照〈交件〉的方式交出）之外，沒有別的東西要交。**程式碼 repo 不是必交的，但建議把程式放在 GitHub 的 repo，並把連結寫進論文**：§4 的註腳，或附錄 B。有附連結的話，確認授課老師打得開（公開，或分享給老師）。
 
 - **程式碼 repo（建議）**：鎖定版本的環境檔、設定檔，以及產生主表數字的那支腳本。資源型另加蒐集、標註與評分的腳本；分析型另加測量與統計的腳本。
 - **Prompt（有用就必附）**：模型實際看到的每一個 prompt，你的系統、每個 baseline 與 LLM 評審的都要，逐字放在附錄的 Prompts and Judge Details 那一節；太長的話，那裡放一個完整的，其餘寫 repo 裡的路徑。生成或標註資料用的 prompt 也算；寫程式、寫論文時問 AI 助理的 prompt 不算，那些在 Acknowledgments 的 AI 使用揭露裡交代。
@@ -136,7 +144,7 @@ Limitations 是 ARR 的必要章節，不計頁數，不能放新的方法或結
 和期中完全相同，見〈[期中報告](midterm-poc.qmd)〉頁的〈用 AI 的規則〉。期末最容易越線的三個地方：
 
 - **數字**：AI 不產生、不補齊，也不解讀數字。「請幫我分析這張表」得到的段落，不能放進 §5。
-- **段落**：AI 可以潤飾你寫的句子，但不從你的要點或表格生成段落。Prism 內建的 AI 也一樣。
+- **段落**：AI 可以潤飾你寫的句子，但不從你的要點或表格生成段落。Overleaf 這類編輯器內建的 AI 也一樣。
 - **錯誤分析**：讀輸出、判斷錯在哪裡，是你自己的工作。AI 可以潤飾你寫下的類別定義，不能替你定類別，也不能替你標。
 
 LLM 若本身是研究的一部分（被研究的系統、資料產生器或評審），寫在正文的 §3、§4，並驗證它。自我審稿時，可以請另一個 AI 獨立寫一份審稿意見，它找到而你漏掉的缺點，再看一次。用過的工具、用途與碰過的部分，寫進 Acknowledgments。
@@ -155,7 +163,8 @@ LLM 若本身是研究的一部分（被研究的系統、資料產生器或評�
 - Limitations 一節寫了；需要時，Ethical Considerations 也寫了；Acknowledgments 寫明 AI 的使用。
 - PDF 裡有中文、台語或客語的話，用 XeLaTeX 編譯、每段都包在 `\zh{...}` 裡，編譯紀錄裡沒有 `Missing character`。
 - `sections/08-before-the-deadline.tex` 的紅旗清單逐條看過，自我審稿做過一次。
-- `final/main.tex` 在 Prism 上編譯得過：期限當下，老師就是把它編譯成 PDF 來打分數。`midterm/` 資料夾沒有動。
+- `final/main.tex` 編譯得過：期限過後，老師就是以它打分數。`midterm/` 是從 Prism 複製過來的期中報告，沒有改過。
+- 在 2027 年 1 月 10 日 23:59 之前，用〈交件〉的兩種方式之一交出：ZIP 或 PDF 寄到 hslee@ntnu.edu.tw，或把 Overleaf 專案分享給 hungshinlee@gmail.com。
 
 ## 之後真的要投稿的話
 
@@ -165,3 +174,4 @@ LLM 若本身是研究的一部分（被研究的系統、資料產生器或評�
 
 - 2026-11-28：改寫成路線圖，對齊 ARR long paper 的 Prism 範本（`final/` 同日改為方法、資源、分析三型都有導引）。前一版的各章節撰寫規範、「ACL 或 ICLR 雙欄、Short 4 頁或 Long 8 頁」、舉例的 baseline 與只談方法型的寫法已移除。新增：從期中到期末的對照、附錄 A 記錄和期中的差異、負面結果的報告方式、8 頁硬限制、跟著論文走的程式碼與 prompt。
 - 2026-11-29：程式碼 repo 從必交改成建議（放 GitHub、連結寫進論文），demo 有更好，模型輸出與 checkpoint 改成選擇性；頁數限制寫明只算正文；用 prompt 必附的範圍寫明（生成或標註資料的也算，問 AI 助理的不算）。
+- 2026-12-21：交件改寫，照老師給學生的期末公告：期限 2027 年 1 月 10 日 23:59；兩種方式選一種（ZIP 或 PDF 寄給老師，或用範本的 ZIP 在 Overleaf 建專案、分享給老師）；Prism 要關閉，期中報告從 Prism 複製進範本的 `midterm/`；期限過後以 `final/main.tex` 打分數。新增〈交件〉一節。拿掉「11-29 之前匯入專案的組」那一段（現在都從新的 zip 開始）。
