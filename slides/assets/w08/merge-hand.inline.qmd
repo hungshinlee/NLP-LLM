@@ -1,0 +1,424 @@
+<!-- 由 scripts/make_figs_w08.py 產生，勿手改；投影片用 {{< include assets/w08/merge-hand.inline.qmd >}} 貼入 -->
+```{=html}
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 404" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-merge-hand" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="39" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700" textLength="74.0" lengthAdjust="spacing">task 1:</text><svg x="100.188" y="18.0283" width="24.288" height="26.7116" viewBox="0 0 24.288 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t216-figure_1">
+  <g id="t216-patch_1">
+   <path d="M 0 26.711625 
+L 24.288 26.711625 
+L 24.288 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t216-text_1">
+   <!-- $\boldsymbol{\tau}_1$ -->
+   <g style="fill: #0b5cad" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t216-STIXGeneral-BoldItalic-3c4" d="M 2912 2874 
+L 2765 2234 
+L 1958 2234 
+Q 1811 1856 1715 1504 
+Q 1619 1152 1590 982 
+Q 1562 813 1562 730 
+Q 1562 390 1766 390 
+Q 1997 390 2195 858 
+L 2349 787 
+Q 2266 448 1987 195 
+Q 1709 -58 1382 -58 
+Q 1075 -58 921 99 
+Q 768 256 768 506 
+Q 768 742 870 1075 
+Q 973 1408 1350 2234 
+L 1056 2234 
+Q 826 2234 573 2086 
+Q 320 1939 198 1670 
+L 26 1670 
+Q 83 1875 188 2064 
+Q 294 2253 473 2448 
+Q 653 2643 953 2758 
+Q 1254 2874 1632 2874 
+L 2912 2874 
+z
+" transform="scale(0.015625)"/>
+     <path id="t216-Cmr10-31" d="M 594 0 
+L 594 225 
+Q 1394 225 1394 428 
+L 1394 3788 
+Q 1063 3628 556 3628 
+L 556 3853 
+Q 1341 3853 1741 4263 
+L 1831 4263 
+Q 1853 4263 1873 4245 
+Q 1894 4228 1894 4206 
+L 1894 428 
+Q 1894 225 2694 225 
+L 2694 0 
+L 594 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t216-STIXGeneral-BoldItalic-3c4" transform="translate(0 0.09375)"/>
+    <use xlink:href="#t216-Cmr10-31" transform="translate(45.964125 -16.9125) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg><rect x="262" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="318.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">+0.80</text><rect x="383" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="439.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">−0.10</text><rect x="504" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="560.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">+0.50</text><rect x="625" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="681.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">−0.60</text><rect x="746" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="802.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">+0.02</text><rect x="867" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="923.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">+0.40</text><rect x="988" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="1044.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">−0.30</text><rect x="1109" y="8" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="1165.5" y="39" font-size="23" fill="#0b5cad" text-anchor="middle" font-weight="400">+0.01</text><text x="20" y="93" font-size="23" fill="#b45309" text-anchor="start" font-weight="700" textLength="74.0" lengthAdjust="spacing">task 2:</text><svg x="100.188" y="72.0283" width="24.288" height="26.7116" viewBox="0 0 24.288 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t217-figure_1">
+  <g id="t217-patch_1">
+   <path d="M 0 26.711625 
+L 24.288 26.711625 
+L 24.288 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t217-text_1">
+   <!-- $\boldsymbol{\tau}_2$ -->
+   <g style="fill: #b45309" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t217-STIXGeneral-BoldItalic-3c4" d="M 2912 2874 
+L 2765 2234 
+L 1958 2234 
+Q 1811 1856 1715 1504 
+Q 1619 1152 1590 982 
+Q 1562 813 1562 730 
+Q 1562 390 1766 390 
+Q 1997 390 2195 858 
+L 2349 787 
+Q 2266 448 1987 195 
+Q 1709 -58 1382 -58 
+Q 1075 -58 921 99 
+Q 768 256 768 506 
+Q 768 742 870 1075 
+Q 973 1408 1350 2234 
+L 1056 2234 
+Q 826 2234 573 2086 
+Q 320 1939 198 1670 
+L 26 1670 
+Q 83 1875 188 2064 
+Q 294 2253 473 2448 
+Q 653 2643 953 2758 
+Q 1254 2874 1632 2874 
+L 2912 2874 
+z
+" transform="scale(0.015625)"/>
+     <path id="t217-Cmr10-32" d="M 319 0 
+L 319 172 
+Q 319 188 331 206 
+L 1325 1306 
+Q 1550 1550 1690 1715 
+Q 1831 1881 1968 2097 
+Q 2106 2313 2186 2536 
+Q 2266 2759 2266 3009 
+Q 2266 3272 2169 3511 
+Q 2072 3750 1880 3894 
+Q 1688 4038 1416 4038 
+Q 1138 4038 916 3870 
+Q 694 3703 603 3438 
+Q 628 3444 672 3444 
+Q 816 3444 917 3347 
+Q 1019 3250 1019 3097 
+Q 1019 2950 917 2848 
+Q 816 2747 672 2747 
+Q 522 2747 420 2851 
+Q 319 2956 319 3097 
+Q 319 3338 409 3548 
+Q 500 3759 670 3923 
+Q 841 4088 1055 4175 
+Q 1269 4263 1509 4263 
+Q 1875 4263 2190 4108 
+Q 2506 3953 2690 3670 
+Q 2875 3388 2875 3009 
+Q 2875 2731 2753 2481 
+Q 2631 2231 2440 2026 
+Q 2250 1822 1953 1562 
+Q 1656 1303 1563 1216 
+L 838 519 
+L 1453 519 
+Q 1906 519 2211 526 
+Q 2516 534 2534 550 
+Q 2609 631 2688 1141 
+L 2875 1141 
+L 2694 0 
+L 319 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t217-STIXGeneral-BoldItalic-3c4" transform="translate(0 0.09375)"/>
+    <use xlink:href="#t217-Cmr10-32" transform="translate(45.964125 -16.9125) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg><rect x="262" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="318.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">+0.60</text><rect x="383" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="439.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">+0.30</text><rect x="504" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="560.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">−0.40</text><rect x="625" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="681.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">−0.40</text><rect x="746" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="802.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">−0.02</text><rect x="867" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="923.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">+0.50</text><rect x="988" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="1044.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">+0.20</text><rect x="1109" y="62" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="1165.5" y="93" font-size="23" fill="#b45309" text-anchor="middle" font-weight="400">+0.03</text><line x1="20" y1="122" x2="1220" y2="122" stroke="#d1d5db" stroke-width="1.2"/><g class="fragment" data-fragment-index="1"><text x="20" y="167" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">plain average</text><rect x="262" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="318.5" y="167" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">+0.70</text><rect x="383" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="439.5" y="167" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="400">+0.10</text><rect x="504" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="560.5" y="167" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="400">+0.05</text><rect x="625" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="681.5" y="167" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">−0.50</text><rect x="746" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="802.5" y="167" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">0</text><rect x="867" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="923.5" y="167" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">+0.45</text><rect x="988" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="1044.5" y="167" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="400">−0.05</text><rect x="1109" y="136" width="113" height="44" rx="4" fill="#fff" stroke="#d1d5db" stroke-width="1.5"/><text x="1165.5" y="167" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">+0.02</text></g><g class="fragment" data-fragment-index="2"><text x="20" y="231" font-size="23" fill="#15803d" text-anchor="start" font-weight="700">TIES</text><rect x="262" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="318.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">+0.70</text><rect x="383" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="439.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">+0.30</text><rect x="504" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="560.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">+0.50</text><rect x="625" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="681.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">−0.50</text><rect x="746" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="802.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">0</text><rect x="867" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="923.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">+0.45</text><rect x="988" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="1044.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">−0.30</text><rect x="1109" y="200" width="113" height="44" rx="4" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/><text x="1165.5" y="231" font-size="23" fill="#15803d" text-anchor="middle" font-weight="400">0</text><text x="439.5" y="270" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="400">clash</text><text x="560.5" y="270" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="400">clash</text><text x="802.5" y="270" font-size="23" fill="#6b7280" text-anchor="middle" font-weight="400">trim</text><text x="1044.5" y="270" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="400">clash</text><text x="1165.5" y="270" font-size="23" fill="#6b7280" text-anchor="middle" font-weight="400">trim</text></g><g class="fragment" data-fragment-index="3"><text x="20" y="327" font-size="23" fill="#6d28d9" text-anchor="start" font-weight="700" textLength="104.7" lengthAdjust="spacing">DARE on</text><svg x="130.874" y="306.028" width="24.288" height="26.7116" viewBox="0 0 24.288 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t218-figure_1">
+  <g id="t218-patch_1">
+   <path d="M 0 26.711625 
+L 24.288 26.711625 
+L 24.288 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t218-text_1">
+   <!-- $\boldsymbol{\tau}_1$ -->
+   <g style="fill: #6d28d9" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t218-STIXGeneral-BoldItalic-3c4" d="M 2912 2874 
+L 2765 2234 
+L 1958 2234 
+Q 1811 1856 1715 1504 
+Q 1619 1152 1590 982 
+Q 1562 813 1562 730 
+Q 1562 390 1766 390 
+Q 1997 390 2195 858 
+L 2349 787 
+Q 2266 448 1987 195 
+Q 1709 -58 1382 -58 
+Q 1075 -58 921 99 
+Q 768 256 768 506 
+Q 768 742 870 1075 
+Q 973 1408 1350 2234 
+L 1056 2234 
+Q 826 2234 573 2086 
+Q 320 1939 198 1670 
+L 26 1670 
+Q 83 1875 188 2064 
+Q 294 2253 473 2448 
+Q 653 2643 953 2758 
+Q 1254 2874 1632 2874 
+L 2912 2874 
+z
+" transform="scale(0.015625)"/>
+     <path id="t218-Cmr10-31" d="M 594 0 
+L 594 225 
+Q 1394 225 1394 428 
+L 1394 3788 
+Q 1063 3628 556 3628 
+L 556 3853 
+Q 1341 3853 1741 4263 
+L 1831 4263 
+Q 1853 4263 1873 4245 
+Q 1894 4228 1894 4206 
+L 1894 428 
+Q 1894 225 2694 225 
+L 2694 0 
+L 594 0 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t218-STIXGeneral-BoldItalic-3c4" transform="translate(0 0.09375)"/>
+    <use xlink:href="#t218-Cmr10-31" transform="translate(45.964125 -16.9125) scale(0.7)"/>
+   </g>
+  </g>
+ </g>
+</svg><rect x="262" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="318.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">+1.60</text><rect x="383" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="439.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">0</text><rect x="504" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="560.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">+1.00</text><rect x="625" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="681.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">0</text><rect x="746" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="802.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">0</text><rect x="867" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="923.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">+0.80</text><rect x="988" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="1044.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">0</text><rect x="1109" y="296" width="113" height="44" rx="4" fill="#f5f3ff" stroke="#6d28d9" stroke-width="1.5"/><text x="1165.5" y="327" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">+0.02</text><text x="318.5" y="366" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">× 2</text><text x="439.5" y="366" font-size="23" fill="#6b7280" text-anchor="middle" font-weight="400">drop</text><text x="560.5" y="366" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">× 2</text><text x="681.5" y="366" font-size="23" fill="#6b7280" text-anchor="middle" font-weight="400">drop</text><text x="802.5" y="366" font-size="23" fill="#6b7280" text-anchor="middle" font-weight="400">drop</text><text x="923.5" y="366" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">× 2</text><text x="1044.5" y="366" font-size="23" fill="#6b7280" text-anchor="middle" font-weight="400">drop</text><text x="1165.5" y="366" font-size="23" fill="#6d28d9" text-anchor="middle" font-weight="400">× 2</text><svg x="20" y="345.028" width="80.316" height="26.7116" viewBox="0 0 80.316 26.711625"><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="t219-figure_1">
+  <g id="t219-patch_1">
+   <path d="M 0 26.711625 
+L 80.316 26.711625 
+L 80.316 0 
+L 0 0 
+L 0 26.711625 
+z
+" style="fill: none"/>
+  </g>
+  <g id="t219-text_1">
+   <!-- $p = 0.5$ -->
+   <g style="fill: #6d28d9" transform="translate(0 20.971687) scale(0.276 -0.276)">
+    <defs>
+     <path id="t219-Cmmi10-70" d="M -159 -1241 
+Q -219 -1241 -219 -1159 
+Q -197 -1019 -134 -1019 
+Q 66 -1019 145 -983 
+Q 225 -947 269 -800 
+L 991 2081 
+Q 1038 2200 1038 2388 
+Q 1038 2663 850 2663 
+Q 650 2663 553 2423 
+Q 456 2184 366 1819 
+Q 366 1778 313 1778 
+L 238 1778 
+Q 222 1778 203 1801 
+Q 184 1825 184 1844 
+Q 253 2122 317 2315 
+Q 381 2509 517 2668 
+Q 653 2828 856 2828 
+Q 1075 2828 1240 2704 
+Q 1406 2581 1453 2369 
+Q 1628 2572 1840 2700 
+Q 2053 2828 2278 2828 
+Q 2547 2828 2745 2684 
+Q 2944 2541 3044 2308 
+Q 3144 2075 3144 1806 
+Q 3144 1394 2933 953 
+Q 2722 513 2361 220 
+Q 2000 -72 1588 -72 
+Q 1400 -72 1248 34 
+Q 1097 141 1013 313 
+L 722 -825 
+Q 706 -919 703 -934 
+Q 703 -1019 1125 -1019 
+Q 1191 -1019 1191 -1100 
+Q 1169 -1184 1155 -1212 
+Q 1141 -1241 1081 -1241 
+L -159 -1241 
+z
+M 1594 97 
+Q 1816 97 2006 280 
+Q 2197 463 2316 691 
+Q 2403 863 2479 1111 
+Q 2556 1359 2612 1640 
+Q 2669 1922 2669 2088 
+Q 2669 2234 2630 2362 
+Q 2591 2491 2502 2577 
+Q 2413 2663 2266 2663 
+Q 2031 2663 1823 2495 
+Q 1616 2328 1447 2081 
+L 1447 2059 
+L 1094 647 
+Q 1138 419 1263 258 
+Q 1388 97 1594 97 
+z
+" transform="scale(0.015625)"/>
+     <path id="t219-Cmr10-3d" d="M 481 850 
+Q 428 850 393 890 
+Q 359 931 359 978 
+Q 359 1031 393 1068 
+Q 428 1106 481 1106 
+L 4500 1106 
+Q 4547 1106 4581 1068 
+Q 4616 1031 4616 978 
+Q 4616 931 4581 890 
+Q 4547 850 4500 850 
+L 481 850 
+z
+M 481 2094 
+Q 428 2094 393 2131 
+Q 359 2169 359 2222 
+Q 359 2269 393 2309 
+Q 428 2350 481 2350 
+L 4500 2350 
+Q 4547 2350 4581 2309 
+Q 4616 2269 4616 2222 
+Q 4616 2169 4581 2131 
+Q 4547 2094 4500 2094 
+L 481 2094 
+z
+" transform="scale(0.015625)"/>
+     <path id="t219-Cmr10-30" d="M 1600 -141 
+Q 816 -141 533 504 
+Q 250 1150 250 2041 
+Q 250 2597 351 3087 
+Q 453 3578 754 3920 
+Q 1056 4263 1600 4263 
+Q 2022 4263 2290 4056 
+Q 2559 3850 2700 3523 
+Q 2841 3197 2892 2823 
+Q 2944 2450 2944 2041 
+Q 2944 1491 2842 1011 
+Q 2741 531 2444 195 
+Q 2147 -141 1600 -141 
+z
+M 1600 25 
+Q 1956 25 2131 390 
+Q 2306 756 2347 1200 
+Q 2388 1644 2388 2144 
+Q 2388 2625 2347 3031 
+Q 2306 3438 2132 3767 
+Q 1959 4097 1600 4097 
+Q 1238 4097 1063 3765 
+Q 888 3434 847 3029 
+Q 806 2625 806 2144 
+Q 806 1788 823 1472 
+Q 841 1156 916 820 
+Q 991 484 1158 254 
+Q 1325 25 1600 25 
+z
+" transform="scale(0.015625)"/>
+     <path id="t219-Cmmi10-3a" d="M 538 353 
+Q 538 497 644 600 
+Q 750 703 891 703 
+Q 978 703 1062 656 
+Q 1147 609 1194 525 
+Q 1241 441 1241 353 
+Q 1241 213 1137 106 
+Q 1034 0 891 0 
+Q 750 0 644 106 
+Q 538 213 538 353 
+z
+" transform="scale(0.015625)"/>
+     <path id="t219-Cmr10-35" d="M 556 728 
+Q 622 541 758 387 
+Q 894 234 1080 148 
+Q 1266 63 1466 63 
+Q 1928 63 2103 422 
+Q 2278 781 2278 1294 
+Q 2278 1516 2270 1667 
+Q 2263 1819 2228 1959 
+Q 2169 2184 2020 2353 
+Q 1872 2522 1656 2522 
+Q 1441 2522 1286 2456 
+Q 1131 2391 1034 2303 
+Q 938 2216 863 2119 
+Q 788 2022 769 2016 
+L 697 2016 
+Q 681 2016 657 2036 
+Q 634 2056 634 2075 
+L 634 4213 
+Q 634 4228 654 4245 
+Q 675 4263 697 4263 
+L 716 4263 
+Q 1147 4056 1631 4056 
+Q 2106 4056 2547 4263 
+L 2566 4263 
+Q 2588 4263 2606 4247 
+Q 2625 4231 2625 4213 
+L 2625 4153 
+Q 2625 4122 2613 4122 
+Q 2394 3831 2064 3668 
+Q 1734 3506 1381 3506 
+Q 1125 3506 856 3578 
+L 856 2369 
+Q 1069 2541 1236 2614 
+Q 1403 2688 1663 2688 
+Q 2016 2688 2295 2484 
+Q 2575 2281 2725 1954 
+Q 2875 1628 2875 1288 
+Q 2875 903 2686 575 
+Q 2497 247 2172 53 
+Q 1847 -141 1466 -141 
+Q 1150 -141 886 21 
+Q 622 184 470 459 
+Q 319 734 319 1044 
+Q 319 1188 412 1278 
+Q 506 1369 647 1369 
+Q 788 1369 883 1276 
+Q 978 1184 978 1044 
+Q 978 906 883 811 
+Q 788 716 647 716 
+Q 625 716 597 720 
+Q 569 725 556 728 
+z
+" transform="scale(0.015625)"/>
+    </defs>
+    <use xlink:href="#t219-Cmmi10-70" transform="translate(0 0.390625)"/>
+    <use xlink:href="#t219-Cmr10-3d" transform="translate(67.851562 0.390625)"/>
+    <use xlink:href="#t219-Cmr10-30" transform="translate(163.095703 0.390625)"/>
+    <use xlink:href="#t219-Cmmi10-3a" transform="translate(213.095703 0.390625)"/>
+    <use xlink:href="#t219-Cmr10-35" transform="translate(240.78125 0.390625)"/>
+   </g>
+  </g>
+ </g>
+</svg></g></svg>
+```

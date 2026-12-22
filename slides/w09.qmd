@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W1 p20 · W8 p16, p19, p76, p80 · w09-data.json lastweek — no new numbers
+W1 p20 · W8 p16, p20, p89, p93 · w09-data.json lastweek — no new numbers
 :::
 
 ## The problem this week handles, in one picture
@@ -109,7 +109,7 @@ Outline W9 · Learning objectives 1–8
 - **(b)** is parts 4–5: a program as the examiner, and what a program does not check
 
 ::: {.footer}
-W8 p80 · parts 1–3 answer (a) · parts 4–5 answer (b)
+W8 p93 · parts 1–3 answer (a) · parts 4–5 answer (b)
 :::
 
 ## Notation for today: one model, four names
@@ -232,7 +232,7 @@ Ouyang et al. 2022, §3 · Christiano et al. 2017 · Stiennon et al. 2020 · JM3
 :::
 
 ::: {.footer}
-Ouyang et al. 2022, §3.2, §3.5 · W8 p33: training and use differ (also W5, W6)
+Ouyang et al. 2022, §3.2, §3.5 · W8 p39: training and use differ (also W5, W6)
 :::
 
 # A score cannot be differentiated. How does the model follow it? {.section-title}
@@ -375,7 +375,7 @@ $$\max_{\pi}\;\; \mathbb{E}_{y \sim \pi(\cdot \mid x)}\big[r(x, y)\big] \;-\; \b
 - with a **program** as the examiner this reason disappears, and so, often, does the term (p53) — but the rope does a second job: last week, forgetting grew with the KL from the base model
 
 ::: {.footer}
-Misconception 2: "the KL term is just a regulariser — optional" · W8 p70: Shenfeld et al.
+Misconception 2: "the KL term is just a regulariser — optional" · W8 p81: Shenfeld et al.
 :::
 
 ## The closed form, in one line: $\pi^{*} \propto \pi_{\text{ref}}\,e^{r/\beta}$
@@ -395,7 +395,7 @@ The best policy is $\pi_{\text{ref}}$ **re-weighted**. An answer $\pi_{\text{ref
 :::
 
 ::: {.footer}
-Misconception 3: "preference training teaches new knowledge" · W8 p20 · Kirk et al., ICLR 2024
+Misconception 3: "preference training teaches new knowledge" · W8 p22 · Kirk et al., ICLR 2024
 :::
 
 ## The closed form, drawn: $\pi_{\text{ref}}$, re-weighted
@@ -1208,7 +1208,7 @@ Sampling is **19%** of the FLOPs (**26%** with LoRA) — but it is decoding, one
 :::
 
 ::: {.footer}
-this course's bookkeeping, not a paper's claim · W8 p29: LoRA $\approx 4N$ · W3 p40 · W11
+this course's bookkeeping, not a paper's claim · W8 p33: LoRA $\approx 4N$ · W3 p40 · W11
 :::
 
 ## One score per episode: three hooks from W8, closed
@@ -1226,7 +1226,7 @@ A signal this thin cannot carry much — which is why it changes little, and for
 :::
 
 ::: {.footer}
-W8 Misconceptions 8 and 11 return here · W8 p70 · ISO (Zhu et al. 2026, a preprint)
+W8 Misconceptions 8 and 11 return here · W8 p81 · ISO (Zhu et al. 2026, a preprint)
 :::
 
 ## How many networks at once — and how large should $G$ be?
@@ -1299,7 +1299,7 @@ Four entries ticked. The fifth and sixth — retrieved knowledge, compute at tes
 :::
 
 ::: {.footer}
-W1 p19–p20 · W8 p76 · the ledger, next slide
+W1 p19–p20 · W8 p89 · the ledger, next slide
 :::
 
 ## The ledger, week 9: one new row
@@ -1318,7 +1318,7 @@ W1 p19–p20 · W8 p76 · the ledger, next slide
 : {tbl-colwidths="[17,50,16,17]"}
 
 ::: {.footer}
-Same master as W8 p77 · one row added, two merged · $\alpha$, $\beta$ (W7), $\rho$ (W6) are not today's
+Same master as W8 p90 · one row added, two merged · $\alpha$, $\beta$ (W7), $\rho$ (W6) are not today's
 :::
 
 ## Thirteen things this week said no to (1 of 2)
