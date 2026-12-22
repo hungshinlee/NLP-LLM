@@ -244,14 +244,14 @@ Huang et al., *OpenTWBench*, arXiv:2610.19848 — a preprint (2026-10); abstract
 
 - **Bean et al. (NeurIPS 2025, Datasets and Benchmarks)**: a systematic review of **445 LLM benchmarks**, by 29 reviewers — the phenomenon named, the task set, and the way it is scored often do not line up
 - **the shape of the metric** decides what you see: a pass/fail threshold draws its own cliff (W7, W10 p21); a wrong answer and "I don't know" are different outcomes, and one number merges them (W12)
-- **a perfect score can be a lower bound**: 100% on needle-in-a-haystack says the easiest version is solved (W5 p46)
+- **a perfect score can be a lower bound**: 100% on needle-in-a-haystack says the easiest version is solved (W5 p49)
 
 ::: {.claim}
 Validity is a question about the sentence you are about to write, not about the number: **what will you claim — and did these items, scored this way, test that?**
 :::
 
 ::: {.footer}
-Bean et al., arXiv:2511.04703; abstract · W5 p46 · W10 p21
+Bean et al., arXiv:2511.04703; abstract · W5 p49 · W10 p21
 :::
 
 ## "This model scores X on MMLU"
@@ -1450,7 +1450,7 @@ W1 p16 · W11 p84 · W13 p89 · rows of W12 and W13 not all repeated · $\delta$
 | W2 | p82–p83 | `A` and `␣A` · spelling read, letters not counted · fertility | p14, p78, p91 |
 | W3 | p63–p64 | an attention weight is not an explanation · heads named by role | p54, p78 |
 | W4 | p68–p69 | the bus is shared · locate, then edit | p55, p77 |
-| W5 | p62–p63 | 100% on the needle test is a lower bound | p17 |
+| W5 | p66–p67 | 100% on the needle test is a lower bound | p17 |
 | W6 | p71–p72 | "equal in what?" · an expert is not a specialist | p15, p78 |
 | W7 | p68–p69 | MMLU: wrong and seen items · "quality" is a grader's goal | p19, p21, p44 |
 | W8 | p78–p79 | tune every baseline · same score, not the same model | p15, p39 |

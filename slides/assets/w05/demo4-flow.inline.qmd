@@ -3,8 +3,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 328" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo4-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="28" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">Recorded before class: a text longer than the window</text><text x="950" y="28" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">MLX · if time</text><rect x="20" y="42" width="290" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the text</text><text x="38" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">tinyshakespeare's</text><text x="38" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">opening: 5,455 tokens</text><line x1="314" y1="97" x2="335" y2="97" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo4-flow)"/><rect x="340" y="42" width="290" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="358" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">Llama 3.1 8B</text><text x="358" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">per-token perplexity,</text><text x="358" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">under each cache</text><line x1="634" y1="97" x2="655" y2="97" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo4-flow)"/><rect x="660" y="42" width="290" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="678" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">reported</text><text x="678" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="135.5" lengthAdjust="spacing">before token</text><svg x="819.738" y="87.0283" width="26.22" height="26.7116" viewBox="0 0 26.22 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t332-figure_1">
-  <g id="t332-patch_1">
+ <g id="t336-figure_1">
+  <g id="t336-patch_1">
    <path d="M 0 26.711625 
 L 26.22 26.711625 
 L 26.22 0 
@@ -13,11 +13,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t332-text_1">
+  <g id="t336-text_1">
    <!-- $W$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t332-Cmmi10-57" d="M 1141 -72 
+     <path id="t336-Cmmi10-57" d="M 1141 -72 
 L 844 4006 
 Q 822 4100 703 4123 
 Q 584 4147 409 4147 
@@ -71,15 +71,15 @@ Q 1141 -141 1141 -72
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t332-Cmmi10-57" transform="translate(0 0.6875)"/>
+    <use xlink:href="#t336-Cmmi10-57" transform="translate(0 0.6875)"/>
    </g>
   </g>
  </g>
 </svg><text x="845.958" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="54.2" lengthAdjust="spacing">, and</text><text x="678" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">after it</text><line x1="954" y1="97" x2="975" y2="97" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo4-flow)"/><rect x="980" y="42" width="240" height="110" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="78" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">past the window</text><text x="998" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">without the sink: ?</text><text x="998" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">with it: ?</text><g class="fragment" data-fragment-index="1"><text x="20" y="196" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">The caches, one line each</text><text x="1220" y="196" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">./present.sh replay</text><rect x="20" y="210" width="210" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">full</text><text x="38" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">every token</text><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">kept</text><rect x="260" y="210" width="250" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="278" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">window</text><text x="278" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">only the last</text><svg x="278" y="285.028" width="98.808" height="26.7116" viewBox="0 0 98.808 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t333-figure_1">
-  <g id="t333-patch_1">
+ <g id="t337-figure_1">
+  <g id="t337-patch_1">
    <path d="M 0 26.711625 
 L 98.808 26.711625 
 L 98.808 0 
@@ -88,11 +88,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t333-text_1">
+  <g id="t337-text_1">
    <!-- $W = 512$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t333-Cmmi10-57" d="M 1141 -72 
+     <path id="t337-Cmmi10-57" d="M 1141 -72 
 L 844 4006 
 Q 822 4100 703 4123 
 Q 584 4147 409 4147 
@@ -145,7 +145,7 @@ L 1216 -141
 Q 1141 -141 1141 -72 
 z
 " transform="scale(0.015625)"/>
-     <path id="t333-Cmr10-3d" d="M 481 850 
+     <path id="t337-Cmr10-3d" d="M 481 850 
 Q 428 850 393 890 
 Q 359 931 359 978 
 Q 359 1031 393 1068 
@@ -170,7 +170,7 @@ Q 4547 2094 4500 2094
 L 481 2094 
 z
 " transform="scale(0.015625)"/>
-     <path id="t333-Cmr10-35" d="M 556 728 
+     <path id="t337-Cmr10-35" d="M 556 728 
 Q 622 541 758 387 
 Q 894 234 1080 148 
 Q 1266 63 1466 63 
@@ -223,7 +223,7 @@ Q 625 716 597 720
 Q 569 725 556 728 
 z
 " transform="scale(0.015625)"/>
-     <path id="t333-Cmr10-31" d="M 594 0 
+     <path id="t337-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -239,7 +239,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t333-Cmr10-32" d="M 319 0 
+     <path id="t337-Cmr10-32" d="M 319 0 
 L 319 172 
 Q 319 188 331 206 
 L 1325 1306 
@@ -281,11 +281,11 @@ L 319 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t333-Cmmi10-57" transform="translate(0 0.6875)"/>
-    <use xlink:href="#t333-Cmr10-3d" transform="translate(111.943359 0.6875)"/>
-    <use xlink:href="#t333-Cmr10-35" transform="translate(207.1875 0.6875)"/>
-    <use xlink:href="#t333-Cmr10-31" transform="translate(257.1875 0.6875)"/>
-    <use xlink:href="#t333-Cmr10-32" transform="translate(307.1875 0.6875)"/>
+    <use xlink:href="#t337-Cmmi10-57" transform="translate(0 0.6875)"/>
+    <use xlink:href="#t337-Cmr10-3d" transform="translate(111.943359 0.6875)"/>
+    <use xlink:href="#t337-Cmr10-35" transform="translate(207.1875 0.6875)"/>
+    <use xlink:href="#t337-Cmr10-31" transform="translate(257.1875 0.6875)"/>
+    <use xlink:href="#t337-Cmr10-32" transform="translate(307.1875 0.6875)"/>
    </g>
   </g>
  </g>
