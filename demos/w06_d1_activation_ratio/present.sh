@@ -7,7 +7,7 @@
 #   ./present.sh keys gemma        同上，本機的 Gemma 4（鍵在 text_config 底下、top_k_experts、dense 的 intermediate_size 並存）
 #   ./present.sh count             四列：逐項記帳（config 的式子 vs. safetensors 的形狀）→ N_total、N_active、ρ；最後一張總表照投影片的欄
 #   ./present.sh count qwen30      只算一個（名字見 demo_config.toml：gemma、qwen30、qwen_next、kimi）
-#   ./present.sh floor qwen30      地板：attention + norm + embedding 佔 N_active 的比例——接 p17
+#   ./present.sh floor qwen30      地板：attention + norm + embedding 佔 N_active 的比例——接 p18
 #   ./present.sh rehearse          課前彩排：count 全部 + 寫 runs/rehearsal/ratios.json（講稿裡的實測值從這裡抄）
 #   ./present.sh replay            現場卡住：印彩排紀錄（畫面標明非現場）
 #

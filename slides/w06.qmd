@@ -76,7 +76,7 @@ Two replacements, two bills — and in 2026 **no route has won**: hybrid-linear,
 :::
 
 ::: {.footer}
-Outline W6 · on the board: p17, p27–30, p34, p39, p53 · live: p15, p33 · replayed: p22, p62
+Outline W6 · on the board: p18, p29–32, p37, p42, p58 · live: p15, p36 · replayed: p24, p67
 :::
 
 ## Today's route: two halves, five questions
@@ -84,7 +84,7 @@ Outline W6 · on the board: p17, p27–30, p34, p39, p53 · live: p15, p33 · re
 {{< include assets/w06/route.inline.qmd >}}
 
 ::: {.footer}
-First half p10–p35 · half-time p36 · second half p37–p68
+First half p10–p38 · half-time p39 · second half p40–p74
 :::
 
 ## What you should be able to do by the end of today
@@ -106,7 +106,7 @@ First half p10–p35 · half-time p36 · second half p37–p68
 **(b)** W5 said the KV cache is $\propto L$. Can a model carry its context in something that does **not** grow with $L$ at all — and if so, what would it have to give up?
 :::
 
-- Write one line for each. Keep them: p70 comes back to both.
+- Write one line for each. Keep them: p76 comes back to both.
 - (a) is the ledger's MoE row: **W1 p16 wrote "MoE: memory $\propto N_{\text{total}}$, FLOPs $\propto N_{\text{active}}$"** and left the numbers blank — today fills them
 - (b) is the ledger's KV row: W3 p31 said "W6 the mechanism"
 
@@ -120,7 +120,7 @@ W1 p16 · W3 p31 · W5 p55 · Misconception 1: "MoE is model compression"
 |:---|:---|
 | $N_{\text{total}}$, $N_{\text{active}}$ · $\rho$ | all the parameters, and those **one token** uses · their ratio $N_{\text{active}}/N_{\text{total}}$ |
 | $n_E$, $k$, $n_S$ · $d_E$ | per layer: experts, how many each token is routed to, shared experts every token uses · one expert's hidden width |
-| $\mathbf{x}_t$ · $\mathbf{r}_t$, $\mathcal{T}_t$, $g_i$ · $\mathcal{L}_{\text{aux}}$ | the layer's input at token $t$ · the router's scores, the chosen set, the weight on expert $i$ · the load-balancing loss |
+| $\mathbf{x}_t$ · $\mathbf{r}_t$, $\mathbf{p}_t$ · $\mathcal{T}_t$, $g_i$ · $\mathcal{L}_{\text{aux}}$ | the layer's input at token $t$ · the router's logits, and the same squashed into scores · the chosen set, the weight on expert $i$ · the load-balancing loss |
 | $\mathbf{q}_t$, $\mathbf{k}_t$, $\mathbf{v}_t$, $\mathbf{o}_t$ · $s$ · $\phi$ | W3's query, key, value and the output, at token $t$ · an earlier token, $s \leq t$ · the feature map that replaces $\exp$ |
 | $\mathbf{S}_t$ · $\mathbf{G}_t$ · $\gamma_t$, $\beta_t$ | the **state** after token $t$ (**not** W3's score matrix) · what multiplies the old state · how fast it fades, how strongly a token writes |
 | $h$, $x$, $y$ · $\tau$ · $a$, $b$ | an SSM in one number: state, input, output · continuous time · its two coefficients ($b$ is **not** bytes here) |
@@ -151,12 +151,12 @@ the week's first metaphor · fails at Mixtral §5 · Misconception 2: "experts a
 | **Name** | **Mixture of experts** (MoE): today's layer is Shazeer et al.'s *Sparsely-Gated Mixture-of-Experts Layer* (2017), made standard by Switch Transformer (2022). The term goes back to Jacobs et al. 1991 — a lineage not covered here. |
 | **The question** | A network's capacity to absorb information is limited by its parameter count, and every parameter costs FLOPs on every example. Can capacity grow without the computation growing with it? |
 | **The idea** | Many feed-forward blocks (the experts) behind a trainable gate; each token runs only the $k$ the gate picks — *conditional computation*: parameters that exist but are idle for this token. |
-| **What it added** | Shazeer: "greater than 1000x improvements in model capacity" at a minor cost in efficiency, 137B parameters between LSTM layers. Switch: $k = 1$ and a simple balancing loss — the recipe 2024–2026 flagships still follow (p17, p19). |
-| **What it leaves open** | A discrete gate (p16); experts that starve, and a balancing term that fights the main loss (p19, p22); FLOPs saved reappear as memory, communication and router quality (p23) — and which $N$ a scaling law means (W7). |
+| **What it added** | Shazeer: "greater than 1000x improvements in model capacity" at a minor cost in efficiency, 137B parameters between LSTM layers. Switch: $k = 1$ and a simple balancing loss — the recipe 2024–2026 flagships still follow (p18, p20). |
+| **What it leaves open** | A discrete gate (p16); experts that starve, and a balancing term that fights the main loss (p20, p24); FLOPs saved reappear as memory, communication and router quality (p25) — and which $N$ a scaling law means (W7). |
 :::
 
 ::: {.footer}
-Shazeer et al. 2017 · Fedus et al., JMLR 2022 · mechanism: p16–p19 · numbers: p15, p18
+Shazeer et al. 2017 · Fedus et al., JMLR 2022 · mechanism: p16–p20 · numbers: p15, p19
 :::
 
 ## Before Demo 1: the activation ratio, from `config.json`
@@ -210,16 +210,42 @@ Demo 1 · live · `w06_d1_activation_ratio/` · rehearsed 2026-10-18 · flagship
 
 {{< include assets/w06/moe-layer.inline.qmd >}}
 
-$$\mathbf{r}_t = \mathbf{W}^R\mathbf{x}_t \in \mathbb{R}^{n_E},$$
-
-$$g_i = \mathrm{softmax}(\mathbf{r}_t)_i \ \text{(Switch, Mixtral, Qwen3)}\ \text{ or }\ \sigma(r_{t,i}) \text{ renormalised over } \mathcal{T}_t \ \text{(DeepSeek-V3)}$$
+$$\mathbf{r}_t = \mathbf{W}^R\mathbf{x}_t \in \mathbb{R}^{n_E}, \quad\ p_{t,i} = \mathrm{softmax}(\mathbf{r}_t)_i \ \text{(Switch, Mixtral, Qwen3)}\ \text{ or }\ \sigma(r_{t,i}) \ \text{(DeepSeek-V3)}$$
 
 ::: {.fragment fragment-index=2}
-$$\mathbf{y}_t = \sum_{i \in \mathcal{T}_t} g_i(\mathbf{x}_t)\,E_i(\mathbf{x}_t) + \sum_{j=1}^{n_S} E^{\text{s}}_j(\mathbf{x}_t), \qquad \mathcal{T}_t = \mathrm{TopK}_k(\mathbf{r}_t)$$
+$$\mathbf{y}_t = \sum_{i \in \mathcal{T}_t} g_i(\mathbf{x}_t)\,E_i(\mathbf{x}_t) + \sum_{j=1}^{n_S} E^{\text{s}}_j(\mathbf{x}_t), \qquad \mathcal{T}_t = \mathrm{TopK}_k(\mathbf{r}_t), \qquad g_i = \frac{p_{t,i}}{\sum_{j \in \mathcal{T}_t} p_{t,j}} \ \text{(Switch: } g = p\text{)}$$
 :::
 
 ::: {.footer}
-outline W6 §Key math 1 · Shazeer et al. 2017 · Fedus et al. 2022 · DeepSeek-V3 §2.1.2 · W4 p11, p22
+outline W6 §Key math 1 · Fedus et al. 2022 · Mixtral §2.1 · DeepSeek-V3 §2.1.2 · W4 p11, p22
+:::
+
+## One token through the desk, by hand: four experts, pick two
+
+| | expert 1 | expert 2 | expert 3 | expert 4 |
+|:---|:---|:---|:---|:---|
+| logits $\mathbf{r}_t$ | $2.0$ | $1.0$ | $0.5$ | $-0.5$ |
+| scores $\mathbf{p}_t = \mathrm{softmax}(\mathbf{r}_t)$ | $0.60$ | $0.22$ | $0.13$ | $0.05$ |
+| gates $g_i$, $k = 2$ | [$0.73$]{.fragment fragment-index=1} | [$0.27$]{.fragment fragment-index=1} | [never run]{.fragment fragment-index=1} | [never run]{.fragment fragment-index=1} |
+| the same, with $r_{t,3} = 0.9$ | [$0.73$]{.fragment fragment-index=2} | [$0.27$]{.fragment fragment-index=2} | [never run]{.fragment fragment-index=2} | [never run]{.fragment fragment-index=2} |
+| the same, with $r_{t,3} = 1.1$ | [$0.71$]{.fragment fragment-index=3} | [never run]{.fragment fragment-index=3} | [$0.29$]{.fragment fragment-index=3} | [never run]{.fragment fragment-index=3} |
+
+: {tbl-colwidths="[36,16,16,16,16]"}
+
+::: {.fragment fragment-index=1}
+::: {.ask}
+The output is $0.73\,E_1(\mathbf{x}_t) + 0.27\,E_2(\mathbf{x}_t)$. Now raise expert 3's logit, $0.5 \to 0.9 \to 1.1$. What happens to the output?
+:::
+:::
+
+::: {.fragment fragment-index=4}
+::: {.claim}
+Nothing, then a jump. An expert that was not run leaves no trace in the loss: **nothing in it says the router should have picked expert 3.**
+:::
+:::
+
+::: {.footer}
+made-up numbers · gates renormalised as in Mixtral, Qwen3 · where it leads: p20
 :::
 
 ## The accounting: $N_{\text{total}}$, $N_{\text{active}}$, and why $\rho$ has a floor
@@ -230,6 +256,10 @@ $$N_{\text{active}} \approx n_{\text{layer}}\big(N_{\text{attn}} + (k + n_S)\,3\
 
 ::: {.fragment fragment-index=1}
 $$\rho = \frac{N_{\text{active}}}{N_{\text{total}}} \;>\; \frac{n_{\text{layer}}N_{\text{attn}} + 2Vd}{N_{\text{total}}} \qquad\text{the floor: attention and embeddings are paid either way}$$
+
+::: {.small}
+Qwen3-30B-A3B, in millions: a layer stores ${18.9 + 128 \times 4.72 + 0.26 = 623}$, runs ${18.9 + 8 \times 4.72 + 0.26 = 57}$. Times $48$, plus $622$ of embeddings: $30{,}532$ stored, $3{,}353$ run. $\rho$ is $11.0\%$, not ${8/128 = 6.25\%}$.
+:::
 :::
 
 ::: {.fragment fragment-index=2}
@@ -256,7 +286,7 @@ five abstracts · Abnar et al., ICML 2025 · Misconception 3: "lower activation 
 
 ## Load balancing: why experts collapse, three ways to stop it
 
-$$\mathcal{L}_{\text{aux}} = \alpha\,n_E\sum_{i=1}^{n_E} f_i\,P_i \qquad\qquad \mathcal{T}_t = \mathrm{TopK}_k(\mathbf{r}_t + \mathbf{u}),\quad u_i \leftarrow u_i + \gamma\,\mathrm{sign}(\bar{c} - c_i)$$
+$$\mathcal{L}_{\text{aux}} = \alpha\,n_E\sum_{i=1}^{n_E} f_i\,P_i \qquad\qquad \mathcal{T}_t = \mathrm{TopK}_k(\mathbf{p}_t + \mathbf{u}),\quad u_i \leftarrow u_i + \gamma\,\mathrm{sign}(\bar{c} - c_i)$$
 
 {{< include assets/w06/collapse.inline.qmd >}}
 
@@ -268,12 +298,41 @@ The auxiliary loss **conflicts with the main loss** — it pushes the router tow
 Shazeer 2017 §4 · Fedus 2022 §2.2 · Zoph 2022 §3.3 · Wang 2024 §3 · DeepSeek-V3 §2.1.2
 :::
 
+## Balancing, by hand: the loss presses, the bias reorders
+
+| the auxiliary loss, $\alpha = 10^{-2}$ | shares $f$ | mean scores $P$ | $n_E\sum f_iP_i$ | $\mathcal{L}_{\text{aux}}$ | press on $P_i$: $\alpha\,n_E f_i$ |
+|:---|:---|:---|:---|:---|:---|
+| balanced | $\frac14, \frac14, \frac14, \frac14$ | $\frac14, \frac14, \frac14, \frac14$ | $1$ | $0.010$ | $0.01$ on each |
+| lopsided | $\frac12, \frac12, 0, 0$ | $0.4, 0.4, 0.1, 0.1$ | [$1.6$]{.fragment fragment-index=1} | [$0.016$]{.fragment fragment-index=1} | [$0.02, 0.02, 0, 0$]{.fragment fragment-index=1} |
+
+: {tbl-colwidths="[27,16,17,13,10,17]"}
+
+<div style="height:14px"></div>
+
+| the bias, $\gamma = 10^{-3}$ a step | expert 1 | expert 2 | expert 3 | expert 4 | runs | gates |
+|:---|:---|:---|:---|:---|:---|:---|
+| one token's scores $\mathbf{p}_t = \sigma(\mathbf{r}_t)$ | $0.881$ | $0.731$ | $0.622$ | $0.378$ | 1 and 2 | $0.55, 0.45$ |
+| $\mathbf{u}$ after 55 steps | [$-0.055$]{.fragment fragment-index=2} | [$-0.055$]{.fragment fragment-index=2} | [$+0.055$]{.fragment fragment-index=2} | [$+0.055$]{.fragment fragment-index=2} | | |
+| $\mathbf{p}_t + \mathbf{u}$ | [$0.826$]{.fragment fragment-index=2} | [$0.676$]{.fragment fragment-index=2} | [$0.677$]{.fragment fragment-index=2} | [$0.433$]{.fragment fragment-index=2} | [1 and 3]{.fragment fragment-index=2} | [$0.59, 0.41$]{.fragment fragment-index=2} |
+
+: {tbl-colwidths="[31,11,11,11,11,11,14]"}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+The loss presses a busy expert's score down on **every** token, whatever it says. The bias only reorders: tokens that were nearly a tie move first.
+:::
+:::
+
+::: {.footer}
+made-up numbers, p17's logits, V3's sigmoid · Fedus 2022 Eq. (4) · Wang 2024 Eq. (3)
+:::
+
 ## Before Demo 2: three balancing methods, one tiny GPT
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p19 said what collapse is and what each fix does to it. Watch it happen on a model small enough to train three times: W4's tiny GPT with its FFN replaced by an MoE layer ($n_E = 8$, $k = 2$), same corpus, same seed. |
+| **Why** | p20 said what collapse is and what each fix does to it. Watch it happen on a model small enough to train three times: W4's tiny GPT with its FFN replaced by an MoE layer ($n_E = 8$, $k = 2$), same corpus, same seed. |
 | **What runs** | Recorded before class, replayed here. Three runs: (i) no balancing term; (ii) Switch's $\mathcal{L}_{\text{aux}}$ with $\alpha = 10^{-2}$; (iii) the auxiliary-loss-free bias. Every 25 steps: held-out loss, and the per-expert load $f_i$ — the largest load against $1/n_E$, and how many experts fall below 1%. |
 | **Watch for** | Draw the three load curves first. Does (i) collapse, how fast, to how many experts? Does (ii) pay for its balance in loss? Does (iii) get both? At this scale they may not separate — that is a result too. |
 :::
@@ -343,15 +402,15 @@ the week's second metaphor · W2 p6 · W1 p73 · fails at "summary" and at "whic
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Linear attention**, Katharopoulos, Vyas, Pappas & Fleuret, *Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention*, ICML 2020. Every row of the p38 table is a descendant. |
+| **Name** | **Linear attention**, Katharopoulos, Vyas, Pappas & Fleuret, *Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention*, ICML 2020. Every row of the p41 table is a descendant. |
 | **The question** | Self-attention costs $O(L^2)$ in time and memory and is "prohibitively slow for very long sequences" (the abstract). Where exactly does the square come from, and is it necessary? |
 | **The idea** | Write the similarity as a kernel, $\exp(\mathbf{q}^\top\mathbf{k}) \to \phi(\mathbf{q})^\top\phi(\mathbf{k})$ with a finite-dimensional $\phi$; then matrix products are associative and the $L \times L$ matrix is never formed. |
 | **What it added** | $O(L)$ instead of $O(L^2)$; and the causal version is a recurrence with a fixed state — "Transformers are RNNs" — "up to 4000x faster on autoregressive prediction of very long sequences" (abstract). |
-| **What it leaves open** | A fixed state holds a bounded amount (p34–p35); later variants drop the normaliser (p30); nothing fades — the next five years are about $\mathbf{G}_t$ (p37–p55). |
+| **What it leaves open** | A fixed state holds a bounded amount (p37–p38); later variants drop the normaliser (p32); nothing fades — the next five years are about $\mathbf{G}_t$ (p40–p60). |
 :::
 
 ::: {.footer}
-Katharopoulos et al., ICML 2020 · derivation: p27–p30 · capacity: p34 · live: p33
+Katharopoulos et al., ICML 2020 · derivation: p29–p32 · capacity: p37 · live: p36
 :::
 
 ## Softmax blocks the bracket: W3's route goes through $L \times L$
@@ -378,7 +437,7 @@ outline W6 §Key math 3 · Katharopoulos et al., ICML 2020 §3.2 Eq. (7): $\phi 
 
 $$
 \begin{aligned}
-\mathbf{o}_t^\top &= \phi(\mathbf{q}_t)^\top\,\phi(\mathbf{K})^\top\mathbf{V} = \phi(\mathbf{q}_t)^\top \sum_{s=1}^{L}\phi(\mathbf{k}_s)\mathbf{v}_s^\top && \text{row } t \text{ of p28: all } L \text{ terms} \\[2pt]
+\mathbf{o}_t^\top &= \phi(\mathbf{q}_t)^\top\,\phi(\mathbf{K})^\top\mathbf{V} = \phi(\mathbf{q}_t)^\top \sum_{s=1}^{L}\phi(\mathbf{k}_s)\mathbf{v}_s^\top && \text{row } t \text{ of p30: all } L \text{ terms} \\[2pt]
 \mathbf{o}_t^\top &= \phi(\mathbf{q}_t)^\top \underbrace{\sum_{s \leq t}\phi(\mathbf{k}_s)\mathbf{v}_s^\top}_{\mathbf{S}_t} && \text{causal: only } s \leq t\text{; call the sum } \mathbf{S}_t \\[2pt]
 \mathbf{S}_t &= \mathbf{S}_{t-1} + \phi(\mathbf{k}_t)\mathbf{v}_t^\top, \qquad \mathbf{S}_0 = \mathbf{0} && \text{each token adds one term} \\[2pt]
 \mathbf{o}_t &= \mathbf{S}_t^\top\phi(\mathbf{q}_t) && \text{the read-out: line 2, transposed}
@@ -405,12 +464,40 @@ $$\underbrace{\sum_{s \leq t}\exp(\mathbf{q}_t^\top\mathbf{k}_s)}_{\text{W3's so
 Katharopoulos et al. 2020 §3.1 Eq. (3), §3.3–3.4 · outline W6 §Key math 3, 6
 :::
 
+## Both brackets, by hand: three tokens, $d_{\text{head}} = 2$
+
+$$\phi(\mathbf{k}_s)^\top = (1, 2),\ (2, 1),\ (1, 1) \qquad\quad \mathbf{v}_s^\top = (1, 0),\ (0, 1),\ (2, 2) \qquad\quad \phi(\mathbf{q}_3)^\top = (2, 1)$$
+
+**The right bracket: a notebook, one token at a time**
+
+$$\mathbf{S}_1 = \begin{pmatrix} 1 & 0 \\ 2 & 0 \end{pmatrix} \xrightarrow{\ +\,\phi(\mathbf{k}_2)\mathbf{v}_2^\top\ } \mathbf{S}_2 = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \xrightarrow{\ +\,\phi(\mathbf{k}_3)\mathbf{v}_3^\top\ } \mathbf{S}_3 = \begin{pmatrix} 3 & 4 \\ 4 & 3 \end{pmatrix}, \qquad \mathbf{z}_3 = \begin{pmatrix} 4 \\ 4 \end{pmatrix}$$
+
+::: {.fragment fragment-index=1}
+$$\mathbf{o}_3^\top = \frac{\phi(\mathbf{q}_3)^\top\mathbf{S}_3}{\phi(\mathbf{q}_3)^\top\mathbf{z}_3} = \frac{(2 \cdot 3 + 1 \cdot 4,\ \ 2 \cdot 4 + 1 \cdot 3)}{2 \cdot 4 + 1 \cdot 4} = \frac{(10,\ 11)}{12}$$
+:::
+
+::: {.fragment fragment-index=2}
+**The left bracket: score every key, then average the values**
+
+$$\phi(\mathbf{q}_3)^\top\phi(\mathbf{k}_s) = 4,\ 5,\ 3 \qquad \mathbf{o}_3^\top = \frac{4\,(1, 0) + 5\,(0, 1) + 3\,(2, 2)}{4 + 5 + 3} = \frac{(10,\ 11)}{12}$$
+:::
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+The left bracket kept every key and value: 12 numbers, 4 more with each token. The right one kept $\mathbf{S}$ and $\mathbf{z}$: **6 numbers, however long the text gets.**
+:::
+:::
+
+::: {.footer}
+made-up numbers · $\phi = \mathrm{elu} + 1$ on $\mathbf{k} = (0,1), (1,0), (0,0)$, $\mathbf{q}_3 = (1, 0)$ · p31, p32
+:::
+
 ## Before Demo 3: the two algorithms, written live
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p27–p30 proved that the two orderings are equal in mathematics and different in computation, and that the causal version is a recurrence with a fixed state. Written as code, each claim becomes a number: a difference, a crossover, a recall error. |
+| **Why** | p29–p32 proved that the two orderings are equal in mathematics and different in computation, and that the causal version is a recurrence with a fixed state. Written as code, each claim becomes a number: a difference, a crossover, a recall error. |
 | **What runs** | An editor and a terminal; plain `torch`, pinned to the CPU in float64 — W3 demo 1's reason. Four pieces written live, a test after each; after two minutes, `linear_final.py` takes over. (a) both orderings on random inputs; (b) timing at $d_{\text{head}} = 128$ for $L \in \{32, \dots, 8192\}$; (c) the recurrence against the one-shot cumulative sum; (d) write $m$ pairs into $\mathbf{S}$ and read them back. |
 | **Expect / watch for** | (a) and (c): equal to float64 rounding, or something is wrong. (b): where do the two timing lines cross — near $L = d_{\text{head}}$? (d): **predict the recall-error curve against $m$ before it runs**, for orthogonal keys and for random keys. |
 :::
@@ -474,6 +561,10 @@ $$\mathbf{S}_t^\top\phi(\mathbf{k}_s) \;=\; \underbrace{\mathbf{v}_s\,\|\phi(\ma
 - the second term vanishes **only if** every other $\phi(\mathbf{k}_r)$ is orthogonal to $\phi(\mathbf{k}_s)$ — and $\mathbb{R}^{d_{\text{head}}}$ holds at most $d_{\text{head}}$ mutually orthogonal vectors
 - so a $d_{\text{head}} \times d_{\text{head}}$ notebook stores **at most $d_{\text{head}}$ pairs without error**; the $(d_{\text{head}} + 1)$-th overwrites. Random keys are never orthogonal: interference from the first pair, growing like $\sqrt{(m-1)/d_{\text{head}}}$
 - the **transcript** has no such bound: every $\mathbf{k}_s, \mathbf{v}_s$ is kept and softmax can pick one out exactly
+
+::: {.small}
+With $d_{\text{head}} = 2$: keys $(1, 0)$ and $(0, 1)$ read back exactly. A third unit key, $(0.6, 0.8)$, has nowhere orthogonal to go: after it is written, reading the first key returns $\mathbf{v}_1 + 0.6\,\mathbf{v}_3$.
+:::
 :::
 
 ::: {.footer}
@@ -497,7 +588,7 @@ So far: **MoE splits $N$ into total and active; dropping softmax leaves a fixed 
 :::
 
 ::: {.footer}
-p6's picture · first half: p10–p35 · second half: p37–p68
+p6's picture · first half: p10–p38 · second half: p40–p74
 :::
 
 # What 2023–2025 changed: how the notebook forgets {.section-title}
@@ -510,7 +601,7 @@ p6's picture · first half: p10–p35 · second half: p37–p68
 | **RetNet** (2023) | $\gamma\,\mathbf{I}$, $\gamma$ fixed, one per head | $\mathbf{k}_t\mathbf{v}_t^\top$ | old ink fades at a constant rate |
 | **Mamba-2 / SSD** (2024) | $\gamma_t\,\mathbf{I}$, $\gamma_t = \exp(\Delta_t a)$: $a < 0$ fixed per head, $\Delta_t$ from the input | $\mathbf{k}_t\mathbf{v}_t^\top$ | the input decides how fast to forget |
 | **GLA**, gated linear attention (2024) | $\mathrm{diag}(\boldsymbol{\gamma}_t)$, one rate per dimension | $\mathbf{k}_t\mathbf{v}_t^\top$ | some rows fade faster than others |
-| **DeltaNet** (2024) | $\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top$ | $\beta_t\,\mathbf{k}_t\mathbf{v}_t^\top$ | erase along $\mathbf{k}_t$ before writing (p39) |
+| **DeltaNet** (2024) | $\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top$ | $\beta_t\,\mathbf{k}_t\mathbf{v}_t^\top$ | erase along $\mathbf{k}_t$ before writing (p42) |
 | **Gated DeltaNet** (GDN, 2025) | $\gamma_t(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top)$ | $\beta_t\,\mathbf{k}_t\mathbf{v}_t^\top$ | both; what Qwen3-Next ships |
 | **KDA**, Kimi Delta Attention (2025) | $(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top)\,\mathrm{diag}(\boldsymbol{\gamma}_t)$ | $\beta_t\,\mathbf{k}_t\mathbf{v}_t^\top$ | per-dimension decay, then erase; a special case of DPLR (diagonal-plus-low-rank) transitions |
 
@@ -529,13 +620,38 @@ $$\mathbf{S}_t = \mathbf{S}_{t-1} - \beta_t\,\mathbf{k}_t\big(\mathbf{S}_{t-1}^\
 :::
 
 ::: {.fragment fragment-index=2}
-- **read the first factor**: $(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top)$ removes a fraction $\beta_t$ of the old state's component along $\mathbf{k}_t$ — *erase before writing*. A key that reappears **overwrites** instead of piling up: exactly the interference term of p34, cleared on that one direction
+- **read the first factor**: $(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top)$ removes a fraction $\beta_t$ of the old state's component along $\mathbf{k}_t$ — *erase before writing*. A key that reappears **overwrites** instead of piling up: exactly the interference term of p37, cleared on that one direction
 - add decay and you have Gated DeltaNet (GDN); make the decay per-dimension and you have KDA; let the state be a small network and the step be any self-supervised loss and you have **test-time training** (TTT; Sun et al., ICML 2025) — the delta rule generalised
 - the price: $\mathbf{G}_t$ is no longer diagonal, so the chunked algorithm needs the WY / DPLR representation — DeltaNet's and Kimi Linear's actual contribution
 :::
 
 ::: {.footer}
 outline W6 §Key math 4 · Yang et al., NeurIPS 2024 §2.2 · GDN, ICLR 2025 · TTT, ICML 2025
+:::
+
+## Add, fade, erase: the same three writes, six notebooks
+
+Two orthogonal keys, one number per value. Write *capital* ← 10, then *river* ← 20, then correct yourself: *capital* ← 30. Now ask for both.
+
+| notebook | the old ink, before each write | reads *capital* | reads *river* |
+|:---|:---|:---|:---|
+| **linear attention** · $\mathbf{I}$ | all kept | [$10 + 30 = 40$]{.fragment fragment-index=1} | [$20$]{.fragment fragment-index=1} |
+| **RetNet, Mamba-2** · $\gamma = 0.5$ | all halved | [$2.5 + 30 = 32.5$]{.fragment fragment-index=2} | [$10$]{.fragment fragment-index=2} |
+| **GLA** · $\mathrm{diag}(0.5, 1)$ | only the *capital* row halved | [$2.5 + 30 = 32.5$]{.fragment fragment-index=2} | [$20$]{.fragment fragment-index=2} |
+| **DeltaNet** · $\beta = 1$ | the row about to be written: wiped | [$0 + 30 = 30$]{.fragment fragment-index=3} | [$20$]{.fragment fragment-index=3} |
+| **Gated DeltaNet** · $\gamma = 0.5$, $\beta = 1$ | all halved, then that row wiped | [$30$]{.fragment fragment-index=4} | [$10$]{.fragment fragment-index=4} |
+| **KDA** · $\mathrm{diag}(0.5, 1)$, $\beta = 1$ | only *capital* halved, then that row wiped | [$30$]{.fragment fragment-index=4} | [$20$]{.fragment fragment-index=4} |
+
+: {tbl-colwidths="[29,37,20,14]"}
+
+::: {.fragment fragment-index=5}
+::: {.claim}
+Erasing needs the key to come back; fading does not. **Each clears what the other cannot** — which is why the 2025 layers do both.
+:::
+:::
+
+::: {.footer}
+made-up values · p41's table, row by row · "complementary": Yang et al., ICLR 2025
 :::
 
 ## At a glance: Mamba-2 and state space duality (SSD)
@@ -546,12 +662,12 @@ outline W6 §Key math 4 · Yang et al., NeurIPS 2024 §2.2 · GDN, ICLR 2025 · 
 | **Name** | **Mamba-2**, and the framework behind it, **state space duality** (SSD): Dao & Gu, *Transformers are SSMs*, ICML 2024. An **SSM** (state-space model) is a linear dynamical system on a hidden state. |
 | **The question** | Mamba-class SSMs had matched Transformers "at small to medium scale". Are the two families really different — and can an SSM borrow the Transformer's hardware-friendly training? |
 | **The idea** | Restrict $\mathbf{A}$ to a scalar times the identity; the recurrence then unrolls into a matmul with a *structured semiseparable* mask — one computation, a recurrent form and a matrix form. |
-| **What it added** | SSM ↔ linear attention, one row of p38; a chunked algorithm — matmuls within a chunk, one state across chunks — "2-8X faster" than Mamba's scan; the design inside Falcon-H1's SSM half (p62). |
-| **What it leaves open** | The state is still a notebook — p34's bound applies, so what ships is a hybrid (p58–p59); and the duality holds for *linear* recurrences with a scalar gate — the gates of p39 need their own algorithms. |
+| **What it added** | SSM ↔ linear attention, one row of p41; a chunked algorithm — matmuls within a chunk, one state across chunks — "2-8X faster" than Mamba's scan; the design inside Falcon-H1's SSM half (p67). |
+| **What it leaves open** | The state is still a notebook — p37's bound applies, so what ships is a hybrid (p63–p64); and the duality holds for *linear* recurrences with a scalar gate — the gates of p42 need their own algorithms. |
 :::
 
 ::: {.footer}
-Dao & Gu, ICML 2024 · SSM p41–p43 · S4 p44 · Mamba p45–p47 · Mamba-2 p50 · SSD p51–p54
+Dao & Gu, ICML 2024 · SSM p45–p47 · S4 p48 · Mamba p49–p52 · Mamba-2 p55 · SSD p56–p59
 :::
 
 ## An SSM in one number: a cup of coffee cooling
@@ -579,7 +695,7 @@ $$\text{any } b\text{:} \quad h_t = \bar{a}\,h_{t-1} + \bar{b}\,x_t, \qquad \bar
 :::
 
 ::: {.footer}
-ZOH: zero-order hold · matrix form: Gu & Dao 2023 §2 Eq. (4), p43 · curves from the formula
+ZOH: zero-order hold · matrix form: Gu & Dao 2023 §2 Eq. (4), p47 · curves from the formula
 :::
 
 ## An SSM: the same two lines, with a vector state and matrices
@@ -595,7 +711,7 @@ $$\mathbf{h}_t = \bar{\mathbf{A}}\,\mathbf{h}_{t-1} + \bar{\mathbf{B}}\,x_t, \qu
 {{< include assets/w06/ssm-system.inline.qmd >}}
 
 ::: {.footer}
-Gu & Dao 2023 §2 Eqs. (1)–(4) · p41–p42's coffee, $d_{\text{state}}$ numbers at a time
+Gu & Dao 2023 §2 Eqs. (1)–(4) · p45–p46's coffee, $d_{\text{state}}$ numbers at a time
 :::
 
 ## S4: nothing looks at the token — one convolution
@@ -627,11 +743,9 @@ $$\text{two steps make one step of the same shape:} \qquad (a_2, b_2) \circ (a_1
 :::
 
 ::: {.fragment fragment-index=2}
-$$\text{round 1, at once: } (a_2, b_2)\circ(a_1, b_1),\ (a_4, b_4)\circ(a_3, b_3); \quad \text{round 2: combine the two} \Rightarrow h_4$$
-:::
+$$(0.5,\ 2) \text{ then } (0.5,\ 1)\text{:} \qquad h \;\to\; 0.5\,h + 2 \;\to\; 0.5\,(0.5\,h + 2) + 1 \;=\; 0.25\,h + 2$$
 
-::: {.fragment fragment-index=3}
-$$L \text{ tokens: about } \log_2 L \text{ rounds of combines, each round all at once — not } L \text{ steps in a row}$$
+- That is the pair $(0.25,\ 2)$, found **without knowing $h$**. So two steps far along the sequence can be merged before anyone has reached them.
 :::
 
 ::: {.claim}
@@ -640,6 +754,20 @@ It works because each step is linear in $h$: Mamba's knobs look at the token, no
 
 ::: {.footer}
 Gu & Dao 2023 §3.3: parallel scan · $a_t$, $b_t$: one entry of $\bar{\mathbf{A}}_t^{(c)}$ and of $\bar{\mathbf{B}}_t^{(c)}x_t^{(c)}$
+:::
+
+## The scan, by hand: four tokens in two rounds
+
+{{< include assets/w06/scan-tree.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+$L$ tokens take about $\log_2 L$ rounds, and everything inside a round happens at once: $1{,}024$ tokens need **10 rounds, not 1,024 steps in a row**.
+:::
+:::
+
+::: {.footer}
+made-up numbers · a box is a pair $(a_t, b_t)$: multiply by $a_t$, add $b_t$ · merges as on p50
 :::
 
 ## The Mamba block: where the selective SSM sits in a layer
@@ -656,9 +784,9 @@ Gu & Dao 2023 §3.4, Fig. 3 · H3: Hungry Hungry Hippos, Fu et al. 2023 · W4 p1
 
 ## Channels and heads: who runs its own SSM, and who shares
 
-Channel $c$ is one coordinate of $\mathbf{x}_t \in \mathbb{R}^{D}$ over time, $x_1^{(c)}, x_2^{(c)}, \dots$ — it runs p43's system with its own $\mathbf{h}_t^{(c)} \in \mathbb{R}^{d_{\text{state}}}$.
+Channel $c$ is one coordinate of $\mathbf{x}_t \in \mathbb{R}^{D}$ over time, $x_1^{(c)}, x_2^{(c)}, \dots$ — it runs p47's system with its own $\mathbf{h}_t^{(c)} \in \mathbb{R}^{d_{\text{state}}}$.
 
-| | Mamba (p45) | Mamba-2 |
+| | Mamba (p49) | Mamba-2 |
 |:---|:---|:---|
 | input $x_t^{(c)}$ and state $\mathbf{h}_t^{(c)}$ | each channel its own | each channel its own |
 | write and read: $\mathbf{B}_t$, $\mathbf{C}_t$ | shared by all channels | shared by the head's channels |
@@ -671,7 +799,7 @@ A head is Mamba-2's grouping: $P$ channels that share $\Delta_t$ and $a$, so the
 :::
 
 ::: {.footer}
-Gu & Dao 2023 Alg. 2 · Dao & Gu 2024 §5.1 · mlx-lm `mamba.py`, `mamba2.py` · p43: one channel
+Gu & Dao 2023 Alg. 2 · Dao & Gu 2024 §5.1 · mlx-lm `mamba.py`, `mamba2.py` · p47: one channel
 :::
 
 ## Three channels, one head: the writes line up as a matrix
@@ -695,7 +823,7 @@ Nothing new is computed: each column is still one channel's SSM. One decay for t
 :::
 
 ::: {.footer}
-numbers chosen for the arithmetic · one $\bar{\mathbf{B}}_t$ per head (p48, p42)
+numbers chosen for the arithmetic · one $\bar{\mathbf{B}}_t$ per head (p53, p46)
 :::
 
 ## Mamba-2: a scalar $\mathbf{A}$ per head, and the two lines meet
@@ -705,11 +833,11 @@ $$\mathbf{A} = a\mathbf{I},\ a < 0 \;\Rightarrow\; \bar{\mathbf{A}}_t = \exp(\De
 {{< include assets/w06/ssm-merge.inline.qmd >}}
 
 ::: {.claim}
-Mamba-2 is linear attention with a scalar, input-dependent decay (p38, row 3).
+Mamba-2 is linear attention with a scalar, input-dependent decay (p41, row 3).
 :::
 
 ::: {.footer}
-Dao & Gu 2024 §2.4, §5.1: $\mathbf{A} = a\mathbf{I}$ · p38 row 3 · outline W6 §Key math 5 · SSD: p51–p53
+Dao & Gu 2024 §2.4, §5.1: $\mathbf{A} = a\mathbf{I}$ · p41 row 3 · outline W6 §Key math 5 · SSD: p56–p58
 :::
 
 ## SSD by hand: three tokens, and every write fades
@@ -733,7 +861,7 @@ Entry $(t, s)$ of $\boldsymbol{\Lambda}$: how much of write $s$ is still in the 
 :::
 
 ::: {.footer}
-p50: $\mathbf{S}_t = \gamma_t\mathbf{S}_{t-1} + \mathbf{k}_t\mathbf{v}_t^\top$, $\mathbf{S}_0 = \mathbf{0}$ · numbers chosen for the arithmetic · p53: any length
+p55: $\mathbf{S}_t = \gamma_t\mathbf{S}_{t-1} + \mathbf{k}_t\mathbf{v}_t^\top$, $\mathbf{S}_0 = \mathbf{0}$ · numbers chosen for the arithmetic · p58: any length
 :::
 
 ## Why chunks work: the cross-chunk block has rank 1
@@ -753,7 +881,7 @@ Everything chunk 1 tells chunk 2 passes through one state at the boundary, $\mat
 :::
 
 ::: {.footer}
-numbers continue p51 · Dao & Gu 2024 Def. 3.1 (1-semiseparable) · p53: any length, any chunking
+numbers continue p56 · Dao & Gu 2024 Def. 3.1 (1-semiseparable) · p58: any length, any chunking
 :::
 
 ## SSD: unrolled, the recurrence is a semiseparable mask
@@ -783,7 +911,7 @@ outline W6 §Key math 5 · Dao & Gu §6 · mlx-lm `ssm.py` 2026-10-18 · Katharo
 ## Why this recurrence trains in parallel, and where position went
 
 - **W1 p73**: the RNN lost on *parallelism along the sequence*, not on quality; its fixed state was always an asset at inference. In 2024 the training half got solved — minimal LSTMs and GRUs that train in parallel (Feng et al. 2024, a preprint), and SSD: one operation, two algorithms
-- the mechanism is p53–p54: the recurrence unrolls into a matmul with a **semiseparable** mask, so a chunk of tokens is one matrix product. What made the LSTM sequential was a *nonlinearity inside the recurrence*; the family of p38 keeps the state update **linear in $\mathbf{S}$**, and that is the whole trick
+- the mechanism is p58–p59: the recurrence unrolls into a matmul with a **semiseparable** mask, so a chunk of tokens is one matrix product. What made the LSTM sequential was a *nonlinearity inside the recurrence*; the family of p41 keeps the state update **linear in $\mathbf{S}$**, and that is the whole trick
 - **position**: no $\theta_i$, no $\mathbf{R}_m$, no stamp (W5). Order lives in the recurrence — *what was written first has faded most* — plus a short causal convolution (`short_conv_kernel_size: 4` in Kimi Linear's and Qwen3-Next's configs) for local order
 - so there is nothing to extrapolate and nothing to repair: no PI, no NTK-aware, no YaRN. Length generalisation rides on decay and locality — **a different inductive bias, not an absence of one**
 
@@ -830,8 +958,8 @@ W4 p11 · Misconception 8: "MoE or hybrid"
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p57 computed where the flat line and the KV line cross; p58 said a parallel hybrid still pays KV, with a smaller constant plus a fixed state. Measure both on real models of comparable size: Falcon-H1-7B-Instruct (parallel hybrid) against Qwen3-8B (full attention), both 4-bit MLX. |
-| **What runs** | Recorded before class; two or three questions live. (a) W3 demo 2's method: prompts from 1k to 32k tokens, the cache's bytes and the prefill time, one line per model, the formula lines of p58 underneath. (b) W5 demo 3's key–value retrieval, the same questions and the same $K$ ($81$ and $326$ pairs), five positions, twenty questions each, per model. |
+| **Why** | p62 computed where the flat line and the KV line cross; p63 said a parallel hybrid still pays KV, with a smaller constant plus a fixed state. Measure both on real models of comparable size: Falcon-H1-7B-Instruct (parallel hybrid) against Qwen3-8B (full attention), both 4-bit MLX. |
+| **What runs** | Recorded before class; two or three questions live. (a) W3 demo 2's method: prompts from 1k to 32k tokens, the cache's bytes and the prefill time, one line per model, the formula lines of p63 underneath. (b) W5 demo 3's key–value retrieval, the same questions and the same $K$ ($81$ and $326$ pairs), five positions, twenty questions each, per model. |
 | **Watch for** | (a) **The hybrid's line will not be flat** — it has attention in every layer. Predict its slope relative to Qwen3-8B's, and whether it starts above zero. (b) Falcon-H1 has attention heads too: does it lose recall, and if so, where? Either answer is a lesson. |
 :::
 
@@ -908,7 +1036,7 @@ outline W6 §LO 5 · Du et al. 2510.26692 · Waleffe et al. 2406.07887 · DeepSe
 - **Two absences to say out loud**: Qwen3-Next has **no technical report** — a blog post and a model card, yet it is a baseline in 2026 papers; **Llama 4 has none either** (W5 p19). Their designs can only be cited from model cards, and these slides say so every time
 - **MiniMax-M2's team post, 2025-10-29** (on behalf of the pre-training lead), three reasons for returning to full attention — a **company post, not peer-reviewed**:
   1. evaluation cannot see the gap: hybrids matched full attention on early benchmarks; the deficits showed in multi-hop reasoning later — "the real bottleneck is the limitations of evaluation"
-  2. linear attention is "far more sensitive to numerical precision" — the state is a long running sum (p29)
+  2. linear attention is "far more sensitive to numerical precision" — the state is a long running sum (p31), and in bf16 $256 + 1 = 256$
   3. "the infrastructure for linear and sparse attention is much less mature"
 - Kimi Linear, the same month, claims the opposite under a fair comparison. **Both are 2025 evidence. Neither settles it.** The layer ratio is still a hyperparameter without a principle; no one ships a pure SSM flagship (Jelassi, Zoology), and no one has shown the hybrid ratio *should* be 3:1
 
@@ -924,7 +1052,7 @@ MiniMax team post 2025-10-29 · Misconception 9: "SSMs replace Transformers / hy
 | **iso-parameters** (same $N_{\text{total}}$) | dense over MoE | dense uses all of $N$ every token; the MoE uses $\rho N$ |
 | **iso-latency / iso-throughput** | depends on the serving stack | all-to-all, batch size, kernel maturity: two engines can swap the ranking |
 | **iso-tokens, same tokenizer** | the control everyone forgets (W2 p79) | a tokenizer changes the token count and the per-token loss at once |
-| **recall tasks vs. perplexity** | full attention on recall; hybrids on throughput | the hybrid ratio decides recall (p34); perplexity hides it (Zoology) |
+| **recall tasks vs. perplexity** | full attention on recall; hybrids on throughput | the hybrid ratio decides recall (p37); perplexity hides it (Zoology) |
 
 : {tbl-colwidths="[26,24,50]"}
 
@@ -936,6 +1064,30 @@ First question for any table: **what did this row hold fixed?** Second: was the 
 Clark 2022 · Abnar 2025 · W2 p79 · W4 p62 · Misconception 10: "results compare directly"
 :::
 
+## One MoE, two opponents: what each "iso" leaves out
+
+| | weights stored | at 4 bits | FLOPs per token, $2N_{\text{active}}$ | what this row holds fixed |
+|:---|:---|:---|:---|:---|
+| the MoE, **671B / 37B** | $671$ B | $335$ GB | $74$ GFLOPs | |
+| against a dense **37B** | [$37$ B]{.fragment fragment-index=1} | [$18.5$ GB]{.fragment fragment-index=1} | [$74$ GFLOPs]{.fragment fragment-index=1} | [FLOPs: the MoE tends to win]{.fragment fragment-index=1} |
+| against a dense **671B** | [$671$ B]{.fragment fragment-index=2} | [$335$ GB]{.fragment fragment-index=2} | [$1{,}342$ GFLOPs]{.fragment fragment-index=2} | [parameters: the dense one tends to win]{.fragment fragment-index=2} |
+
+: {tbl-colwidths="[21,15,13,24,27]"}
+
+::: {.ask}
+An abstract says: "our MoE outperforms a dense model of the same size". Which of the two was the opponent — and which number should the next sentence have given you?
+:::
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+One MoE, two opponents, two verdicts, and both sentences can be true. Either way a factor of $18$ sits in the column that the row does not mention: **memory in the first, compute in the second.**
+:::
+:::
+
+::: {.footer}
+671B / 37B: DeepSeek-V3's abstract · the dense opponents are hypothetical: arithmetic only
+:::
+
 ## Two tables taken apart: Kimi Linear, DeepSeek-V3 §2
 
 ::: {.columns}
@@ -945,14 +1097,14 @@ Clark 2022 · Abnar 2025 · W2 p79 · W4 p62 · Misconception 10: "results compa
 - fixed (§5.4): **same architecture, parameter count, training setup** — 48B/3B, 1.4T tokens, a 4k pre-training window; iso-*active* and iso-*total* at once
 - varied: the attention layer type (KDA hybrid · all-MLA · GDN hybrid)
 - throughput at *which* $L$? the abstract's $6\times$ decode is at 1M; training saw 4k
-- the ratio (§5.2): 0:1 … 15:1 judged by **perplexity**; 0:1 "performed poorly" — on perplexity, which hides recall (p67)
+- the ratio (§5.2): 0:1 … 15:1 judged by **perplexity**; 0:1 "performed poorly" — on perplexity, which hides recall (p72)
 :::
 ::: {.column width="50%"}
 **DeepSeek-V3 (arXiv:2412.19437) §2.1.2, aux-loss-free vs. auxiliary loss**
 
 - fixed: model, data, steps — the balancing rule varies
 - ask: is the comparison at **equal balance** (then loss decides) or at equal loss (then balance decides)? The two are different claims
-- ask: how much of the main loss does the auxiliary term cost — that is the "conflict" of p19 made measurable
+- ask: how much of the main loss does the auxiliary term cost — that is the "conflict" of p20 made measurable
 - not in the abstract: the size of the complementary sequence-wise loss V3 still keeps
 :::
 :::
@@ -973,10 +1125,10 @@ For each: write the one control you would add before believing the headline.
 p8 asked: (a) 671B/37B — how much memory? (b) Can the state stop growing with $L$, and what does it give up?
 :::
 
-- **(a) The 671B's worth.** MoE adds parameters and removes FLOPs: memory $\propto N_{\text{total}}$, FLOPs $\propto N_{\text{active}}$, and the bill moves to capacity, all-to-all and the router (p17, p23). $\rho$ fell from 8.9% to 3.1% in two years and has a floor (p18)
-- **(b) Yes — a $d_{\text{head}} \times d_{\text{head}}$ state, once softmax is gone** (p27–p30). It gives up **exact recall beyond $d_{\text{head}}$ pairs** (p34) — so 2026 keeps a few attention layers, or chooses which keys to read, or keeps all of them (p65)
-- the same recurrence, six gates (p38); one operation, two algorithms (p53–p54) — which is why this recurrence trains in parallel and W1's did not (p55)
-- **and a method**: before "who won", ask what the row held fixed (p67)
+- **(a) The 671B's worth.** MoE adds parameters and removes FLOPs: memory $\propto N_{\text{total}}$, FLOPs $\propto N_{\text{active}}$, and the bill moves to capacity, all-to-all and the router (p18, p25). $\rho$ fell from 8.9% to 3.1% in two years and has a floor (p19)
+- **(b) Yes — a $d_{\text{head}} \times d_{\text{head}}$ state, once softmax is gone** (p29–p32). It gives up **exact recall beyond $d_{\text{head}}$ pairs** (p37) — so 2026 keeps a few attention layers, or chooses which keys to read, or keeps all of them (p70)
+- the same recurrence, six gates (p41); one operation, two algorithms (p58–p59) — which is why this recurrence trains in parallel and W1's did not (p60)
+- **and a method**: before "who won", ask what the row held fixed (p72)
 
 ::: {.footer}
 compare with your two lines from p8 · W7: which $N$ does a scaling law mean for an MoE?
@@ -1017,7 +1169,7 @@ compare with your two lines from p8 · W7: which $N$ does a scaling law mean for
 - the fixed state returns in W11 (the roofline, where a state that never grows is a bandwidth story) and the recall bound in W12 (why retrieval still has a job)
 
 ::: {.ask}
-Before then: **Kimi Linear** (the whole paper — read §4 and §5.2 with p67 in hand), **Dao & Gu §6** (the SSD algorithm, the pictures of p53–p54), and **DeepSeek-V3 §2** (self-study; the MoE section we took apart).
+Before then: **Kimi Linear** (the whole paper — read §4 and §5.2 with p72 in hand), **Dao & Gu §6** (the SSD algorithm, the pictures of p58–p59), and **DeepSeek-V3 §2** (self-study; the MoE section we took apart).
 :::
 
 ::: {.claim}
@@ -1029,9 +1181,9 @@ Part I is done: the unit (W2), what it may attend to (W3), what carries the resu
 ::: {.cite}
 **Textbooks** · none covers this week: Jurafsky & Martin, *Speech and Language Processing*, 3rd ed., **2026-08-19 draft release**, ch 7 treats the dense Transformer only (MoE appears once, in passing, in §7.8; no section on SSMs or linear attention — table of contents checked 2026-10-18) · the reading stands in: Sun et al., *Speed Always Wins: A Survey on Efficient Architectures for Large Language Models*, arXiv:2508.09834 (2025; still v1 as of October 2026)
 
-**Mixture of Experts** · Jacobs, Jordan, Nowlan & Hinton, *Adaptive Mixtures of Local Experts*, Neural Computation 3(1), 1991 — the term; named once (p12) · Shazeer et al., *Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer*, arXiv:1701.06538 (2017) · Lepikhin et al., *GShard*, arXiv:2006.16668 (2020) · Fedus, Zoph & Shazeer, *Switch Transformers*, JMLR 23(120), 2022 (arXiv:2101.03961) · Zoph et al., *ST-MoE*, arXiv:2202.08906 (2022) · Jiang et al., *Mixtral of Experts*, arXiv:2401.04088 (2024) — §5 routing analysis · Dai et al., *DeepSeekMoE*, ACL 2024 (arXiv:2401.06066) · Wang et al., *Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts*, arXiv:2408.15664 (2024) · DeepSeek-AI, *DeepSeek-V3 Technical Report*, arXiv:2412.19437 — §2.1.2 · Clark et al., *Unified Scaling Laws for Routed Language Models*, ICML 2022 (PMLR 162; arXiv:2202.01169) · Ludziejewski et al., *Scaling Laws for Fine-Grained Mixture of Experts*, ICML 2024 (PMLR 235; arXiv:2402.07871, Krajewski first on arXiv) · Abnar et al., *Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for Mixture-of-Experts Language Models*, ICML 2025 (PMLR 267; arXiv:2501.12370)
+**Mixture of Experts** · Jacobs, Jordan, Nowlan & Hinton, *Adaptive Mixtures of Local Experts*, Neural Computation 3(1), 1991 — the term; named once (p12) · Shazeer et al., *Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer*, arXiv:1701.06538 (2017) · Lepikhin et al., *GShard*, arXiv:2006.16668 (2020) · Fedus, Zoph & Shazeer, *Switch Transformers*, JMLR 23(120), 2022 (arXiv:2101.03961) · Zoph et al., *ST-MoE*, arXiv:2202.08906 (2022) · Jiang et al., *Mixtral of Experts*, arXiv:2401.04088 (2024) — §2.1 gating, §5 routing analysis · Dai et al., *DeepSeekMoE*, ACL 2024 (arXiv:2401.06066) · Wang et al., *Auxiliary-Loss-Free Load Balancing Strategy for Mixture-of-Experts*, arXiv:2408.15664 (2024) · DeepSeek-AI, *DeepSeek-V3 Technical Report*, arXiv:2412.19437 — §2.1.2 · Clark et al., *Unified Scaling Laws for Routed Language Models*, ICML 2022 (PMLR 162; arXiv:2202.01169) · Ludziejewski et al., *Scaling Laws for Fine-Grained Mixture of Experts*, ICML 2024 (PMLR 235; arXiv:2402.07871, Krajewski first on arXiv) · Abnar et al., *Parameters vs FLOPs: Scaling Laws for Optimal Sparsity for Mixture-of-Experts Language Models*, ICML 2025 (PMLR 267; arXiv:2501.12370)
 
-**Linear attention and the recurrence family** · Katharopoulos et al., *Transformers are RNNs*, ICML 2020 (PMLR 119; arXiv:2006.16236) · Sun et al., *Retentive Network*, arXiv:2307.08621 (2023) — **a preprint, not peer-reviewed** · Yang et al., *Gated Linear Attention Transformers with Hardware-Efficient Training*, ICML 2024 (PMLR 235; arXiv:2312.06635) · Yang et al., *Parallelizing Linear Transformers with the Delta Rule over Sequence Length*, NeurIPS 2024 (arXiv:2406.06484) · Yang, Kautz & Hatamizadeh, *Gated Delta Networks*, ICLR 2025 (arXiv:2412.06464) · Sun et al., *Learning to (Learn at Test Time)*, ICML 2025 (PMLR 267; arXiv:2407.04620) · Arora et al., *Simple linear attention language models balance the recall-throughput tradeoff* (BASED), ICML 2024 (PMLR 235; arXiv:2402.18668) · Arora et al., *Zoology*, ICLR 2024 (arXiv:2312.04927) · Jelassi et al., *Repeat After Me*, ICML 2024 (PMLR 235; arXiv:2402.01032)
+**Linear attention and the recurrence family** · Katharopoulos et al., *Transformers are RNNs*, ICML 2020 (PMLR 119; arXiv:2006.16236) · Sun et al., *Retentive Network*, arXiv:2307.08621 (2023) — **a preprint, not peer-reviewed** · Yang et al., *Gated Linear Attention Transformers with Hardware-Efficient Training*, ICML 2024 (PMLR 235; arXiv:2312.06635) · Yang et al., *Parallelizing Linear Transformers with the Delta Rule over Sequence Length*, NeurIPS 2024 (arXiv:2406.06484) · Yang, Kautz & Hatamizadeh, *Gated Delta Networks*, ICLR 2025 (arXiv:2412.06464) — §1 · Sun et al., *Learning to (Learn at Test Time)*, ICML 2025 (PMLR 267; arXiv:2407.04620) · Arora et al., *Simple linear attention language models balance the recall-throughput tradeoff* (BASED), ICML 2024 (PMLR 235; arXiv:2402.18668) · Arora et al., *Zoology*, ICLR 2024 (arXiv:2312.04927) · Jelassi et al., *Repeat After Me*, ICML 2024 (PMLR 235; arXiv:2402.01032)
 :::
 
 ## Sources (2 of 2)
@@ -1041,7 +1193,7 @@ Part I is done: the unit (W2), what it may attend to (W3), what carries the resu
 
 **Hybrids and the three routes** · Lieber et al., *Jamba*, arXiv:2403.19887 (2024) · Waleffe et al., *An Empirical Study of Mamba-based Language Models*, arXiv:2406.07887 (2024) · NVIDIA, *Nemotron-H*, arXiv:2504.03624 (2025) · Zuo et al., *Falcon-H1*, arXiv:2507.22448 (2025) · Du et al., *Kimi Linear: An Expressive, Efficient Attention Architecture*, arXiv:2510.26692 (2025; v2 Nov. 2025) — **assigned reading** · Kimi Team, *Kimi K3: Open Frontier Intelligence*, arXiv:2607.24653 (2026) — CC BY-NC-ND 4.0 · Qwen Team, *Qwen3-Next-80B-A3B* model card and blog post, September 2025 — **a model card and a blog post, not a paper; no technical report exists** · Wu et al., *MiniMax-01*, arXiv:2501.08313 (2025) · Chen et al., *The MiniMax-M2 Series*, arXiv:2605.26494 (2026) — the abstract says nothing about the form of attention · MiniMax, *Why Did M2 End Up as a Full Attention Model?*, team post, 2025-10-29 — **a company post, not a paper** · DeepSeek-AI, *DeepSeek-V2* arXiv:2405.04434 · *DeepSeek-V3.2* arXiv:2512.02556 · *DeepSeek-V4* arXiv:2606.19348 · He et al., *Defeating Nondeterminism in LLM Inference*, Thinking Machines Lab blog, September 2025 — **a company blog post, not a paper** · Meta AI, *The Llama 4 herd*, April 2025 — **a blog post, not a paper**
 
-**Data and figures** · Every number on these slides is one of: arithmetic on a `config.json` (snapshots of 2026-10-18 under `assets/w06/configs/`, read by `make_demo_w06.py`), a total/active count copied from an abstract (five flagships), pure-Python arithmetic on the definitions (FLOP counts), a number from an earlier week's rehearsal (W3 demo 2's `curve.json`, W5's `w05-data.json`), or this week's rehearsal records (demo 2's load curves, demo 3's recall curves, demo 4's cache sizes). The triage desk, the notebook, the MoE layer, the collapse loop, the SSM boxes, the two-algorithms picture, the block with two slots and the $\boldsymbol{\Lambda}$ matrix are schematics. **All four demos were built and rehearsed on the M5 Max (2026-10-18/19)**; their records are checked in under `demos/w06_d*/runs/rehearsal/` and the tables on p22, p33 and p62 and the curves on p22 and p62 are those records. The table on p15 is blank on purpose: it is filled in class.
+**Data and figures** · Every number on these slides is one of: arithmetic on a `config.json` (snapshots of 2026-10-18 under `assets/w06/configs/`, read by `make_demo_w06.py`), a total/active count copied from an abstract (five flagships), pure-Python arithmetic on the definitions (FLOP counts), a number from an earlier week's rehearsal (W3 demo 2's `curve.json`, W5's `w05-data.json`), or this week's rehearsal records (demo 2's load curves, demo 3's recall curves, demo 4's cache sizes). The worked examples on p17, p21, p33, p37, p43, p50 and p51 use made-up inputs, and p73's two dense opponents are hypothetical. The triage desk, the notebook, the MoE layer, the collapse loop, the SSM boxes, the two-algorithms picture, the block with two slots and the $\boldsymbol{\Lambda}$ matrix are schematics. **All four demos were built and rehearsed on the M5 Max (2026-10-18/19)**; their records are checked in under `demos/w06_d*/runs/rehearsal/` and the tables on p24, p36 and p67 and the curves on p24 and p67 are those records. The table on p15 is blank on purpose: it is filled in class.
 :::
 
 ## Acronyms in this deck, A–H
@@ -1050,32 +1202,32 @@ Part I is done: the unit (W2), what it may attend to (W3), what carries the resu
 |:----|:----------------|
 | A3B, A4B | a model-name suffix: 3 B (4 B) *active* parameters per token (p13) |
 | CPU | central processing unit (W2) |
-| CSA | Compressed Sparse Attention, DeepSeek-V4 (p65) |
-| DPLR | diagonal-plus-low-rank: the structure of KDA's transition matrix (p38) |
-| DSA | DeepSeek Sparse Attention, DeepSeek-V3.2 (p65) |
+| CSA | Compressed Sparse Attention, DeepSeek-V4 (p70) |
+| DPLR | diagonal-plus-low-rank: the structure of KDA's transition matrix (p41) |
+| DSA | DeepSeek Sparse Attention, DeepSeek-V3.2 (p70) |
 | FFN | feed-forward network: the block's weight-side sublayer (W4) |
-| FFT | fast Fourier transform: how S4's convolution is computed (p44) |
+| FFT | fast Fourier transform: how S4's convolution is computed (p48) |
 | FLOPs | floating-point operations (W1) |
-| GDN | Gated DeltaNet (p38); the abbreviation is Kimi Linear's, the paper writes Gated DeltaNet |
-| GLA | gated linear attention (p38) |
+| GDN | Gated DeltaNet (p41); the abbreviation is Kimi Linear's, the paper writes Gated DeltaNet |
+| GLA | gated linear attention (p41) |
 | GQA | grouped-query attention (W3) |
 | GRU | gated recurrent unit (W1) |
-| H3 | Hungry Hungry Hippos, Fu et al. 2023: an earlier SSM layer (p47) |
+| H3 | Hungry Hungry Hippos, Fu et al. 2023: an earlier SSM layer (p52) |
 
 ## Acronyms in this deck, H–M
 
 | | |
 |:----|:----------------|
-| HCA | Heavily Compressed Attention, DeepSeek-V4 (p65) |
-| KDA | Kimi Delta Attention: Kimi Linear's linear layer (p38) |
+| HCA | Heavily Compressed Attention, DeepSeek-V4 (p70) |
+| KDA | Kimi Delta Attention: Kimi Linear's linear layer (p41) |
 | KV | key–value (cache) (W3) |
 | LLM, LM | large language model (W1); language model |
 | LO | learning objective: the six of p7 |
 | LSTM | long short-term memory (W1) |
-| LTI | linear time invariance: the SSM's parameters are the same at every step, so it is a convolution (p44) |
+| LTI | linear time invariance: the SSM's parameters are the same at every step, so it is a convolution (p48) |
 | MHA | multi-head attention (W3) |
 | MLA | multi-head latent attention (W3) |
-| MLP | multilayer perceptron: the Mamba paper's name for W4's FFN sublayer (p47) |
+| MLP | multilayer perceptron: the Mamba paper's name for W4's FFN sublayer (p52) |
 | MLX | Apple's array framework for Apple silicon; its authors do not expand the name (W2) |
 | MoE | mixture of experts (p12) |
 | MPS | Metal Performance Shaders: PyTorch's backend for the Apple GPU (W4 demos) |
@@ -1086,14 +1238,14 @@ Part I is done: the unit (W2), what it may attend to (W3), what carries the resu
 |:----|:----------------|
 | NTK | neural tangent kernel, as in NTK-aware scaling (W5) |
 | PI | position interpolation (W5) |
-| QR | QR decomposition, not an acronym: the factors $\mathbf{Q}$ (orthogonal) and $\mathbf{R}$ (upper triangular); how demo 3 (d) makes orthogonal keys (p35) |
+| QR | QR decomposition, not an acronym: the factors $\mathbf{Q}$ (orthogonal) and $\mathbf{R}$ (upper triangular); how demo 3 (d) makes orthogonal keys (p38) |
 | RNN | recurrent neural network (W1) |
-| S4 | Structured State Space sequence model, Gu, Goel & Ré 2022 (p44) |
-| SiLU | sigmoid linear unit, also called Swish: the activation in the Mamba block (p47) |
-| SSD | state space duality, Dao & Gu 2024 (p40) |
-| SSM | state-space model (p40; what it is: p41–p43) |
-| TTT | test-time training (p39) |
+| S4 | Structured State Space sequence model, Gu, Goel & Ré 2022 (p48) |
+| SiLU | sigmoid linear unit, also called Swish: the activation in the Mamba block (p52) |
+| SSD | state space duality, Dao & Gu 2024 (p44) |
+| SSM | state-space model (p44; what it is: p45–p47) |
+| TTT | test-time training (p42) |
 | UUID | universally unique identifier: the keys and values of demo 4's retrieval task (W5) |
-| WY | the WY representation of a product of Householder matrices (DeltaNet §3.1); W and Y name its two factors, not words (p39) |
+| WY | the WY representation of a product of Householder matrices (DeltaNet §3.1); W and Y name its two factors, not words (p42) |
 | YaRN | Yet another RoPE extensioN (W5) |
-| ZOH | zero-order hold: the rule that turns $(\Delta, \mathbf{A}, \mathbf{B})$ into $(\bar{\mathbf{A}}, \bar{\mathbf{B}})$ (p42) |
+| ZOH | zero-order hold: the rule that turns $(\Delta, \mathbf{A}, \mathbf{B})$ into $(\bar{\mathbf{A}}, \bar{\mathbf{B}})$ (p46) |
