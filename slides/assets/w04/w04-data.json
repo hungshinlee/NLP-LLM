@@ -786,5 +786,162 @@
   },
   "weights_sum_limit": 10.0,
   "note": "synthetic gradients (mean + N(0,1)), not from any model; ema = (1 - mu) M_t, i.e. Adam's m_t with beta_1 = mu (before bias correction)"
+ },
+ "worked": {
+  "p14": {
+   "src": "made_up",
+   "x": [
+    3.0,
+    4.0,
+    0.0,
+    0.0
+   ],
+   "rms": 2.5,
+   "rmsnorm": [
+    1.2,
+    1.6,
+    0.0,
+    0.0
+   ],
+   "rmsnorm_of_10x": [
+    1.2,
+    1.6,
+    0.0,
+    0.0
+   ],
+   "mean": 1.75,
+   "std": 1.7854,
+   "layernorm": [
+    0.7,
+    1.26,
+    -0.98,
+    -0.98
+   ]
+  },
+  "p15": {
+   "src": "arithmetic",
+   "silu_minus4": -0.0719,
+   "silu_plus4": 3.9281,
+   "dff_8_3_of_4096": 10922.67
+  },
+  "p29": {
+   "src": "made_up",
+   "0.8^32": 0.000792,
+   "1.2^32": 341.82
+  },
+  "p30": {
+   "src": "arithmetic",
+   "rel_update": {
+    "4": 0.5,
+    "16": 0.25,
+    "64": 0.125
+   }
+  },
+  "p38": {
+   "src": "arithmetic",
+   "memories_per_layer": 10923,
+   "x32_layers": 349525
+  },
+  "p50": {
+   "src": "arithmetic; betas: Kingma & Ba 2015, Algorithm 1 (0.9, 0.999); eps = 0, lambda = 0",
+   "rows": {
+    "A_0.01_0.01": [
+     0.01,
+     0.01,
+     1.0
+    ],
+    "B_100_100": [
+     100.0,
+     100.0,
+     1.0
+    ],
+    "C_+1_-1": [
+     -0.052632,
+     1.0,
+     -0.0526
+    ],
+    "D_0.01x10000_then_1": [
+     0.109,
+     0.033165,
+     3.2866
+    ]
+   },
+   "first_step_any_g": 1.0,
+   "D_following_steps": [
+    3.29,
+    4.32,
+    5.0,
+    5.48,
+    5.82,
+    6.08,
+    6.26,
+    6.39,
+    6.48,
+    6.53,
+    6.56,
+    6.57,
+    6.56,
+    6.54,
+    6.5,
+    6.46,
+    6.41,
+    6.36,
+    6.3,
+    6.23
+   ],
+   "D_peak": {
+    "k_steps_after_jump": 12,
+    "step_over_eta": 6.57
+   }
+  },
+  "p51": {
+   "src": "arithmetic (same as adamw)",
+   "g_plus_lambda_theta": 0.11,
+   "eta_lambda_theta_over_that": 0.0009091
+  },
+  "p55": {
+   "src": "made_up",
+   "softmax": [
+    0.665,
+    0.245,
+    0.09
+   ],
+   "same_after_plus_100": true,
+   "logZ": 2.408,
+   "logZ_plus_100": 102.408,
+   "zloss_alpha_1e-4": [
+    0.00058,
+    1.049
+   ],
+   "stale_v": "p50 的 D 列"
+  },
+  "p58": {
+   "src": "made_up (c = 50)",
+   "softcap": {
+    "10": 9.87,
+    "100": 48.2,
+    "500": 50.0,
+    "11577": 50.0
+   }
+  },
+  "p62": {
+   "src": "arithmetic (eta = 1e-3, inputs of size 1, fully aligned)",
+   "dy": {
+    "256": 0.256,
+    "4096": 4.096
+   },
+   "ratio": 16.0
+  },
+  "p65": {
+   "src": "arithmetic",
+   "from_0.5": [
+    0.5,
+    0.6875,
+    0.8688,
+    0.9753,
+    0.9991
+   ],
+   "from_0.1_steps_to_0.99": 8
+  }
  }
 }

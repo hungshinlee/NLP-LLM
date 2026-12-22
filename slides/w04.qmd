@@ -91,7 +91,7 @@ One matrix, $L \times d$, enters at the embedding and leaves at the unembedding;
 :::
 
 ::: {.footer}
-Outline W4 · on the board: p22, p29, p51 · the symptoms: p54
+Outline W4 · on the board: p22, p29, p52 · the symptoms: p55
 :::
 
 ## Today's route: two halves, seven questions
@@ -99,7 +99,7 @@ Outline W4 · on the board: p22, p29, p51 · the symptoms: p54
 {{< include assets/w04/route.inline.qmd >}}
 
 ::: {.footer}
-First half p10–p42 (demo 1: p17–p20) · half-time p43 · second half p44–p65
+First half p10–p42 (demo 1: p17–p20) · half-time p43 · second half p44–p66
 :::
 
 ## What you should be able to do by the end of today
@@ -153,7 +153,7 @@ Misconception 1: "the residual connection only fixes vanishing gradients"
 | **(a)** layers are independent, pluggable modules | adjacent layers often work in pairs — W3's induction head is two layers cooperating | W14 |
 | **(b)** a layer reads the values on the bus | every read goes through a Norm first: a layer reads the *direction* of the stream, rescaled | p29 |
 | **(c)** the bus has room for everything | $d$ dimensions are shared by every sub-layer of every block; what is written interferes — superposition | W14 |
-| **(d)** one bus per token is *the* design | 2026 redesigns the bus itself: hyper-connections, several learnable mixed streams (DeepSeek-V4's mHC, manifold-constrained hyper-connections) | p69 |
+| **(d)** one bus per token is *the* design | 2026 redesigns the bus itself: hyper-connections, several learnable mixed streams (DeepSeek-V4's mHC, manifold-constrained hyper-connections) | p70 |
 
 : {tbl-colwidths="[30,58,12]"}
 :::
@@ -183,6 +183,10 @@ $$\mathrm{LayerNorm}(\mathbf{x}) = \frac{\mathbf{x} - \mu}{\sqrt{\sigma^2 + \eps
 - RMSNorm (*root mean square*) **does not subtract the mean** and **has no $\boldsymbol{\beta}$**: one reduction fewer, one parameter vector fewer
 - Zhang & Sennrich's argument: re-centering is not what makes LayerNorm work; **re-scaling** is — an empirical result
 - The same spirit removes the bias from every linear layer: no quality lost, fewer parameters — **engineering simplification, not theory**
+
+::: {.small}
+With $\boldsymbol{\gamma} = \mathbf{1}$: the row $(3, 4, 0, 0)$ has rms $2.5$, so RMSNorm returns $(1.2,\ 1.6,\ 0,\ 0)$ — and so does ten times that row. A Norm passes on the **direction** and discards the size.
+:::
 
 ::: {.footer}
 Misconception 2: "biases don't matter, so drop them" — practice, not theory
@@ -398,7 +402,7 @@ Each sub-layer adds an $O(1)$ term to a stream of norm $\propto \sqrt{\ell}$: th
 :::
 
 ::: {.footer}
-Three consequences: demo 3 (p41), Peri-LN (p31), CompleteP (p61)
+Three consequences: demo 3 (p41), Peri-LN (p31), CompleteP (p62)
 :::
 
 ## 2024–2025: the Norm comes back after the sub-layer
@@ -406,7 +410,7 @@ Three consequences: demo 3 (p41), Peri-LN (p31), CompleteP (p61)
 ::: {.prose}
 | who | what they do to the block | what it repairs |
 |---|---|---|
-| **Gemma 2** (2024) | Norm on the branch **and** on its output — both pre- and post-norm; logit soft-capping | the growing trunk (p30); the growing logits (p54) |
+| **Gemma 2** (2024) | Norm on the branch **and** on its output — both pre- and post-norm; logit soft-capping | the growing trunk (p30); the growing logits (p55) |
 | **OLMo 2** (2024) | *reordered norm*: Norm on the sub-layer output, inside the residual; plus QK-norm and z-loss | the same, as a public recipe |
 | **Peri-LN** (ICML 2025) | names the pattern and measures the variance growth of pre-LN | the mechanism of p30, as a paper |
 | **DyT**, Dynamic Tanh (CVPR 2025) | the other side: replace Norm by elementwise $\tanh(\alpha x)$ and still train | asks what Norm was doing at all — mostly vision, mid-size LMs; "being tested" |
@@ -430,7 +434,7 @@ $\mathbf{u} = \mathbf{q}/\mathrm{rms}(\mathbf{q})$ has $\sum_i u_i^2 = d_{\text{
 $$|s_{ij}| \;\leq\; \sqrt{d_{\text{head}}}\;\|\boldsymbol{\gamma}_q\|_\infty\,\|\boldsymbol{\gamma}_k\|_\infty, \qquad \text{at initialization } (\boldsymbol{\gamma} = \mathbf{1}):\ |s_{ij}| \leq \sqrt{d_{\text{head}}} \approx 11.3 \text{ for } d_{\text{head}} = 128$$
 :::
 
-- Origin: Henry et al. 2020; scaled up in ViT-22B; adopted by OLMo 2 and Qwen3. The symptom it prevents is the second picture on p54
+- Origin: Henry et al. 2020; scaled up in ViT-22B; adopted by OLMo 2 and Qwen3. The symptom it prevents is the second picture on p55
 
 ::: {.footer}
 Henry 2020 · Dehghani 2023 · OLMo 2 · Qwen3 (search term, report not verified)
@@ -450,7 +454,7 @@ simulated · w04-data.json (qknorm) · our derivation · the 1,448 breaks the 2-
 | | |
 |:---|:-----------------|
 | **Why** | p29 read the two Jacobians: pre-LN keeps an $\mathbf{I}$ on the gradient's path, post-LN does not — so post-LN should need warmup more. Train Demo 1's model both ways and see. A proxy of a proxy: 12.7 million parameters, not billions, so only the shape carries over. |
-| **What runs** | Recorded before class, replayed here: Demo 1's model at 16 layers, pre-LN and post-LN, no warmup, the same learning rate, 1,000 steps. On screen: a table, the loss and gradient-norm curves, and every layer's gradient norm at step 0. The same program returns on p55: three learning rates, then QK-norm. |
+| **What runs** | Recorded before class, replayed here: Demo 1's model at 16 layers, pre-LN and post-LN, no warmup, the same learning rate, 1,000 steps. On screen: a table, the loss and gradient-norm curves, and every layer's gradient norm at step 0. The same program returns on p56: three learning rates, then QK-norm. |
 | **Watch for** | Whether post-LN without warmup trains, diverges, or stalls — read its loss against the unigram and bigram levels printed beside it. And at step 0, before any update: which layers' gradients look different between the two. |
 :::
 
@@ -492,6 +496,10 @@ Demo 2, setting (i) · rehearsed, replayed · a proxy of a proxy: the shape only
 - Geva et al. 2021: each **column** of $\mathbf{W}_{\text{up}}$ (and $\mathbf{W}_{\text{gate}}$) is a **key** matched against the normalized stream; the matching **row** of $\mathbf{W}_{\text{down}}$ is the **value** it writes back — $d_{\text{ff}}$ memories per layer (Geva's $\mathbf{K}$ is our $\mathbf{W}_{\text{up}}^\top$: they write $f(\mathbf{x}\mathbf{K}^\top)\mathbf{V}$)
 - Lower layers' keys fire on surface patterns, upper layers' on semantic ones — the paper's observation, on GPT-2-scale models
 - Two thirds of the parameters sit here; "knowledge lives in the FFN" is **consistent with capacity**, and correlational as evidence
+
+::: {.small}
+p15's formula, one hidden unit at a time: $\mathrm{FFN}(\mathbf{x}) = \sum_{j=1}^{d_{\text{ff}}} a_j\,\mathbf{w}^{\text{down}}_j$ with $a_j = \sigma(\mathbf{x}\,\mathbf{w}^{\text{gate}}_j)\,(\mathbf{x}\,\mathbf{w}^{\text{up}}_j)$ — two key columns give one number, and that number times one value row is all unit $j$ adds.
+:::
 
 ::: {.claim}
 A key-value reading tells you where to *look*; it does not tell you what *causes* the output. The intervention experiments (ROME, rank-one model editing, and after) are W14 — the fourth reading question.
@@ -560,7 +568,7 @@ So far: **what the block is, what it holds, and what one layer is worth.** From 
 :::
 
 ::: {.footer}
-p7's picture · first half: p10–p42 · second half: p44–p65
+p7's picture · first half: p10–p42 · second half: p44–p66
 :::
 
 # What does training it cost? $6ND$, and the optimizer row in bytes {.section-title}
@@ -603,7 +611,7 @@ Training walks the same stream **three times** — forward, backward, update. In
 :::
 
 ::: {.footer}
-W1 p17 ($6 = 2 + 4$) · W3 p65 (KV cache) · ZeRO §3 (p51) · the update is per step, $6N$ per token
+W1 p17 ($6 = 2 + 4$) · W3 p65 (KV cache) · ZeRO §3 (p52) · the update is per step, $6N$ per token
 :::
 
 ## At a glance: AdamW
@@ -613,13 +621,13 @@ W1 p17 ($6 = 2 + 4$) · W3 p65 (KV cache) · ZeRO §3 (p51) · the update is per
 |:---|:-----------------|
 | **Name** | **AdamW** — **Adam** (*adaptive moment estimation*, Kingma & Ba, ICLR 2015: two running moments per parameter) with **decoupled weight decay**, the "W": Loshchilov & Hutter, ICLR 2019 (arXiv:1711.05101). |
 | **The question** | L2 regularization and weight decay "are equivalent for standard stochastic gradient descent (when rescaled by the learning rate)" — for Adam? "This is *not* the case for adaptive gradient algorithms, such as Adam." |
-| **The idea** | "Decoupling the weight decay from the optimization steps taken w.r.t. the loss function": $\lambda\boldsymbol{\theta}_t$ sits outside the division by $\sqrt{\hat{\mathbf{v}}_t}$, so every parameter decays at the same rate (p49–p50). |
+| **The idea** | "Decoupling the weight decay from the optimization steps taken w.r.t. the loss function": $\lambda\boldsymbol{\theta}_t$ sits outside the division by $\sqrt{\hat{\mathbf{v}}_t}$, so every parameter decays at the same rate (p49, p51). |
 | **What it added** | It "decouples the optimal choice of weight decay factor from the setting of the learning rate" and, the abstract claims, "substantially improves Adam's generalization performance" — not re-measured here. The default of LLM pre-training, 2019–2024. |
-| **What it leaves open** | The two moments' cost: $8$ of $16$ bytes (p51). Why warm-up stays; an out-of-date $\hat{\mathbf{v}}_t$ mid-training (p54). Is *per entry* the right unit for a matrix? Muon (p62–p64). |
+| **What it leaves open** | The two moments' cost: $8$ of $16$ bytes (p52). Why warm-up stays; an out-of-date $\hat{\mathbf{v}}_t$ mid-training (p55). Is *per entry* the right unit for a matrix? Muon (p63–p65). |
 :::
 
 ::: {.footer}
-Kingma & Ba 2015 · Loshchilov & Hutter 2019 · update p49 · the one step p50 · bytes p51
+Kingma & Ba 2015 · Loshchilov & Hutter 2019 · update p49–p50 · decay p51 · bytes p52
 :::
 
 ## AdamW: the update, and where the decay goes
@@ -630,10 +638,39 @@ $$\boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \eta_t\left(\frac{\hat{\ma
 
 - Everything is **elementwise**: each parameter gets its own step size $\eta_t/(\sqrt{\hat v_t} + \epsilon)$
 - $\hat{\mathbf{v}}_t$ is a running estimate of $\mathbf{g}^2$; early on it is a poor one — **the Adam-side reason warmup stays** (p29)
-- The $\lambda\boldsymbol{\theta}_t$ sits **outside** the division: that is the "W" in AdamW, and the next slide
+- The $\lambda\boldsymbol{\theta}_t$ sits **outside** the division: that is the "W" in AdamW — p51
 
 ::: {.footer}
 Kingma & Ba 2015 · Loshchilov & Hutter 2019 · $\boldsymbol{\theta}$: this course's bold Greek vector
+:::
+
+## AdamW, by hand: four parameters, one $\eta$
+
+::: {.small}
+p49's two lines, one parameter per row: $\beta_1 = 0.9$, $\beta_2 = 0.999$ (Kingma & Ba's defaults), no decay. Step $= \eta\,\lvert\hat m_t\rvert / \sqrt{\hat v_t}$.
+:::
+
+::: {.ask}
+A's gradient is always $0.01$, B's always $100$. **How much larger is B's step?**
+:::
+
+| parameter | gradients $g_1, g_2, \dots$ | $\hat m_t$ | $\sqrt{\hat v_t}$ | step |
+|:---|:---|---:|---:|---:|
+| **A** · small, steady | $0.01,\ 0.01$ | $0.01$ | $0.01$ | [$1.00\,\eta$]{.fragment fragment-index=1} |
+| **B** · large, steady | $100,\ 100$ | $100$ | $100$ | [$1.00\,\eta$]{.fragment fragment-index=1} |
+| **C** · flips sign | $+1,\ -1$ | [$-0.053$]{.fragment fragment-index=2} | [$1$]{.fragment fragment-index=2} | [$0.05\,\eta$]{.fragment fragment-index=2} |
+| **D** · jumps | $0.01$ for long, then $1$ | [$0.109$]{.fragment fragment-index=3} | [$0.033$]{.fragment fragment-index=3} | [$3.3\,\eta$]{.fragment fragment-index=3} |
+
+: {tbl-colwidths="[26,32,14,14,14]"}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+**The step measures agreement, not size**: steady gradients of any scale move $\eta$, a sign flip a twentieth of it. After a jump, $\hat v_t$ still remembers the old scale — the step overshoots (p55).
+:::
+:::
+
+::: {.footer}
+arithmetic on p49's update, $\epsilon = 0$ (w04-data.json) · D: after the jump, the next steps peak at $6.6\,\eta$
 :::
 
 ## Decoupled weight decay vs. L2: the one step that differs
@@ -656,7 +693,7 @@ Steady state, $\eta = 10^{-3}$, $\lambda = 0.1$, $\theta = 1$ · `w04-data.json`
 {{< include assets/w04/bytes.inline.qmd >}}
 
 ::: {.small}
-Freeze the weights and $14$ of the $16$ disappear (no gradient, no master copy, no $\mathbf{m}, \mathbf{v}$): W8, PEFT (parameter-efficient fine-tuning). Muon keeps one moment: $4$ bytes of optimizer state instead of $8$ (p64).
+Freeze the weights and $14$ of the $16$ disappear (no gradient, no master copy, no $\mathbf{m}, \mathbf{v}$): W8, PEFT (parameter-efficient fine-tuning). Muon keeps one moment: $4$ bytes of optimizer state instead of $8$ (p65).
 :::
 
 ::: {.claim}
@@ -748,7 +785,7 @@ Takase 2023: a second spike mechanism — sub-layer outputs too large for the sh
 {{< include assets/w04/repairs.inline.qmd >}}
 
 ::: {.footer}
-schematic · colour = the symptom · numbers = the rows of the previous table · p32 · p54 · p57
+schematic · colour = the symptom · numbers = the rows of the previous table · p32 · p55 · p58
 :::
 
 ## Statistics first, data second
@@ -758,7 +795,7 @@ schematic · colour = the symptom · numbers = the rows of the previous table ·
 |---|---|
 | blame the data: "a bad batch caused the spike" | PaLM's experience: skipping the offending batch helps — **but the same batch fed at another point does not spike**. It is a state problem, not a data problem |
 | look for the bad examples first | Wortsman et al. reproduce logit growth and divergence at small scale with a high LR and **no special data**: the causes are architectural and optimizer-side |
-| treat the spike as the event | the spike is the *last* event. $\max\lvert s_{ij}\rvert$, $\log Z$ and the gradient norm move first (p55) — log them, read them, then go to the data |
+| treat the spike as the event | the spike is the *last* event. $\max\lvert s_{ij}\rvert$, $\log Z$ and the gradient norm move first (p56) — log them, read them, then go to the data |
 
 : {tbl-colwidths="[32,68]"}
 :::
@@ -772,7 +809,7 @@ Misconception 8: "a loss spike means dirty data" · PaLM §5.1 · Wortsman 2023
 ## muP: tune small, transfer wide — and where it stops
 
 - **Claim** (muP, the Maximal Update Parametrization — Tensor Programs V): scale the initialization, the learning rate and the output multiplier with width $d$ at the right powers, so that every layer's activations **and every step's change in activations** stay $\Theta(1)$ as $d$ grows. Then the optimal hyperparameters do not depend on $d$: tune on a small model, transfer for free
-- **Rules of thumb under Adam**: hidden-layer LR $\propto 1/d$, output layer multiplied by $1/d$, input layer unchanged — *check the paper's table before quoting*
+- **Rules of thumb under Adam**: hidden-layer LR $\propto 1/d$, output layer multiplied by $1/d$, input layer unchanged (the paper's Table 8)
 - **Three limits, each a paper**: (a) width only — depth needs its own parametrization: Bordelon et al., CompleteP scale each residual branch by $n_{\text{layer}}^{-\alpha}$, with different $\alpha$; (b) at industrial scale and for MoE, transfer is questioned (Zhou et al., 2026); (c) u-μP (unit-scaled μP) merges it with unit scaling for low precision — the original defaults were not optimal
 
 ::: {.footer}
@@ -788,11 +825,11 @@ Misconception 9: "tuning has no principles" — it has one, for width · Yang 20
 | **The question** | For a weight *matrix*, is one step size per entry (AdamW, p49) the right unit? The post's observation: SGD-momentum and Adam updates "typically have very high condition number. That is, they are almost low-rank matrices". |
 | **The idea** | "An optimizer for 2D parameters of neural network hidden layers": **orthogonalize** the momentum — $\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top \mapsto \mathbf{U}\mathbf{V}^\top$ — by a Newton–Schulz iteration, matrix multiplies only. |
 | **What it added** | An equal step in every singular direction; the NanoGPT speed-run records as evidence; scalars, vectors, embedding and output head stay on AdamW. On *why*: "we speculate" — rare directions get amplified. |
-| **What it leaves open** | Where $\mathbf{M}_t$ comes from, and why orthogonalize it rather than the raw gradient (p63); why one dominant direction is bad, and what is conjecture (p64); not second order (p64); muP, MoE, large batches — the 2026 status (p65). |
+| **What it leaves open** | Where $\mathbf{M}_t$ comes from, and why orthogonalize it rather than the raw gradient (p64); why one dominant direction is bad, and what is conjecture (p65); not second order (p65); muP, MoE, large batches — the 2026 status (p66). |
 :::
 
 ::: {.footer}
-Jordan et al. 2024 (blog) · momentum: p63 · the update and the three readings: p64 · status: p65
+Jordan et al. 2024 (blog) · momentum: p64 · the update and the three readings: p65 · status: p66
 :::
 
 ## Where $\mathbf{M}_t$ comes from: momentum
@@ -913,7 +950,7 @@ Four weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 
 **Hyperparameters and Muon** · Yang et al., *Tensor Programs V*, NeurIPS 2021 (arXiv:2203.03466) · Bordelon et al., *Depthwise Hyperparameter Transfer in Residual Networks*, arXiv:2309.16620 · Dey et al., *Don't be lazy: CompleteP*, arXiv:2505.01618 · Blake et al., *u-μP*, arXiv:2407.17465 · Zhou et al., *How to Set the Learning Rate for Large-Scale Pre-training?*, arXiv:2601.05049 · Jordan et al., *Muon: An optimizer for hidden layers in neural networks*, 2024-12-08 — **a blog post, not a paper** · Liu et al., *Muon is Scalable for LLM Training*, arXiv:2502.16982 · Bai et al., *Kimi K2: Open Agentic Intelligence*, arXiv:2507.20534 — a technical report · DeepSeek, *DeepSeek V4 Technical Documentation*, model card, 2026-04-27 — **a specification document, not a paper**
 
-**Data and figures** · The KV rows on p4 are W3 demo 2's rehearsal record (2026-09-29); the accounting numbers are arithmetic on W1 p16's paper configuration with $V = 2^{17}$ as an order of magnitude; the norm-growth curves are a Gaussian simulation ($d = 256$, 64 layers, 40 trials); the AdamW table is a one-parameter steady-state approximation; the Muon singular values are a $6 \times 4$ random matrix (first column $\times 4$ on purpose) under the classical Newton–Schulz iteration; the momentum figure uses synthetic gradients; the bus, block, Jacobian, symptom, repair-placement and training-step figures are diagrams; the layer-removal figure draws demo 3's 28 measured points over a predicted shape, and the instability figure is demo 2's rehearsal record. No `config.json` number appears on these slides: demo 1 reads them live.
+**Data and figures** · The KV rows on p4 are W3 demo 2's rehearsal record (2026-09-29); the accounting numbers are arithmetic on W1 p16's paper configuration with $V = 2^{17}$ as an order of magnitude; the norm-growth curves are a Gaussian simulation ($d = 256$, 64 layers, 40 trials); the two AdamW tables (p50, p51) are one-parameter arithmetic on the update, p50 with Kingma & Ba's default $\beta_1$, $\beta_2$; the one-line examples on p14 and p38 are ours; the Muon singular values are a $6 \times 4$ random matrix (first column $\times 4$ on purpose) under the classical Newton–Schulz iteration; the momentum figure uses synthetic gradients; the bus, block, Jacobian, symptom, repair-placement and training-step figures are diagrams; the layer-removal figure draws demo 3's 28 measured points over a predicted shape, and the instability figure is demo 2's rehearsal record. No `config.json` number appears on these slides: demo 1 reads them live.
 
 **Search terms, not citations** · *Hyper-Connections residual stream* · *manifold-constrained hyper-connections* · *Qwen3 technical report QK-Norm* · *RAdam variance of the adaptive learning rate warmup* · Kaplan et al. 2020 §2.1 (W7) for $N$ without embeddings
 :::
@@ -924,13 +961,13 @@ Four weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 |:----|:----------------|
 | Adam | not an acronym: the name is derived from *adaptive moment estimation*, Kingma & Ba 2015 (p48) |
 | AdamW | Adam with decoupled weight decay — the "W" — Loshchilov & Hutter 2019 (p48) |
-| bf16 | bfloat16, the 16-bit "brain floating point" format: the weights and gradients of p47 and p51 |
+| bf16 | bfloat16, the 16-bit "brain floating point" format: the weights and gradients of p47 and p52 |
 | BW | memory bandwidth, in the ledger's decode row (W3) |
 | CE | cross-entropy, the loss (W1) |
 | DyT | Dynamic Tanh, Zhu et al. 2025: $\tanh(\alpha x)$ in place of a Norm (p31) |
 | FFN | feed-forward network: the block's second sub-layer, three matrices here (p11) |
 | FLOPs | floating-point operations (W1) |
-| fp32 | 32-bit IEEE single precision: the master weights and the two moments of p47 and p51 |
+| fp32 | 32-bit IEEE single precision: the master weights and the two moments of p47 and p52 |
 | GLU | gated linear unit; SwiGLU is the variant with a Swish gate (p15) |
 | GPT | generative pre-trained Transformer: demo 1's class, and GPT-2's name (p20) |
 | GPU | graphics processing unit (W1) |
@@ -944,13 +981,13 @@ Four weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 | LN | layer normalization; pre-LN / post-LN say where it sits relative to the sub-layer (p13; the formula, p14) |
 | LR | learning rate (p28) |
 | MHA | multi-head attention, with $n_{\text{kv}} = n_{\text{head}}$ (W3) |
-| mHC | manifold-constrained hyper-connections, the name on DeepSeek-V4's model card (p12; p69) |
+| mHC | manifold-constrained hyper-connections, the name on DeepSeek-V4's model card (p12; p70) |
 | MoE | mixture of experts: the ledger's last row (W1; W6) |
 | MPS | Metal Performance Shaders: `torch`'s backend on Apple silicon, where demos 1–3 ran (p20) |
-| muP, μP | Maximal Update Parametrization, Yang et al. 2021 (p61) |
-| Muon | MomentUm Orthogonalized by Newton-Schulz, Jordan et al. 2024 (p62) |
-| NS | Newton–Schulz, the iteration that orthogonalizes $\mathbf{M}_t$ (p64) |
-| PEFT | parameter-efficient fine-tuning (p51; W8) |
+| muP, μP | Maximal Update Parametrization, Yang et al. 2021 (p62) |
+| Muon | MomentUm Orthogonalized by Newton-Schulz, Jordan et al. 2024 (p63) |
+| NS | Newton–Schulz, the iteration that orthogonalizes $\mathbf{M}_t$ (p65) |
+| PEFT | parameter-efficient fine-tuning (p52; W8) |
 | Peri-LN | the paper's name for a Norm on both the input and the output of the sub-layer, Kim et al. 2025 (p31) |
 | QA | question answering, the kind of benchmark Gromov et al. score (p42) |
 
@@ -963,10 +1000,10 @@ Four weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 | ReLU | rectified linear unit, the gate-free FFN's nonlinearity (p15) |
 | RMSNorm | root-mean-square layer normalization, Zhang & Sennrich 2019 (p14) |
 | ROME | Rank-One Model Editing, Meng et al. 2022: the intervention experiment of W14 (p38) |
-| SD | standard deviation (p63) |
+| SD | standard deviation (p64) |
 | SGD | stochastic gradient descent (p48) |
 | SiLU | sigmoid linear unit, $z \cdot \mathrm{sigmoid}(z)$, also called Swish (p15) |
-| SOAP | ShampoO with Adam in the Preconditioner's eigenbasis, Vyas et al. 2024: the Shampoo line named on p64 |
+| SOAP | ShampoO with Adam in the Preconditioner's eigenbasis, Vyas et al. 2024: the Shampoo line named on p65 |
 | SwiGLU | the GLU with a Swish (SiLU) gate, Shazeer 2020 (p15) |
-| u-μP | the Unit-Scaled Maximal Update Parametrization, Blake et al. 2024 (p61) |
-| ZeRO | Zero Redundancy Optimizer, Rajbhandari et al. 2019: the source of the 16-byte accounting (p51) |
+| u-μP | the Unit-Scaled Maximal Update Parametrization, Blake et al. 2024 (p62) |
+| ZeRO | Zero Redundancy Optimizer, Rajbhandari et al. 2019: the source of the 16-byte accounting (p52) |

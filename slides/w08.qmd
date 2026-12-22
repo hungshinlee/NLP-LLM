@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W1 p20 · W4 p51 · W7 p67, p70 · w08-data.json lastweek — no new numbers
+W1 p20 · W4 p52 · W7 p67, p70 · w08-data.json lastweek — no new numbers
 :::
 
 ## The problem this week handles, in one picture
@@ -105,11 +105,11 @@ Outline W8 · Learning objectives 1–8
 :::
 
 - Keep your two lines: p75 comes back to both
-- **(a)** is the ledger's optimizer row (W4 p51): $16 \times 8 \times 10^9$ bytes, before a single activation
+- **(a)** is the ledger's optimizer row (W4 p52): $16 \times 8 \times 10^9$ bytes, before a single activation
 - **(b)** is demo 1, two slides from now
 
 ::: {.footer}
-W4 p51 · W1 p20 · Misconception 2 (p20): "SFT teaches the model new knowledge"
+W4 p52 · W1 p20 · Misconception 2 (p20): "SFT teaches the model new knowledge"
 :::
 
 ## Notation for today: one frozen matrix, one small one
@@ -380,7 +380,7 @@ Hu et al. §4.1 · mlx-lm: `lora_a` uniform $\pm 1/\sqrt{d_{\text{in}}}$, `lora_
 {{< include assets/w08/bytes-lora.inline.qmd >}}
 
 ::: {.footer}
-Misconception 3: "LoRA saves the weights' memory" · W4 p51 (its "12" corrected to 14)
+Misconception 3: "LoRA saves the weights' memory" · W4 p52 (its "12" corrected to 14)
 :::
 
 ## The three walks, re-counted: about $4N$ per token, not $2N$
@@ -1012,7 +1012,7 @@ Merging works because fine-tuning moves **little**, from a **shared** start. Tak
 :::
 
 ::: {.footer}
-Misconception 12: "merging is weight averaging" · W4 p67, Misconception 1, returns here
+Misconception 12: "merging is weight averaging" · W4 p68, Misconception 1, returns here
 :::
 
 # Where this goes {.section-title}
@@ -1172,7 +1172,7 @@ Two entries ticked. Next week the model is told not what to write, but **which o
 | MPS | Metal Performance Shaders: PyTorch's backend for the Apple GPU (W4 demos) |
 | MRPC | Microsoft Research Paraphrase Corpus (p31) |
 | NF4 | 4-bit NormalFloat, Dettmers et al. 2023 (p39) |
-| PEFT | parameter-efficient fine-tuning (W4 p51; the title) |
+| PEFT | parameter-efficient fine-tuning (W4 p52; the title) |
 | PiSSA | Principal Singular values and Singular vectors Adaptation (named p50; full name p81) |
 | PMI | pointwise mutual information (W1) |
 
