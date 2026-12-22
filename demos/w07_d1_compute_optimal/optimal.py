@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W7 demo 1 — compute-optimal training, numerically (slides p12–p14 and p26).
+"""W7 demo 1 — compute-optimal training, numerically (slides p12–p14 and p29).
 
 Everything here is arithmetic on one fitted equation, Hoffmann et al. 2022 Eq. (10):
 
