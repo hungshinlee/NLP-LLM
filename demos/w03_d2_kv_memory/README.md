@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W3 · Demo 2 — predict the KV-cache curve from `config.json`, then measure it (slides p32–p35)
+# W3 · Demo 2 — predict the KV-cache curve from `config.json`, then measure it (slides p37–p40)
 
 The demo reads three numbers from a model's `config.json` — `num_hidden_layers`, `num_key_value_heads`, `head_dim` — plugs them into the ledger formula
 
@@ -15,7 +15,7 @@ to **predict** the KV-cache size per token and at several context lengths, and t
 
 The point is that the formula and the measurement agree byte for byte, so that in later weeks (W5, W6, W11) you can trust the formula without measuring.
 
-Two things the demo makes visible that the formula hides: a **4-bit** model still keeps its KV cache in **16-bit** (`inspect` prints the cache dtype), and the model used here has 8 KV heads (GQA), so the number is 128 KiB per token rather than the 512 KiB of an MHA layout with 32 heads — this is the "same 16 GiB, reached by a different route" of the week's opening: 32 KV heads × 32k tokens and 8 KV heads × 128k tokens both land on 16 GiB.
+Two things the demo makes visible that the formula hides: a **4-bit** model still keeps its KV cache in **16-bit** (`inspect` prints the cache dtype), and the model used here has 8 KV heads (GQA), so the number is 128 KiB per token rather than the 512 KiB of an MHA layout with 32 heads — this is the "same 16 GiB, reached by a different route" as the number derived on slide p34: 32 KV heads × 32k tokens and 8 KV heads × 128k tokens both land on 16 GiB.
 
 ## Requirements
 

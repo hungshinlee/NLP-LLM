@@ -45,7 +45,72 @@ format:
           </script>
 ---
 
-# What does it cost to let every row read every other row? The number last week promised {.section-title}
+## Four friends, one ramen shop: whose rating do you trust?
+
+::: {.ask}
+A new ramen shop. Four friends have been; you have not. Write down **one number**: out of 10, how much would **you** like it?
+:::
+
+{{< include assets/w03/friends-cards.inline.qmd >}}
+
+::: {.small}
+Bars: how much each of you likes spicy and salty food, from −1 (can't stand it) to +1 (love it).
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** listen to the friend whose taste is closest to yours — Ben, so 9. The next slide corrects this.
+:::
+:::
+
+::: {.footer}
+Names, tastes and ratings are made up · friends-data.json
+:::
+
+## Count it: how alike, how much you listen, what you get
+
+{{< include assets/w03/friends-count.inline.qmd >}}
+
+::: {.fragment fragment-index=4}
+::: {.ask}
+The taste card grows from 2 questions to **200**. Do you end up listening to **more** friends, or **fewer**?
+:::
+:::
+
+::: {.fragment fragment-index=5}
+::: {.claim}
+**Fewer — almost only one.** Likeness adds up over the questions, so the gaps grow; and each extra point multiplies a friend's share by 2.7.
+:::
+:::
+
+::: {.footer}
+Corrects p2's first picture: everyone gets a share · made-up numbers, friends-data.json
+:::
+
+## Swap the words: the ramen shop becomes a sentence
+
+| four friends, one shop | a sentence | its name today |
+|:---|:---|:---|
+| your taste card | what this token is looking for | **query** $\mathbf{q}$ |
+| a friend's taste card | how each token can be found | **key** $\mathbf{k}$ |
+| the rating a friend gave | what each token hands over | **value** $\mathbf{v}$ |
+| how alike: multiply, add up | compare the query with every key | the **score**, a dot product |
+| how much you listen: shares of 100% | how much of each token is read | the **attention weight**, from *softmax* |
+| your guess, 6.9 | what this token takes away | the **output**, a blend of all values |
+
+::: {.fragment}
+**Where the ramen shop stops being like a sentence:**
+
+- everyone is both you and a friend, and nobody hands out the cards: they are **learned** (p17)
+- nobody asked in what **order** the friends were standing (p60)
+- you listened most to Ben. Was he the **reason** for the 6.9? (p67)
+:::
+
+::: {.footer}
+All of attention is in these six rows: come back here whenever a symbol gets in the way
+:::
+
+# Every token reads every other token. Why does that work, and what does it cost? {.section-title}
 
 ## Where we are: week 3 of 14
 
@@ -57,51 +122,12 @@ format:
 
 ::: {.fragment}
 ::: {.claim}
-**Week 2 gave us the rows.** Nothing yet lets one row read another — that is this week's operation, and its price is the number we derive next.
+**Week 2 gave us the rows.** Nothing yet lets one row read another — that is this week's operation. Its price is a number we derive on p34.
 :::
 :::
 
 ::: {.footer}
 Token counts: W2 demo 1 rehearsal · pipeline W2 p21 · ledger W2 p52 · schematic
-:::
-
-## Last week ended with a number. Derive it before you trust it
-
-The ledger row from W1: $M_{\text{KV}} = 2\,n_{\text{layer}}\,n_{\text{kv}}\,d_{\text{head}}\,L\,b$ bytes
-
-| the paper configuration | value |
-|:---|---:|
-| layers $n_{\text{layer}}$ | 32 |
-| KV (key–value) heads $n_{\text{kv}}$ (every query head has its own) | 32 |
-| head width $d_{\text{head}}$ | 128 |
-| bytes per element $b$ (FP16, 16-bit floating point) | 2 |
-| context $L$ | 32,768 |
-
-::: {.ask}
-Multiply it out yourself — first **per token**, then for the whole context. You have two minutes.
-:::
-
-::: {.footer}
-Configuration: W1 p16 · the answer was announced on W2 p84
-:::
-
-## Now guess three variants — before computing them
-
-| change one thing | your guess | computed |
-|:---|:---|---:|
-| keep everything, but only **8 KV heads** (GQA, grouped-query attention — p36) | | **4 GiB** |
-| keep everything, but context **128k** | | **64 GiB** |
-| **64 GB** unified memory, minus 14 GB of FP16 weights: how long a context fits? | | $\approx 95\text{k}$ tokens |
-
-- The project card: **16 GB**. The KV cache alone fills it **before a single weight is loaded**
-- The demo machine: **64 GB**. It fits — but capacity is one limit and **bandwidth** is another; 64 GB removes only the first
-
-::: {.claim}
-Capacity decides whether it fits. Bandwidth decides how long each token waits. **They are independent limits** — W11 will make this a whole lecture.
-:::
-
-::: {.footer}
-w03-data.json (kv.variants) · 64 GB decimal, minus FP16 weights; an upper bound
 :::
 
 ## The problem this week handles, in one picture
@@ -118,22 +144,31 @@ Recurrence lost on **parallelism** and **path length** — not on quality. This 
 W1 p61–p69: BPTT, backpropagation through time · Jacobian chain · seq2seq · Bahdanau
 :::
 
-## Today's route: two halves, six questions
+## Today's route: three whys, then three limits
 
 {{< include assets/w03/route.inline.qmd >}}
 
-::: {.footer}
-First half p11–p41 (demo 1: p24–p29) · half-time p42 · second half p43–p61
+::: {.small}
+A slide tagged **Advanced** goes one level deeper. None of the three whys depends on it.
 :::
 
-## What you should be able to do by the end of today
+::: {.footer}
+Three whys p12–p47 (votes: p19, p23, p41) · half-time p48 · three limits p49–p69
+:::
 
-1. Explain $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ from **two angles** — soft dictionary lookup, differentiable routing — and say where each picture fails; answer what happens if $\mathbf{Q} = \mathbf{K} = \mathbf{V} = \mathbf{X}$
-2. Derive $1/\sqrt{d_k}$ from a **variance argument**, and say why it only fixes initialization
-3. Write the **causal mask**; say why the **KV cache is correct**, and state its cost per step and per sequence, on the weights and on attention — then predict what each of demo 1's five tests checks
-4. Compute KV bytes per token for **MHA → MQA → GQA → MLA**, and explain why multi-head does **not** multiply the projection cost
-5. Locate the **two crossovers** — FLOPs and activation memory — an order of magnitude apart; explain FlashAttention as IO (input/output), exact, not approximate
-6. State the evidence that **attention weights are not explanations**, both sides — and what would count as mechanistic evidence
+## What you should be able to say by the end of today
+
+**The three whys**
+
+1. Why attention can read **every token** and still find what matters — two pictures, and their limits
+2. Why the scores are **divided by $\sqrt{d_k}$**, step by step — and why that only holds at the start of training
+3. Why old keys and values **can be kept**, why the cache **only grows**, and what one token costs in bytes
+
+**The three limits**
+
+4. When the square really is the bill: two crossovers, an order of magnitude apart [Advanced]{.advtag}
+5. What softmax forces, and what the formula does not know: the order of the words
+6. What an attention weight **can and cannot** say about why the model answered, and what evidence can
 
 ## Notation for today: one line, and its bill
 
@@ -154,22 +189,22 @@ First half p11–p41 (demo 1: p24–p29) · half-time p42 · second half p43–p
 bold capital: a matrix · bold lower-case: a vector, one row · italic: a scalar · $i$ indexes queries, $j$ keys, $t$ decode steps
 :::
 
-# What is the operation? One line, two ways to read it {.section-title}
+# Why 1: it reads every token — how can it still find what matters? {.section-title}
 
-## At a glance: scaled dot-product attention
+## At a glance: read every token, in proportion (attention)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Scaled dot-product attention**, and **multi-head attention** built from it — Vaswani et al., *Attention Is All You Need*, NeurIPS 2017 (arXiv:1706.03762). Not the first attention (W1); the first model "based solely on attention mechanisms". |
 | **The question** | Can a sequence model do without recurrence? W1's two losses — nothing runs in parallel along the sequence, a gradient from $i$ to $j$ crosses $\lvert i - j\rvert$ Jacobians — belong to the recurrence, not to the task. |
 | **The idea** | Every row reads every row at once: compare a query with all keys, turn the scores into weights that sum to one, blend the values — $\mathrm{softmax}(\mathbf{Q}\mathbf{K}^\top/\sqrt{d_k})\,\mathbf{V}$; several heads of width $d/n_{\text{head}}$, each with its own softmax. |
 | **What it added** | "dispensing with recurrence and convolutions entirely": one step between any two positions (its Table 1), the whole sequence computed in parallel — "more parallelizable and requiring significantly less time to train", the abstract's claim. |
-| **What it leaves open** | What one read costs as $L$ grows — the state this week derives (p19, p31); why the $\sqrt{d_k}$, and what it does not fix (p21–p23); whether a weight that sums to one is an explanation (p56). |
+| **What it leaves open** | What one read costs as $L$ grows — the state this week derives (p21, p35); why the $\sqrt{d_k}$, and what it does not fix (p24–p26); whether a weight that sums to one is an explanation (p63). |
+| **Its name** | **Scaled dot-product attention**, and **multi-head attention** built from it — Vaswani et al., *Attention Is All You Need*, NeurIPS 2017 (arXiv:1706.03762). Not the first attention (W1); the first model "based solely on attention mechanisms". |
 :::
 
 ::: {.footer}
-Vaswani et al. 2017 · two readings: p13–p15 · the line: p16–p17 · heads: p18 · the mask: p19
+Vaswani et al. 2017 · two readings: p14–p16 · the line: p17–p18 · heads: p20 · the mask: p21
 :::
 
 ## Angle one: a soft dictionary lookup
@@ -178,6 +213,10 @@ Vaswani et al. 2017 · two readings: p13–p15 · the line: p16–p17 · heads: 
 
 ::: {.claim}
 A query is compared with **every** key; the similarities become weights that sum to one; the output is a **blend** of all the values. Nothing is retrieved — everything is read, by degree.
+:::
+
+::: {.firstpic}
+**Think of it this way first:** a dictionary that hands back a little of every entry. Where this picture misleads: p16.
 :::
 
 ## Angle two: differentiable routing — who reads whom, every layer
@@ -198,7 +237,7 @@ Attention builds a **weighted directed graph** over the tokens, rebuilt at every
 :::
 
 ::: {.footer}
-Course rule: every metaphor comes with the place it breaks (W1, W2, W4)
+Corrects p14's first picture · course rule: every metaphor comes with the place it breaks
 :::
 
 ## The formula: one line, and every symbol is familiar
@@ -242,6 +281,30 @@ Three made-up tokens, $d = d_k = 2$: $\mathbf{x}_1 = (1, 0)$, $\mathbf{x}_2 = (0
 Made-up vectors · $\mathbf{W}^K$: $(a, b) \mapsto (-b, a)$ · weights rounded to two places · w03-data.json
 :::
 
+## Vote: “attention finds the most similar token and reads it”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It reads **every** token. The most similar one only gets the largest share.
+:::
+
+::: {.fragment}
+| the four tokens of p14 | the | cat | sat | mat |
+|:---|---:|---:|---:|---:|
+| attention's weights | 0.17 | **0.39** | 0.14 | 0.30 |
+| "read the most similar one" | 0 | 1 | 0 | 0 |
+
+- The three that are *not* the most similar still make up **61%** of the output
+- Why not just pick one? A pick is a **switch**: nudge a key, and nothing changes, so there is nothing to learn from. A share moves a little with every nudge — that is what a gradient needs
+:::
+
+::: {.footer}
+Why 1 · weights: w03-data.json (lookup)
+:::
+
 ## Multi-head: split the width, not multiply the cost
 
 {{< include assets/w03/mha.inline.qmd >}}
@@ -267,10 +330,32 @@ Old $\mathbf{k}, \mathbf{v}$ **never change** → storable. Every step **reads t
 :::
 
 ::: {.footer}
-Decoder-only: every layer is causal · an encoder has nothing to cache — its keys change
+KV: key–value · decoder-only: every layer is causal · an encoder cannot cache: its keys change
 :::
 
-# Why divide by $\sqrt{d_k}$ — and what does that not fix? {.section-title}
+# Why 2: why divide by $\sqrt{d_k}$ — and what does that not fix? {.section-title}
+
+## Vote: “without dividing, a wider key means fewer tokens read”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** A wider key is a longer questionnaire: the gaps grow, and one token takes almost everything.
+:::
+
+::: {.fragment}
+{{< include assets/w03/friends-long.inline.qmd >}}
+
+::: {.firstpic}
+**Think of it this way first:** divide by $\sqrt{d_k}$ and the problem is gone. Corrected on p26: only at the start of training.
+:::
+:::
+
+::: {.footer}
+Why 2 · made-up numbers; the 200 answers are drawn at random · friends-data.json
+:::
 
 ## The variance argument, on the board
 
@@ -309,7 +394,7 @@ $1/\sqrt{d_k}$ sets the temperature **at step 0**. Keeping it sane at step 100,0
 :::
 
 ::: {.footer}
-Misconception 2: "$1/\sqrt{d_k}$ fixes the numerics" · Zhai et al. 2023 · Wortsman et al. 2023 (W4)
+Corrects p23's first picture · Misconception 2 · Zhai et al. 2023 · Wortsman et al. 2023 (W4)
 :::
 
 # Does the paper survive contact with code? Demo 1: write it, run five tests {.section-title}
@@ -319,7 +404,7 @@ Misconception 2: "$1/\sqrt{d_k}$ fixes the numerics" · Zhai et al. 2023 · Wort
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | Every claim so far is on paper: the one-line formula (p16), the causal mask that makes the KV cache *correct* (p19), the $1/\sqrt{d_k}$ (p21). Written as code, each claim becomes a test that either passes or fails. |
+| **Why** | Every claim so far is on paper: the one-line formula (p17), the causal mask that makes the KV cache *correct* (p21), the $1/\sqrt{d_k}$ (p24). Written as code, each claim becomes a test that either passes or fails. |
 | **What runs** | An editor and a terminal; plain `torch` on the CPU, no model. Three functions, written live in order; after each one, `tests.py` runs all five tests and marks what is not written yet as *skip*. Typos are expected: after two minutes, the finished `attention_final.py` takes over. |
 | **Expect** | By the end, all five pass — and each prints a number next to `ok`: an error no larger than floating-point rounding, a gradient that is exactly zero, an entropy for each $d_k$ value. Read the number, not the `ok`. Which test fails first along the way is the prediction you make two slides on. |
 :::
@@ -365,7 +450,7 @@ Demo 1 · `demos/w03_d1_attention_scratch` · how it runs · as rehearsed
 Demo 1 · live coding, CPU · skeleton: Raschka ch 3 · reference implementation after class
 :::
 
-## Two layers, one new token: what "no cache" re-runs
+## Two layers, one new token: what "no cache" re-runs {.advanced}
 
 {{< include assets/w03/kvchain.inline.qmd >}}
 
@@ -377,7 +462,7 @@ No cache: every earlier row re-runs. The cache stores the chain's end.
 Schematic: two layers, five tokens · next slide: what each side costs
 :::
 
-## Per step and per sequence, on both sides of the bill
+## Per step and per sequence, on both sides of the bill {.advanced}
 
 | per layer | **one step** — weights (every matrix in the layer) | **one step** — attention | **all $L$ steps** |
 |:---|:---|:---|:---|
@@ -389,14 +474,34 @@ Count the positions that pass through the weights while generating $L = 1{,}000$
 :::
 
 ::: {.claim}
-The cache cuts **both** sides by a factor of $L$ — and for the 7B shape at 32k, most of the cut is on the weight side, not attention (p45). The whole generation stays quadratic, and the price moves to memory: the cache is the state.
+The cache cuts **both** sides by a factor of $L$ — and for the 7B shape at 32k, most of the cut is on the weight side, not attention (p51). The whole generation stays quadratic, and the price moves to memory: the cache is the state.
 :::
 
 ::: {.footer}
 Misconception 3: "the KV cache is an engineering optimization" — it is the state
 :::
 
-# How big is the state, and who can shrink it? The KV cache, and the ledger {.section-title}
+# Why 3: old keys can be kept — so why does the cache only grow, and who can shrink it? {.section-title}
+
+## Last week ended with a number. Derive it before you trust it
+
+The ledger row from W1: $M_{\text{KV}} = 2\,n_{\text{layer}}\,n_{\text{kv}}\,d_{\text{head}}\,L\,b$ bytes
+
+| the paper configuration | value |
+|:---|---:|
+| layers $n_{\text{layer}}$ | 32 |
+| KV (key–value) heads $n_{\text{kv}}$ (every query head has its own) | 32 |
+| head width $d_{\text{head}}$ | 128 |
+| bytes per element $b$ (FP16, 16-bit floating point) | 2 |
+| context $L$ | 32,768 |
+
+::: {.ask}
+Multiply it out yourself — first **per token**, then for the whole context. You have two minutes.
+:::
+
+::: {.footer}
+Configuration: W1 p16 · the answer was announced on W2 p84
+:::
 
 ## The formula, factor by factor — carry the per-token number
 
@@ -410,13 +515,32 @@ Two of the six factors are **levers** — $n_{\text{kv}}$, chosen before trainin
 Ledger row filled today: KV cache · W5 changes $L$, W6 the mechanism, W11 $b$
 :::
 
+## Now guess three variants — before computing them
+
+| change one thing | your guess | computed |
+|:---|:---|---:|
+| keep everything, but only **8 KV heads** (GQA, grouped-query attention — p42) | | **4 GiB** |
+| keep everything, but context **128k** | | **64 GiB** |
+| **64 GB** unified memory, minus 14 GB of FP16 weights: how long a context fits? | | $\approx 95\text{k}$ tokens |
+
+- The project card: **16 GB**. The KV cache alone fills it **before a single weight is loaded**
+- The demo machine: **64 GB**. It fits — but capacity is one limit and **bandwidth** is another; 64 GB removes only the first
+
+::: {.claim}
+Capacity decides whether it fits. Bandwidth decides how long each token waits. **They are independent limits** — W11 will make this a whole lecture.
+:::
+
+::: {.footer}
+w03-data.json (kv.variants) · 64 GB decimal, minus FP16 weights; an upper bound
+:::
+
 ## Before Demo 2: does the meter agree with the formula?
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | The previous slide is a prediction: six factors, multiplied. If a memory counter agrees with it, then for any model, three numbers from `config.json` give the KV cache without measuring. |
-| **What runs** | MLX, Apple's array framework, on this laptop: Llama 3.1 8B, weights in 4-bit. A GQA model, not the opening's paper configuration — so 32k will **not** be 16 GiB, deliberately. One prefill at each of 1k, 4k, 8k, 32k, live; the model's maximum from the rehearsal. Per row, above the loaded weights: memory still held after the prefill ([$\Delta$active]{style="white-space: nowrap;"}) and the peak during it ([$\Delta$peak]{style="white-space: nowrap;"}). |
+| **Why** | The formula (p35) is a prediction: six factors, multiplied. If a memory counter agrees with it, then for any model, three numbers from `config.json` give the KV cache without measuring. |
+| **What runs** | MLX, Apple's array framework, on this laptop: Llama 3.1 8B, weights in 4-bit. A GQA model, not p34's paper configuration — so 32k will **not** be 16 GiB, deliberately. One prefill at each of 1k, 4k, 8k, 32k, live; the model's maximum from the rehearsal. Per row, above the loaded weights: memory still held after the prefill ([$\Delta$active]{style="white-space: nowrap;"}) and the peak during it ([$\Delta$peak]{style="white-space: nowrap;"}). |
 | **Expect** | [$\Delta$active]{style="white-space: nowrap;"} on the formula at every $L$: a straight line whose slope is the per-token constant. If not, the formula or the meter is wrong. Also watch the gap from [$\Delta$active]{style="white-space: nowrap;"} up to [$\Delta$peak]{style="white-space: nowrap;"} — does it grow with $L$? |
 :::
 
@@ -466,6 +590,32 @@ $\Delta$active **is** the formula at every $L$. The transient above it is freed 
 Demo 2 rehearsal, 2026-09-29 · Llama 3.1 8B Instruct 4-bit · MLX · runs/rehearsal/curve.json
 :::
 
+## Vote: “with a KV cache, the answer is the same as recomputing everything”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** An old token never reads a new one, so its key and value never change: write them once, keep them.
+:::
+
+::: {.fragment}
+| when token 7 arrives | what happens | so |
+|:---|:---|:---|
+| keys and values of tokens 1–6 | nothing — they were made before token 7 existed | they can be **kept** |
+| token 7's own key and value | written once, added at the end | the pile gets **longer** |
+| token 7's query | reads **all seven** | none can be **thrown away** |
+
+::: {.small}
+Measured today: decoding with the cache against one full pass, largest difference $1.2 \times 10^{-7}$ (demo 1, float32 rounding); 128 KiB more for every token, all the way to 131,072 tokens (demo 2).
+:::
+:::
+
+::: {.footer}
+Why 3 · tests.json, curve.json (rehearsals, 2026-09-28 and 2026-09-29)
+:::
+
 ## One problem, four answers: MHA → MQA → GQA → MLA
 
 {{< include assets/w03/heads.inline.qmd >}}
@@ -475,26 +625,26 @@ Every design on this line changes **one factor**, $n_{\text{kv}}$ — or, for ML
 :::
 
 ::: {.footer}
-MHA multi-head · MQA multi-query, Shazeer 2019 · GQA grouped-query, Ainslie et al. 2023 · MLA multi-head latent, DeepSeek-V2 2024 · opening config
+MHA multi-head · MQA multi-query, Shazeer 2019 · GQA grouped-query, Ainslie et al. 2023 · MLA multi-head latent, DeepSeek-V2 2024 · configuration: p34
 :::
 
-## At a glance: Multi-head Latent Attention (MLA)
+## At a glance: cache a summary, not the keys (MLA) {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **MLA** — *Multi-head Latent Attention*, DeepSeek-AI, *DeepSeek-V2* (arXiv:2405.04434, 2024), §2.1. A technical report with a team byline; no venue. |
-| **The question** | The cache is the state (p29); MQA and GQA shrink it by making heads **share** keys and values, paying in expressiveness (p36). Can the cache shrink without sharing heads at all? |
+| **The question** | The cache is the state (p32); MQA and GQA shrink it by making heads **share** keys and values, paying in expressiveness (p42). Can the cache shrink without sharing heads at all? |
 | **The idea** | Cache neither $\mathbf{k}_t$ nor $\mathbf{v}_t$ but one low-rank latent $\mathbf{c}_t = \mathbf{W}^{DKV}\mathbf{x}_t \in \mathbb{R}^{d_c}$, re-expanded on the way out; at inference fold the up-projection into the query, so $\mathbf{K}$ is never built. |
 | **What it added** | "significantly compressing the Key-Value (KV) cache into a latent vector" — the abstract's words; its number: against DeepSeek 67B (MHA) it "reduces the KV cache by 93.3%". For this course, the first low-rank factorization used *as a design* — W1's SGNS was one that training produced; LoRA (W8) is the next. |
-| **What it leaves open** | Rotation and low rank do not commute: RoPE forces a separate position key (p39; W5). $d_c$ and that key's width, in numbers: p39. What the latent costs in quality: the report's own benchmarks, not re-measured. |
+| **What it leaves open** | Rotation and low rank do not commute: RoPE forces a separate position key (p45; W5). $d_c$ and that key's width, in numbers: p45. What the latent costs in quality: the report's own benchmarks, not re-measured. |
+| **Its name** | **MLA** — *Multi-head Latent Attention*, DeepSeek-AI, *DeepSeek-V2* (arXiv:2405.04434, 2024), §2.1. A technical report with a team byline; no venue. |
 :::
 
 ::: {.footer}
-DeepSeek-AI 2024, §2.1 · the mathematics: p38 · LoRA and RoPE: p39 · the ledger: p65
+DeepSeek-AI 2024, §2.1 · the mathematics: p44 · LoRA and RoPE: p45 · the ledger: p74
 :::
 
-## MLA: cache a latent, re-expand on the way out
+## MLA: cache a latent, re-expand on the way out {.advanced}
 
 $$\mathbf{c}_t = \mathbf{W}^{DKV}\,\mathbf{x}_t \in \mathbb{R}^{d_c},\qquad \mathbf{k}_t = \mathbf{W}^{UK}\mathbf{c}_t,\qquad \mathbf{v}_t = \mathbf{W}^{UV}\mathbf{c}_t,\qquad d_c \ll 2\,n_{\text{head}}\,d_{\text{head}}$$
 
@@ -505,10 +655,10 @@ Cache $\mathbf{c}_t$, not $\mathbf{k}_t, \mathbf{v}_t$, and score against $\math
 :::
 
 ::: {.footer}
-DeepSeek-AI 2405.04434 §2.1 · $d_c$ and the position key, in numbers: p39
+DeepSeek-AI 2405.04434 §2.1 · $d_c$ and the position key, in numbers: p45
 :::
 
-## Low rank is LoRA's trick too — and RoPE is where it breaks
+## Low rank is LoRA's trick too — and RoPE is where it breaks {.advanced}
 
 - **The same trick as LoRA, low-rank adaptation (W8)**: a matrix written as the product of two thin ones. Used for a completely different purpose — here to shrink the **state** carried at inference, there to shrink the **update** learned in fine-tuning
 - **RoPE, rotary position embedding, breaks the absorption**: the rotation $\mathbf{R}_t$ depends on the position of $\mathbf{k}_t$ and sits between $\mathbf{W}^{UK}$ and $\mathbf{q}$, so no single matrix can be folded into the query
@@ -526,7 +676,7 @@ DeepSeek-V2's own numbers (§3.1.2, Table 1): 128 heads of width 128, $d_c = 512
 DeepSeek-AI 2405.04434 §2.1, §3.1.2, Table 1 · LoRA: W8 · RoPE: W5
 :::
 
-## Why decode is memory-bound: the ledger's first roofline
+## Why decode is memory-bound: the ledger's first roofline {.advanced}
 
 | the 7B model, FP16, per decode step | at $L = 4\text{k}$ | at $L = 32\text{k}$ | at $L = 128\text{k}$ |
 |:---|---:|---:|---:|
@@ -545,7 +695,7 @@ Every accelerator balances at tens to hundreds of FLOPs per byte. Decode deliver
 w03-data.json (ledger) · attention: one query, $L$ keys, no causal average · BW, memory bandwidth: unmeasured · W11
 :::
 
-## Where decode sits: the roofline, drawn once, filled in at W11
+## Where decode sits: the roofline, drawn once, filled in at W11 {.advanced}
 
 {{< include assets/w03/roofline.inline.qmd >}}
 
@@ -557,35 +707,35 @@ Below the ridge, time is **bytes over bandwidth**. Decode sits there at every $L
 schematic — no bandwidth, no peak FLOP/s quoted · the points: w03-data.json (ledger) · W11
 :::
 
-## Half-time: the operation and its state are settled. Next, the bill
+## Half-time: the three whys have answers. Next, three limits
 
 ![](assets/w03/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-So far: **what the operation is, and the state it leaves behind.** From here: when the square is the bill, what softmax forces, and whether the weights explain anything.
+So far: **every token is read in proportion, the division keeps the proportions soft, and the old cards stay.** From here: what that costs, and what it does not tell you.
 :::
 
 ::: {.footer}
-p8's picture · first half: p11–p41 · second half: p43–p61
+p9's picture · three whys: p12–p47 · three limits: p49–p69
 :::
 
-# When is $O(n^2)$ the bill? Which quantity, which phase {.section-title}
+# When is $O(n^2)$ the bill? Which quantity, which phase {.section-title .advanced}
 
-## One formula, three shapes: training, prefill, decode
+## One formula, three shapes: training, prefill, decode {.advanced}
 
 {{< include assets/w03/phases.inline.qmd >}}
 
 ::: {.fragment fragment-index=2}
 ::: {.claim}
-Training and prefill run **all $L$ queries at once** and build an $L \times L$ matrix; decode runs **one query** against $L$ cached keys and builds nothing. Same line (p16), different bill — **say which shape before you say "$O(n^2)$"**.
+Training and prefill run **all $L$ queries at once** and build an $L \times L$ matrix; decode runs **one query** against $L$ cached keys and builds nothing. Same line (p17), different bill — **say which shape before you say "$O(n^2)$"**.
 :::
 :::
 
 ::: {.footer}
-Schematic · FLOPs p45 · the matrix p46 · the cache p19, p29 · decode's bytes p40
+Schematic · FLOPs p51 · the matrix p52 · the cache p21, p32 · decode's bytes p46
 :::
 
-## Per layer, per token: the two sides of the bill
+## Per layer, per token: the two sides of the bill {.advanced}
 
 | | forward FLOPs, one layer, one token | grows with |
 |:---|:---|:---|
@@ -604,7 +754,7 @@ A 7B model at 32k context spends **less** on attention than on its weights. "$O(
 Multiply-add $= 2$ FLOPs · same convention as W1 p17 ($d_{\text{model}} \gg L/12$)
 :::
 
-## Two crossovers, an order of magnitude apart
+## Two crossovers, an order of magnitude apart {.advanced}
 
 {{< include assets/w03/crossover.inline.qmd >}}
 
@@ -616,23 +766,23 @@ Memory bites at a few thousand tokens, FLOPs near $50\text{k}$. **Which quantity
 Misconception 4: "attention is $O(n^2)$, so it is the bottleneck" · which quantity, which phase
 :::
 
-## At a glance: FlashAttention
+## At a glance: never store the big matrix (FlashAttention) {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **FlashAttention** — Dao, Fu, Ermon, Rudra & Ré, *Fast and Memory-Efficient Exact Attention with IO-Awareness*, NeurIPS 2022 (arXiv:2205.14135). The word in its title: *exact*. |
-| **The question** | At training length the $L \times L$ score matrix dominates the activations from a few thousand tokens (p46), and the time goes to writing and reading it. The abstract: "a missing principle is making attention algorithms IO-aware". |
-| **The idea** | Tiling, "to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM": a tile of $\mathbf{Q}$ against streamed tiles of $\mathbf{K}, \mathbf{V}$ with an online softmax (p49); $\mathbf{S}, \mathbf{P}$ never touch HBM. |
+| **The question** | At training length the $L \times L$ score matrix dominates the activations from a few thousand tokens (p52), and the time goes to writing and reading it. The abstract: "a missing principle is making attention algorithms IO-aware". |
+| **The idea** | Tiling, "to reduce the number of memory reads/writes between GPU high bandwidth memory (HBM) and GPU on-chip SRAM": a tile of $\mathbf{Q}$ against streamed tiles of $\mathbf{K}, \mathbf{V}$ with an online softmax (p55); $\mathbf{S}, \mathbf{P}$ never touch HBM. |
 | **What it added** | "fewer HBM accesses than standard attention": the same FLOPs (slightly more, the backward pass recomputes), $O(L)$ extra memory instead of $O(L^2)$, and so longer contexts in training. FA-2, -3, -4 redo the engineering, not the argument. |
-| **What it leaves open** | Exact in arithmetic, not bitwise (p50; W11). Nothing changes at decode (p44): one query, no $L \times L$ — there the bill is the cache's bandwidth (p40). Sparse attention is the other road, and an approximation (p66; W5). |
+| **What it leaves open** | Exact in arithmetic, not bitwise (p56; W11). Nothing changes at decode (p50): one query, no $L \times L$ — there the bill is the cache's bandwidth (p46). Sparse attention is the other road, and an approximation (p75; W5). |
+| **Its name** | **FlashAttention** — Dao, Fu, Ermon, Rudra & Ré, *Fast and Memory-Efficient Exact Attention with IO-Awareness*, NeurIPS 2022 (arXiv:2205.14135). The word in its title: *exact*. |
 :::
 
 ::: {.footer}
-Dao et al. 2022 · the IO picture: p48 · online softmax: p49 · four misreadings: p50
+Dao et al. 2022 · the IO picture: p54 · online softmax: p55 · four misreadings: p56
 :::
 
-## FlashAttention: change the cost model, not the mathematics
+## FlashAttention: change the cost model, not the mathematics {.advanced}
 
 {{< include assets/w03/flash.inline.qmd >}}
 
@@ -644,7 +794,7 @@ Dao et al. 2022 · the IO picture: p48 · online softmax: p49 · four misreading
 Dao et al., NeurIPS 2022 (2205.14135) · HBM: high-bandwidth memory · SRAM: on-chip static RAM · FA-2, -3, -4 (FlashAttention-2, -3, -4): new engineering, same argument
 :::
 
-## Online softmax: two blocks give the same answer as one
+## Online softmax: two blocks give the same answer as one {.advanced}
 
 $$\begin{aligned}
 m^{(j)} &= \max\!\big(m^{(j-1)},\ \max \mathbf{s}^{(j)}\big)\\
@@ -668,7 +818,7 @@ On paper: take the first two scores as block 1 and the next two as block 2 (valu
 Milakov & Gimelshein 2018 — an NVIDIA technical report, not peer-reviewed · w03-data.json
 :::
 
-## Exact, not approximate; less traffic, not fewer FLOPs
+## Exact, not approximate; less traffic, not fewer FLOPs {.advanced}
 
 ::: {.prose}
 | said | true? | what is actually the case |
@@ -685,7 +835,7 @@ Misconception 5: "FlashAttention is an approximation" — the word in its title 
 
 # What does softmax force — and what does the formula not know? Sinks, and order {.section-title}
 
-## Attention sinks: the first token soaks up what no one wants
+## Attention sinks: the first token soaks up what no one wants {.advanced}
 
 {{< include assets/w03/sink.inline.qmd >}}
 
@@ -697,7 +847,7 @@ $\sum_j p_{ij} = 1$ is not a modelling choice, it is a constraint — and the mo
 Xiao et al., ICLR 2024 · Misconception 6: "the softmax probability is the model's belief"
 :::
 
-## Why? The phenomenon is settled; the explanation is not
+## Why? The phenomenon is settled; the explanation is not {.advanced}
 
 | claim | source | evidence, as of this deck |
 |:---|:---|:---|
@@ -714,7 +864,34 @@ Xiao et al., ICLR 2024 · Misconception 6: "the softmax probability is the model
 Barbero et al. 2504.02732 · Qiu et al. 2505.06708 · row four: a search term, not a citation
 :::
 
-## No positions, no order: attention is permutation-equivariant
+## Vote: “shuffle the words, and attention's answer changes”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on the mask.** Without one, no token's output changes.
+:::
+
+::: {.fragment}
+| | the same friends, in another order | what a token takes away |
+|:---|:---|:---|
+| **no mask** | you ask everyone, same shares: 6.9 again | exactly the same |
+| **causal mask** | you may only ask those standing in front of you | changes with who stands in front |
+
+: {tbl-colwidths="[18,42,40]"}
+
+::: {.small}
+Checked on p61: with no mask, the outputs agree to $2 \times 10^{-16}$. The mask is the only hint about order this formula gets.
+:::
+:::
+
+::: {.footer}
+Shuffled text and original text, same tokens · w03-data.json (permute)
+:::
+
+## No positions, no order: attention is permutation-equivariant {.advanced}
 
 With $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ all from $\mathbf{X}$, no mask, and a permutation matrix $\mathbf{P}$:
 
@@ -736,7 +913,7 @@ Attention addresses by content and has **no idea where anything is** — only th
 uses $\mathbf{P}^\top\mathbf{P} = \mathbf{I}$ and that row-wise softmax commutes with a joint permutation · W5
 :::
 
-# Can the weights be read as an explanation? Attention is not explanation {.section-title}
+# Can the weights be read as an explanation? {.section-title}
 
 ## The claim, and the three papers to read together
 
@@ -749,7 +926,7 @@ uses $\mathbf{P}^\top\mathbf{P} = \mathbf{I}$ and that row-wise softmax commutes
 :::
 
 ::: {.footer}
-Misconception 7: "a high attention weight means the token mattered" · W3 → W10 → W14
+The first of three times this course asks the same question: W3 → W10 → W14
 :::
 
 ## Before Demo 3: one sentence, three rankings of its tokens
@@ -801,6 +978,35 @@ Before the numbers: if attention were an explanation, what should the three rank
 Demo 3 · Qwen3-0.6B · table: rehearsal run, 2026-09-29 · rollout: Abnar & Zuidema 2020
 :::
 
+## Vote: “the more weight a token gets, the more the answer depends on it”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** A weight says how much was **read** — not how much it **mattered**.
+:::
+
+::: {.fragment}
+| send one friend home, then count again | his or her share was | your 6.9 becomes |
+|:---|:---:|:---|
+| Ben | 45% | 5.2 |
+| **Dee** | **31%** | **6.8** — almost nothing happens |
+| **Amy** | **14%** | **7.7** |
+| Cal | 10% | 7.2 |
+
+: {tbl-colwidths="[40,25,35]"}
+
+::: {.small}
+Demo 3, a real model: in the same layer, one head reads *lost* the most and another reads *The* — and the answer is *were* whichever one you look at.
+:::
+:::
+
+::: {.footer}
+p3's four friends, one left out at a time · friends-data.json
+:::
+
 ## Mechanistic evidence, and the three times this course asks
 
 | week | the readable intermediate | mistaken for | the mechanistic test |
@@ -819,7 +1025,7 @@ Correlation: "when the answer is X, this is high." Mechanism: "**change this, an
 The fourth question to ask of every paper (W1 p21) · this table closes W14
 :::
 
-## Misconception 8: "each head learns a semantic role"
+## Misconception 8: "each head learns a semantic role" {.advanced}
 
 - The **design** motivation (Vaswani et al.): attend jointly from several representation subspaces — a capacity argument, not a linguistic one
 - **After** training, most heads can be pruned with little loss: Michel, Levy & Neubig (NeurIPS 2019) remove most heads at test time; Voita et al. (ACL 2019) find a few specialized heads carry the load and the rest can go
@@ -834,6 +1040,24 @@ Michel et al. 1905.10650 · Voita et al. 1905.09418 · Olsson et al. 2209.11895 
 :::
 
 # Where this goes {.section-title}
+
+## The three whys, asked again
+
+::: {.ask}
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
+:::
+
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · It reads every token. How can it still find what matters? | [The more alike, the larger the share; the shares sum to one. What counts as *alike* is learned (p14, p19).]{.fragment fragment-index=1} |
+| **2** · Why divide the scores by $\sqrt{d_k}$? | [A wider key adds up more terms, so the gaps grow and one token takes all. Dividing undoes that — at the start of training (p23, p24, p26).]{.fragment fragment-index=2} |
+| **3** · Why can old keys be kept, and why does the cache only grow? | [An old token never reads a new one: nothing to rewrite. Every new token reads them all: nothing to drop (p21, p41).]{.fragment fragment-index=3} |
+:::
+
+::: {.footer}
+The same three questions as p9
+:::
 
 ## Eight things this week said no to (1 of 2)
 
@@ -879,18 +1103,18 @@ Michel et al. 1905.10650 · Voita et al. 1905.09418 · Olsson et al. 2209.11895 
 Same master as W1 p16 · prefill's $L^2$ term is the attention side: $2Ld$ per layer per token
 :::
 
-## After MLA: what 2025–2026 added — the door to next year
+## After MLA: what 2025–2026 added — the door to next year {.advanced}
 
 | addition | what it does to the cache | evidence, as of this deck |
 |:---|:---|:---|
 | **TPA** | *tensor product attention*: factorizes $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ per token and caches the factors | NeurIPS 2025 (spotlight); one group's results |
-| **gated attention** | a gate after the attention output (Qwen); the title claims *attention-sink-free* (p53, row three) | NeurIPS 2025, oral and best paper; shipped in Qwen3-Next (Sept 2025 — a model blog, not a paper); only the abstract read here |
+| **gated attention** | a gate after the attention output (Qwen); the title claims *attention-sink-free* (p59, row three) | NeurIPS 2025, oral and best paper; shipped in Qwen3-Next (Sept 2025 — a model blog, not a paper); only the abstract read here |
 | **sparse attention** | *NSA, native sparse attention*; *DSA, DeepSeek sparse attention*: each query reads a **subset** of keys — an **approximation**, unlike everything above | NSA: ACL 2025, best paper · W5 (the budget view), W11 (serving) |
 
 : {tbl-colwidths="[18,44,38]"}
 
 ::: {.claim}
-Everything on this slide is the part of this week that will be rewritten next year. The formula it hangs from (p31) will not.
+Everything on this slide is the part of this week that will be rewritten next year. The formula it hangs from (p35) will not.
 :::
 
 ::: {.footer}
@@ -918,7 +1142,7 @@ Three weeks in: the unit (W2), what it is allowed to attend to (W3) — and next
 
 **Mechanism and scaling** · Vaswani et al., *Attention Is All You Need*, NeurIPS 2017 (arXiv:1706.03762) — §3.2.1 footnote for $1/\sqrt{d_k}$, Table 1 for path length · Zhai et al., *Stabilizing Transformer Training by Preventing Attention Entropy Collapse*, ICML 2023 (arXiv:2303.06296) · Wortsman et al., *Small-scale proxies for large-scale Transformer training instabilities*, arXiv:2309.14322 (W4)
 
-**The KV cache line** · Shazeer, *Fast Transformer Decoding: One Write-Head is All You Need*, arXiv:1911.02150 · Ainslie et al., *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints*, EMNLP 2023 (arXiv:2305.13245) · DeepSeek-AI, *DeepSeek-V2*, arXiv:2405.04434 — MLA; 93.3% is from its abstract, the sizes on p39 from §3.1.2 and Table 1 · Zhang et al., *Tensor Product Attention Is All You Need*, NeurIPS 2025 (arXiv:2501.06425) · Qiu et al., *Gated Attention for Large Language Models*, NeurIPS 2025, best paper (arXiv:2505.06708) — abstract only · Qwen Team, *Qwen3-Next: Towards Ultimate Training & Inference Efficiency*, Sept 2025 — a model blog post, not a paper; where gated attention shipped · Yuan et al., *Native Sparse Attention*, ACL 2025, best paper (arXiv:2502.11089; W5, W11)
+**The KV cache line** · Shazeer, *Fast Transformer Decoding: One Write-Head is All You Need*, arXiv:1911.02150 · Ainslie et al., *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints*, EMNLP 2023 (arXiv:2305.13245) · DeepSeek-AI, *DeepSeek-V2*, arXiv:2405.04434 — MLA; 93.3% is from its abstract, the sizes on p45 from §3.1.2 and Table 1 · Zhang et al., *Tensor Product Attention Is All You Need*, NeurIPS 2025 (arXiv:2501.06425) · Qiu et al., *Gated Attention for Large Language Models*, NeurIPS 2025, best paper (arXiv:2505.06708) — abstract only · Qwen Team, *Qwen3-Next: Towards Ultimate Training & Inference Efficiency*, Sept 2025 — a model blog post, not a paper; where gated attention shipped · Yuan et al., *Native Sparse Attention*, ACL 2025, best paper (arXiv:2502.11089; W5, W11)
 
 **IO** · Dao et al., *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*, NeurIPS 2022 (arXiv:2205.14135) · Dao, *FlashAttention-2*, arXiv:2307.08691 · Shah et al., *FlashAttention-3*, arXiv:2407.08608 · Zadouri et al., *FlashAttention-4: Algorithm and Kernel Pipelining Co-Design for Asymmetric Hardware Scaling*, MLSys 2026 (arXiv:2603.05451) · Milakov & Gimelshein, *Online normalizer calculation for softmax*, arXiv:1805.02867 — an NVIDIA technical report, not peer-reviewed
 :::
@@ -934,7 +1158,7 @@ Three weeks in: the unit (W2), what it is allowed to attend to (W3) — and next
 
 **Position without positional encoding** · Haviv et al., *Transformer Language Models without Positional Encodings Still Learn Positional Information*, Findings of EMNLP 2022 (DOI 10.18653/v1/2022.findings-emnlp.99) · Kazemnejad et al., *The Impact of Positional Encoding on Length Generalization in Transformers*, NeurIPS 2023
 
-**Data and figures** · The KV-cache numbers are arithmetic on the W1 p16 configuration (32 layers, 32 KV heads, head width 128, FP16), computed by a script written for this course; the entropy curves are a Gaussian simulation (64 keys, 200 trials, seed 3); the two-crossover curves are arithmetic on the per-layer formulas with an assumed activation constant $c = 20$; the online-softmax table and the three-token matrices are computed on hand-chosen inputs; the lookup, routing, mask, heads, two-layer, three-shapes, IO and sink figures are schematics.
+**Data and figures** · The KV-cache numbers are arithmetic on the W1 p16 configuration (32 layers, 32 KV heads, head width 128, FP16), computed by a script written for this course; the entropy curves are a Gaussian simulation (64 keys, 200 trials, seed 3); the two-crossover curves are arithmetic on the per-layer formulas with an assumed activation constant $c = 20$; the online-softmax table and the three-token matrices are computed on hand-chosen inputs; the lookup, routing, mask, heads, two-layer, three-shapes, IO and sink figures are schematics. The four friends and the ramen shop are invented; every share and every guess is computed from the numbers shown.
 
 **Search terms, not citations** · *Is Attention Explanation? An Introduction to the Debate* (ACL 2022 survey) · *Reducing Activation Recomputation in Large Transformer Models* (the activation-memory formula) · *gpt-oss model card attention sink* · *softmax off-by-one* (a blog post)
 :::
@@ -943,40 +1167,40 @@ Three weeks in: the unit (W2), what it is allowed to attend to (W3) — and next
 
 | | |
 |:----|:----------------|
-| BPTT | backpropagation through time: how W1 trained the recurrence (p7; W1) |
-| BW | memory bandwidth, bytes per second: the denominator of decode's time bound (p40) |
+| BPTT | backpropagation through time: how W1 trained the recurrence (p8; W1) |
+| BW | memory bandwidth, bytes per second: the denominator of decode's time bound (p46) |
 | CPU | central processing unit (W2) |
-| DSA | DeepSeek Sparse Attention, the name on the DeepSeek-V3.2-Exp model card (p66) |
-| FA-2, -3, -4 | FlashAttention-2, -3, -4: later versions of the same argument (p48) |
-| FFN | feed-forward network: the other sub-layer of the block, opened next week (p67; W4) |
+| DSA | DeepSeek Sparse Attention, the name on the DeepSeek-V3.2-Exp model card (p75) |
+| FA-2, -3, -4 | FlashAttention-2, -3, -4: later versions of the same argument (p54) |
+| FFN | feed-forward network: the other sub-layer of the block, opened next week (p76; W4) |
 | FLOPs | floating-point operations (W1) |
-| FP16 | 16-bit floating point, $b = 2$ bytes per element (p5) |
-| GQA | grouped-query attention, Ainslie et al. 2023: several query heads share one KV head (p6; p36) |
-| HBM | high-bandwidth memory, the GPU's large, slow memory in FlashAttention's cost model (p47) |
+| FP16 | 16-bit floating point, $b = 2$ bytes per element (p34) |
+| GQA | grouped-query attention, Ainslie et al. 2023: several query heads share one KV head (p36; p42) |
+| HBM | high-bandwidth memory, the GPU's large, slow memory in FlashAttention's cost model (p53) |
 
 ## Acronyms in this deck, I–M
 
 | | |
 |:----|:----------------|
-| IO | input/output — here, memory reads and writes, the cost FlashAttention counts (p9; p47) |
-| KV | key–value: the two projections every layer stores per token, hence the KV cache (p5) |
+| IO | input/output — here, memory reads and writes, the cost FlashAttention counts (p53) |
+| KV | key–value: the two projections every layer stores per token, hence the KV cache (p21) |
 | LM | language model (W1) |
-| LoRA | Low-Rank Adaptation, Hu et al. 2021: the same low-rank factorization as MLA, used on the fine-tuning update (p39; W8) |
-| MHA | multi-head attention: every query head has its own KV head, $n_{\text{kv}} = n_{\text{head}}$ (p36) |
-| MLA | Multi-head Latent Attention, DeepSeek-V2 2024: cache one latent $\mathbf{c}_t$ instead of $\mathbf{k}_t, \mathbf{v}_t$ (p37) |
-| MLX | Apple's array framework for Apple silicon, demo 2's runtime; its authors do not expand the name (p32) |
+| LoRA | Low-Rank Adaptation, Hu et al. 2021: the same low-rank factorization as MLA, used on the fine-tuning update (p45; W8) |
+| MHA | multi-head attention: every query head has its own KV head, $n_{\text{kv}} = n_{\text{head}}$ (p42) |
+| MLA | Multi-head Latent Attention, DeepSeek-V2 2024: cache one latent $\mathbf{c}_t$ instead of $\mathbf{k}_t, \mathbf{v}_t$ (p43) |
+| MLX | Apple's array framework for Apple silicon, demo 2's runtime; its authors do not expand the name (p37) |
 | MoE | mixture of experts: the ledger's last row (W1; W6) |
-| MQA | multi-query attention, Shazeer 2019: one KV head for all query heads (p36) |
+| MQA | multi-query attention, Shazeer 2019: one KV head for all query heads (p42) |
 
 ## Acronyms in this deck, N–T
 
 | | |
 |:----|:----------------|
-| NaN | not a number: what a fully masked softmax row returns, demo 1's test (e) (p27) |
-| NSA | Native Sparse Attention, Yuan et al. 2025: each query reads a chosen subset of keys (p66; W5) |
-| QK, OV | the query–key and output–value halves of a head: who reads whom, and what is read (p15; W14) |
-| QK-norm | query–key normalization: normalize $\mathbf{q}$ and $\mathbf{k}$ before the dot product (p23; W4) |
-| RoPE | rotary position embedding: the rotation $\mathbf{R}_t$ that MLA has to work around (p39; W5) |
+| NaN | not a number: what a fully masked softmax row returns, demo 1's test (e) (p30) |
+| NSA | Native Sparse Attention, Yuan et al. 2025: each query reads a chosen subset of keys (p75; W5) |
+| QK, OV | the query–key and output–value halves of a head: who reads whom, and what is read (p16; W14) |
+| QK-norm | query–key normalization: normalize $\mathbf{q}$ and $\mathbf{k}$ before the dot product (p26; W4) |
+| RoPE | rotary position embedding: the rotation $\mathbf{R}_t$ that MLA has to work around (p45; W5) |
 | SGNS | skip-gram with negative sampling (W1) |
-| SRAM | static random-access memory, the GPU's small, fast on-chip memory where FlashAttention computes (p47) |
-| TPA | tensor product attention, Zhang et al. 2025: factorize $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ per token, cache the factors (p66) |
+| SRAM | static random-access memory, the GPU's small, fast on-chip memory where FlashAttention computes (p53) |
+| TPA | tensor product attention, Zhang et al. 2025: factorize $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ per token, cache the factors (p75) |

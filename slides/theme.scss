@@ -103,7 +103,47 @@ $c-muted: #6b7280;
   background: #fef2f2;
   strong { color: $c-warn; }        // 警示框裡的強調要跟著警示色，不要留藍色
 }
-.reveal .claim.ok   { border-left-color: $c-ok;   background: #f0fdf4; }
+.reveal .claim.ok {
+  border-left-color: $c-ok;
+  background: #f0fdf4;
+  strong { color: $c-ok; }          // 2026-12-24：投票題揭曉「對」用綠框，粗體跟著綠（照 Speech-AI 同一段）
+}
+
+// ── 先這樣想：八成對的版本（2026-12-24，W3 起；decisions 二百三十六）──────
+// 黃色虛線框，框裡寫明在哪一張更正；更正的那一張在 footer 指回來。
+// 它是一句提醒，不是論點，所以是 T4，不佔 T2 的那一次。
+.reveal .firstpic {
+  font-size: $fs-support;          // T4
+  line-height: $lh-support;
+  margin: .7em 0;
+  padding: .42em .8em;
+  border: 1.6px dashed $c-model;
+  border-radius: 8px;
+  background: #fffbeb;
+  strong { color: $c-model; }
+  p { margin: 0; }
+}
+
+// ── 進階：留在原位、掛標籤（2026-12-24，W3 起；decisions 二百三十六）────────
+// `## 標題 {.advanced}` 在標題底線的右端掛一個小標籤，內容不動；`[Advanced]{.advtag}` 是行內的同一個標籤。
+.reveal section.advanced > h2 { position: relative; }
+.reveal .advtag,
+.reveal section.advanced > h2::after,
+.reveal section.advanced > h1::after {
+  font-size: $fs-meta;             // T5
+  font-weight: 650;
+  line-height: $lh-meta;
+  letter-spacing: 0;
+  color: #4b5563;
+  background: #fff;
+  border: 1.5px dashed $c-muted;
+  border-radius: 20px;
+  padding: .1em .75em;
+}
+.reveal section.advanced > h2::after,
+.reveal section.advanced > h1::after { content: "Advanced"; }
+.reveal section.advanced > h2::after { position: absolute; right: 0; bottom: -15px; }
+.reveal section.advanced > h1::after { display: table; margin-top: .9em; }
 
 // ── 量測數字卡 ──────────────────────────────────────────────
 .reveal .metrics {

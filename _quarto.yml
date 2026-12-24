@@ -25,6 +25,7 @@ project:
     - weeks/w12.qmd
     - weeks/w13.qmd
     - weeks/w14.qmd
+    - guides/*.qmd           # 中文導讀，一週一頁；檔案由 build_weeks.py 產生，從那一週的頁面連過去，不列在側欄
     - slides/*.qmd
     - supplements/*.qmd
   resources:

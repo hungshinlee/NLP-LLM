@@ -5,7 +5,7 @@
 
 ## 規則
 
-1. **不要手改產物。** `weeks/`、`_includes/`、`slides/`、`demos/`、`handouts/`、`supplements/*.qmd` 與 `supplements/` 裡的報告範本
+1. **不要手改產物。** `weeks/`、`_includes/`、`guides/`、`slides/`、`demos/`、`handouts/`、`supplements/*.qmd` 與 `supplements/` 裡的報告範本
    由 private repo 的發佈腳本產生（README 的檔案表標 ⚙︎ 的那些），手改會在下次發佈被覆蓋。要改內容，改正本、重新發佈。
 2. **不要從 private repo 手動複製任何東西進來**，只走發佈腳本。
 3. **不確定某段內容該不該公開時，不公開。**

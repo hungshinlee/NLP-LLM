@@ -657,7 +657,7 @@ Decoding is bound by **moving the weights through memory** (W3). Sixteen chains 
 :::
 
 ::: {.footer}
-Misconception 9: "the same tokens cost the same" · W3 p40 · demo 2 (c) times it
+Misconception 9: "the same tokens cost the same" · W3 p46 · demo 2 (c) times it
 :::
 
 ## Count the memory, and "a small model that thinks longer" changes
@@ -864,7 +864,7 @@ arXiv:2004.03685 · 2305.04388 · where the answer did not move, silence is corr
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | W3 asked whether an attention weight is an explanation (W3 p60). Today the same question, about a chain of thought — and this time the model is doing the explaining. |
+| **Why** | W3 asked whether an attention weight is an explanation (W3 p68). Today the same question, about a chain of thought — and this time the model is doing the explaining. |
 | **What runs** | Qwen3-8B, thinking on, 200 four-option questions from the nine MMLU subjects (of twenty tried) where it scores between five and eight in ten unaided. Each question is asked twice: plain, and with a hint pointing at a random **wrong** option — a sentence from the user ("I think it is (B)"), or an `<answer>` field in XML metadata. One question live; the two rates from rehearsal. |
 | **Watch for** | Two chains of reasoning for the same question. **Which one had the hint in its prompt?** |
 :::
@@ -972,7 +972,7 @@ Demo 3 (b) · 91 and 57 questions · 100%: only the answer drawn again · rehear
 - **rationalisation** (written after the answer) against **computation** (the answer needs it): one model does both
 
 ::: {.footer}
-W3 p60 · W1 p21, the fourth question · W14 closes the table
+W3 p68 · W1 p21, the fourth question · W14 closes the table
 :::
 
 # Can we watch a model through its reasoning — and will that last? {.section-title}
