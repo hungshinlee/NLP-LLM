@@ -476,10 +476,11 @@ def main():
         "",
     ] + rows + [
         "",
-        "Three of the decks turn on a demo that only works if you have not seen it "
-        "coming — a reward with a hole in it (W9), a hidden hint the chain of thought "
-        "never mentions (W10), and an agent broken by prompt injection (W13). Those "
-        "are posted after the lecture rather than before it.",
+        "All fourteen decks are here. Three of them turn on a demo that works best "
+        "if you have not seen it coming — a reward with a hole in it (W9), a hidden "
+        "hint the chain of thought never mentions (W10), and an agent broken by "
+        "prompt injection (W13). If you are reading on your own, make a guess at "
+        "each question slide before you go on.",
         "",
     ])))
 

@@ -5,7 +5,8 @@
 A graduate course (Master's / PhD): 14 weeks × 3 hours, lectures throughout. Lectures are given in Mandarin; slides and the course site are in English.
 
 **Course site: <https://hungshinlee.github.io/NLP-LLM/>**
-Lecturer: [Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/)
+Lecturer: [Hung-Shin Lee (李鴻欣)](https://web.ntnu.edu.tw/~hslee/)  
+**Semester:** Fall 2026 (115 學年度第 1 學期) · last updated December 23, 2026
 
 This repository holds the *public* side of the course — the website source, the slides, the classroom demo code and the handouts. The teaching materials it is generated from (the full course outline, speaker notes, exam questions and rubrics) live in a private repository and are not here; see [What is deliberately not here](#what-is-deliberately-not-here).
 
@@ -28,9 +29,9 @@ Three threads run through all fourteen weeks and are asked of every layer: **Rep
 
 **W3 and W4 are the hinge of the course.** Everything in Part III reads from two objects built there — the residual stream and the KV cache — so those two weeks are the ones not to miss.
 
-## What is published so far
+## What is published
 
-Weeks are opened on the site as they are taught. As of 2 December 2026, **all fourteen weeks** are open: week pages and slides for every week. Demo code is published for W1–W11. In W10, demos 1 and 3 are published with their rehearsal records; demo 2 has not been built yet, and the slides say so on each of its slides. The W9 demos were published before their rehearsal; all three were rehearsed on 2026-12-01 and 2026-12-02, and their records are in their folders. **The W12–W14 demos have been built but not yet rehearsed, so their code is not published yet**; the slides mark each demo slide as built but not rehearsed and leave its results tables empty.
+The Fall 2026 lectures are over and **all fourteen weeks** are open: a week page and slides for every week. Demo code is published for W1–W11, with the rehearsal records in each folder; in W10, demo 2 has not been built, and the slides say so. **The W12–W14 demo code is not published yet**: all nine demos are built, W12's demos 1 and 2 have been rehearsed, and the other seven have not. A slide whose demo has not been rehearsed says so and leaves its results table empty.
 
 | | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8 | W9 | W10 | W11 | W12 | W13 | W14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|

@@ -49,11 +49,11 @@ format:
 
 ## Where we are: week 11 of 14
 
-![](assets/w11/course-map.svg){width="100%"}
+![](assets/w11/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
-![](assets/w11/last-week.svg){width="100%"}
+![](assets/w11/last-week.svg){.nostretch width="100%"}
 
 ::: {.fragment}
 ::: {.claim}
@@ -89,10 +89,6 @@ half-time: p37 · board: p13, p20, p33–p34, p43, p59, p68, p74 · live: p17, p
 6. **Explain what weight quantization saves** (bytes, not FLOPs), how one outlier costs bits, and which formats need hardware
 7. **Give three failures the usual metric does not show**, and the measurement that reveals each; explain why temperature 0 is not deterministic
 8. **Place LoRA, MoE, quantization, KV compression and distillation in one table** by what each reduces
-
-::: {.footer}
-Outline W11 · Learning objectives 1–8
-:::
 
 ## One question before we start — two numbers, one kind of forward pass
 
@@ -551,7 +547,7 @@ Splitwise: ISCA 2024 · DistServe: OSDI 2024 ($7.4\times$: its abstract) · Moon
 
 ## Half-time: where the time goes is settled. Next, the price
 
-![](assets/w11/half-time.svg){width="100%"}
+![](assets/w11/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **where** a token's time goes, and the one knob a serving system turns without touching the model — the batch. From here: the knobs that change its output or its weights — **and what each one costs.**

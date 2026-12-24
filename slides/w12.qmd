@@ -49,11 +49,11 @@ format:
 
 ## Where we are: week 12 of 14
 
-![](assets/w12/course-map.svg){width="100%"}
+![](assets/w12/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
-![](assets/w12/last-week.svg){width="100%"}
+![](assets/w12/last-week.svg){.nostretch width="100%"}
 
 ::: {.fragment}
 ::: {.claim}
@@ -89,10 +89,6 @@ half-time: p50 · board: p20, p36, p42, p52, p55, p78 · live: p24, p40, p62, p7
 6. **Tell citation correctness from citation faithfulness**; design an intervention that measures the second
 7. **Estimate, for this machine, "everything in the context" against "1,000 retrieved tokens"**; say why a prefix's KV can be reused and stitched passages' cannot
 8. **Say what agentic retrieval adds and how it is trained**; define context engineering; say why retrieved text is an attack surface
-
-::: {.footer}
-Outline W12 · Learning objectives 1–8
-:::
 
 ## One question before we start — a number that is in no model's weights
 
@@ -422,7 +418,7 @@ A fixed-size state against a state that grows with length (W6). W6's conclusion 
 :::
 
 ::: {.footer}
-Outline W12, the four-scorer table · W6 p37, p62–p63
+W6 p37, p62–p63
 :::
 
 ## Hybrid: fuse by rank, then re-rank
@@ -783,7 +779,7 @@ Weller et al., arXiv:2508.21038v2 · Archish et al., arXiv:2603.29519v2 · W1 p2
 
 ## Half-time: three answers on finding. Next, using them
 
-![](assets/w12/half-time.svg){width="100%"}
+![](assets/w12/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **why** keep text outside, **how** to score it, **what a learned score measures**. Next: it was found — **was it used?**

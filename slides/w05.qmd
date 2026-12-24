@@ -49,7 +49,7 @@ format:
 
 ## Where we are: week 5 of 14
 
-![](assets/w05/course-map.svg){width="100%"}
+![](assets/w05/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -74,7 +74,7 @@ Three claims hide inside "a 128k context window": the architecture **allows** it
 :::
 
 ::: {.footer}
-Outline W5 · on the board: p22–24, p32, p53 · replayed: p38, p48, p62
+On the board: p22–24, p32, p53 · replayed: p38, p48, p62
 :::
 
 ## Today's route: two halves, six questions
@@ -262,7 +262,7 @@ A stamp of *absolute* position that the dot product turns into a *relative* one.
 :::
 
 ::: {.footer}
-Su et al., RoFormer, arXiv:2104.09864 §3 · notation as in outline W5 §Key math 1
+Su et al., RoFormer, arXiv:2104.09864 §3
 :::
 
 ## NoPE: nothing written — what is known, in four rungs
@@ -321,7 +321,7 @@ Checked numerically (`w05-data.json`, float64): $m - n$ fixed, $m$ shifted over 
 :::
 
 ::: {.footer}
-outline W5 §Key math 2 · the key step: $\mathbf{R}_m^\top\mathbf{R}_n = \mathbf{R}_{n-m}$ · demo 1 checks it (p29)
+the key step: $\mathbf{R}_m^\top\mathbf{R}_n = \mathbf{R}_{n-m}$ · demo 1 checks it (p29)
 :::
 
 ## The three lines, by hand: one pair, $30^\circ$ per position
@@ -412,7 +412,7 @@ W3 p19 · W3 p39 · DeepSeek-AI, arXiv:2405.04434 §2.1
 :::
 
 ::: {.footer}
-outline W5 §Key math 2 (a) · order as in mlx-lm `llama.py` (demo 4) · schematic
+order as in mlx-lm `llama.py` (demo 4) · schematic
 :::
 
 ## Before Demo 1: the proof, run on a machine
@@ -492,7 +492,7 @@ $r_i = L_{\text{train}}/\lambda_i$: **turns completed in training**. $r_i \geq 1
 :::
 
 ::: {.footer}
-outline W5 §Key math 3 · Chen et al. 2023 · Misconception 4: "RoPE extrapolates for free"
+Chen et al. 2023 · Misconception 4: "RoPE extrapolates for free"
 :::
 
 ## Three repairs, one figure: what each one does to $\theta_i$
@@ -613,7 +613,7 @@ From W3 demo 2's `config.json`:
 Three bands on $\lambda_i$: below $8192/4$ untouched; above $8192/1$ divided by 8; between, a linear blend in $8192/\lambda_i$.
 :::
 ::: {.column width="54%"}
-![](assets/w05/llama3.svg){width="100%"}
+![](assets/w05/llama3.svg){.nostretch width="100%"}
 
 - YaRN's bands, parameterised by wavelength instead of turns; no temperature
 - $8 \times 8192 = 65{,}536 \neq 131{,}072$: this block is not the whole story — the model was also *trained* up to 128k, in stages (herd paper §3.4.2; p41)
@@ -657,7 +657,7 @@ Men et al. 2405.14591 · Grattafiori et al. 2407.21783 §3.2, §3.4.2 · Xiong e
 
 ## Half-time: the position is written down. Next, use the length
 
-![](assets/w05/half-time.svg){width="100%"}
+![](assets/w05/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **how position gets in, why RoPE reads as relative, and what breaks past the training length.** From here: can the model use the length, what it costs, and what the sink buys.
@@ -843,7 +843,7 @@ Treat $L$ as the variable. Which of the three is the first to hurt a *server*, a
 :::
 
 ::: {.footer}
-outline W5 §Key math 4 · $12d$: W3 p45 · decode's roofline point does not move: W3 p41
+$12d$: W3 p45 · decode's roofline point does not move: W3 p41
 :::
 
 ## Llama 3.1 8B by the formula — and what W3 already measured

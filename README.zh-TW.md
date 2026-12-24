@@ -5,7 +5,8 @@
 碩士班／博士班課程：14 週 × 3 小時，全為 lectures。中文授課，投影片與課程網站為英文。
 
 **課程網站：<https://hungshinlee.github.io/NLP-LLM/>**
-授課教師：[李鴻欣 Hung-Shin Lee](https://web.ntnu.edu.tw/~hslee/)
+授課教師：[李鴻欣 Hung-Shin Lee](https://web.ntnu.edu.tw/~hslee/)  
+**開課學期**：115 學年度第 1 學期（Fall 2026）· 最後更新 2026 年 12 月 23 日
 
 這個 repo 放的是課程**對外公開**的部分——網站原始碼、投影片、課堂 demo 程式與講義。產生這些內容的教學材料（完整課程大綱、講稿、題目與 rubric）在另一個 private repo，不在這裡；見〈[刻意不放在這裡的東西](#刻意不放在這裡的東西)〉。
 
@@ -28,16 +29,16 @@
 
 **W3 與 W4 是全課樞紐。** Part III 的每一週都建立在那兩週建出的兩個物件上——residual stream 與 KV cache——所以這兩週不能缺席。
 
-## 目前已公開的內容
+## 已公開的內容
 
-週次隨授課進度逐週開放。截至 2026 年 10 月，**W1–W7** 已開放：每週頁面、投影片，以及每一週的 demo 程式。其餘週次在課程地圖上以灰色占位顯示；頁面已產生但不 render，所以沒有死連結。
+115 學年度第 1 學期的課已經結束，**十四週全部開放**：每一週都有每週頁面與投影片。Demo 程式公開到 W11，彩排紀錄在各自的資料夾裡；W10 的 demo 2 還沒有建，投影片上有註明。**W12–W14 的 demo 程式還沒有公開**：九個都建好了，其中 W12 的 demo 1、2 彩排過，另外七個還沒有。還沒彩排的 demo，投影片上會寫明，結果表留空。
 
-| | W1 | W2 | W3 | W4 | W5 | W6 | W7 | W8–W14 |
-|---|---|---|---|---|---|---|---|---|
-| 每週頁面（定位、learning objectives、參考資料、demos） | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 已產生，尚未公開 |
-| 投影片（`slides/wNN.qmd`，reveal.js） | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| Demo 程式（`demos/wNN_dK_*/`） | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
-| 講義 | [數學先修（PDF）](handouts/w01-math-prerequisites.pdf) | | | | | | | |
+| | W1–W9 | W10 | W11 | W12–W14 |
+|---|---|---|---|---|
+| 每週頁面（定位、learning objectives、參考資料、demos） | ✓ | ✓ | ✓ | ✓（還沒有 demos 一節） |
+| 投影片（`slides/wNN.qmd`，reveal.js） | ✓ | ✓ | ✓ | ✓ |
+| Demo 程式（`demos/wNN_dK_*/`） | ✓ | ✓（demo 1、3） | ✓ | 尚未公開 |
+| 講義 | W1：[數學先修（PDF）](handouts/w01-math-prerequisites.pdf) | | | |
 
 **Syllabus** 頁有算力帳本（全課共用的座標系）、讀任何一篇論文時要問的四個問題，以及**半衰期地圖**——標明哪些週次幾年不用動、哪些每次開課前要重掃 arXiv `cs.CL` / `cs.LG` 與 ACL / EMNLP / NeurIPS / ICLR / ICML / COLM 的最新議程。**Resources** 頁列核心教科書、每週一篇論文、推導與手刻元件清單，以及 demo 跑在上面的工具鏈。**Supplements** 有四份中文指南：期中 PoC 報告、期末論文、論文寫作，以及以單張 16 GB GPU 為預算、幫忙選題的問題卡。
 

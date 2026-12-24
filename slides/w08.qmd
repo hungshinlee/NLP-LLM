@@ -49,11 +49,11 @@ format:
 
 ## Where we are: week 8 of 14
 
-![](assets/w08/course-map.svg){width="100%"}
+![](assets/w08/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
-![](assets/w08/last-week.svg){width="100%"}
+![](assets/w08/last-week.svg){.nostretch width="100%"}
 
 ::: {.fragment}
 ::: {.claim}
@@ -89,10 +89,6 @@ half-time: p54 · board: p16–p17, p27, p30–p35, p47, p56 · live: p11, p43, 
 6. **Weigh the evidence that LoRA $\neq$ full fine-tuning** (intruder dimensions; learns less, forgets less; tune the learning rate first) — and say how strong each source is
 7. **Measure forgetting** with W1's ruler; separate three readings of it; give the two explanations of why RL forgets less
 8. **Write task arithmetic, TIES and DARE**, their shared precondition, and when they fail
-
-::: {.footer}
-Outline W8 · Learning objectives 1–8
-:::
 
 ## Two questions for today — one line each, before we start
 
@@ -349,7 +345,7 @@ Freeze the trunk. Learn only **a narrow road beside each gate**.
 :::
 
 ::: {.footer}
-W4 (the residual stream, as a bus) · Appendix E 3: "W8: a low-rank bypass" · He et al. 2022
+W4 (the residual stream, as a bus) · He et al. 2022
 :::
 
 ## At a glance: LoRA (Hu et al. 2022)
@@ -441,7 +437,7 @@ Work it out: what if **both** start at zero? What if **both** start random?
 :::
 
 ::: {.footer}
-Hu et al. §4.1 · mlx-lm: `lora_a` uniform $\pm 1/\sqrt{d_{\text{in}}}$, `lora_b` zero · Outline W8 key maths 3
+Hu et al. §4.1 · mlx-lm: `lora_a` uniform $\pm 1/\sqrt{d_{\text{in}}}$, `lora_b` zero
 :::
 
 ## Two steps, by hand: $\mathbf{B}$ moves first, then $\mathbf{A}$
@@ -475,7 +471,7 @@ made-up numbers · $\mathbf{A} = [\,1\ 1\ 0\,]$, $s = 2$ · under Adam the zeros
 {{< include assets/w08/bytes-lora.inline.qmd >}}
 
 ::: {.footer}
-Misconception 3: "LoRA saves the weights' memory" · W4 p52 (its "12" corrected to 14)
+Misconception 3: "LoRA saves the weights' memory" · W4 p52
 :::
 
 ## The three walks, re-counted: about $4N$ per token, not $2N$
@@ -483,7 +479,7 @@ Misconception 3: "LoRA saves the weights' memory" · W4 p52 (its "12" corrected 
 {{< include assets/w08/three-walks.inline.qmd >}}
 
 ::: {.footer}
-W4 p47 (corrected) · W1 p17 · the blog: "slightly more than ⅔" · Hu §4.2: "a 25% speedup"
+W4 p47 · W1 p17 · the blog: "slightly more than ⅔" · Hu §4.2: "a 25% speedup"
 :::
 
 ## $s$ and $\eta$ are tangled: three ways to write the scale
@@ -741,7 +737,7 @@ Same name, different format, same idea. Before comparing two "QLoRA" numbers, ch
 :::
 
 ::: {.footer}
-Dettmers et al. §3 · Appendix C (MLX, MPS, no offload) · mlx-lm 872ae88
+Dettmers et al. §3 · mlx-lm 872ae88
 :::
 
 ## DoRA: weight-decomposed — magnitude and direction, learned separately
@@ -806,7 +802,7 @@ Demo 1 (d) · live · mlx-lm 872ae88 · rehearsed 2026-11-08 · peak memory from
 
 ## Half-time: it can be trained — what did the cheap run buy?
 
-![](assets/w08/half-time.svg){width="100%"}
+![](assets/w08/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **what is learned, and how to afford it.** From here: is the cheap model the same model — and what did it cost?

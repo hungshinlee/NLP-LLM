@@ -49,7 +49,7 @@ format:
 
 ## Where we are: week 4 of 14
 
-![](assets/w04/course-map.svg){width="100%"}
+![](assets/w04/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -91,7 +91,7 @@ One matrix, $L \times d$, enters at the embedding and leaves at the unembedding;
 :::
 
 ::: {.footer}
-Outline W4 · on the board: p22, p29, p52 · the symptoms: p55
+On the board: p22, p29, p52 · the symptoms: p55
 :::
 
 ## Today's route: two halves, seven questions
@@ -561,7 +561,7 @@ Misconception 7: "middle layers are removable, so layers are redundant"
 
 ## Half-time: the block is built and counted. Next, train it
 
-![](assets/w04/half-time.svg){width="100%"}
+![](assets/w04/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **what the block is, what it holds, and what one layer is worth.** From here: what training it costs, how it breaks, and whether the knobs have a principle.
@@ -896,7 +896,7 @@ Open: its interaction with muP, its behaviour under MoE and very large batches. 
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **6** · pre-LN is the end of the story | the trunk grows $\propto \ell$; 2024–2025 adds a Norm after the sub-layer; DyT asks what Norm does | W7 |
+| **6** · pre-LN is the end of the story | the trunk's norm grows $\propto \sqrt{\ell}$; 2024–2025 adds a Norm after the sub-layer; DyT asks what Norm does | W7 |
 | **7** · middle layers are removable, so layers are redundant | only middle layers, only on some metrics, usually after healing | W11 |
 | **8** · a loss spike means dirty data | the same batch at another step does not spike; the logit statistics move first | W7 |
 | **9** · hyperparameter tuning has no principles | muP gives one for width; depth, MoE and scale are its open edges | W7 |

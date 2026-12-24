@@ -49,7 +49,7 @@ format:
 
 ## Where we are: week 3 of 14
 
-![](assets/w03/course-map.svg){width="100%"}
+![](assets/w03/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -559,7 +559,7 @@ schematic — no bandwidth, no peak FLOP/s quoted · the points: w03-data.json (
 
 ## Half-time: the operation and its state are settled. Next, the bill
 
-![](assets/w03/half-time.svg){width="100%"}
+![](assets/w03/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **what the operation is, and the state it leaves behind.** From here: when the square is the bill, what softmax forces, and whether the weights explain anything.
@@ -591,7 +591,7 @@ Schematic · FLOPs p45 · the matrix p46 · the cache p19, p29 · decode's bytes
 |:---|:---|:---|
 | **weights**: $\mathbf{W}^Q, \mathbf{W}^K, \mathbf{W}^V, \mathbf{W}^O$ — four $d \times d$ | $8d^2$ | $d$ |
 | **weights**: the rest of the layer — opened next week | $16d^2$ | $d$ |
-| **attention**: one query against $L$ keys ($\mathbf{Q}\mathbf{K}^\top$ and $\mathbf{A}\mathbf{V}$) | $4Ld$ — causal average $2Ld$ | $L$ |
+| **attention**: one query against $L$ keys ($\mathbf{Q}\mathbf{K}^\top$ and $\mathbf{P}\mathbf{V}$) | $4Ld$ — causal average $2Ld$ | $L$ |
 
 - Weight side total: $24d^2 = 2 \times 12d^2$ — the $2N$ per token of the ledger, since $N \approx 12\,n_{\text{layer}}d^2$ (W4 does this accounting)
 - They are equal when $2Ld = 24d^2$, i.e. $L = 12d$. For $d = 4096$: $L \approx 49\text{k}$
@@ -894,7 +894,7 @@ Everything on this slide is the part of this week that will be rewritten next ye
 :::
 
 ::: {.footer}
-Zhang et al. 2501.06425 · Qiu et al. 2505.06708 · Yuan et al. 2502.11089 · DSA: DeepSeek-V3.2-Exp model card · appendix D
+Zhang et al. 2501.06425 · Qiu et al. 2505.06708 · Yuan et al. 2502.11089 · DSA: DeepSeek-V3.2-Exp model card
 :::
 
 ## Next week: the whole block, and what happens when you train it

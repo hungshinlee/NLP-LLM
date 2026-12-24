@@ -49,7 +49,7 @@ format:
 
 ## Where we are: week 6 of 14
 
-![](assets/w06/course-map.svg){width="100%"}
+![](assets/w06/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
@@ -76,7 +76,7 @@ Two replacements, two bills — and in 2026 **no route has won**: hybrid-linear,
 :::
 
 ::: {.footer}
-Outline W6 · on the board: p18, p29–32, p37, p42, p58 · live: p15, p36 · replayed: p24, p67
+On the board: p18, p29–32, p37, p42, p58 · live: p15, p36 · replayed: p24, p67
 :::
 
 ## Today's route: two halves, five questions
@@ -217,7 +217,7 @@ $$\mathbf{y}_t = \sum_{i \in \mathcal{T}_t} g_i(\mathbf{x}_t)\,E_i(\mathbf{x}_t)
 :::
 
 ::: {.footer}
-outline W6 §Key math 1 · Fedus et al. 2022 · Mixtral §2.1 · DeepSeek-V3 §2.1.2 · W4 p11, p22
+Fedus et al. 2022 · Mixtral §2.1 · DeepSeek-V3 §2.1.2 · W4 p11, p22
 :::
 
 ## One token through the desk, by hand: four experts, pick two
@@ -269,7 +269,7 @@ Qwen3-30B-A3B, in millions: a layer stores ${18.9 + 128 \times 4.72 + 0.26 = 623
 :::
 
 ::: {.footer}
-outline W6 §Key math 2 · W4 p22–p23 · Dai et al., ACL 2024 (DeepSeekMoE)
+W4 p22–p23 · Dai et al., ACL 2024 (DeepSeekMoE)
 :::
 
 ## The trend: five abstracts, one direction
@@ -420,7 +420,7 @@ $$\underbrace{\big(\phi(\mathbf{Q})\,\phi(\mathbf{K})^\top\big)\,\mathbf{V}}_{O(
 {{< include assets/w06/assoc-left.inline.qmd >}}
 
 ::: {.footer}
-outline W6 §Key math 3 · one head · a multiply–add counts as 2 FLOPs (W1's $2N$)
+one head · a multiply–add counts as 2 FLOPs (W1's $2N$)
 :::
 
 ## Drop softmax and the bracket moves to the right
@@ -430,7 +430,7 @@ $$\underbrace{\big(\phi(\mathbf{Q})\,\phi(\mathbf{K})^\top\big)\,\mathbf{V}}_{O(
 {{< include assets/w06/assoc-right.inline.qmd >}}
 
 ::: {.footer}
-outline W6 §Key math 3 · Katharopoulos et al., ICML 2020 §3.2 Eq. (7): $\phi = \mathrm{elu} + 1$ · W3 p28
+Katharopoulos et al., ICML 2020 §3.2 Eq. (7): $\phi = \mathrm{elu} + 1$ · W3 p28
 :::
 
 ## Causal: the sum becomes a recurrence, and the notebook
@@ -447,7 +447,7 @@ $$
 {{< include assets/w06/recurrence.inline.qmd >}}
 
 ::: {.footer}
-outline W6 §Key math 3 · Katharopoulos et al. 2020 §3.3 Eqs. (9)–(10) · numerator only
+Katharopoulos et al. 2020 §3.3 Eqs. (9)–(10) · numerator only
 :::
 
 ## The normaliser, and why Transformers are RNNs
@@ -461,7 +461,7 @@ $$\underbrace{\sum_{s \leq t}\exp(\mathbf{q}_t^\top\mathbf{k}_s)}_{\text{W3's so
 {{< include assets/w06/two-states.inline.qmd >}}
 
 ::: {.footer}
-Katharopoulos et al. 2020 §3.1 Eq. (3), §3.3–3.4 · outline W6 §Key math 3, 6
+Katharopoulos et al. 2020 §3.1 Eq. (3), §3.3–3.4
 :::
 
 ## Both brackets, by hand: three tokens, $d_{\text{head}} = 2$
@@ -568,7 +568,7 @@ With $d_{\text{head}} = 2$: keys $(1, 0)$ and $(0, 1)$ read back exactly. A thir
 :::
 
 ::: {.footer}
-outline W6 §Key math 3 · the root shared by Jelassi et al., Zoology and BASED · W1 p73
+the root shared by Jelassi et al., Zoology and BASED · W1 p73
 :::
 
 ## What demo 3 (d) measured — and what "cheaper, worse" gets wrong
@@ -581,7 +581,7 @@ Demo 3 (d), rehearsed 2026-10-19 · Misconception 5: "a cheaper, worse attention
 
 ## Half-time: two rows replaced. Next, how the notebook forgets
 
-![](assets/w06/half-time.svg){width="100%"}
+![](assets/w06/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **MoE splits $N$ into total and active; dropping softmax leaves a fixed state that holds at most $d_{\text{head}}$ pairs cleanly.** From here: how it forgets, when it is smaller, and who ships which.
@@ -626,7 +626,7 @@ $$\mathbf{S}_t = \mathbf{S}_{t-1} - \beta_t\,\mathbf{k}_t\big(\mathbf{S}_{t-1}^\
 :::
 
 ::: {.footer}
-outline W6 §Key math 4 · Yang et al., NeurIPS 2024 §2.2 · GDN, ICLR 2025 · TTT, ICML 2025
+Yang et al., NeurIPS 2024 §2.2 · GDN, ICLR 2025 · TTT, ICML 2025
 :::
 
 ## Add, fade, erase: the same three writes, six notebooks
@@ -837,7 +837,7 @@ Mamba-2 is linear attention with a scalar, input-dependent decay (p41, row 3).
 :::
 
 ::: {.footer}
-Dao & Gu 2024 §2.4, §5.1: $\mathbf{A} = a\mathbf{I}$ · p41 row 3 · outline W6 §Key math 5 · SSD: p56–p58
+Dao & Gu 2024 §2.4, §5.1: $\mathbf{A} = a\mathbf{I}$ · p41 row 3 · SSD: p56–p58
 :::
 
 ## SSD by hand: three tokens, and every write fades
@@ -893,7 +893,7 @@ $$\mathbf{o}_t^\top = \sum_{s \leq t}\Lambda_{ts}\,(\mathbf{q}_t^\top\mathbf{k}_
 {{< include assets/w06/lambda.inline.qmd >}}
 
 ::: {.footer}
-outline W6 §Key math 5 · Dao & Gu 2024: Def. 3.1, §5.1, §6 (**assigned**) · mlx-lm `ssm.py`
+Dao & Gu 2024: Def. 3.1, §5.1, §6 (**assigned**) · mlx-lm `ssm.py`
 :::
 
 ## One state, two roads: matmul to train, one step to decode
@@ -905,7 +905,7 @@ Same parameters, same $\mathbf{O}$ — the two faces of SSD's *duality*: chunks 
 :::
 
 ::: {.footer}
-outline W6 §Key math 5 · Dao & Gu §6 · mlx-lm `ssm.py` 2026-10-18 · Katharopoulos §3.4
+Dao & Gu §6 · mlx-lm `ssm.py` 2026-10-18 · Katharopoulos §3.4
 :::
 
 ## Why this recurrence trains in parallel, and where position went
@@ -930,7 +930,7 @@ $$2\,n_{\text{kv}}\,d_{\text{head}}\,L^\star = n_{\text{head}}\,d_{\text{head}}^
 :::
 
 ::: {.footer}
-outline W6 §Key math 6 · W3 demo 2's config · GLA: $n_{\text{head}}d_kd_v$ · Mamba-2: $n_{\text{head}}d_{\text{head}}d_{\text{state}}$
+W3 demo 2's config · GLA: $n_{\text{head}}d_kd_v$ · Mamba-2: $n_{\text{head}}d_{\text{head}}d_{\text{state}}$
 :::
 
 ## Three ways to combine them — and one that is not
@@ -938,7 +938,7 @@ outline W6 §Key math 6 · W3 demo 2's config · GLA: $n_{\text{head}}d_kd_v$ ·
 {{< include assets/w06/hybrid.inline.qmd >}}
 
 ::: {.footer}
-outline W6 §formal (hybrid) · configs read 2026-10-18 · Zuo et al. 2025 (abstract: *parallel hybrid*)
+configs read 2026-10-18 · Zuo et al. 2025 (abstract: *parallel hybrid*)
 :::
 
 ## One block, two slots: where each route plugs in
@@ -1028,7 +1028,7 @@ Same master as W1 p16, W3 p65, W4 p53, W5 p55 · one row filled, one row added �
 : {tbl-colwidths="[15,27,24,34]"}
 
 ::: {.footer}
-outline W6 §LO 5 · Du et al. 2510.26692 · Waleffe et al. 2406.07887 · DeepSeek-AI 2512.02556
+Du et al. 2510.26692 · Waleffe et al. 2406.07887 · DeepSeek-AI 2512.02556
 :::
 
 ## Open weights are not open methods; why one team went back
@@ -1051,7 +1051,7 @@ MiniMax team post 2025-10-29 · Misconception 9: "SSMs replace Transformers / hy
 | **iso-FLOPs** (same compute per token) | MoE over dense | more parameters for the same FLOPs: knowledge bought with memory, which this row does not charge for |
 | **iso-parameters** (same $N_{\text{total}}$) | dense over MoE | dense uses all of $N$ every token; the MoE uses $\rho N$ |
 | **iso-latency / iso-throughput** | depends on the serving stack | all-to-all, batch size, kernel maturity: two engines can swap the ranking |
-| **iso-tokens, same tokenizer** | the control everyone forgets (W2 p79) | a tokenizer changes the token count and the per-token loss at once |
+| **iso-tokens, same tokenizer** | the control everyone forgets (W2 p54) | a tokenizer changes the token count and the per-token loss at once |
 | **recall tasks vs. perplexity** | full attention on recall; hybrids on throughput | the hybrid ratio decides recall (p37); perplexity hides it (Zoology) |
 
 : {tbl-colwidths="[26,24,50]"}
@@ -1061,7 +1061,7 @@ First question for any table: **what did this row hold fixed?** Second: was the 
 :::
 
 ::: {.footer}
-Clark 2022 · Abnar 2025 · W2 p79 · W4 p62 · Misconception 10: "results compare directly"
+Clark 2022 · Abnar 2025 · W2 p54 · W4 p62 · Misconception 10: "results compare directly"
 :::
 
 ## One MoE, two opponents: what each "iso" leaves out

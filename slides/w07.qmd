@@ -49,7 +49,7 @@ format:
 
 ## Where we are: week 7 of 14
 
-![](assets/w07/course-map.svg){width="100%"}
+![](assets/w07/course-map.svg){.nostretch width="100%"}
 
 ## Six weeks, in one picture: the ledger's first row
 
@@ -149,7 +149,7 @@ Hoffmann et al. 2022, Eq. (10) and abstract · the three terms: p16 · when the 
 :::
 
 ::: {.footer}
-Outline W7 · the metaphor is this course's, not a paper's · it carries to W10 and W11
+the metaphor is this course's, not a paper's · it carries to W10 and W11
 :::
 
 ## At a glance: Chinchilla (Hoffmann et al. 2022)
@@ -275,7 +275,7 @@ $$\boxed{\;\alpha\, A N^{-\alpha} \;=\; \beta\, B D^{-\beta}\;}$$
 :::
 
 ::: {.footer}
-Outline W7, key math 2 · on the board (with $\log N$ as the variable; same result)
+on the board (with $\log N$ as the variable; same result)
 :::
 
 ## The box, checked: two ways to split one budget
@@ -698,7 +698,7 @@ Demo 2 · replay · `w07_d2_scaling_fit/` · rehearsed 2026-10-26 · bits/byte �
 | what W4 left here | what this week adds | the shipped example |
 |:---|:---|:---|
 | **a spike is not dirty data** (W4 p60): the same batch at another step does not spike; the logit statistics move first (W4 p55–p57) | "stability" is **the precondition of a scaling law**: every size in the suite must train to the end at its tuned learning rate, or there is no point to fit | OLMo 2 §3: reordered norm, QK-norm, z-loss (W4 p58); repeated-$n$-gram removal, initialization, AdamW's $\epsilon$, no weight decay on embeddings |
-| **muP** (W4 p62): tune small, transfer wide | how reason 3 (p40) is met without re-sweeping | Kimi K2: MuonClip on Muon (W4 p63) — **15.5T tokens, zero loss spikes** |
+| **muP** (W4 p62): tune small, transfer wide | how reason 3 (p40) is met without re-sweeping | Kimi K2: MuonClip on Muon (W4 p66) — **15.5T tokens, zero loss spikes** |
 
 : {tbl-colwidths="[30,34,36]"}
 :::
@@ -713,7 +713,7 @@ Team OLMo 2025 §3 · Kimi Team 2025 · Misconception 7: "loss spikes come from 
 
 ## Half-time: "how much" is answered — "which tokens" is next
 
-![](assets/w07/half-time.svg){width="100%"}
+![](assets/w07/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 Everything so far treated $D$ as **a count**. The second half opens the count: which tokens, chosen by whom, and how.
@@ -736,7 +736,7 @@ Every stage removes one kind of thing — **and some good water with it**. What 
 :::
 
 ::: {.footer}
-Outline W7 · W1's compressor eats what it is fed · commoncrawl.org (a website)
+W1's compressor eats what it is fed · commoncrawl.org (a website)
 :::
 
 ## At a glance: FineWeb and FineWeb-Edu (Penedo et al. 2024)

@@ -49,11 +49,11 @@ format:
 
 ## Where we are: week 13 of 14
 
-![](assets/w13/course-map.svg){width="100%"}
+![](assets/w13/course-map.svg){.nostretch width="100%"}
 
 ## Last week, in one picture
 
-![](assets/w13/last-week.svg){width="100%"}
+![](assets/w13/last-week.svg){.nostretch width="100%"}
 
 ::: {.fragment}
 ::: {.claim}
@@ -89,10 +89,6 @@ half-time: p47 · board: p22, p39, p49, p50, p65, p67 · live: p9, p25, p29, p57
 6. **State MAST's three categories and diagnose a failed trace**; say on which tasks more agents help and on which they hurt
 7. **Argue why prompt injection is not solved by a better prompt or a stronger model**; explain what CaMeL does and what it costs
 8. **Point to concrete ways agent benchmarks fail**; write minimum requirements for evaluating an agent
-
-::: {.footer}
-Outline W13 · Learning objectives 1–8
-:::
 
 ## Before Demo 1: one task, three tools, one web page
 
@@ -208,7 +204,7 @@ The textbook name is a POMDP, a *partially observable* Markov decision process. 
 :::
 
 ::: {.footer}
-the POMDP reading is ours, following the outline · $c_t$ is a function of $h_t$ (p10)
+the POMDP reading is ours · $c_t$ is a function of $h_t$ (p10)
 :::
 
 ## At a glance: the agent loop
@@ -660,7 +656,7 @@ Misconception 5 · p39–p42 · returns from W11 (misconception 1) and W12 (misc
 
 ## Half-time: four answers on making it act. Next, how it breaks
 
-![](assets/w13/half-time.svg){width="100%"}
+![](assets/w13/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
 So far: **a loop, an action format, a harness, a bill**. Next: each round is one action that can be wrong — **and the text in the window does not say who wrote it.**
