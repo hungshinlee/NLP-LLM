@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 358" width="100%" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo2-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="28" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">Predict: three numbers from config.json</text><text x="1220" y="28" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">before the first Enter</text><rect x="20" y="42" width="380" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">config.json</text><text x="38" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">layers, KV heads, head</text><text x="38" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">dimension</text><line x1="404" y1="97" x2="425" y2="97" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="430" y="42" width="380" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="448" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the formula</text><text x="448" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">six factors, multiplied: bytes of</text><text x="448" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">KV per token</text><line x1="814" y1="97" x2="835" y2="97" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="840" y="42" width="380" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="858" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">predicted column</text><text x="858" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="225.0" lengthAdjust="spacing">one number for each</text><svg x="1089.16" y="87.0283" width="19.044" height="26.7116" viewBox="0 0 19.044 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t298-figure_1">
-  <g id="t298-patch_1">
+ <g id="t290-figure_1">
+  <g id="t290-patch_1">
    <path d="M 0 26.711625 
 L 19.044 26.711625 
 L 19.044 0 
@@ -11,11 +11,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t298-text_1">
+  <g id="t290-text_1">
    <!-- $L$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t298-Cmmi10-4c" d="M 300 0 
+     <path id="t290-Cmmi10-4c" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -51,15 +51,15 @@ L 300 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t298-Cmmi10-4c" transform="translate(0 0.6875)"/>
+    <use xlink:href="#t290-Cmmi10-4c" transform="translate(0 0.6875)"/>
    </g>
   </g>
  </g>
 </svg><g class="fragment" data-fragment-index="1"><text x="20" y="196" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">Measure: one prefill at each length</text><text x="950" y="196" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">one row per Enter</text><rect x="20" y="210" width="280" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">Llama 3.1 8B</text><text x="38" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">4-bit weights, a GQA</text><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">model; 1k, 4k, 8k, 32k</text><text x="38" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">live</text><line x1="304" y1="280" x2="325" y2="280" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="330" y="210" width="310" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="348" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the memory counter</text><svg x="348" y="255.028" width="23.184" height="26.7116" viewBox="0 0 23.184 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t299-figure_1">
-  <g id="t299-patch_1">
+ <g id="t291-figure_1">
+  <g id="t291-patch_1">
    <path d="M 0 26.711625 
 L 23.184 26.711625 
 L 23.184 0 
@@ -68,11 +68,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t299-text_1">
+  <g id="t291-text_1">
    <!-- $\Delta$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t299-Cmr10-a2" d="M 347 0 
+     <path id="t291-Cmr10-a2" d="M 347 0 
 Q 294 0 294 50 
 Q 297 56 298 59 
 Q 300 63 300 72 
@@ -93,15 +93,15 @@ L 769 513
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t299-Cmr10-a2" transform="translate(0 0.421875)"/>
+    <use xlink:href="#t291-Cmr10-a2" transform="translate(0 0.421875)"/>
    </g>
   </g>
  </g>
 </svg><text x="371.184" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="243.9" lengthAdjust="spacing">active: held afterwards</text><svg x="348" y="285.028" width="23.184" height="26.7116" viewBox="0 0 23.184 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t300-figure_1">
-  <g id="t300-patch_1">
+ <g id="t292-figure_1">
+  <g id="t292-patch_1">
    <path d="M 0 26.711625 
 L 23.184 26.711625 
 L 23.184 0 
@@ -110,11 +110,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t300-text_1">
+  <g id="t292-text_1">
    <!-- $\Delta$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t300-Cmr10-a2" d="M 347 0 
+     <path id="t292-Cmr10-a2" d="M 347 0 
 Q 294 0 294 50 
 Q 297 56 298 59 
 Q 300 63 300 72 
@@ -135,15 +135,15 @@ L 769 513
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t300-Cmr10-a2" transform="translate(0 0.421875)"/>
+    <use xlink:href="#t292-Cmr10-a2" transform="translate(0 0.421875)"/>
    </g>
   </g>
  </g>
 </svg><text x="371.184" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="239.9" lengthAdjust="spacing">peak: during the prefill</text><line x1="644" y1="280" x2="665" y2="280" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="670" y="210" width="280" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="688" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">one row</text><text x="688" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">predicted, measured,</text><text x="688" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">and the time it took</text><line x1="954" y1="280" x2="975" y2="280" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="980" y="210" width="240" height="140" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="998" y="246" font-size="23" fill="#15803d" text-anchor="start" font-weight="700">expect</text><svg x="998" y="255.028" width="23.184" height="26.7116" viewBox="0 0 23.184 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t301-figure_1">
-  <g id="t301-patch_1">
+ <g id="t293-figure_1">
+  <g id="t293-patch_1">
    <path d="M 0 26.711625 
 L 23.184 26.711625 
 L 23.184 0 
@@ -152,11 +152,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t301-text_1">
+  <g id="t293-text_1">
    <!-- $\Delta$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t301-Cmr10-a2" d="M 347 0 
+     <path id="t293-Cmr10-a2" d="M 347 0 
 Q 294 0 294 50 
 Q 297 56 298 59 
 Q 300 63 300 72 
@@ -177,15 +177,15 @@ L 769 513
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t301-Cmr10-a2" transform="translate(0 0.421875)"/>
+    <use xlink:href="#t293-Cmr10-a2" transform="translate(0 0.421875)"/>
    </g>
   </g>
  </g>
 </svg><text x="1021.18" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="138.2" lengthAdjust="spacing">active on the</text><text x="998" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="174.8" lengthAdjust="spacing">formula at every</text><svg x="1178.99" y="285.028" width="19.044" height="26.7116" viewBox="0 0 19.044 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t302-figure_1">
-  <g id="t302-patch_1">
+ <g id="t294-figure_1">
+  <g id="t294-patch_1">
    <path d="M 0 26.711625 
 L 19.044 26.711625 
 L 19.044 0 
@@ -194,11 +194,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t302-text_1">
+  <g id="t294-text_1">
    <!-- $L$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t302-Cmmi10-4c" d="M 300 0 
+     <path id="t294-Cmmi10-4c" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -234,7 +234,7 @@ L 300 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t302-Cmmi10-4c" transform="translate(0 0.6875)"/>
+    <use xlink:href="#t294-Cmmi10-4c" transform="translate(0 0.6875)"/>
    </g>
   </g>
  </g>

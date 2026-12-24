@@ -455,7 +455,7 @@
   "note": "time per decode step ≥ (N·b + M_KV) / BW；BW 是記憶體頻寬，demo 機的數字未實測，不寫。FLOPs = 2N + 4 n_layer L d（2026-10-07 起含 attention 項；舊版只有 2N，見 flop_per_byte_weights_only）"
  },
  "worked": {
-  "p17": {
+  "p18": {
    "src": "made_up",
    "d_k": 2,
    "X": [
@@ -659,26 +659,26 @@
    "antisymmetric_with_quarter_turn": true,
    "note": "三個向量與 W^K 手選（長度都是 1；W^Q = I、W^K 轉 90 度）；None 是 -inf。權重四捨五入到兩位，列和可能是 1.01"
   },
-  "p18": {
+  "p20": {
    "src": "arithmetic",
    "attn_params_per_layer_4d2": 67108864,
    "all_layers": 2147483648,
    "N_12_nlayer_d2": 6442450944,
    "share_of_N": 0.3333333333333333
   },
-  "p29": {
+  "p32": {
    "src": "arithmetic",
    "L": 1000,
    "positions_no_cache": 500500,
    "positions_with_cache": 1000,
    "ratio": 500.5
   },
-  "p36": {
+  "p42": {
    "src": "literature",
    "gqa_uptraining_share_of_pretraining_compute": 0.05,
    "where": "Ainslie et al. arXiv:2305.13245 摘要（把 MHA checkpoint 續訓成 MQA 的做法）"
   },
-  "p39": {
+  "p45": {
    "src": "literature",
    "where": "DeepSeek-V2 arXiv:2405.04434v5 §3.1.2（n_h、d_h、d_c、d_h^R、60 層）、§2.1.4 與 Table 1（(d_c + d_h^R) l、等於 2.25 組的 GQA）",
    "n_head": 128,
@@ -695,14 +695,14 @@
    "opening_KiB_per_token": 512.0,
    "note": "每個數 2 bytes 是本課的假設（Table 1 只數元素個數）；摘要的 93.3% 比的是 DeepSeek 67B，不是這個比"
   },
-  "p38": {
+  "p44": {
    "src": "literature",
    "d_c": 512,
    "all_k_and_v": 32768,
    "ratio": 64.0,
-   "where": "同 p39"
+   "where": "同 p45"
   },
-  "p45": {
+  "p51": {
    "src": "arithmetic",
    "weights_24d2": 402653184,
    "L": 32768,
@@ -710,7 +710,7 @@
    "attention_over_weights": 0.6666666666666666,
    "attention_share": 0.4
   },
-  "p46": {
+  "p52": {
    "src": "arithmetic",
    "c_assumed": 20,
    "bytes_per_element": 2,
@@ -731,16 +731,22 @@
      "other_GiB": 5.0,
      "ratio": 12.8
     }
-   ]
+   ],
+   "korthikanti": {
+    "src": "literature",
+    "where": "arXiv:2205.05198, MLSys 2023, eq. for one layer: 34 sbh + 5 a s^2 b bytes",
+    "c_equivalent": 17.0,
+    "L_cross": 870.4
+   }
   },
-  "p48": {
+  "p54": {
    "src": "arithmetic",
    "L": 4096,
    "score_elements_per_layer": 536870912,
    "online_softmax_numbers_per_layer": 262144,
    "ratio": 2048.0
   },
-  "p54": {
+  "p61": {
    "src": "arithmetic",
    "uniform_share": {
     "t=4": 0.25,
