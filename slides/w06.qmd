@@ -394,7 +394,7 @@ Fedus §2.2 · Thinking Machines blog 2025-09 · Misconception 4: "nondeterminis
 {{< include assets/w06/notebook.inline.qmd >}}
 
 ::: {.footer}
-the week's second metaphor · W2 p6 · W1 p79 · fails at "summary" and at "which layers"
+the week's second metaphor · W1 p79 · fails at "summary" and at "which layers"
 :::
 
 ## At a glance: linear attention
@@ -1051,7 +1051,7 @@ MiniMax team post 2025-10-29 · Misconception 9: "SSMs replace Transformers / hy
 | **iso-FLOPs** (same compute per token) | MoE over dense | more parameters for the same FLOPs: knowledge bought with memory, which this row does not charge for |
 | **iso-parameters** (same $N_{\text{total}}$) | dense over MoE | dense uses all of $N$ every token; the MoE uses $\rho N$ |
 | **iso-latency / iso-throughput** | depends on the serving stack | all-to-all, batch size, kernel maturity: two engines can swap the ranking |
-| **iso-tokens, same tokenizer** | the control everyone forgets (W2 p54) | a tokenizer changes the token count and the per-token loss at once |
+| **iso-tokens, same tokenizer** | the control everyone forgets (W2 p59) | a tokenizer changes the token count and the per-token loss at once |
 | **recall tasks vs. perplexity** | full attention on recall; hybrids on throughput | the hybrid ratio decides recall (p37); perplexity hides it (Zoology) |
 
 : {tbl-colwidths="[26,24,50]"}
@@ -1061,7 +1061,7 @@ First question for any table: **what did this row hold fixed?** Second: was the 
 :::
 
 ::: {.footer}
-Clark 2022 · Abnar 2025 · W2 p54 · W4 p62 · Misconception 10: "results compare directly"
+Clark 2022 · Abnar 2025 · W2 p59 · W4 p62 · Misconception 10: "results compare directly"
 :::
 
 ## One MoE, two opponents: what each "iso" leaves out

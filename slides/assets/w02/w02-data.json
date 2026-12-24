@@ -660,6 +660,22 @@
     "in_corpus": true,
     "oov_chars": []
    },
+   "newest": {
+    "tokens": [
+     "newest_"
+    ],
+    "trace": [
+     "n e w e s t _",
+     "ne w e s t _",
+     "ne w e s t_",
+     "ne w e st_",
+     "new e st_",
+     "new est_",
+     "newest_"
+    ],
+    "in_corpus": true,
+    "oov_chars": []
+   },
    "west": {
     "tokens": [
      "w",
@@ -807,7 +823,9 @@
    },
    "newest": {
     "count": 13,
-    "canonical": null
+    "canonical": [
+     "newest_"
+    ]
    },
    "widest": {
     "count": 4,
@@ -1561,8 +1579,8 @@
   }
  },
  "worked": {
-  "note": "keys are page numbers in the 89-slide w02.qmd (2026-12-22)",
-  "p12": {
+  "note": "keys are page numbers in the 96-slide w02.qmd (2026-12-24)",
+  "p15": {
    "src": "measured: fertility (W1 demo 2 rehearsal)",
    "tokens_per_char_qwen": 0.675,
    "bytes_per_token_qwen": 4.45,
@@ -1570,14 +1588,14 @@
    "chars": 209,
    "bytes": 627
   },
-  "p22": {
+  "p26": {
    "src": "made_up bits; bytes from unicode.scripts (Tâi-lô line, NFD 26 / NFC 22)",
    "bits": 22,
    "bpb_over_nfd": 0.85,
    "bpb_over_nfc": 1.0,
    "understated_by": 0.15
   },
-  "p39": {
+  "p44": {
    "src": "arithmetic, ours: a binary source that repeats its last symbol with probability 0.9 (first-order Markov, stationary 1/2-1/2); unigram over fixed blocks of n symbols costs (1 + (n-1)h)/n bits per symbol",
    "stay": 0.9,
    "entropy_rate_bits": 0.469,
@@ -1588,7 +1606,7 @@
     "8": 0.535
    }
   },
-  "p42": {
+  "p47": {
    "src": "made_up unigram probabilities for the 9 lattice tokens; products and shares computed",
    "p": {
     "ne": 0.1,
@@ -1681,15 +1699,15 @@
    "bits_all": 6.8,
    "gap_bits": 0.58
   },
-  "p51": {
-   "src": "arithmetic, ours: shapes from ledger.share (p53's figure), V from demo 1 (Mistral v0.3 tokenizer; Qwen3.8 config.json), tokens for p10's paragraph from fertility. Compute for one pass over the same text, not loss; two real tokenizers, not one family at two sizes",
+  "p53": {
+   "src": "arithmetic, ours: shapes from ledger.share (p58's figure), V from demo 1 (Mistral v0.3 tokenizer; Qwen3.8 config.json), tokens for p13's paragraph from fertility. Compute for one pass over the same text, not loss; two real tokenizers, not one family at two sizes",
    "V_small": 32768,
    "V_big": 248320,
    "bytes_per_token": [
     2.31,
     4.45
    ],
-   "tokens_p10": [
+   "tokens_p13": [
     272,
     141
    ],
@@ -1720,18 +1738,18 @@
     }
    ]
   },
-  "p52": {
-   "src": "arithmetic; batch 8 and L 4096 are made_up, V from p51, 4 bytes per float32",
+  "p57": {
+   "src": "arithmetic; batch 8 and L 4096 are made_up, V from p53, 4 bytes per float32",
    "batch": 8,
    "L": 4096,
    "GiB_V_big": 30.3,
    "GiB_V_small": 4.0
   },
-  "p60": {
+  "p65": {
    "src": "arithmetic on ledger.per_byte",
    "bytes_ratio_same_tokens": 1.93
   },
-  "p64": {
+  "p70": {
    "src": "rule \\p{N}{1,3} applied by group_l2r / group_r2l, not a tokenizer run",
    "a": "1234567",
    "b": "76543",
@@ -1755,7 +1773,7 @@
     ]
    ]
   },
-  "p70": {
+  "p75": {
    "src": "measured: demos/w02_d1_fertility/runs/rehearsal/table.json premium (Traditional Chinese / English tokens, same paragraph)",
    "premium": {
     "gpt2": 2.85,
@@ -1767,7 +1785,7 @@
     "breeze": 0.83
    }
   },
-  "p78": {
+  "p84": {
    "src": "measured: same table.json, zh_city row",
    "mistral": 272,
    "breeze": 146,

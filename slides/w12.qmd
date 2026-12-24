@@ -460,7 +460,7 @@ The corpus is in English. The same question is asked in English, in Mandarin, an
 
 ::: {.fragment}
 ::: {.claim}
-No cell is zero. But BM25's **first** passage, for all 48 questions in Mandarin and in Taiwanese (Han), is the same one: W2's Chinese paragraph (W2 p10). In an English corpus, 的 is a rare term.
+No cell is zero. But BM25's **first** passage, for all 48 questions in Mandarin and in Taiwanese (Han), is the same one: W2's Chinese paragraph (W2 p13). In an English corpus, 的 is a rare term.
 :::
 :::
 
@@ -866,7 +866,7 @@ $c = 200$, $\ell = 30$, no overlap: **14.5%**. With $o = 29$: never cut, and the
 :::
 
 ::: {.footer}
-our arithmetic · W2 p6: the tokenizer is the model's retina — a chunk is retrieval's
+our arithmetic · W2 p4: a token is the model's smallest unit; a chunk is retrieval's
 :::
 
 ## "There is a best chunk size"

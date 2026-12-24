@@ -45,6 +45,73 @@ format:
           </script>
 ---
 
+## The slip says 12 · 7. How many r's did the customer say?
+
+::: {.ask}
+The drink shop has a new ordering machine. You make the drinks **behind a wall**: all you get is the slip. How many letters **r** were in what the customer said? Show it **with your fingers**.
+:::
+
+{{< include assets/w02/slip.inline.qmd >}}
+
+::: {.fragment}
+::: {.claim}
+Ten times as long to think would not help. **The r's are not on the paper.**
+:::
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** every word has its own button, so two numbers are two words. The next slide corrects this.
+:::
+:::
+
+::: {.footer}
+The shop is made up · slips-data.json
+:::
+
+## Count the buttons: what gets a number of its own?
+
+{{< include assets/w02/slip-count.inline.qmd >}}
+
+::: {.fragment fragment-index=4}
+::: {.ask}
+The shop next door buys the same machine, buttons 13 and 14 included. Will **its** slips get shorter too?
+:::
+:::
+
+::: {.fragment fragment-index=5}
+::: {.claim}
+**No.** Next door they drink *full sugar, no ice*: 13 and 14 are never pressed, and 24 presses stay 24. Two buttons counted on **their own** slips would make it 14.
+:::
+:::
+
+::: {.footer}
+Corrects p2: one word, two buttons — and one button, six words · made-up shop, slips-data.json
+:::
+
+## Swap the words: the ordering machine becomes a tokenizer
+
+| the drink shop | a language model | its name today |
+|:---|:---|:---|
+| the ordering machine | a program that stands between your text and the model | the **tokenizer** |
+| one button | one piece of text that has a number | a **token** |
+| the number on the slip | what the model receives in its place | the token's **id** |
+| all the buttons on the machine | every piece that has a number | the **vocabulary**: $V$ pieces |
+| the slips you counted to make new buttons | the text the pieces were counted on | the tokenizer's **corpus** |
+| you, behind the wall | the part that learns to write, from numbers alone | the **model** |
+
+::: {.fragment}
+**Where the shop stops being like a language model:**
+
+- the shop's first buttons are whole words; a tokenizer starts from **single letters** (p36, p43)
+- you can walk round the wall and look at the buttons. Can the model? (p68)
+- you would learn a new machine in a week. What would it take a trained model? (p83)
+:::
+
+::: {.footer}
+Everything today is in these six rows: come back here whenever a word gets in the way
+:::
+
 # Who decided what the model reads? Two loose ends from last week {.section-title}
 
 ## Where we are: week 2 of 14
@@ -69,34 +136,47 @@ W1 p8, p36, p58–p62 · right panel: W1 demo 2 rehearsal, 2026-09-20
 
 {{< include assets/w02/problem-map.inline.qmd >}}
 
+::: {.fragment fragment-index=2}
 ::: {.claim}
-The model never sees your text. It sees what one trained object sends up — and that object is **fitted before** the model and **paid for** by it.
+The model never sees your text, only the numbers. What gets a number was settled **before** the model existed, by counting **somebody's** text.
+:::
+:::
+
+::: {.fragment fragment-index=3}
+::: {.firstpic}
+**Think of it this way first:** what is not in the numbers, the model cannot know. Corrected on p68.
+:::
 :::
 
 ::: {.footer}
-Pipeline: p21 · the four token counts: p11 · three questions, three parts · half-time: p46
+A real one: Qwen3.8's tokenizer on five characters, measured · words-w02.json (opening)
 :::
 
-## The tokenizer is the model's retina
+## Today's route: three whys, and what lies between them
 
-The model never sees your text. It sees what the tokenizer sends up.
+{{< include assets/w02/route.inline.qmd >}}
 
-- The retina's resolution is **not uniform**: dense for English, coarser for Chinese, coarser still for characters outside the Basic Multilingual Plane
-- It is fitted **before** the model is trained — and **after training, replacing it costs almost as much as regrowing the visual cortex**
-- Where the metaphor fails: a retina is passive. A tokenizer is **trained on a corpus**, so its biases are the corpus's, not the language's
-
-::: {.claim}
-Tokenization is the design decision that is **most expensive to fix after training** — not impossible, but every route back means paying for training again.
+::: {.small}
+A slide tagged **Advanced** goes one level deeper. None of the three whys depends on it.
 :::
 
-## What you should be able to do by the end of today
+::: {.footer}
+Why 1: p12–p23 · why 2: p34–p50 · half-time: p51 · why 3: p67–p77 · votes: p19, p41, p53, p68, p83
+:::
 
-1. **Hand-compute** BPE merges on a toy corpus, read a reference implementation, and state what BPE, WordPiece and Unigram each **optimize**
-2. Draw the **four-stage pipeline** and say which stage decides digits, spaces and special tokens
-3. Tell **byte-level BPE** from **byte fallback**, and give the UTF-8 cost of a CJK (Chinese–Japanese–Korean) character under each
-4. Explain why vocabulary size is a **scaling-law variable**, and fill three rows of the ledger: $2Vd$, the unit of $D$, cost per byte
-5. Diagnose at least four **tokenization-caused failures** — and for each, say whether the evidence is mechanistic or correlational
-6. Compare the three routes for a **short-changed language**: extend the vocabulary, transplant the tokenizer, or drop tokens
+## What you should be able to say by the end of today
+
+**The three whys**
+
+1. Why the same paragraph costs one model almost **twice** as many tokens as another — and what to divide by before you compare
+2. Why the dictionary holds **pieces**, not letters and not whole words — and what happens to a word it has never seen
+3. Why a model that writes whole essays can **miscount the letters** in one word
+
+**Three more, to know where to find**
+
+4. The bill: three rows of the ledger, and how big a dictionary should be
+5. Which failures are really the tokenizer's doing, and how strong the evidence is for each
+6. What it takes to change the dictionary of a model that is already trained
 
 ## Notation for today: one text, three counts
 
@@ -117,9 +197,9 @@ Tokenization is the design decision that is **most expensive to fix after traini
 bold: sequences and matrices · italic: scalars · $t$ is a token here, $t_i$ the $i$-th one · $\log_2$ for bits
 :::
 
-# How many tokens does one paragraph cost? Demo 1: one paragraph, many tokenizers {.section-title}
+# Why 1: why does the same paragraph cost one model twice as much? {.section-title}
 
-## Read it first: the paragraph every number today is measured on
+## Read it first: the paragraph behind every number today
 
 ::: {.gen .read}
 清晨六點半，城市還沒完全醒來。巷口的早餐店已經亮起燈，老闆一邊煎蛋餅，一邊和熟客聊著昨晚的颱風消息。捷運站裡，通勤的人們低頭滑著手機，有人在讀新聞，有人在回訊息，也有人只是閉著眼睛，想多偷幾分鐘的睡眠。公車站牌旁，一位老先生慢慢地把雨傘收好，抬頭看了看天空：雲層很厚，但風已經小了。對許多人來說，這只是再平凡不過的星期三；可是對剛搬來這座城市的學生而言，每一個轉角都像是一個還沒讀完的句子，等著他們自己去補上後面的字。
@@ -137,10 +217,10 @@ Before any number: how many tokens would a modern model spend on this paragraph?
 
 | tokenizer | tokens | tokens / character | bytes / token | relative cost |
 |:---|---:|---:|---:|---:|
-| Qwen3.8 27B (byte-level BPE, Chinese-heavy) | **141** | 0.675 | 4.45 | 1.00 |
-| Gemma 4 26B-A4B (multilingual, ~260k vocabulary) | 164 | 0.785 | 3.82 | 1.16 |
-| Mistral 7B v0.3 (SentencePiece, 32k, English-heavy) | 272 | 1.301 | 2.31 | 1.93 |
-| ByT5 (every byte is a token) | 627 | 3.000 | 1.00 | 4.45 |
+| Qwen3.8 27B (248k pieces, many of them Chinese) | **141** | 0.675 | 4.45 | 1.00 |
+| Gemma 4 26B-A4B (about 260k pieces, many languages) | 164 | 0.785 | 3.82 | 1.16 |
+| Mistral 7B v0.3 (32k pieces, mostly English) | 272 | 1.301 | 2.31 | 1.93 |
+| ByT5 (no pieces: every byte is a token) | 627 | 3.000 | 1.00 | 4.45 |
 
 ::: {.claim}
 The same text costs $\mathbf{1.9\times}$ more on one modern model than another — and the byte model marks the ceiling: $T \leq B$, always.
@@ -156,10 +236,10 @@ Measured on this laptop, 2026-09-20 (W1 demo 2 rehearsal) · ByT5 row is arithme
 |:---|:---|:---|
 | same language, **which tokenizer** is cheaper? | $\dfrac{T}{\#\text{chars}}$ tokens per character | Chinese has no ready-made "word"; characters are the stable unit |
 | **compression** across tokenizers | $\bar{b} = \dfrac{B}{T}$ bytes per token | same $T$ and $B$ as last week; the ledger uses this one |
-| **across languages**, same content | token-count ratio on a **parallel** corpus | bytes would smuggle in last week's *byte premium* |
+| **across languages**, same content | token-count ratio on a **parallel** text | the same content already takes a different number of bytes in each language: the *byte premium* |
 
 ::: {.claim}
-Never divide by bytes when comparing languages — the byte premium is a property of UTF-8, not of the tokenizer.
+Never divide by bytes when comparing languages: the byte premium belongs to UTF-8, not to the tokenizer.
 :::
 
 ::: {.footer}
@@ -171,7 +251,7 @@ Petrov et al. (NeurIPS 2023) call the cross-language ratio the *tokenization pre
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p11 compared four tokenizers on one paragraph. The live table widens both axes: tokenizers old and new, English-heavy and Chinese-heavy, one extended for Traditional Chinese — and texts that are not ordinary Chinese prose. |
+| **Why** | p14 compared four tokenizers on one paragraph. The live table widens both axes: tokenizers old and new, English-heavy and Chinese-heavy, one extended for Traditional Chinese — and texts that are not ordinary Chinese prose. |
 | **What runs** | Tokenizers only, no model weights: nine of them on this laptop's CPU, a few seconds. Eight texts — the paragraph, its English and Simplified versions, Taiwanese in Han characters and in Tâi-lô (NFC and NFD), Hakka with 𠊎, eight lines of Python, two numbers — one row at a time, with two tokenizers' cuts painted underneath. |
 | **Watch for** | Mistral and Breeze side by side: the same base vocabulary before and after 29,873 Traditional Chinese tokens. And the rows that are not prose — NFC against NFD, 𠊎, code, digits. |
 :::
@@ -213,23 +293,53 @@ Predict, before the numbers land: which column is cheapest for the Chinese rows?
 Demo 1 · live · Breeze = Mistral's vocabulary + 29,873 Traditional Chinese tokens
 :::
 
-## Traditional vs Simplified: same language, same meaning, different bill
+## Vote: “the tokenizer that is cheapest on one text is cheapest on the rest”
 
-::: {.gen}
-[the same sentence, two scripts]{.n}
-清晨六點半，城市還沒完全醒來。　／　清晨六点半，城市还没完全醒来。
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
-- Nothing linguistic changed. Two characters differ in **glyph** only
-- Every tokenizer in the table gives a **different** ratio between the two rows — some favour one script, some the other
-- The only thing that differs between them is **what the tokenizer's training corpus contained**
+::: {.claim .warn .fragment}
+**False.** A tokenizer is cheap on text that looks like the text its pieces were **counted on**, and only there.
+:::
+
+::: {.fragment}
+| tokens for the same text | Qwen3.8 | Breeze | GPT-4o | Mistral |
+|:---|---:|---:|---:|---:|
+| the paragraph, Traditional | **141** | 146 | 193 | 272 |
+| the paragraph, Simplified | **129** | 176 | 175 | 244 |
+| Taiwanese, in characters | 63 | **58** | 79 | 103 |
+| Taiwanese, in Tâi-lô letters | 24 | 30 | **23** | 30 |
+
+::: {.small}
+Breeze is Mistral plus 29,873 pieces made for **Traditional** Chinese. On the paragraph, 64 of its tokens hold two characters or more; on the Simplified version, 38.
+:::
+:::
+
+::: {.footer}
+Why 1 · demo 1 rehearsal, 2026-09-20 · words-w02.json (cut)
+:::
+
+## Traditional vs Simplified: same language, same meaning, different bill
+
+| one sentence | in Traditional characters | in Simplified characters |
+|:---|:---|:---|
+| **Qwen3.8** | 清晨 · 六 · 點 · 半 · ， · 城市 · 還沒 · 完全 · 醒 · 來 · 。 | 清晨 · 六 · **点半** · ， · 城市 · 还没 · 完全 · **醒来** · 。 |
+| | **11** tokens | **9** tokens |
+| **Breeze** | 清晨 · 六 · **點半** · ， · 城市 · **還沒** · 完全 · **醒來** · 。 | 清晨 · 六 · 点 · 半 · ， · 城市 · 还 · 没 · 完全 · 醒 · 来 · 。 |
+| | **9** tokens | **12** tokens |
+
+: {tbl-colwidths="[12,43,45]"}
+
+- Nothing linguistic changed: four characters differ, in **glyph** only
+- 點半 has a number of its own at Breeze, 点半 at Qwen3.8: each comes up often in the text **that** company counted
 
 ::: {.claim}
 A tokenizer does not know Chinese. It knows the **frequency table of the text it was fitted on** — and that table has a script bias baked in.
 :::
 
 ::: {.footer}
-Numbers: the live table (demo 1)
+Measured 2026-12-24 · words-w02.json (scripts) · Breeze's leading-space token not counted
 :::
 
 ## Two scripts for one Taiwanese sentence — and the cost of a tone mark
@@ -251,10 +361,10 @@ Two identical-looking strings, four bytes apart. **Orthography is a cost decisio
 :::
 
 ::: {.footer}
-NFC = Normalization Form C (canonical composition), NFD = Form D (canonical decomposition) · Python `unicodedata` · each 16-byte row has one 4-byte character
+NFC, NFD = Unicode Normalization Form C (composed), Form D (decomposed)
 :::
 
-## `[UNK]` is the floor that lies; the byte model is the ceiling that does not
+## `[UNK]` is the floor that lies; the byte model is the ceiling that does not {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -263,7 +373,7 @@ NFC = Normalization Form C (canonical composition), NFD = Form D (canonical deco
 - Character vocabulary, no fallback
 - 𠊎 → `[UNK]` — one token, **and the bytes are gone**
 - `decode(encode(x)) ≠ x`: the tokenizer is **lossy** on this text
-- Last week's condition (a) for bits-per-byte fails: the model **never pays** for those four bytes, so its BPB reads artificially low
+- Bits per byte is only fair when nothing is lost. Here the model **never pays** for those four bytes, so its BPB reads artificially low
 :::
 ::: {.column width="50%"}
 **ByT5** on the same sentence
@@ -280,27 +390,26 @@ Between the floor and the ceiling sit all the real tokenizers — and where each
 :::
 
 ::: {.footer}
-Condition (a) from W1 p37 · fertility rows for 台語 and 客語 on the live table
+Lossless: condition 1 on W1 p37 (advanced) · fertility rows for 台語 and 客語 on the live table
 :::
 
-## Misconception 1: "a token is a character" — or "a token is a word"
+## A token is a string that came up often — not a character, not a word
 
-What the live table just showed, all at once:
+On the paragraph we have been measuring:
 
-- A frequent two-character word is often **one** token — the tokenizer did not "understand" it; it was frequent
-- A rare character is **two or three** tokens; a character outside the BMP is **three or four**
-- Punctuation and whitespace are handled differently by every tokenizer on the table
-- Merge boundaries and word boundaries **sometimes coincide, sometimes do not** — a by-product of frequency, not of grammar
+- **Two or three characters, one token**: 清晨, 還沒, 老先生, 慢慢地 — 55 of Qwen3.8's 141 tokens
+- **Half a word stuck to its neighbour**: 口的, out of 巷口的早餐店 — at Qwen3.8 and Gemma 4
+- **One character, three tokens**: 巷, 燈, 颱 at Mistral. 𠊎, the Hakka word for *I*: four, almost everywhere
 
 ::: {.claim}
-"One character, one token" is wrong. "One word, one token" is wrong. What is true: **one frequent byte-string, one token.**
+"One character, one token" is wrong. "One word, one token" is wrong. What is true: **one string that came up often, one token.**
 :::
 
 ::: {.footer}
-Misconception 1 of 10
+Misconception 1 of 10 · words-w02.json (cut)
 :::
 
-# What is inside the box? The four-stage pipeline {.section-title}
+# What is inside the machine, and when does it run? {.section-title}
 
 ## A tokenizer is four objects, and each decides something different
 
@@ -314,7 +423,7 @@ Digits, spaces and punctuation are decided by the **pre-tokenizer** — before a
 Terms are Hugging Face `tokenizers`' — the demo shows these four objects by name
 :::
 
-## The normalizer is lossy — and that has a bits-per-byte consequence
+## The normalizer is lossy — and that has a bits-per-byte consequence {.advanced}
 
 | input | after NFKC | bytes, before $\to$ after |
 |:---|:---|:---|
@@ -324,7 +433,7 @@ Terms are Hugging Face `tokenizers`' — the demo shows these four objects by na
 | café (NFC) | café | $5 \to 5$ |
 
 - After NFKC, full-width and half-width are **the same thing** to the model; `decode` cannot bring the original back. NFC does less: it only unifies precomposed vs. decomposed forms — the Tâi-lô case
-- Condition (a) again: a normalizing tokenizer's bits-per-byte must divide by the bytes **after** normalization
+- So when such a tokenizer is scored in bits per byte, divide by the bytes **after** normalization
 
 ::: {.claim}
 Normalization is the one stage where the model is allowed to see **less** than you typed — decide deliberately, and measure with the right bytes.
@@ -343,7 +452,7 @@ NFKC = Normalization Form KC (compatibility composition) · Qwen3.8 applies NFC 
 | Qwen (2023–) | `\p{N}` — one digit per token | `1` `2` `3` `4` `5` `6` `7` | no grouping to get wrong; sequences $3\times$ longer on numbers |
 
 ::: {.claim}
-Inconsistent splitting was fixed by a regex. **Direction** was not — and that is what demo 3 (p67) will measure.
+Inconsistent splitting was fixed by a regex. **Direction** was not — and that is what demo 3 (p73) will measure.
 :::
 
 ::: {.footer}
@@ -375,7 +484,7 @@ The vocabulary has two kinds of entries: those the text can reach, and those onl
 :::
 
 ::: {.footer}
-Hooks: W8 (supervised fine-tuning, SFT — its data format is this template), W13 (injection) · ChatML shown; families differ
+W8: supervised fine-tuning (SFT) uses this format · W13: injection · ChatML; families differ
 :::
 
 ## Fitted once, run at every step: the tokenizer's three moments
@@ -383,16 +492,22 @@ Hooks: W8 (supervised fine-tuning, SFT — its data format is this template), W1
 {{< include assets/w02/moments.inline.qmd >}}
 
 ::: {.claim}
-**Fitted once, never updated**; the model's $\mathbf{E}$ and $\mathbf{W}_U$ are updated at **every step** against its ids. That asymmetry is the price of changing it later.
+**Fitted once, then frozen.** The model learns from it **at every step**.
+:::
+
+::: {.fragment fragment-index=3}
+::: {.firstpic}
+**Think of it this way first:** once the model starts training, its dictionary can never be changed. Corrected on p83.
+:::
 :::
 
 ::: {.footer}
-merge list: p32–p33 · $2Vd$: p52 · never-updated rows: p69 · decode: p29 · boundary: p45
+merge list: p36–p37 · $2Vd$: p57 · never-updated rows: p74 · decode: p33 · boundary: p50
 :::
 
-# What is the tokenizer the first stage of? Two stages of compression, and how the second pays {.section-title}
+# What is the tokenizer the first stage of? Two stages of compression, and how the second pays {.section-title .advanced}
 
-## BPE is a compression algorithm. The language model is the second stage
+## BPE is a compression algorithm. The language model is the second stage {.advanced}
 
 {{< include assets/w02/twostage.inline.qmd >}}
 
@@ -408,7 +523,7 @@ Two stages of compression: a **fixed dictionary**, then an **adaptive model**. P
 Gage (1994), *C Users Journal* — a magazine article, known here via Sennrich et al.
 :::
 
-## Paying the bits: the interval is the ledger, and the decoder runs the same model
+## Paying the bits: the interval is the ledger, and the decoder runs the same model {.advanced}
 
 {{< include assets/w02/ledger.inline.qmd >}}
 
@@ -420,7 +535,7 @@ A token pays by **shrinking the interval**; the bits are read off once, at the e
 Continues W1 p30 · toy probabilities · integer renormalization (range coding) not drawn
 :::
 
-## Decoding: the same model makes the same cuts, and the number says which one
+## Decoding: the same model makes the same cuts, and the number says which one {.advanced}
 
 {{< include assets/w02/decode.inline.qmd >}}
 
@@ -429,25 +544,25 @@ The decoder never sees the tokens. It runs the LM, cuts the interval the way the
 :::
 
 ::: {.footer}
-Toy vocabulary {a, b, c} · same four chosen probabilities as p28 · 5 bits, bound $\leq 6$
+Toy vocabulary {a, b, c} · same four chosen probabilities as p32 · 5 bits, bound $\leq 6$
 :::
 
-# How is the dictionary built? BPE, by hand {.section-title}
+# Why 2: why does the dictionary hold pieces — not letters, not words? {.section-title}
 
-## At a glance: Byte Pair Encoding (BPE)
+## At a glance: merge what comes up together most (BPE)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Byte Pair Encoding (BPE)** — Gage 1994, *A New Algorithm for Data Compression*, C Users Journal (a magazine article, known here via Sennrich et al.); into NLP by Sennrich, Haddow & Birch, ACL 2016 (arXiv:1508.07909; the full title is on p85). |
-| **The question** | A neural model has a fixed vocabulary, but translation is "an open-vocabulary problem". The 2016 default: a back-off dictionary for unknown words — a patch outside the model. |
-| **The idea** | "encoding rare and unknown words as sequences of subword units": merge the most frequent adjacent pair into one new symbol, repeat, keep the **ordered merge list**. Frequent words become one token; rare ones, pieces that were seen. |
-| **What it added** | A fixed vocabulary that still covers unseen words (gains over the back-off dictionary on WMT 15 En–De and En–Ru, per the abstract). GPT-2 (2019) moved the alphabet to the 256 bytes: every byte string became encodable (p38). |
-| **What it leaves open** | What the merges optimize — frequency, not likelihood or grammar (p37); whether its one segmentation is the only legal one (p40–p45); whether $V$ is free at all (p47–p61). |
+| **The question** | A dictionary has a fixed size. Text does not: new names, typos and foreign words arrive every day — translation is "an open-vocabulary problem". |
+| **The idea** | The drink-shop rule, started from **single letters**: merge the pair that comes up together most, count again, repeat — and keep the **ordered list of merges**. Common words end up as one piece; rare ones are spelled out of pieces. |
+| **What it added** | A dictionary of fixed size that can still write a word it has never seen. In 2019 GPT‑2 started it from the 256 bytes instead of letters: from then on, **any** text can be written (p43). |
+| **What it leaves open** | Whether to count something other than frequency (p42); whether its cut is the only legal one (p45–p50); how big the dictionary should be (p52–p66). |
+| **Its name** | **Byte pair encoding, BPE** — Gage 1994, a compression trick in a programmers' magazine (known here through the next paper); brought to translation models by Sennrich, Haddow & Birch, ACL 2016 (arXiv:1508.07909). |
 :::
 
 ::: {.footer}
-Sennrich et al. 2016 · training: p32 · encoding: p33 · live: p36 · the alphabet: p38
+Sennrich et al. 2016 · training: p36 · encoding: p37 · live: p40 · the alphabet: p43
 :::
 
 ## Training: merge the most frequent adjacent pair, repeat
@@ -479,7 +594,7 @@ Rank = position in the merge list · lowest rank first, leftmost occurrence firs
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p32 trained BPE by hand. If the algorithm is really that loop, a program must reproduce your merge table exactly — and one change to the alphabet should remove `[UNK]` without touching anything else. |
+| **Why** | p36 trained BPE by hand. If the algorithm is really that loop, a program must reproduce your merge table exactly — and one change to the alphabet should remove `[UNK]` without touching anything else. |
 | **What runs** | `bpe_live.py`, standard library only: a skeleton with everything written except `get_pairs`. Live: write it (two loops), run; swap one line in `to_symbols` from characters to UTF-8 bytes, run again; then the same character into `bert-base-chinese`. |
 | **Expect** | Merges 1–3 are $n{+}e\ 13$, $t{+}\_\ 12$, $s{+}t\_\ 9$ — your paper answer; all eight match the reference. Round-trip holds both times. 𠊎: not in the vocabulary under characters; `F0 A0 8A 8E`, no `[UNK]`, under bytes; `[UNK]` from `bert-base-chinese`. |
 :::
@@ -524,7 +639,39 @@ Demo 2 · `demos/w02_d2_bpe` · how it runs · as rehearsed
 Demo 2 · live, on a prepared skeleton · reference implementation handed out after class
 :::
 
-## Three subword algorithms, three objectives
+## Vote: “with a long enough list of words, we would not need pieces”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** The list is never finished: names, typos and new words keep arriving. Pieces do not have to list them. They can **spell** them.
+:::
+
+::: {.fragment}
+| one number for each … | *newest*, common | *west*, never seen while counting |
+|:---|:---|:---|
+| **letter** | n · e · w · e · s · t · _ → **7** numbers | w · e · s · t · _ → **5** |
+| **word** | newest_ → **1** | not on the list: **no number at all** |
+| **piece** (your merges, p36) | newest_ → **1** | w · est_ → **2** |
+
+::: {.small}
+Last week, one word at a time: 5.2% of the words in new text had never been seen, and every halving takes five times the text (W1 p43). It shrinks. It never reaches zero.
+:::
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** every extra piece makes the text shorter, so the more pieces the better. Corrected on p53.
+:::
+:::
+
+::: {.footer}
+Why 2 · w02-data.json (bpe.encode) · "_" marks the end of a word
+:::
+
+## Three subword algorithms, three objectives {.advanced}
 
 ::: {.prose}
 | | BPE | WordPiece | Unigram LM |
@@ -542,19 +689,19 @@ Demo 2 · live, on a prepared skeleton · reference implementation handed out af
 Toy corpus: WordPiece's first merge is `i`+`d` (score $0.50$, seen $2\times$); BPE's `n`+`e` ranks 7th
 :::
 
-## Two ways to kill OOV, and their cost on one character
+## Never seen that character? Two ways to spell it
 
 {{< include assets/w02/bytes.inline.qmd >}}
 
 ::: {.claim}
-Both byte routes are lossless. Only one of them can ever get **cheaper** than four — and only if the corpus paid for it.
+Start from **bytes**, and there is always a way to write it.
 :::
 
 ::: {.footer}
-Byte counts: make_demo_w02.py §1
+BMP: Unicode's Basic Multilingual Plane, its first 65,536 numbers · SIP: plane 2
 :::
 
-## Why subwords work: the trade-off argument, and a harder one
+## Why subwords work: the trade-off argument, and a harder one {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -562,7 +709,7 @@ Byte counts: make_demo_w02.py §1
 
 - Characters: no OOV, but sequences are long — and attention is $O(n^2)$ (W3)
 - Words: short sequences, but OOV and a long sparse tail (W1)
-- Subwords: frequent words become one token, rare words fall back to pieces — **resolution set by data frequency**
+- Subwords: frequent words become one token, rare words fall back to pieces — **frequency decides how finely to cut**
 :::
 ::: {.column width="50%"}
 **The harder claim** (Rajaraman et al., NeurIPS 2024)
@@ -588,15 +735,15 @@ arXiv:2404.08335 · conference title: *An Analysis of Tokenization* (NeurIPS 202
 
 # Is the tokenizer's cut the only legal one? One string, many tokenizations {.section-title}
 
-## The same string has many legal token sequences. The tokenizer emits one
+## The same string has many legal token sequences. The tokenizer emits one {.advanced}
 
 {{< include assets/w02/lattice.inline.qmd >}}
 
 ::: {.footer}
-Left: the toy vocabulary on `nest_` · right: exact count by dynamic programming (DP) · make_demo_w02.py §4
+Left: the toy vocabulary on `nest_` · right: exact count by dynamic programming (DP)
 :::
 
-## The seven paths, scored: one wins, all seven count
+## The seven paths, scored: one wins, all seven count {.advanced}
 
 ::: {.small}
 Toy probabilities for a Unigram model: `ne` $0.10$ · `_` $0.10$ · `e` $0.08$ · `st_` $0.06$ · `n`, `t_`, `est_` $0.05$ · `s`, `t` $0.04$. A segmentation's probability is the product of its tokens': $P(\mathbf{t}) = \prod_i p(t_i)$.
@@ -625,17 +772,17 @@ Before the table: which of the seven paths wins — and does it take nearly ever
 :::
 
 ::: {.footer}
-Toy probabilities, ours · the lattice: p41 · products and shares: `make_demo_w02.py` §8
+Toy probabilities, ours · the lattice: p46 · products and shares: `make_demo_w02.py` §8
 :::
 
-## The string's probability is a sum over segmentations — and we only ever report one term
+## The string's probability is a sum over segmentations — and we only ever report one term {.advanced}
 
 Let $\mathcal{T}(s)$ be every token sequence that decodes to $s$. Then
 
 $$P(s) = \sum_{\mathbf{t} \in \mathcal{T}(s)} P(\mathbf{t}) \;\geq\; P(\mathbf{t}^{\text{canon}})$$
 
 ::: {.small}
-p42's toy table: $0.0090 \geq 0.0060$ — $6.80$ bits true, $7.38$ reported. A language model's gap is far smaller.
+p47's toy table: $0.0090 \geq 0.0060$ — $6.80$ bits true, $7.38$ reported. A language model's gap is far smaller.
 :::
 
 - Perplexity and BPB use the right-hand term only — so **reported BPB is an upper bound** (Cao & Rimell)
@@ -650,7 +797,7 @@ Every number we compared last week was a **lower bound on the probability, an up
 Skeleton only: no estimator here · Cao & Rimell, EMNLP 2021
 :::
 
-## Sampling the segmentation: subword regularization and BPE-dropout
+## Sampling the segmentation: subword regularization and BPE-dropout {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -677,7 +824,7 @@ Both make the model robust to **non-canonical segmentations** — which matters 
 Kudo, ACL 2018 · Provilkov, Emelianenko & Voita, ACL 2020
 :::
 
-## Misconception 2: "the same text always becomes the same tokens"
+## One space at the end of the prompt, and a different token comes next
 
 ::: {.gen}
 [the prompt ends with a space — or does not · ␣ marks one space character]{.n}
@@ -685,57 +832,84 @@ Kudo, ACL 2018 · Provilkov, Emelianenko & Voita, ACL 2020
 :::
 
 - Most tokenizers glue the **leading space onto the following word**: `␣world` is one token, `world` is a different one
-- A prompt that ends in a space forces the model to continue from a segmentation it almost never saw in training
-- Multiple-choice scoring: the logits of `A` and ` A` belong to **different tokens** — W14 meets this as an evaluation bug
-- Same complete string → same tokens; **same word in a different context** → not necessarily
+- A prompt that ends in a space makes the model continue from a cut it almost never saw in training
+- Multiple-choice scoring: `A` and `␣A` are **different tokens**, with different scores — W14 meets this as an evaluation bug
 
 ::: {.claim}
-Tokenization is context-dependent at the boundary. The last character of your prompt can change which tokens are even possible next.
+The same complete text always gives the same tokens. The same **word** does not: it depends on what stands next to it. The last character you type can change what is even possible next.
 :::
 
 ::: {.footer}
 Misconception 2 of 10 · search: *token healing*, *prompt boundary problem* — no paper
 :::
 
-## Half-time: the unit is settled. Next, the bill
+## Half-time: two whys have answers. Next, the bill
 
 ![](assets/w02/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-So far: **what a token is, and who decided.** From here: what that decision costs — in parameters, in compute, and per language.
+So far: **pieces are made by counting, cheap where the text looks familiar, and able to spell anything.** From here: what they cost, and what they hide.
 :::
 
 ::: {.footer}
-p5's picture · part 1: p9–p45 · part 2: p47–p61, p77–p80 · part 3: p62–p76
+p9's picture · why 1: p12–p23 · why 2: p34–p50 · still to come: p52–p86
 :::
 
-# If $D$ is counted in tokens, is $V$ inside the budget? Vocabulary enters the scaling law {.section-title}
+# What do these numbers cost, and how big should the dictionary be? {.section-title}
 
-## At a glance: scaling laws with vocabulary (Tao et al. 2024)
+## Vote: “a bigger dictionary makes the model cheaper to run on Chinese”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on the size of the model.** The text gets shorter, the model gets heavier — and a large model hardly feels it.
+:::
+
+::: {.fragment}
+| from 32,768 pieces to 248,320 | small model: 12 layers, $d = 768$ | large model: 32 layers, $d = 4{,}096$ |
+|:---|---:|---:|
+| tokens in the same Chinese text | $272 \to 141$: $0.52\times$ | $272 \to 141$: $0.52\times$ |
+| parameters, dictionary included | 0.135B → 0.466B: $3.45\times$ | 6.71B → 8.48B: $1.26\times$ |
+| compute to read that text once | $\mathbf{1.79\times}$, dearer | $\mathbf{0.65\times}$, cheaper |
+
+: {tbl-colwidths="[34,33,33]"}
+
+::: {.small}
+Compute = parameters × tokens (W1's $6ND$), with $2Vd$ of the parameters in the dictionary. Mistral's and Qwen3.8's vocabularies, on p13's paragraph. It says what a dictionary costs, not how good the model gets.
+:::
+:::
+
+::: {.footer}
+Corrects p41 · Misconception 3 of 10: "a bigger vocabulary is better" · our arithmetic (worked.p53)
+:::
+
+## At a glance: how big should the dictionary be? {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Scaling laws with vocabulary** — Tao et al., *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies*, NeurIPS 2024 (arXiv:2407.13623). |
 | **The question** | Scaling laws fit $N$ and $D$ (W1's $6ND$; W7) and leave $V$ to habit — 32K for Llama 2. "We investigate how vocabulary size impacts LLM scaling laws": is there a compute-optimal $V$, and does it move with $N$? |
 | **The idea** | Split $N$ into $N_{\text{nv}}$ and $N_{\text{v}} = Vd$; count data in **characters**, so the same text is $D(V)$ tokens; at fixed compute, find the $V$ where shorter sequences stop paying for more embedding rows — "three complementary approaches" to one optimum. |
 | **What it added** | $V^*$ exists and grows with the model — "with larger models requiring larger vocabularies" — but more slowly than $N$. The abstract's one number: Llama2-70B's optimal $V$ "should have been at least 216K", seven times its 32K. |
-| **What it leaves open** | The fitted form stays in the paper (p50); whether compression moves the *whole* curve is a one-source 2026 claim (p60); whether fewer tokens is the right target (p61). |
+| **What it leaves open** | The fitted form stays in the paper (p56); whether compression moves the *whole* curve is a one-source 2026 claim (p65); whether fewer tokens is the right target (p66). |
+| **Its name** | **Scaling laws with vocabulary** — Tao et al., *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies*, NeurIPS 2024 (arXiv:2407.13623). |
 :::
 
 ::: {.footer}
-Tao et al. 2024 · the U-curve: p49 · the derivation: p50 · in numbers: p51 · the ledger: p52–p55
+Tao et al. 2024 · in numbers: p53 · the U-curve: p55 · the derivation: p56 · the ledger: p57–p60
 :::
 
-## Vocabulary size is a scaling-law variable, not a preprocessing detail
+## Vocabulary size is a scaling-law variable, not a preprocessing detail {.advanced}
 
 {{< include assets/w02/vocab_u.inline.qmd >}}
 
 ::: {.footer}
-Misconception 3 of 10: "a bigger vocabulary is better" · Tao et al., NeurIPS 2024 (main paper)
+Schematic · Tao et al., NeurIPS 2024 (main paper) · two points of it, in numbers: p53
 :::
 
-## The derivation skeleton: one first-order condition
+## The derivation skeleton: one first-order condition {.advanced}
 
 1. Write the loss as a function of three things: $\mathcal{L}(N_{\text{nv}},\, N_{\text{v}},\, D)$, with $N_{\text{v}} = V d$
 2. Fix the compute: $C \approx 6\,(N_{\text{nv}} + N_{\text{v}})\, D$ — every parameter, embedding or not, costs the same FLOPs per token
@@ -749,33 +923,6 @@ Step 3 is the whole point: once $D$ depends on $V$, the tokenizer is inside the 
 
 ::: {.footer}
 Skeleton only — the fitted form and the exponent are in Tao et al. (arXiv:2407.13623)
-:::
-
-## The two forces, in numbers: one text, two vocabularies, two model sizes
-
-::: {.small}
-One pass over the same Chinese text costs $C \approx 6\,(N_{\text{nv}} + 2Vd)\,D(V)$. Swap the vocabulary from $V = 32{,}768$ (Mistral) to $V = 248{,}320$ (Qwen3.8): on p10's paragraph $272 \to 141$ tokens, so $D$ falls to $0.52\times$.
-:::
-
-::: {.ask}
-Before the last column: does the bigger vocabulary make this pass cheaper, or dearer?
-:::
-
-| model shape | $N$ at $V = 32{,}768$ | $N$ at $V = 248{,}320$ | $D$ | $C$, same text |
-|:---|---:|---:|---:|---:|
-| small: 12 layers, $d = 768$ | 0.135B | 0.466B ($3.45\times$) | $0.52\times$ | [$\mathbf{1.79\times}$]{.fragment fragment-index=1} |
-| large: 32 layers, $d = 4{,}096$ | 6.71B | 8.48B ($1.26\times$) | $0.52\times$ | [$\mathbf{0.65\times}$]{.fragment fragment-index=1} |
-
-: {tbl-colwidths="[30,18,24,12,16]"}
-
-::: {.fragment fragment-index=2}
-::: {.claim}
-The same swap makes the small model's pass **79% dearer** and the large model's **a third cheaper**. $V$ sits in the formula twice, pulling opposite ways — which pull wins depends on $N_{\text{nv}}$.
-:::
-:::
-
-::: {.footer}
-Arithmetic, ours: compute only, not loss — not Tao et al.'s experiment · shapes: p53 · tokens: p11
 :::
 
 ## The ledger, week 2: three rows the tokenizer owns
@@ -793,14 +940,14 @@ $V$ vocabulary size · $d$ model width · $\bar{b} = B/T$ bytes per token, this 
 :::
 
 ::: {.claim}
-A tokenizer with low $\bar{b}$ on your language makes you pay **three times**: more parameters spent on it, less text per training token, and more FLOPs per byte at inference.
+Low $\bar{b}$ on your language is paid for **twice**: less text per training token, more FLOPs per byte at inference. Raising $\bar{b}$ takes a bigger dictionary, and that is **row one**.
 :::
 
 ::: {.footer}
 Ledger master: W1 p16 · today's three rows are new; the other six keep their W1 entries
 :::
 
-## The vocabulary's share of the parameters — and why small models are mostly embedding
+## The vocabulary's share of the parameters — and why small models are mostly embedding {.advanced}
 
 {{< include assets/w02/vocab_share.inline.qmd >}}
 
@@ -860,12 +1007,12 @@ English: eight tokenizers within $1.10\times$. Chinese: $2.26\times$ apart, even
 :::
 
 ::: {.footer}
-p10's paragraph: demo 1 rehearsal 2026-09-20 · cl100k: tiktoken 0.14.0, 2026-12-18
+p13's paragraph: demo 1 rehearsal 2026-09-20 · cl100k: tiktoken 0.14.0, 2026-12-18
 :::
 
-## 6.5 billion of what? One corpus, eight readings
+## 6.5 billion of what? One corpus, eight readings {.advanced}
 
-| the corpus, read as … | if it tokenizes like p10's paragraph |
+| the corpus, read as … | if it tokenizes like p13's paragraph |
 |:------------------|-----------:|
 | cl100k tokens (**as reported**) | 6.5 billion |
 | o200k or Llama 3 tokens | 3.9 billion |
@@ -875,22 +1022,22 @@ p10's paragraph: demo 1 rehearsal 2026-09-20 · cl100k: tiktoken 0.14.0, 2026-12
 | UTF-8 bytes | 12.8 billion |
 
 - Counts compare only on **one** ruler; the release does not say 0.6 billion used it too
-- Not neutral between scripts either: p10 in Simplified is 274 cl100k tokens, not 319
+- Not neutral between scripts either: p13 in Simplified is 274 cl100k tokens, not 319
 
 ::: {.claim}
 "6.5 billion" is one reading on one ruler: the same corpus reads 2.9 to 6.5 billion tokens. Report characters or bytes, and name the ruler.
 :::
 
 ::: {.footer}
-$6.5 \times 10^{9} \times$ (tokens on p10) / 319 · one paragraph scaled up: an order of magnitude only
+$6.5 \times 10^{9} \times$ (tokens on p13) / 319 · one paragraph scaled up: an order of magnitude only
 :::
 
-## The total as a scoreboard: what else it pays for
+## The total as a scoreboard: what else it pays for {.advanced}
 
 | what changes | does a reviewer see it? | cl100k tokens |
 |:------------------|:-------:|-----------:|
-| a Tâi-lô sentence (p17), NFC → NFD | no | 25 → 39 ($1.56\times$) |
-| a zero-width space (U+200B) after every character of p10 | no | 319 → 529 ($1.66\times$) |
+| a Tâi-lô sentence (p21), NFC → NFD | no | 25 → 39 ($1.56\times$) |
+| a zero-width space (U+200B) after every character of p13 | no | 319 → 529 ($1.66\times$) |
 | the same document, published twice | only if someone looks | 319 → 638 ($2.00\times$) |
 | the language: Hakka or Taiwanese Han text instead of Mandarin | — | 1.73 or 1.67 vs 1.53 per character |
 
@@ -907,14 +1054,14 @@ A total that is neither normalized nor deduplicated pays for encoding and repeti
 Goodhart's law: a measure made a target stops measuring · counts: tiktoken 0.14.0, 2026-12-18
 :::
 
-## What the report — and the award — could do instead
+## What the report — and the award — could do instead {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
 | **Name the ruler** | `cl100k_base` and the counting script; several rulers when comparing corpora. Takes out: readings nobody can compare |
-| **Normalize** | NFC, then drop format characters (Unicode category Cf) — *not* NFKC, which turns the full-width comma `，` into `,` (p22). On p58: 39 → 25, 529 → 319 |
-| **Deduplicate** | before counting: exact hashes, then near-duplicates (MinHash, W7). On p58: 638 → 319 |
+| **Normalize** | NFC, then drop format characters (Unicode category Cf) — *not* NFKC, which turns the full-width comma `，` into `,` (p26). On p63: 39 → 25, 529 → 319 |
+| **Deduplicate** | before counting: exact hashes, then near-duplicates (MinHash, W7). On p63: 638 → 319 |
 | **Count characters** | and bytes, per language, with tokens as a secondary column. Takes out: the ruler's bias between languages |
 | **Rank per language** | if the aim is scarce text. Takes out: bulk outranking rare text |
 :::
@@ -929,7 +1076,7 @@ Count what any trainer can use — normalized, deduplicated text, in characters 
 This course's suggestions, not any agency's rules · the after-fix counts are measured, 2026-12-18
 :::
 
-## Compute-optimal tokenization (2026): a strong claim, a single preprint
+## Compute-optimal tokenization (2026): a strong claim, a single preprint {.advanced}
 
 - **Claim** (Limisiewicz et al., arXiv:2605.01188, May 2026): parameters should scale with data measured in **bytes**, not tokens — so a tokenizer's compression ratio **shifts the whole compute-optimal curve**
 - Pedagogical value: it moves the tokenizer from *preprocessing* into *architecture design*, one step past Tao et al.
@@ -945,7 +1092,7 @@ Teach it as *a clear argument worth following*, not as a settled result. The dif
 Misconception 4 of 10: "the tokenizer is preprocessing" — half refuted, half open
 :::
 
-## Is compression even the right target? Two papers that disagree — read them as a pair
+## Is compression even the right target? Two papers that disagree — read them as a pair {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -972,22 +1119,48 @@ Fertility is a **cost** metric, not a **quality** metric. Misconception 5: "fewe
 Misconception 5 of 10 · arXiv:2403.06265 and 2402.18376 · reading-question 4, both answers
 :::
 
-# What does the model fail to see? A tour of the failures {.section-title}
+# Why 3: why can a model that writes essays miscount the r's in one word? {.section-title}
 
-## At a glance: *Tokenization counts* (Singh & Strouse 2024)
+## Vote: “it never sees the letters, so it can never count the r's”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on what it picked up elsewhere.** No r arrives with the question. But a model can learn how a token is spelled, and still be bad at using it.
+:::
+
+::: {.fragment}
+| | *strawberry*, in “How many r's are in strawberry?” |
+|:---|:---|
+| **Mistral 7B** receives | **19161 · 15001** — the two pieces *straw* and *berry* |
+| **GPT-4o**, **Qwen3.8**, **Gemma 4** receive | **101830** · **70135** · **35324** — one number each |
+
+: {tbl-colwidths="[42,58]"}
+
+- **What it knows**: from a token's row in $\mathbf{E}$ alone, a small classifier can tell which letters the token holds
+- **What it does badly**: most models "seem to know the spelling of their tokens", yet "fail to use this information effectively"
+:::
+
+::: {.footer}
+Why 3 · corrects p8 · Misconception 7 of 10 · Kaushal & Mahowald 2022 · CUTE 2024
+:::
+
+## At a glance: change only how the digits are grouped {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Tokenization counts** — Singh & Strouse, *Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs*, arXiv:2402.14903 (2024, preprint). An intervention study, not a method — the one demo 3 measures. |
 | **The question** | When a frontier model gets a multi-digit sum wrong, is that weak reasoning — or the pre-tokenizer? "we study the effect this choice has on numerical reasoning through the use of arithmetic tasks". |
 | **The idea** | Change nothing but the grouping: the tokenizer's left-to-right `\p{N}{1,3}` against "right-to-left tokenization (enforced by comma separating numbers at inference time)", on GPT-3.5 and GPT-4. |
 | **What it added** | Right-to-left grouping "leads to largely improved performance". The left-to-right errors are stereotyped — computations "systematic rather than approximate": a representational cause, not noise. |
-| **What it leaves open** | The gap shrinks with scale — larger models "override this tokenization-dependent inductive bias" — so how much is tokenizer, how much training? This room's measurement on an 8B model, with a per-digit control (p65–p67); W10. |
+| **What it leaves open** | The gap shrinks with scale — larger models "override this tokenization-dependent inductive bias" — so how much is tokenizer, how much training? This room's measurement on an 8B model, with a per-digit control (p71–p73); W10. |
+| **Its name** | **Tokenization counts** — Singh & Strouse, *Tokenization counts: the impact of tokenization on arithmetic in frontier LLMs*, arXiv:2402.14903 (2024, preprint). An intervention study, not a method. |
 :::
 
 ::: {.footer}
-Singh & Strouse 2024 · mechanism: p64 · measured here: p65–p67 · control: Qwen3 8B
+Singh & Strouse 2024 · mechanism: p70 · measured here: p71–p73 · control: Qwen3 8B
 :::
 
 ## Digits: the grouping runs one way, the carry runs the other
@@ -995,11 +1168,11 @@ Singh & Strouse 2024 · mechanism: p64 · measured here: p65–p67 · control: Q
 {{< include assets/w02/digits.inline.qmd >}}
 
 ::: {.claim}
-Singh & Strouse (2024): forcing right-to-left groups with commas **raises arithmetic accuracy** in frontier models. A **partly mechanistic** cause of bad arithmetic — not the whole cause.
+Singh & Strouse (2024): forcing right-to-left groups with commas **raises arithmetic accuracy** in frontier models. So the cut is **one cause** of bad arithmetic — not the only one.
 :::
 
 ::: {.footer}
-Misconception 6 of 10 · arXiv:2402.14903 (rules: its §3) · measured on the next slide
+Misconception 6 of 10 · arXiv:2402.14903 (rules: its §3) · measured on p73
 :::
 
 ## Before Demo 3: commas, measured on one model
@@ -1007,7 +1180,7 @@ Misconception 6 of 10 · arXiv:2402.14903 (rules: its §3) · measured on the ne
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p64: the digit grouping runs left to right while the carry runs right to left, and commas flip the grouping (Singh & Strouse). Measure it: the same model, the same sums, only the writing changes. |
+| **Why** | p70: the digit grouping runs left to right while the carry runs right to left, and commas flip the grouping (Singh & Strouse). Measure it: the same model, the same sums, only the writing changes. |
 | **What runs** | Llama 3.1 8B (4-bit MLX), whose pre-tokenizer cuts `1234567` into `123` `456` `7` — not Qwen, which splits per digit; Qwen3 8B is the control. Random 4-, 7- and 10-digit additions written three ways: (A) as written, (B) with commas, (C) a space between digits. 20 problems per cell live; the rehearsal used 50. Thinking off — with it on, the model rewrites the digits itself (W10). |
 | **Watch for** | How the gap between (A) and (B) changes with the number of digits — and whether the control shows it. And what (C), one digit per token, does. |
 :::
@@ -1036,37 +1209,14 @@ Demo 3 · `demos/w02_d3_digits` · how it runs · as rehearsed
 | 7 | | | |
 | 10 | | | |
 
+: {tbl-colwidths="[10,27,29,34]"}
+
 ::: {.ask}
 Predict before the numbers land: which column is highest, and which is lowest?
 :::
 
 ::: {.footer}
 Demo 3 · live: 20 problems per cell · rehearsal 2026-09-20: 50 per cell, both models 4-bit MLX
-:::
-
-## Misconception 7: "it cannot count the r's in *strawberry* because it cannot see letters"
-
-::: {.columns}
-::: {.column width="50%"}
-**Half right**
-
-- The input really has no letters: `straw` `berry` are two opaque integer ids
-- Reversing a word, finding the $k$-th letter, counting a letter — all require information that is not in the input sequence
-:::
-::: {.column width="50%"}
-**Half wrong**
-
-- Kaushal & Mahowald (NAACL 2022): word pieces "robustly encode character-level information" — a probe recovers it from the embeddings
-- Edman, Schmid & Fraser, CUTE (EMNLP 2024): most models "seem to know the spelling of their tokens" and still "fail to use this information effectively to manipulate text"
-:::
-:::
-
-::: {.claim}
-Say "the representation makes it hard", not "it is impossible". The failure is in operating on characters, not in having them.
-:::
-
-::: {.footer}
-Misconception 7 of 10
 :::
 
 ## Glitch tokens: in the tokenizer's corpus, not in the model's
@@ -1086,13 +1236,13 @@ arXiv:2405.05417 · the original discovery was a blog post — search *SolidGold
 
 ## Cross-language: the same content, a different bill, and it is not about ability
 
-- Petrov et al. (NeurIPS 2023): the same sentence across languages, through the same tokenizer, yields **very different token counts** — a *tokenization premium* that can be large
+- Petrov et al. (NeurIPS 2023): the same sentence across languages, through the same tokenizer, yields **very different token counts** — a *tokenization premium*, "up to 15 times in some cases"
 - The premium turns directly into: **API cost** (billed per token), **latency** (decode is per token), and **usable context** (the window is in tokens)
-- It compounds with last week's byte premium (UTF-8 bytes per character), which is why the cross-language measure is a token ratio on parallel text, not bytes
+- It is measured as a token ratio on **parallel text**, not per byte: the same content already takes a different number of bytes in each language (p15)
 - A measured, mechanistic disparity — before any question of model quality
 
 ::: {.small}
-Ours (p15), Traditional Chinese ÷ English tokens: GPT-2 $2.85$ · Mistral $1.55$ · o200k $1.19$ · Gemma 4 $1.02$ · Qwen3.8 $0.86$.
+Ours (p18), Traditional Chinese ÷ English tokens: GPT-2 $2.85$ · Mistral $1.55$ · o200k $1.19$ · Gemma 4 $1.02$ · Qwen3.8 $0.86$.
 :::
 
 ::: {.claim}
@@ -1100,10 +1250,10 @@ Two users asking the same question in two languages are charged **different pric
 :::
 
 ::: {.footer}
-arXiv:2305.15425 · its multipliers are not quoted here · ours: demo 1, 2026-09-20
+arXiv:2305.15425; the 15 is from its abstract · ours: demo 1, 2026-09-20
 :::
 
-## Two more, briefly: code indentation and morphology
+## Two more, briefly: code indentation and morphology {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
@@ -1142,9 +1292,9 @@ Same root cause each time: token boundaries are frequency boundaries, and freque
 Reading-question 4, applied five times — the answer differs, and that is the point
 :::
 
-# Bigger tokens, or no tokens? After BPE {.section-title}
+# Bigger tokens, or no tokens? After BPE {.section-title .advanced}
 
-## Direction one: bigger tokens — SuperBPE crosses the whitespace
+## Direction one: bigger tokens — SuperBPE crosses the whitespace {.advanced}
 
 - Ordinary BPE never merges across a pre-tokenizer boundary, so `of the` is always at least two tokens
 - SuperBPE (Liu et al., COLM 2025): train BPE normally first, then **lift the whitespace boundary** and keep merging — *superword* tokens like `by the way` appear
@@ -1159,7 +1309,7 @@ The cheapest gain left in tokenization may be **relaxing a rule the pre-tokenize
 arXiv:2503.13423 · this is *not* tokenizer-free; it is BPE with one constraint removed
 :::
 
-## Direction two: no tokens — from bytes to learned chunks
+## Direction two: no tokens — from bytes to learned chunks {.advanced}
 
 ::: {.prose}
 | | idea | what it costs | what it buys |
@@ -1176,7 +1326,7 @@ arXiv:2503.13423 · this is *not* tokenizer-free; it is BPE with one constraint 
 Misconception 8 of 10: "tokenizer-free has replaced BPE" — active, not a deployed default · BLT = Byte Latent Transformer
 :::
 
-## When is dropping the tokenizer worth it?
+## When is dropping the tokenizer worth it? {.advanced}
 
 | consider it when | because |
 |:---|:---|
@@ -1190,44 +1340,73 @@ Tokenizer-free is not "better" — it is a **different point on the same trade-o
 :::
 
 ::: {.footer}
-Hook: W6 (hierarchical and state-space-model, SSM, architectures) holds the "hide the length" half of this
+W6: hierarchical and state-space-model (SSM) architectures, the "hide the length" half of this
 :::
 
-# What if your language is short-changed? Three routes back {.section-title}
+# The model is trained. Can its dictionary still be changed? {.section-title}
+
+## Vote: “swap the tokenizer of a trained model, and you pay for training again”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True**, at least in part, on every route we know. The model learned what the **old** numbers mean. Under a new dictionary it is reading another shop's slips.
+:::
+
+::: {.fragment}
+| the slip Mistral sends for *strawberry* | 19161 | 15001 |
+|:---|:---|:---|
+| looked up in Mistral's own dictionary | **straw** | **berry** |
+| … in GPT-4o's | minister | relative |
+| … in Qwen3.8's | vehicle | Foot |
+| … in Gemma 4's | lap | ocker |
+
+: {tbl-colwidths="[50,25,25]"}
+
+::: {.small}
+$\mathbf{E}$ and $\mathbf{W}_U$ hold one row per number (p29). Change what the numbers mean, and every row carries the wrong name.
+:::
+:::
+
+::: {.footer}
+Corrects p29 · measured 2026-12-24 · words-w02.json (swap)
+:::
 
 ## Three routes back, and what each one costs
 
 ::: {.prose}
 | route | example | what you pay | what you get |
 |:---|:---|:---|:---|
-| **Extend the vocabulary**, then continue pre-training (CPT) | Chinese-LLaMA (+20k tokens on LLaMA); **Breeze-7B**: Mistral's 32,000 $\to$ 61,872 (+29,873 Traditional Chinese) | new embeddings start from zero — CPT compute to fill them; risk to the base model's abilities (W8: catastrophic forgetting) | Breeze's report: $\approx 2\times$ compression and $\approx 2\times$ speed on Traditional Chinese |
-| **Transplant the tokenizer** | Zero-Shot Tokenizer Transfer (Minixhofer, Ponti & Vulić, 2024): a hypernetwork predicts embeddings for a new vocabulary | a small gap to the original; the paper says under 1B tokens of continued training closes most of it; validated up to 7B | swap the retina without retraining the cortex — almost |
-| **Drop the tokenizer** | ByT5 → H-Net (previous section) | longer sequences; a new architecture | no vocabulary to be short-changed by |
+| **Extend the vocabulary**, then continue pre-training (CPT) | Chinese-LLaMA (+20k tokens on LLaMA); **Breeze-7B**: Mistral's 32,000 $\to$ 61,872 (+29,873 Traditional Chinese) | new rows start from zero; filling them took Breeze 650 GB of text and 7,000 GPU-hours. Risk: the base model forgets (W8) | Breeze's report: $\approx 2\times$ compression and $\approx 2\times$ speed on Traditional Chinese |
+| **Transplant the tokenizer** | Zero-Shot Tokenizer Transfer (Minixhofer, Ponti & Vulić, 2024): a hypernetwork predicts embeddings for a new vocabulary | a small gap to the original; the paper says under 1B tokens of continued training closes most of it; validated up to 7B | a new dictionary without retraining the rest — almost |
+| **Drop the tokenizer** | ByT5 → H-Net (p80, advanced) | longer sequences; a new architecture | no dictionary left to be unfair |
 :::
 
 ::: {.footer}
 Misconception 9 of 10: "cannot be changed after training" — it can, at a price
 :::
 
-## Misconception 10: "Traditional Chinese is weak because there is less training data"
+## Two causes, two fixes: too little text, or cut too fine
 
-- Data volume is a major cause — nobody disputes it
-- But fertility is a **second, independent, measurable** cause: it eats context, cost and effective sequence length at once — today's ledger rows
-- Keeping the two apart is what lets you decide **which one to invest in**: Breeze-7B invested in the second alone and reported $\approx 2\times$ gains without touching the first
-- Today's table is the diagnostic: if your language's row is expensive, that cost exists **whatever** the training data was
+- Traditional Chinese has less training text. That is a real cause, and a major one
+- A dictionary that cuts it into small pieces is a **second, separate, measurable** cause: it eats context, money and speed at once (p57–p60)
+- Look at your language's row in the live table (p18). If it is expensive, that cost is there **whatever** the training data was
+- Kept apart, you can decide which one to pay for. More text alone does not repair the cut; a new dictionary alone does not supply the text
 
 ::: {.claim}
-"Less data" and "worse retina" are different problems with different fixes — and only one of them is visible in a loss curve.
+“Too little text” and “cut too fine” are different problems with different fixes — and only one of them is visible in a loss curve.
 :::
 
 ::: {.footer}
-Misconception 10 of 10
+Misconception 10 of 10: "Traditional Chinese is weak because there is less training data"
 :::
 
 ## The gap: nobody has measured this systematically — which makes it a project
 
 - What exists: numbers measured **in passing** in individual model reports (Breeze-7B's compression ratio is the clearest)
-- What does not exist: a **systematic comparison** of tokenizers on Traditional Chinese, 台語 and 客語 — across scripts (漢字 / 台羅 / 白話字), across normalizations, across the extension and transfer routes
+- What does not exist: a **systematic comparison** of tokenizers on Traditional Chinese, 台語 and 客語 — across scripts (漢字 / 台羅 / 白話字), across ways of storing a tone mark, across the routes on p84
 - Related resources are **evaluation** sets, not tokenizer studies: TMLU (arXiv:2403.20180), TMMLU+ (arXiv:2403.01858)
 - Today's live table is therefore a **measurement this room made**, not a citation — and a term project could turn it into one
 
@@ -1240,6 +1419,24 @@ Term-project hardware is a 16 GB CUDA card — a tokenizer study needs none of i
 :::
 
 # Where this goes {.section-title}
+
+## The three whys, asked again
+
+::: {.ask}
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
+:::
+
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · Why does the same paragraph cost one model twice as much as another? | [Each dictionary was counted on different text. What often came together there has a number of its own, so it is cheap; everything else is cut up (p14, p19).]{.fragment fragment-index=1} |
+| **2** · Why does the dictionary hold pieces — not letters, not words? | [Letters run long; a list of words is never finished. Pieces keep the common short and can still spell the rest, down to single bytes (p36, p41, p43).]{.fragment fragment-index=2} |
+| **3** · Why can a model write essays and miscount the r's in one word? | [It gets numbers, and the letters are not in them. A spelling must be learned elsewhere, called up, and only then counted (p8, p68).]{.fragment fragment-index=3} |
+:::
+
+::: {.footer}
+The same three questions as p9
+:::
 
 ## Ten things this week said no to (1 of 2)
 
@@ -1263,15 +1460,15 @@ Term-project hardware is a 16 GB CUDA card — a tokenizer study needs none of i
 | **7** · It cannot count the r's: no letters | Half right; embeddings encode spelling, and the failure is in operating on it, not in having it | W14 |
 | **8** · Tokenizer-free has replaced BPE | ByT5 → MegaByte → BLT → H-Net is active; in 2026 not a deployed default | W6 |
 | **9** · A tokenizer cannot be changed | It can, at a price: extend the vocabulary + CPT, transplant it (ZeTT), or drop it | W8 |
-| **10** · Traditional Chinese: too little data | Fertility is a second, independent, measurable cause; only one of the two shows in a loss curve | W7, W11 |
+| **10** · Traditional Chinese: too little data | Fertility is a second, independent, measurable cause; only one of the two shows in a loss curve | W7, W14 |
 : {tbl-colwidths="[28,62,10]"}
 :::
 
 ## Next week: attention — the operation that reads the tokens
 
-- Today decided **what the units are**. Next week: how a model lets every unit look at every other — attention as a soft dictionary lookup, and as differentiable routing
-- The ledger's KV-cache row gets its first number in the opening ten minutes: for a 7B model at 32k context in FP16 it is exactly 16 GiB — **the whole project card**
-- The first of three times this course will catch the same mistake: an attention weight is a readable intermediate, not an explanation
+- Today decided **what the units are**. Next week: how a model lets every unit look at every other, and still finds what matters
+- The ledger's KV-cache row gets its first number: for a 7B model at 32k context in FP16 it is exactly 16 GiB — **the whole project card**
+- And a question to bring along: every token gets a *weight* that says how much it was read. Does that weight **explain** the answer?
 
 ::: {.ask}
 Before then: **JM3 Vol I ch 7**, first half (the 2026-08-19 release), and **RAS ch 3**. To consolidate today: **JM3 ch 2** and **ZZM ch 7** — the latter is the only chapter on our list that treats Chinese segmentation.
@@ -1290,7 +1487,7 @@ Two weeks in, two things the model never chose: the unit, and — next week — 
 
 **Vocabulary and compute** · Tao et al., *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies*, NeurIPS 2024 (arXiv:2407.13623) · Limisiewicz et al., *Compute Optimal Tokenization*, arXiv:2605.01188 (May 2026 preprint — the only source for its claim) · Ali et al., *Tokenizer Choice For LLM Training: Negligible or Crucial?*, arXiv:2310.08754 · Goldman et al., *Unpacking Tokenization*, Findings of EMNLP 2024 (arXiv:2403.06265) · Schmidt et al., *Tokenization Is More Than Compression*, EMNLP 2024 (arXiv:2402.18376) · Brown et al., *Language Models are Few-Shot Learners*, NeurIPS 2020 — model shapes quoted from Table 2.1 · Kaplan et al., *Scaling Laws for Neural Language Models*, arXiv:2001.08361 — the non-embedding parameter count
 
-**Data and figures** · Fertility rows: the 209-character paragraph and 61-character 台語 text written for this course (W1 demo 2), tokenized on this laptop 2026-09-20; ByT5 rows are byte counts. UTF-8, NFC/NFD and NFKC figures computed with Python's `unicodedata`. The toy BPE corpus, its merges, the segmentation lattice and the digit examples are computed by scripts written for this course. The vocabulary-share curve is arithmetic on quoted model shapes; the vocabulary U-curve is a schematic, not a measurement. The worked examples marked *toy* or *ours* (p39, p42, p43, p51) are arithmetic written for this course, not results from the papers beside them.
+**Data and figures** · Fertility rows: the 209-character paragraph and 61-character 台語 text written for this course (W1 demo 2), tokenized on this laptop 2026-09-20; ByT5 rows are byte counts. UTF-8, NFC/NFD and NFKC figures computed with Python's `unicodedata`. The drink shop, its buttons and its orders are made up; the presses are counted. The ids of *strawberry* and the cuts on p8, p20, p23 and p83 were measured with demo 1's tokenizers on 2026-12-24. The toy BPE corpus, its merges, the segmentation lattice and the digit examples are computed by scripts written for this course. The vocabulary-share curve is arithmetic on quoted model shapes; the vocabulary U-curve is a schematic, not a measurement. The worked examples marked *toy* or *ours* (p44, p47, p48, p53) are arithmetic written for this course, not results from the papers beside them.
 :::
 
 ## Sources (2 of 2)
@@ -1302,7 +1499,7 @@ Two weeks in, two things the model never chose: the unit, and — next week — 
 
 **Short-changed languages** · Cui, Yang & Yao, *Efficient and Effective Text Encoding for Chinese LLaMA and Alpaca*, arXiv:2304.08177 · Hsu et al., *Breeze-7B Technical Report*, arXiv:2403.02712 — an industrial technical report, not peer-reviewed; the compression and speed figures are in its body, not its abstract · Minixhofer, Ponti & Vulić, *Zero-Shot Tokenizer Transfer*, arXiv:2405.07883 · Chen et al., *TMLU*, arXiv:2403.20180 and Tam et al., *TMMLU+*, arXiv:2403.01858 — evaluation resources, not tokenizer studies
 
-**A corpus report (p56–p59)** · Ministry of Digital Affairs (Taiwan), press release on the Taiwan Sovereign AI Training Corpus at one year, 2026-12-07, in Chinese — a government press release, not a paper · Ministry of Digital Affairs, rules of the 2026 corpus contribution awards, July 2026, in Chinese — a government notice; the counting rule is in section II.1.(4) · cl100k counts measured with tiktoken 0.14.0 on this course's own texts, 2026-12-18
+**A corpus report (p61–p64)** · Ministry of Digital Affairs (Taiwan), press release on the Taiwan Sovereign AI Training Corpus at one year, 2026-12-07, in Chinese — a government press release, not a paper · Ministry of Digital Affairs, rules of the 2026 corpus contribution awards, July 2026, in Chinese — a government notice; the counting rule is in section II.1.(4) · cl100k counts measured with tiktoken 0.14.0 on this course's own texts, 2026-12-18
 
 **Search terms, not citations** · token healing · prompt boundary problem tokenization · SolidGoldMagikarp · language models over characters from tokens
 :::
@@ -1311,16 +1508,15 @@ Two weeks in, two things the model never chose: the unit, and — next week — 
 
 | | |
 |:----|:----------------|
-| API | application programming interface: the per-token bill of a hosted model (p70) |
-| BLT | Byte Latent Transformer, Pagnoni et al. 2024: byte patches sized by entropy (p75) |
-| BMP | Basic Multilingual Plane, U+0000–U+FFFF: three UTF-8 bytes per character inside it, four outside (p6) |
-| BOS, EOS | beginning / end of sequence: control tokens the post-processor inserts (p21); `<eos>` is also the decoder's stop (p29) |
-| BPB | bits per byte: stage 2's bits divided by stage 1's bytes (W1; p27) |
-| BPE | Byte Pair Encoding, Gage 1994 / Sennrich et al. 2016 (p31) |
-| ChatML | Chat Markup Language: the `im_start` / `im_end` template family shown (p24) |
-| CJK | Chinese, Japanese, Korean — the ideograph blocks of Unicode (p7) |
-| CPT | continued pre-training: the compute that fills new embedding rows (p78) |
-| CPU | central processing unit: demos 1 and 2 need nothing else (p13) |
+| API | application programming interface: the per-token bill of a hosted model (p75) |
+| BLT | Byte Latent Transformer, Pagnoni et al. 2024: byte patches sized by entropy (p80) |
+| BMP | Basic Multilingual Plane, U+0000–U+FFFF: three UTF-8 bytes per character inside it (for ideographs), four outside (p43) |
+| BOS, EOS | beginning / end of sequence: control tokens the post-processor inserts (p25); `<eos>` is also the decoder's stop (p33) |
+| BPB | bits per byte: stage 2's bits divided by stage 1's bytes (W1; p31) |
+| BPE | Byte Pair Encoding, Gage 1994 / Sennrich et al. 2016 (p35) |
+| ChatML | Chat Markup Language: the `im_start` / `im_end` template family shown (p28) |
+| CPT | continued pre-training: the compute that fills new embedding rows (p84) |
+| CPU | central processing unit: demos 1 and 2 need nothing else (p16) |
 | CUDA | NVIDIA's GPU computing platform (W1) |
 | CUTE | Edman, Schmid & Fraser 2024: a benchmark that separates knowing a spelling from operating on it; the title does not expand the name (p68) |
 
@@ -1328,29 +1524,29 @@ Two weeks in, two things the model never chose: the unit, and — next week — 
 
 | | |
 |:----|:----------------|
-| DP | dynamic programming: the exact count of segmentations (p41) |
-| EM | expectation–maximization: how the Unigram LM fits its $p(t_i)$ (p37) |
+| DP | dynamic programming: the exact count of segmentations (p46) |
+| EM | expectation–maximization: how the Unigram LM fits its $p(t_i)$ (p42) |
 | FLOPs | floating-point operations (W1) |
-| FP16 | 16-bit floating point, 2 bytes per element: next week's cache number (p84; W3) |
-| KV | key–value: the attention cache whose ledger row W3 fills (p84; W3) |
+| FP16 | 16-bit floating point, 2 bytes per element: next week's cache number (p91; W3) |
+| KV | key–value: the attention cache whose ledger row W3 fills (p91; W3) |
 | LLM, LM | (large) language model (W1) |
-| MLX | Apple's array framework for Apple silicon; its authors do not expand the name (p65) |
-| NFC, NFD | Unicode Normalization Form C (canonical composition) and Form D (canonical decomposition): `â` as one code point, or as `a` plus a combining mark (p17) |
-| NFKC | Normalization Form KC, compatibility composition: full-width to half-width, ① to 1 (p22) |
-| OCR | optical character recognition: one source of noisy input (p76) |
-| OOV | out-of-vocabulary: a character the alphabet has no id for (p36) |
+| MLX | Apple's array framework for Apple silicon; its authors do not expand the name (p71) |
+| NFC, NFD | Unicode Normalization Form C (canonical composition) and Form D (canonical decomposition): `â` as one code point, or as `a` plus a combining mark (p21) |
+| NFKC | Normalization Form KC, compatibility composition: full-width to half-width, ① to 1 (p26) |
+| OCR | optical character recognition: one source of noisy input (p81) |
+| OOV | out-of-vocabulary: a character the alphabet has no id for (p40) |
 
 ## Acronyms in this deck, P–Z
 
 | | |
 |:----|:----------------|
-| PPL | perplexity, $2^{\text{bits}/T}$: stage 2's score (W1; p27) |
-| SFT | supervised fine-tuning, W8: the chat template is its data format (p24) |
-| SIP | Supplementary Ideographic Plane, U+20000–U+2FFFF (plane 2): four UTF-8 bytes per character (p38) |
-| SSM | state-space model, W6: the "hide the length" half of tokenizer-free (p76) |
-| TMLU | *Measuring Taiwanese Mandarin Language Understanding*, Chen et al. 2024 — an evaluation suite, not a tokenizer study (p80) |
-| TMMLU+ | Tam et al. 2024, *An Improved Traditional Chinese Evaluation Suite for Foundation Model*; the title does not expand the name (p80) |
-| ULP | unit in the last place: the smallest step between two floating-point numbers (p28) |
-| `[UNK]` | the unknown-word token of a character vocabulary: one id, and the bytes are gone (p18) |
-| UTF-8 | Unicode Transformation Format, 8-bit: 1 byte for a Latin letter, 3 for a BMP ideograph, 4 beyond it (p10) |
-| ZeTT | Zero-Shot Tokenizer Transfer, Minixhofer, Ponti & Vulić 2024 (p78) |
+| PPL | perplexity, $2^{\text{bits}/T}$: stage 2's score (W1; p31) |
+| SFT | supervised fine-tuning, W8: the chat template is its data format (p28) |
+| SIP | Supplementary Ideographic Plane, U+20000–U+2FFFF (plane 2): four UTF-8 bytes per character (p43) |
+| SSM | state-space model, W6: the "hide the length" half of tokenizer-free (p81) |
+| TMLU | *Measuring Taiwanese Mandarin Language Understanding*, Chen et al. 2024 — an evaluation suite, not a tokenizer study (p86) |
+| TMMLU+ | Tam et al. 2024, *An Improved Traditional Chinese Evaluation Suite for Foundation Model*; the title does not expand the name (p86) |
+| ULP | unit in the last place: the smallest step between two floating-point numbers (p32) |
+| `[UNK]` | the unknown-word token of a character vocabulary: one id, and the bytes are gone (p22) |
+| UTF-8 | Unicode Transformation Format, 8-bit: 1 byte for a Latin letter, 3 for a BMP ideograph, 4 beyond it (p13) |
+| ZeTT | Zero-Shot Tokenizer Transfer, Minixhofer, Ponti & Vulić 2024 (p84) |

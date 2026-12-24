@@ -55,7 +55,7 @@ From `runs/rehearsal/zh_city-qwen38-mistral7b.json` (2026-09-20):
 | **bits per byte** | **0.812** | 1.385 |
 | lossless round trip | yes | yes |
 
-Mistral has the **lower perplexity** and the **worse** bits per byte. Its 32k vocabulary breaks most Han characters into three byte tokens, and once the first byte is seen the second and third are nearly certain — many easy tokens pull the per-token average down. Divide the same NLL by bytes instead and Qwen3.8 is better by 0.57 bit per byte. Judging by perplexity alone picks the wrong model; that is the slide.
+Mistral has the **lower perplexity** and the **worse** bits per byte. Its 32k vocabulary has no entry for 31 of the 209 characters and breaks each of them into three byte tokens; once the first byte is seen the second and third are nearly certain, so 62 of its 272 tokens are easy and pull the per-token average down. Divide the same NLL by bytes instead and Qwen3.8 is better by 0.57 bit per byte. Judging by perplexity alone picks the wrong model; that is the slide.
 
 On the Taiwanese paragraph both tokenizers are lossless and both cut 𪜶 into four byte tokens — byte-level fallback at work, the W2 story in advance.
 

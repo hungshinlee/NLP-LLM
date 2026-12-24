@@ -204,7 +204,7 @@ $x$ is conditioned on; $y$ — **with its end token** — is what is predicted.
 :::
 
 ::: {.footer}
-W2 p24 · Qwen's template, simplified · demo 1 (b) prints the real one
+W2 p28 · Qwen's template, simplified · demo 1 (b) prints the real one
 :::
 
 ## The loss, written out: one sum, one mask, two hidden choices
@@ -1093,7 +1093,7 @@ Forgetting is the price of the second entry. Before arguing about it, **measure 
 :::
 
 ::: {.footer}
-McCloskey & Cohen 1989 · Kirkpatrick et al. 2017 · Luo et al. 2025 · W2 p78
+McCloskey & Cohen 1989 · Kirkpatrick et al. 2017 · Luo et al. 2025 · W2 p84
 :::
 
 ## Replay: demo 4 (b) — W1's ruler, a third time
@@ -1120,7 +1120,7 @@ Demo 4 (b) · replay · W1 demo 2 · W7 demo 3 · rehearsed 2026-11-08 (`runs/re
 
 ## A new language needs new rows: W2's debt, paid here
 
-- W2 p78's route back for a short-changed language: **extend the vocabulary, then keep pre-training** — Breeze-7B added 29,873 tokens to Mistral's vocabulary
+- W2 p84's route back for a short-changed language: **extend the vocabulary, then keep pre-training** — Breeze-7B added 29,873 tokens to Mistral's vocabulary
 - every new token brings a **new embedding row that starts from nothing**: $29{,}873 \times 4{,}096 = 122$M new numbers, about three times a whole $r = 16$ adapter on that model. Continued pre-training has to fill them — and the old abilities pay
 - **the side roads do not reach it**: mlx-lm's LoRA wraps the Linears inside the blocks; the embedding and the LM head sit outside (p28)
 - the baseline remedy (Ibrahim et al., TMLR 2024): **re-warm** the learning rate, **re-decay** it, and **replay** some old data — enough to match re-training from scratch, at 405M and 10B
@@ -1131,7 +1131,7 @@ A new language needs new rows in the embedding table — and **LoRA's side roads
 :::
 
 ::: {.footer}
-W2 p83, Misconception 9, returns here · Breeze-7B §2.1 · Ibrahim et al. 2024
+W2 p90, Misconception 9, returns here · Breeze-7B §2.1 · Ibrahim et al. 2024
 :::
 
 ## "Forgot" has three readings — measure them separately
@@ -1322,7 +1322,7 @@ compare with your two lines from p7 · W9: from demonstrations to preferences
 ::: {.prose}
 | Axis | This week |
 |:---|:---|
-| **Representation** | the chat template adds a unit above the token — the **turn**, marked by control tokens (W2 p24); and LoRA represents an **update** as two thin matrices |
+| **Representation** | the chat template adds a unit above the token — the **turn**, marked by control tokens (W2 p28); and LoRA represents an **update** as two thin matrices |
 | **Compute** | all of it training compute — and the bottleneck is **memory capacity**, not FLOPs: LoRA removes 14 of 16 bytes per frozen parameter but only a third of the FLOPs |
 | **Supervision** | the **second entry** is ticked: human demonstrations. The third, human preference, is next week |
 
@@ -1334,7 +1334,7 @@ The model trained this week is next week's **$\pi_{\text{ref}}$**.
 :::
 
 ::: {.footer}
-W1 p19–p20 · W2 p24 · the ledger, next slide
+W1 p19–p20 · W2 p28 · the ledger, next slide
 :::
 
 ## The ledger, week 8: the optimizer row, rewritten

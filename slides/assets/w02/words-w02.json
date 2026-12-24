@@ -1,0 +1,778 @@
+{
+ "made_by": "slides/scripts/measure_words_w02.py",
+ "tokenizers": {
+  "gpt2": "tiktoken 0.14.0 gpt2",
+  "cl100k": "tiktoken 0.14.0 cl100k_base",
+  "o200k": "tiktoken 0.14.0 o200k_base",
+  "llama3": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit @ 241a666dad6c",
+  "qwen38": "mlx-community/Qwen3.8-27B-4bit @ 10c35caafbb8",
+  "gemma4": "mlx-community/gemma-4-26b-a4b-it-4bit @ 0d77464eeb23",
+  "mistral": "mlx-community/Mistral-7B-Instruct-v0.3-4bit @ a4b8f870474b",
+  "breeze": "MediaTek-Research/Breeze-7B-Base-v1_0 @ 0fb8dbfcb88a"
+ },
+ "crosscheck": "token counts of p13's paragraph and its English version equal the demo 1 rehearsal (2026-09-20T14:07:16)",
+ "question": {
+  "text": "How many r's are in strawberry?",
+  "word": "strawberry",
+  "rows": {
+   "gpt2": {
+    "label": "GPT-2",
+    "tokens_in_question": 8,
+    "word_ids": [
+     41236
+    ],
+    "word_pieces": [
+     " strawberry"
+    ]
+   },
+   "cl100k": {
+    "label": "GPT-4 (cl100k)",
+    "tokens_in_question": 8,
+    "word_ids": [
+     73700
+    ],
+    "word_pieces": [
+     " strawberry"
+    ]
+   },
+   "o200k": {
+    "label": "GPT-4o (o200k)",
+    "tokens_in_question": 8,
+    "word_ids": [
+     101830
+    ],
+    "word_pieces": [
+     " strawberry"
+    ]
+   },
+   "llama3": {
+    "label": "Llama 3",
+    "tokens_in_question": 8,
+    "word_ids": [
+     73700
+    ],
+    "word_pieces": [
+     " strawberry"
+    ]
+   },
+   "qwen38": {
+    "label": "Qwen3.8",
+    "tokens_in_question": 8,
+    "word_ids": [
+     70135
+    ],
+    "word_pieces": [
+     " strawberry"
+    ]
+   },
+   "gemma4": {
+    "label": "Gemma 4",
+    "tokens_in_question": 9,
+    "word_ids": [
+     35324
+    ],
+    "word_pieces": [
+     " strawberry"
+    ]
+   },
+   "mistral": {
+    "label": "Mistral 7B",
+    "tokens_in_question": 10,
+    "word_ids": [
+     19161,
+     15001
+    ],
+    "word_pieces": [
+     " straw",
+     "berry"
+    ]
+   },
+   "breeze": {
+    "label": "Breeze 7B",
+    "tokens_in_question": 10,
+    "word_ids": [
+     18393,
+     14233
+    ],
+    "word_pieces": [
+     " straw",
+     "berry"
+    ]
+   }
+  }
+ },
+ "swap": {
+  "sent_by": "mistral",
+  "ids": [
+   19161,
+   15001
+  ],
+  "read_as": {
+   "gpt2": {
+    "label": "GPT-2",
+    "pieces": [
+     " Jobs",
+     "Based"
+    ]
+   },
+   "cl100k": {
+    "label": "GPT-4 (cl100k)",
+    "pieces": [
+     " reload",
+     " PH"
+    ]
+   },
+   "o200k": {
+    "label": "GPT-4o (o200k)",
+    "pieces": [
+     " minister",
+     " relative"
+    ]
+   },
+   "llama3": {
+    "label": "Llama 3",
+    "pieces": [
+     " reload",
+     " PH"
+    ]
+   },
+   "qwen38": {
+    "label": "Qwen3.8",
+    "pieces": [
+     "vehicle",
+     " Foot"
+    ]
+   },
+   "gemma4": {
+    "label": "Gemma 4",
+    "pieces": [
+     " lap",
+     "ocker"
+    ]
+   },
+   "mistral": {
+    "label": "Mistral 7B",
+    "pieces": [
+     " straw",
+     "berry"
+    ]
+   },
+   "breeze": {
+    "label": "Breeze 7B",
+    "pieces": [
+     "erde",
+     "generate"
+    ]
+   }
+  }
+ },
+ "opening": {
+  "text": "清晨六點半",
+  "chars": 5,
+  "bytes": "E6 B8 85 E6 99 A8 E5 85 AD E9 BB 9E E5 8D 8A",
+  "n_bytes": 15,
+  "tokenizer": "qwen38",
+  "ids": [
+   111164,
+   96752,
+   97173,
+   96569
+  ],
+  "pieces": [
+   "清晨",
+   "六",
+   "點",
+   "半"
+  ]
+ },
+ "scripts": {
+  "text": {
+   "traditional": "清晨六點半，城市還沒完全醒來。",
+   "simplified": "清晨六点半，城市还没完全醒来。"
+  },
+  "rows": {
+   "qwen38": {
+    "traditional": {
+     "pieces": [
+      "清晨",
+      "六",
+      "點",
+      "半",
+      "，",
+      "城市",
+      "還沒",
+      "完全",
+      "醒",
+      "來",
+      "。"
+     ],
+     "count": 11,
+     "leading_space_token_not_counted": false
+    },
+    "simplified": {
+     "pieces": [
+      "清晨",
+      "六",
+      "点半",
+      "，",
+      "城市",
+      "还没",
+      "完全",
+      "醒来",
+      "。"
+     ],
+     "count": 9,
+     "leading_space_token_not_counted": false
+    }
+   },
+   "breeze": {
+    "traditional": {
+     "pieces": [
+      "清晨",
+      "六",
+      "點半",
+      "，",
+      "城市",
+      "還沒",
+      "完全",
+      "醒來",
+      "。"
+     ],
+     "count": 9,
+     "leading_space_token_not_counted": true
+    },
+    "simplified": {
+     "pieces": [
+      "清晨",
+      "六",
+      "点",
+      "半",
+      "，",
+      "城市",
+      "还",
+      "没",
+      "完全",
+      "醒",
+      "来",
+      "。"
+     ],
+     "count": 12,
+     "leading_space_token_not_counted": true
+    }
+   }
+  }
+ },
+ "cut": {
+  "zh_city": {
+   "qwen38": {
+    "tokens": 141,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 55,
+    "chars_split_over_several_tokens": 0,
+    "tokens_spent_on_split_chars": 0,
+    "examples_together": [
+     "清晨",
+     "城市",
+     "還沒",
+     "完全",
+     "口的",
+     "早餐",
+     "已經",
+     "亮起",
+     "老闆",
+     "一邊",
+     "昨晚",
+     "颱風",
+     "消息",
+     "捷運",
+     "通勤",
+     "的人",
+     "手機",
+     "有人在",
+     "新聞",
+     "訊息",
+     "也有人",
+     "只是",
+     "眼睛",
+     "分鐘",
+     "睡眠",
+     "車站",
+     "一位",
+     "老先生",
+     "慢慢地",
+     "抬頭",
+     "看了看",
+     "天空",
+     "小了",
+     "許多人",
+     "來說",
+     "平凡",
+     "不過",
+     "星期三",
+     "可是",
+     "城市的",
+     "學生",
+     "而言",
+     "每一個",
+     "都像",
+     "是一個",
+     "的句子",
+     "等著",
+     "他們",
+     "自己去",
+     "面的"
+    ],
+    "examples_split": ""
+   },
+   "breeze": {
+    "tokens": 146,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 64,
+    "chars_split_over_several_tokens": 0,
+    "tokens_spent_on_split_chars": 0,
+    "examples_together": [
+     "清晨",
+     "點半",
+     "城市",
+     "還沒",
+     "完全",
+     "醒來",
+     "早餐",
+     "已經",
+     "亮起",
+     "老闆",
+     "一邊",
+     "蛋餅",
+     "昨晚",
+     "颱風",
+     "消息",
+     "捷運",
+     "通勤",
+     "的人",
+     "低頭",
+     "手機",
+     "有人",
+     "在讀",
+     "新聞",
+     "訊息",
+     "也有",
+     "只是",
+     "眼睛",
+     "分鐘",
+     "睡眠",
+     "車站",
+     "一位",
+     "先生",
+     "慢慢",
+     "地把",
+     "雨傘",
+     "抬頭",
+     "看了",
+     "天空",
+     "許多",
+     "來說",
+     "平凡",
+     "不過",
+     "星期",
+     "可是",
+     "這座",
+     "學生",
+     "而言",
+     "一個",
+     "轉角",
+     "像是",
+     "讀完",
+     "句子",
+     "等著",
+     "他們",
+     "自己",
+     "補上",
+     "後面"
+    ],
+    "examples_split": ""
+   },
+   "gemma4": {
+    "tokens": 164,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 42,
+    "chars_split_over_several_tokens": 0,
+    "tokens_spent_on_split_chars": 0,
+    "examples_together": [
+     "城市",
+     "完全",
+     "口的",
+     "早餐",
+     "已經",
+     "老闆",
+     "消息",
+     "通勤",
+     "的人",
+     "手機",
+     "有人",
+     "新聞",
+     "訊息",
+     "也有",
+     "只是",
+     "眼睛",
+     "分鐘",
+     "睡眠",
+     "車站",
+     "一位",
+     "先生",
+     "慢慢",
+     "看了",
+     "天空",
+     "許多",
+     "來說",
+     "平凡",
+     "不過",
+     "星期",
+     "可是",
+     "城市的",
+     "學生",
+     "而言",
+     "每一個",
+     "是一個",
+     "句子",
+     "他們",
+     "自己",
+     "面的"
+    ],
+    "examples_split": ""
+   },
+   "o200k": {
+    "tokens": 193,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 31,
+    "chars_split_over_several_tokens": 15,
+    "tokens_spent_on_split_chars": 30,
+    "examples_together": [
+     "城市",
+     "完全",
+     "早餐",
+     "，一",
+     "消息",
+     "的人",
+     "手機",
+     "，有",
+     "人在",
+     "新聞",
+     "，也",
+     "有人",
+     "只是",
+     "分鐘",
+     "先生",
+     "天空",
+     "，但",
+     "多人",
+     "星期",
+     "可是",
+     "學生",
+     "而言",
+     "，每",
+     "是一",
+     "自己",
+     "面的"
+    ],
+    "examples_split": "巷燈闆邊煎餅颱裡幾傘抬雲層剛"
+   },
+   "mistral": {
+    "tokens": 272,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 0,
+    "chars_split_over_several_tokens": 31,
+    "tokens_spent_on_split_chars": 93,
+    "examples_together": [],
+    "examples_split": "晨巷燈闆邊煎蛋餅熟昨颱勤讀聞睛偷幾鐘睡眠旁傘抬層厚凡剛搬補"
+   }
+  },
+  "zh_city_hans": {
+   "qwen38": {
+    "tokens": 129,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 61,
+    "chars_split_over_several_tokens": 0,
+    "tokens_spent_on_split_chars": 0,
+    "examples_together": [
+     "清晨",
+     "点半",
+     "城市",
+     "还没",
+     "完全",
+     "醒来",
+     "口的",
+     "早餐",
+     "已经",
+     "亮起",
+     "老板",
+     "一边",
+     "昨晚",
+     "台风",
+     "消息",
+     "通勤",
+     "的人们",
+     "低头",
+     "手机",
+     "有人在",
+     "新闻",
+     "讯息",
+     "也有人",
+     "只是",
+     "眼睛",
+     "几分钟",
+     "睡眠",
+     "车站",
+     "一位",
+     "老先生",
+     "慢慢地",
+     "雨伞",
+     "抬头",
+     "看了看",
+     "天空",
+     "云层",
+     "小了",
+     "许多人",
+     "来说",
+     "这只是",
+     "平凡",
+     "不过",
+     "星期三",
+     "可是",
+     "这座城市",
+     "的学生",
+     "而言",
+     "每一个",
+     "转角",
+     "都像",
+     "是一个",
+     "读完",
+     "的句子",
+     "等著",
+     "他们",
+     "自己去",
+     "后面的"
+    ],
+    "examples_split": ""
+   },
+   "breeze": {
+    "tokens": 176,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 38,
+    "chars_split_over_several_tokens": 2,
+    "tokens_spent_on_split_chars": 6,
+    "examples_together": [
+     "清晨",
+     "城市",
+     "完全",
+     "早餐",
+     "亮起",
+     "老板",
+     "昨晚",
+     "消息",
+     "通勤",
+     "的人",
+     "著手",
+     "有人",
+     "也有",
+     "只是",
+     "眼睛",
+     "睡眠",
+     "一位",
+     "先生",
+     "慢慢",
+     "地把",
+     "看了",
+     "天空",
+     "多人",
+     "平凡",
+     "星期",
+     "可是",
+     "而言",
+     "每一",
+     "像是",
+     "一个",
+     "句子",
+     "等著",
+     "他们",
+     "自己",
+     "面的"
+    ],
+    "examples_split": "饼伞"
+   },
+   "gemma4": {
+    "tokens": 158,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 47,
+    "chars_split_over_several_tokens": 0,
+    "tokens_spent_on_split_chars": 0,
+    "examples_together": [
+     "城市",
+     "还没",
+     "完全",
+     "口的",
+     "早餐",
+     "已经",
+     "老板",
+     "一边",
+     "消息",
+     "通勤",
+     "的人",
+     "手机",
+     "有人",
+     "新闻",
+     "也有",
+     "只是",
+     "眼睛",
+     "分钟",
+     "睡眠",
+     "车站",
+     "一位",
+     "先生",
+     "慢慢",
+     "抬头",
+     "看了",
+     "天空",
+     "许多",
+     "来说",
+     "平凡",
+     "不过",
+     "星期",
+     "可是",
+     "这座",
+     "城市的",
+     "学生",
+     "而言",
+     "每一个",
+     "是一个",
+     "句子",
+     "他们",
+     "自己",
+     "后面的"
+    ],
+    "examples_split": ""
+   },
+   "o200k": {
+    "tokens": 175,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 39,
+    "chars_split_over_several_tokens": 5,
+    "tokens_spent_on_split_chars": 10,
+    "examples_together": [
+     "城市",
+     "完全",
+     "早餐",
+     "已经",
+     "老板",
+     "，一",
+     "消息",
+     "的人",
+     "手机",
+     "，有",
+     "人在",
+     "新闻",
+     "，也",
+     "有人",
+     "只是",
+     "分钟",
+     "先生",
+     "天空",
+     "，但",
+     "多人",
+     "来说",
+     "，这",
+     "不过",
+     "星期",
+     "可是",
+     "学生",
+     "而言",
+     "，每",
+     "一个",
+     "他们",
+     "自己",
+     "面的"
+    ],
+    "examples_split": "巷煎饼伞抬"
+   },
+   "mistral": {
+    "tokens": 244,
+    "chars": 209,
+    "tokens_with_two_or_more_chars": 2,
+    "chars_split_over_several_tokens": 18,
+    "tokens_spent_on_split_chars": 54,
+    "examples_together": [
+     "一个"
+    ],
+    "examples_split": "晨巷煎蛋饼熟昨勤睛偷睡眠旁伞抬厚凡搬"
+   }
+  },
+  "taigi": {
+   "qwen38": {
+    "tokens": 63,
+    "chars": 61,
+    "tokens_with_two_or_more_chars": 5,
+    "chars_split_over_several_tokens": 6,
+    "tokens_spent_on_split_chars": 14,
+    "examples_together": [
+     "少年的",
+     "早就",
+     "一碗",
+     "感覺",
+     "真心"
+    ],
+    "examples_split": "𪜶穡攏袂睏厝"
+   },
+   "breeze": {
+    "tokens": 58,
+    "chars": 61,
+    "tokens_with_two_or_more_chars": 7,
+    "chars_split_over_several_tokens": 1,
+    "tokens_spent_on_split_chars": 4,
+    "examples_together": [
+     "阿公",
+     "少年",
+     "早就",
+     "一碗",
+     "番薯",
+     "感覺",
+     "真心"
+    ],
+    "examples_split": "𪜶"
+   },
+   "gemma4": {
+    "tokens": 62,
+    "chars": 61,
+    "tokens_with_two_or_more_chars": 4,
+    "chars_split_over_several_tokens": 2,
+    "tokens_spent_on_split_chars": 7,
+    "examples_together": [
+     "年的",
+     "早就",
+     "感覺",
+     "真心"
+    ],
+    "examples_split": "𪜶穡"
+   },
+   "o200k": {
+    "tokens": 79,
+    "chars": 61,
+    "tokens_with_two_or_more_chars": 2,
+    "chars_split_over_several_tokens": 18,
+    "tokens_spent_on_split_chars": 38,
+    "examples_together": [
+     "年的",
+     "，就"
+    ],
+    "examples_split": "阮𪜶陣裡穡毋抑攏袂睏厝碗燒燙薯糜覺"
+   },
+   "mistral": {
+    "tokens": 103,
+    "chars": 61,
+    "tokens_with_two_or_more_chars": 0,
+    "chars_split_over_several_tokens": 20,
+    "tokens_spent_on_split_chars": 61,
+    "examples_together": [],
+    "examples_split": "阮講𪜶陣逐穡毋抑攏袂睏厝碗燒燙薯糜覺適"
+   }
+  }
+ }
+}

@@ -42,5 +42,5 @@ revision = ""
 [models.mistral7b]
 repo = "mlx-community/Mistral-7B-Instruct-v0.3-4bit"
 label = "Mistral 7B v0.3"
-note = "32,768 詞、以英文為主；inspect 實測繁中 1.30 token／字（Qwen 0.68），多數漢字退成 3 個 byte token。2024 年的模型，中文能力弱——這正是要的：token 好猜所以 PPL 反而低，BPB 才看得出差距"
+note = "32,768 詞、以英文為主；inspect 實測繁中 1.30 token／字（Qwen 0.68），209 個字裡有 31 個退成 3 個 byte token。2024 年的模型，中文能力弱——這正是要的：token 好猜所以 PPL 反而低，BPB 才看得出差距"
 revision = ""

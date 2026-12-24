@@ -1,0 +1,303 @@
+{
+ "note": "invented for W2: the shop, its buttons and its orders; counts, presses and ways of keying are computed",
+ "buttons": {
+  "1": "bubble tea",
+  "2": "black tea",
+  "3": "green tea",
+  "4": "lemon tea",
+  "5": "full sugar",
+  "6": "half sugar",
+  "7": "berry",
+  "8": "no sugar",
+  "9": "less ice",
+  "10": "no ice",
+  "11": "milk",
+  "12": "straw",
+  "13": "half sugar, less ice",
+  "14": "bubble tea, half sugar, less ice"
+ },
+ "first_slip": [
+  12,
+  7
+ ],
+ "word": "strawberry",
+ "r_in": {
+  "straw": 1,
+  "berry": 2
+ },
+ "r_total": 3,
+ "orders": [
+  [
+   "bubble tea",
+   "half sugar",
+   "less ice"
+  ],
+  [
+   "black tea",
+   "half sugar",
+   "less ice"
+  ],
+  [
+   "bubble tea",
+   "half sugar",
+   "less ice"
+  ],
+  [
+   "lemon tea",
+   "half sugar",
+   "no ice"
+  ],
+  [
+   "green tea",
+   "half sugar",
+   "less ice"
+  ],
+  [
+   "bubble tea",
+   "full sugar",
+   "less ice"
+  ],
+  [
+   "bubble tea",
+   "half sugar",
+   "less ice"
+  ],
+  [
+   "black tea",
+   "no sugar",
+   "no ice"
+  ]
+ ],
+ "slips": [
+  [
+   1,
+   6,
+   9
+  ],
+  [
+   2,
+   6,
+   9
+  ],
+  [
+   1,
+   6,
+   9
+  ],
+  [
+   4,
+   6,
+   10
+  ],
+  [
+   3,
+   6,
+   9
+  ],
+  [
+   1,
+   5,
+   9
+  ],
+  [
+   1,
+   6,
+   9
+  ],
+  [
+   2,
+   8,
+   10
+  ]
+ ],
+ "steps": [
+  {
+   "button": 13,
+   "pair": [
+    6,
+    9
+   ],
+   "times": 5,
+   "runner_up": 3,
+   "presses": 19
+  },
+  {
+   "button": 14,
+   "pair": [
+    1,
+    13
+   ],
+   "times": 3,
+   "runner_up": 1,
+   "presses": 16
+  }
+ ],
+ "slips_after": [
+  [
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    4,
+    6,
+    10
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    1,
+    5,
+    9
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    8,
+    10
+   ]
+  ],
+  [
+   [
+    14
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    14
+   ],
+   [
+    4,
+    6,
+    10
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    1,
+    5,
+    9
+   ],
+   [
+    14
+   ],
+   [
+    2,
+    8,
+    10
+   ]
+  ]
+ ],
+ "presses": [
+  24,
+  19,
+  16
+ ],
+ "words_on_the_longest_button": 6,
+ "next_door": {
+  "orders": [
+   [
+    "bubble tea",
+    "full sugar",
+    "no ice"
+   ],
+   [
+    "bubble tea",
+    "full sugar",
+    "no ice"
+   ],
+   [
+    "bubble tea",
+    "full sugar",
+    "no ice"
+   ],
+   [
+    "bubble tea",
+    "full sugar",
+    "no ice"
+   ],
+   [
+    "green tea",
+    "full sugar",
+    "no ice"
+   ],
+   [
+    "green tea",
+    "full sugar",
+    "no ice"
+   ],
+   [
+    "black tea",
+    "full sugar",
+    "less ice"
+   ],
+   [
+    "lemon tea",
+    "no sugar",
+    "no ice"
+   ]
+  ],
+  "presses_with_this_machine": 24,
+  "own_steps": [
+   {
+    "button": 13,
+    "pair": [
+     5,
+     10
+    ],
+    "times": 6,
+    "runner_up": 4,
+    "presses": 18
+   },
+   {
+    "button": 14,
+    "pair": [
+     1,
+     13
+    ],
+    "times": 4,
+    "runner_up": 2,
+    "presses": 14
+   }
+  ],
+  "presses_with_its_own_buttons": 14
+ },
+ "ways_to_key": {
+  "order": [
+   "bubble tea",
+   "half sugar",
+   "less ice"
+  ],
+  "ways": [
+   [
+    14
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    6,
+    9
+   ]
+  ]
+ }
+}
