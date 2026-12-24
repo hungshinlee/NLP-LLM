@@ -394,7 +394,7 @@ Fedus §2.2 · Thinking Machines blog 2025-09 · Misconception 4: "nondeterminis
 {{< include assets/w06/notebook.inline.qmd >}}
 
 ::: {.footer}
-the week's second metaphor · W2 p6 · W1 p73 · fails at "summary" and at "which layers"
+the week's second metaphor · W2 p6 · W1 p79 · fails at "summary" and at "which layers"
 :::
 
 ## At a glance: linear attention
@@ -568,7 +568,7 @@ With $d_{\text{head}} = 2$: keys $(1, 0)$ and $(0, 1)$ read back exactly. A thir
 :::
 
 ::: {.footer}
-the root shared by Jelassi et al., Zoology and BASED · W1 p73
+the root shared by Jelassi et al., Zoology and BASED · W1 p79
 :::
 
 ## What demo 3 (d) measured — and what "cheaper, worse" gets wrong
@@ -910,13 +910,13 @@ Dao & Gu §6 · mlx-lm `ssm.py` 2026-10-18 · Katharopoulos §3.4
 
 ## Why this recurrence trains in parallel, and where position went
 
-- **W1 p73**: the RNN lost on *parallelism along the sequence*, not on quality; its fixed state was always an asset at inference. In 2024 the training half got solved — minimal LSTMs and GRUs that train in parallel (Feng et al. 2024, a preprint), and SSD: one operation, two algorithms
+- **W1 p79**: the RNN lost on *parallelism along the sequence*, not on quality; its fixed state was always an asset at inference. In 2024 the training half got solved — minimal LSTMs and GRUs that train in parallel (Feng et al. 2024, a preprint), and SSD: one operation, two algorithms
 - the mechanism is p58–p59: the recurrence unrolls into a matmul with a **semiseparable** mask, so a chunk of tokens is one matrix product. What made the LSTM sequential was a *nonlinearity inside the recurrence*; the family of p41 keeps the state update **linear in $\mathbf{S}$**, and that is the whole trick
 - **position**: no $\theta_i$, no $\mathbf{R}_m$, no stamp (W5). Order lives in the recurrence — *what was written first has faded most* — plus a short causal convolution (`short_conv_kernel_size: 4` in Kimi Linear's and Qwen3-Next's configs) for local order
 - so there is nothing to extrapolate and nothing to repair: no PI, no NTK-aware, no YaRN. Length generalisation rides on decay and locality — **a different inductive bias, not an absence of one**
 
 ::: {.footer}
-W1 p73 · W5 p68 · Misconception 7: "a fixed state has no position information"
+W1 p79 · W5 p68 · Misconception 7: "a fixed state has no position information"
 :::
 
 # The bill: when the notebook is smaller, and what it cannot pay {.section-title}

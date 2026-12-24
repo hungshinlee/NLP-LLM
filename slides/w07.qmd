@@ -226,7 +226,7 @@ $$\mathcal{L}(N, D) \;=\; \underbrace{E}_{\text{the data's own entropy}} \;+\; \
 
 | term | survives when | what it is | W1's name for it | at 7B / 140B |
 |:---|:---|:---|:---|:---|
-| $E$ | $N \to \infty$ **and** $D \to \infty$ | the irreducible loss: natural text is random | $H(p)$, the entropy rate (W1 p25) | $1.69$ |
+| $E$ | $N \to \infty$ **and** $D \to \infty$ | the irreducible loss: natural text is random | $H(p)$, the entropy rate (W1 p29) | $1.69$ |
 | $AN^{-\alpha}$ | $D \to \infty$ | the cost of a model with only $N$ parameters | approximation error | $+\,0.18$ |
 | $BD^{-\beta}$ | $N \to \infty$ | the cost of having seen only $D$ tokens | estimation error | $+\,0.31$ |
 
@@ -894,7 +894,7 @@ W1's $n = 8$ closes here — and near-duplicates also lie to the scaling law: $D
 :::
 
 ::: {.footer}
-Lee et al. 2022 · Carlini et al. 2023 (abstracts) · W1 p7, p45
+Lee et al. 2022 · Carlini et al. 2023 (abstracts) · W1 p7, p50
 :::
 
 ## MinHash: one hash's collision probability is the Jaccard

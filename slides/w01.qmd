@@ -143,7 +143,7 @@ Corpus: Shakespeare (public domain), `tinyshakespeare` split · computed for thi
 [$n = 2$]{.num}[where bits-per-byte actually bottoms out]{.lab}
 :::
 ::: {.metric}
-[99.0%]{.num}[unseen at $n = 5$. More data will not fix this]{.lab}
+[99.0%]{.num}[unseen at $n = 5$. Would more text help?]{.lab}
 :::
 :::
 
@@ -171,19 +171,32 @@ Local, global, and fluent-but-false. The first two are solved problems. The thir
 This laptop: 64 GB unified memory, no CUDA · what it cannot run is itself a topic (W11)
 :::
 
-## A lower perplexity is not a better text
+## Vote: “the model with the better score writes the better text”
 
-You just watched this. $n = 4$ read best of the four samples. On held-out text it scored **2.293** bits per byte; $n = 2$ scored **1.861**.
-
-::: {.claim .warn}
-Reading well and predicting well are different measurements, and they ranked the same four models in different orders.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
-- Theis, van den Oord & Bethge (2015): in high dimensions, likelihood and sample quality are largely independent — they construct counterexamples in **both** directions
-- $n = 2$ is the other direction on today's screen: the best bits-per-byte of the four, and text that goes nowhere
+::: {.small}
+The first vote of the course. Show 1, 2 or 3 fingers in front of your chest: no points, no names. If many hands are wrong, I explain it a second way before we move on.
+:::
+
+::: {.claim .warn .fragment}
+**False.** The score says how well a model predicts text it has *not* seen. Nobody asked whether its own text is any good.
+:::
+
+::: {.fragment}
+| the same counting model, looking back | the text it writes | its score on new text (bits per byte, lower is better) |
+|:---|:---|---:|
+| 1 word ($n = 2$) | goes nowhere | **1.861** — the best of all |
+| 3 words ($n = 4$) | reads like Shakespeare | 2.293 |
+| 7 words ($n = 8$) | flawless: it *is* Shakespeare | 3.456 — the worst of all |
+
+Counterexamples exist in both directions: a good score with bad text, and good text with a bad score (Theis et al. 2015).
+:::
 
 ::: {.footer}
-Misconception 1 of 10 · bits-per-byte is defined in Part 3
+$n = 1$ to $8$, w01-data.json · Theis et al. (2015), arXiv:1511.01844 · question 3 on p21
 :::
 
 # What are we building, and how will we keep score? What this course is {.section-title}
@@ -216,16 +229,22 @@ Everything in Part III reads from two objects built in W3–W4:
 By W11 the question is no longer "how does attention work" but "how many bytes does it move per token." You cannot ask the second question until you have built the first.
 :::
 
-## What you should be able to do by the end of today
+## What you should be able to say by the end of today
 
-1. **Write** the n-gram MLE and perplexity, and say why sparsity survives any affordable amount of data
-2. **Explain** how word2vec turns the distributional hypothesis into a loss — and name three ways static embeddings fail
-3. **Identify** the gradient product in BPTT and the seq2seq bottleneck, name the symptom attention was aimed at, and compare recurrence with attention
-4. **State** the language-model–compressor equivalence in bits-per-byte, and where it breaks
-5. **Estimate** a model's training compute from $C \approx 6ND$
+**Three whys**
 
-::: {.claim}
-Item 4 is the one that carries furthest. It comes back in W7, W11 and W12.
+1. Why guessing the next word is **the same job as compressing the text** — and what a loss of zero would mean
+2. Why a table of counts has nothing to say about a phrase it **never saw** — and why a function does
+3. Why a translator had to **look back** at a sentence it had already read
+
+**Three more**
+
+4. What "similar" means to a word vector, and three ways such a vector fails
+5. Which numbers may be compared — perplexity, bits per byte — and what neither of them tells you
+6. What one training run costs: $C \approx 6ND$
+
+::: {.small}
+A slide tagged [Advanced]{.advtag} goes one level deeper. None of the three whys depends on it.
 :::
 
 ## The ledger we refill every week
@@ -250,7 +269,7 @@ $N$ parameters · $D$ training tokens · $L_{\text{in}}$ prompt length · $L$ co
 **Decode is short of bandwidth, not FLOPs** — the KV cache is what fills the road.
 :::
 
-## Where the $6$ in $6ND$ comes from
+## Where the $6$ in $6ND$ comes from {.advanced}
 
 {{< include assets/w01/flops.inline.qmd >}}
 
@@ -334,7 +353,7 @@ You already used question 3 today: the $n = 4$ sample read best, and scored wors
 | $C(\cdot)$ · $c$, $N_c$, $c^{*}$ · $\beta_n$ | a **count** in the training text (**not** compute) · a count, how many types were seen $c$ times, the adjusted count · Heaps' exponent for $n$-grams |
 | $\mathbf{v}_c$, $\mathbf{u}_o$ · $K$, $P_n$ · $\sigma(\cdot)$ · $\mathrm{PMI}$ | word2vec: a centre and a context vector · negatives per pair, their distribution · the sigmoid · pointwise mutual information |
 | $\mathbf{x}_t$, $\mathbf{h}_t$ · $\mathbf{W}$, $\mathbf{U}$ · $\phi$, $\gamma$, $\sigma_{\max}$ | an RNN at step $t$: input, hidden state · its two matrices · the nonlinearity, the bound on its slope, $\mathbf{W}$'s largest singular value (**not** the sigmoid) |
-| $\mathbf{c}_t$ · $\alpha_{ti}$ | the LSTM's cell state — and, from p66, attention's context vector · the weight output step $t$ puts on input $i$ |
+| $\mathbf{c}_t$ · $\alpha_{ti}$ | the LSTM's cell state — and, from p72, attention's context vector · the weight output step $t$ puts on input $i$ |
 
 : {tbl-colwidths="[30,70]"}
 
@@ -342,40 +361,130 @@ You already used question 3 today: the $n = 4$ sample read best, and scored wors
 bold capital: a matrix · bold lower-case: a vector · italic: a scalar · $\log_2$ for bits · the loss is $\mathcal{L}$, never $L$
 :::
 
-## Today's route: five questions, in two halves
+## Guess the drink: yes-or-no questions only
+
+{{< include assets/w01/drinks-menu.inline.qmd >}}
+
+::: {.ask}
+A classmate has just bought **one** of these. You may ask **yes-or-no questions only**. How many until you are certain? Write one number down, then show it with your fingers.
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** every question cuts the menu in half, so four drinks take two questions. The next slide corrects this.
+:::
+:::
+
+::: {.footer}
+The shop, its drinks and its sales are made up · drinks-data.json
+:::
+
+## Count the questions: split the menu, or split the customers
+
+{{< include assets/w01/drinks-count.inline.qmd >}}
+
+::: {.fragment fragment-index=4}
+::: {.ask}
+Both of them practise for a year. Whose number can still come down — and how far?
+:::
+:::
+
+::: {.fragment fragment-index=5}
+::: {.claim}
+**Only the 16, and only to 14.** The extra 2 came from not knowing what sells: practice removes them. The 14 belong to the customers.
+:::
+:::
+
+::: {.footer}
+Corrects p23's first picture: halve the **customers**, not the menu · drinks-data.json
+:::
+
+## Swap the words: the drink shop becomes a language model
+
+| the drink shop | a language model | its name |
+|:---|:---|:---|
+| how often each drink really sells | how often each next word really comes | the data, $p$ |
+| how often the guesser *thinks* it sells | the probability the model gives it | the model, $q$ |
+| questions for one order | $-\log_2 q$ for one word | **bits** |
+| the answers, sent as 1s and 0s | the text, stored as a smaller file | **compression** |
+| 2 questions a customer, on average | what training pushes down | the **loss**, or cross-entropy |
+| 1.75: nobody can do better | what the text itself costs | its **entropy**, $H(p)$ |
+
+::: {.fragment}
+**Where the drink shop stops being like language:**
+
+- a question is a whole question; a bit need not be. **3.17** of them is fine (p30)
+- the shop sells the same four drinks every day; most phrases are **new** (p39)
+- one customer has nothing to do with the next; the next word depends on what came **before** (p65)
+:::
+
+::: {.footer}
+Come back to these six rows whenever a symbol gets in the way
+:::
+
+## Today's route: three whys, and a trap
 
 {{< include assets/w01/route.inline.qmd >}}
 
-::: {.fragment fragment-index=3}
-::: {.claim}
-One thread: **a model that only counts cannot share what it has seen.** Every stop after the second is a way of sharing — parameters, then a state, then a weighted read.
-:::
+::: {.small}
+Each why gets a vote, and so does the trap: p28, p43, p59, p71. A slide tagged **Advanced** goes one level deeper; none of the three whys depends on it.
 :::
 
 ::: {.footer}
-the cold open (p3–p10) is why question 1 comes first · half-time: p58
+Why 1 p27–p37 · Why 2 p38–p51 · the trap p52–p62 · half-time p63 · Why 3 p70–p79
 :::
 
-# What does the training loss actually measure? A language model is a compressor {.section-title}
+# Why 1: why is guessing the next word the same job as compressing the text? {.section-title}
+
+## Vote: “a perfect language model has a loss of zero”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** The best guesser in the shop still asks 1.75 questions. What is left belongs to the text, not to the model.
+:::
+
+::: {.fragment}
+| a counting model from the cold open | bits per word on the text it counted | bits per word on new text |
+|:---|---:|---:|
+| looks back 1 word ($n = 2$) | 5.6 | **8.4** — the best of all |
+| looks back 7 words ($n = 8$) | **0.003** | 15.6 — the worst of all |
+
+The only near-zero here is a model reciting what it has memorized.
+:::
+
+::: {.footer}
+Why 1 · "of all": $n = 1$ to $8$ · the training text against the held-out 10%, w01-data.json
+:::
 
 ## Predicting well and compressing well are the same problem
 
-Give me a distribution over the next token and I can build a code. Arithmetic coding reaches the entropy of that distribution, to within a couple of bits over the whole message.
+Tell me how likely every next word is, and I can write the text down in that many bits. Arithmetic coding gets there to within a couple of bits over the whole message (p30).
 
-$$H(p,q) = -\mathbb{E}_{x\sim p}\big[\log_2 q(x)\big] = H(p) + D_{\mathrm{KL}}(p\,\|\,q) \quad\text{bits per symbol}$$
+$$\underbrace{H(p,q)}_{\text{the loss: } 2} = -\,\mathbb{E}_{x\sim p}\big[\log_2 q(x)\big] = \underbrace{H(p)}_{\text{the text's own: } 1.75} + \underbrace{D_{\mathrm{KL}}(p\,\|\,q)}_{\text{what the model has wrong: } 0.25} \quad\text{bits}$$
 
 ::: {.small}
-A made-up example: four symbols with $p = (\tfrac12, \tfrac14, \tfrac18, \tfrac18)$ cost $H(p) = 1.75$ bits each at best. A model that thinks all four equally likely spends $2$ bits each; the $0.25$ it wastes is $D_{\mathrm{KL}}(p\,\|\,q)$.
+The numbers are the drink shop's: $p = (\tfrac12, \tfrac14, \tfrac18, \tfrac18)$, guessed by someone who thinks all four sell equally. Training can only shrink the second term.
 :::
 
-So the training objective of every model in this course is *literally* a compression rate — and training can only ever shrink the second term.
-
 ::: {.claim}
-This is the metaphor that runs the whole term. **Pretraining is compression. A scaling law is the regularity in the compression ratio. Quantization compresses the compressor. RAG refuses to compress and looks things up instead.**
+The loss of every model in this course is *literally* a compression rate. **A language model is a compressor.**
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** a language model is a zip file of the text it has read. Corrected on p31.
+:::
+:::
+
+::: {.small}
+The picture lasts all term: pretraining is compression, and a scaling law says how the rate improves (W7); quantization compresses the compressor (W11); RAG refuses to compress and looks things up instead (W12).
 :::
 
 ::: {.footer}
-$D_{\mathrm{KL}}$: the Kullback–Leibler divergence · RAG = retrieval-augmented generation (W12) · bits-per-byte is defined on p29
+$D_{\mathrm{KL}}$: Kullback–Leibler divergence · RAG: retrieval-augmented generation · bits-per-byte: p33
 :::
 
 ## Arithmetic coding: the interval is the probability
@@ -394,13 +503,17 @@ Bigram counts, training split · sub-intervals in alphabetical order · Shannon 
 
 1. **What gets compressed is a distribution over strings, not a set of propositions.** A fluent string that fits the distribution and is false is exactly what a compressor produces — later today, a theorem says how often
 2. **A compression rate that ignores the model's own size is not a compression ratio.** Count the weights, and a large model only pays for itself on terabytes of text
-3. **Bits-per-byte comparisons come with conditions.** Four of them, right after Demo 2 (p33)
+3. **Bits-per-byte comparisons come with conditions.** Four of them, right after Demo 2 (p37)
 
 ::: {.claim .warn}
 So "the model knows X" is a badly posed sentence. It has a distribution, not a knowledge base.
 :::
 
-## The evidence for the metaphor, and what it does not show
+::: {.footer}
+Corrects p29's first picture: the zip file holds what is *likely*, not the sentences
+:::
+
+## The evidence for the metaphor, and what it does not show {.advanced}
 
 - **Delétang et al. (2023)** run large language models as general-purpose lossless compressors, on text and on other modalities, and report two rates: **raw**, and **adjusted** for the size of the model itself
 - Adjusted for its own weights, a large model only compresses well once the data is measured in terabytes
@@ -433,9 +546,9 @@ Misconception 2 of 10
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p29 claimed that perplexity cannot be compared across tokenizers and that bits-per-byte can. Test it on one paragraph that neither model has seen. |
+| **Why** | p33 claimed that perplexity cannot be compared across tokenizers and that bits-per-byte can. Test it on one paragraph that neither model has seen. |
 | **What runs** | MLX on this laptop, two open models loaded together: Qwen3.8 27B (2026, a vocabulary rich in Chinese) and Mistral 7B (2024, 32k entries, mostly English), both 4-bit. One Traditional Chinese paragraph written for this course: 209 characters, 627 bytes. Each model reads it once — how it cuts the text, then its perplexity and its bits-per-byte. |
-| **Watch for** | The token counts first: the same 627 bytes, cut two ways — that count is the $T$ in p29's formula. Then, before the next two rows land, which model you expect to score better on each. |
+| **Watch for** | The token counts first: the same 627 bytes, cut two ways — that count is the $T$ in p33's formula. Then, before the next two rows land, which model you expect to score better on each. |
 :::
 
 ::: {.footer}
@@ -470,7 +583,7 @@ Predict before I run it: which rows move with the tokenizer, and which one moves
 Demo 2 · run live
 :::
 
-## "Comparable" has four conditions
+## "Comparable" has four conditions {.advanced}
 
 Bits-per-byte fixes the **denominator**. It does not make the number unconditional.
 
@@ -483,7 +596,7 @@ Bits-per-byte fixes the **denominator**. It does not make the number uncondition
 Condition 4: Arnett et al. (2024)
 :::
 
-# Can more data fill the holes? From counting to sharing parameters {.section-title}
+# Why 2: most phrases are new — why can a table say nothing about them, and a function can? {.section-title}
 
 ## Smoothing is not a hack. It is a statistical necessity.
 
@@ -499,23 +612,23 @@ Good–Turing puts the total probability of everything unseen at roughly $N_1/D$
 The MLE assigns zero to 95% of the 4-grams you will actually meet. Any usable model must therefore invent probability mass — and *how* it invents it is an inductive bias, not an implementation detail.
 :::
 
-## At a glance: the Good–Turing estimate
+## At a glance: count what you saw once (Good–Turing) {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Good–Turing frequency estimation** — Good, *The Population Frequencies of Species and the Estimation of Population Parameters*, Biometrika 1953; it credits Turing for "the most interesting formula in this part of the work". |
 | **The question** | A sample from "a population of animals of various species" — or "literary vocabulary". Seen $r$ times, "$r/N$ is not a good estimate of the population frequency, $p$, when $r$ is small"; and how much is never seen at all? (His $r, N$: our $c, D$.) |
 | **The idea** | Use the *frequencies of frequencies*: how many types were seen once, twice, three times. A type seen $c$ times is re-counted as $c^* = (c+1)\,N_{c+1}/N_c$; everything never seen shares $N_1/D$, the singletons' mass. |
-| **What it added** | An estimate of the unseen that never asks *what* is unseen — only how many singletons the sample has. The floor under every smoothing method (p37–p39) and, over facts instead of words, under hallucination (p42). |
-| **What it leaves open** | Splitting the unseen share among the unseen (backoff, Kneser–Ney); $N_{c+1} = 0$ (p38's footer); whether the new text is from the same population (p37). |
+| **What it added** | An estimate of the unseen that never asks *what* is unseen — only how many singletons the sample has. The floor under every smoothing method (p41, p42) and, over facts instead of words, under hallucination (p47). |
+| **What it leaves open** | Splitting the unseen share among the unseen (backoff, Kneser–Ney); $N_{c+1} = 0$ (p42's footer); whether the new text is from the same population (p41). |
+| **Its name** | **Good–Turing frequency estimation** — Good, *The Population Frequencies of Species and the Estimation of Population Parameters*, Biometrika 1953; it credits Turing for "the most interesting formula in this part of the work". |
 :::
 
 ::: {.footer}
-Good (1953) · the held-out check: p37 · the derivation: p38 · the same count over facts: p42
+Good (1953) · the held-out check: p41 · the derivation: p42 · the same count over facts: p47
 :::
 
-## Good–Turing: count $c$ borrows its mass from count $c+1$
+## Good–Turing: count $c$ borrows its mass from count $c+1$ {.advanced}
 
 {{< include assets/w01/goodturing.inline.qmd >}}
 
@@ -527,7 +640,7 @@ The unseen mass is paid for by **discounting every seen count**.
 Good (1953) · bigrams, this corpus · the three rows under the bars are measured (`w01-data.json`)
 :::
 
-## Why the mass can move one bucket to the left: five lines
+## Why the mass can move one bucket to the left: five lines {.advanced}
 
 $N_c$ = number of bigram types seen exactly $c$ times, so $\sum_c c\,N_c = D$.
 
@@ -549,22 +662,47 @@ $c^{*} = (c+1)\,N_{c+1}/N_c$ — and $\sum_c N_c\,c^{*} = D$: nothing is added, 
 Good (1953) · bigrams, this corpus · raw $c^*$ fails once $N_{c+1} = 0$ (from $c = 80$)
 :::
 
-## More data does not fix this
+## Vote: “collect enough text, and nothing is new any more”
 
-Doubling the corpus halves neither of these numbers by much. The count table grows; the space it must cover grows faster.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on how many words it looks at.** One word at a time: nearly true. Four in a row: there is not enough text in the world.
+:::
+
+::: {.fragment}
+| the model looks at … | never seen before, in new text | to halve that, multiply the text by |
+|:---|---:|---:|
+| one word | 5.2% | about 5 |
+| two words in a row | 36.4% | about 40 |
+| three words in a row | 77.2% | about 500,000 |
+| four words in a row | **95.0%** | about $2^{66}$ |
+
+You can run out of words. You cannot run out of ways to put them together.
+:::
+
+::: {.footer}
+Why 2 · this corpus; the last column follows the trend on p46 · w01-data.json
+:::
+
+## What the table has become: a copy of the corpus
+
+Every new phrase gets a row of its own. Watch the second line: how many rows the table has to store.
 
 | | $n = 1$ | $n = 2$ | $n = 3$ | $n = 4$ | $n = 5$ |
 |---|---|---|---|---|---|
 | **Unseen in held-out** | 5.2% | 36.4% | 77.2% | **95.0%** | **99.0%** |
 | **Distinct n-grams stored** | 13.7k | 94.8k | 182k | 213k | 222k |
 
-Notice the second row saturating: past $n = 3$, almost every new n-gram is seen exactly once. The table is memorizing, not estimating.
+Past $n = 3$ it stops growing, because it has run into the **225,333** training words themselves: almost every phrase is seen exactly once. The table is no longer estimating. It is memorizing.
 
 ::: {.claim .warn}
-Counting cannot generalize to unseen contexts, because it has no notion that two contexts might be similar.
+**Rows do not lend.** What the table learned from *the red car* is worth nothing for *the blue car*: it has no notion that two contexts might be similar.
 :::
 
-## Zipf and Heaps: the vocabulary never stops growing
+## Zipf and Heaps: the vocabulary never stops growing {.advanced}
 
 {{< include assets/w01/heaps.inline.qmd >}}
 
@@ -576,7 +714,7 @@ After all 225k tokens, **47.7%** of the vocabulary is still words seen **exactly
 Measured on this corpus
 :::
 
-## The unseen mass does fall — at a rate that goes to zero as $n$ grows
+## The unseen mass does fall — at a rate that goes to zero as $n$ grows {.advanced}
 
 Good–Turing's unseen mass is $N_1/D$. If a roughly fixed share of types are seen once, then $N_1 \propto D^{\beta_n}$ and $N_1/D \propto D^{\beta_n-1}$.
 
@@ -666,7 +804,7 @@ Ask it of any model, at any scale:
 For a 4-gram table you can grep the corpus. For an open corpus of trillions of tokens, a suffix array now lets you do the same. **For a closed one you cannot — and W14 is about what we do instead.**
 :::
 
-## n-grams did not die. They became instruments.
+## n-grams did not die. They became instruments. {.advanced}
 
 - **Infini-gram** (Liu et al., COLM 2024): an n-gram model over **5 trillion tokens**, with no upper limit on $n$, answered in milliseconds by a suffix array. It complements neural LLMs and greatly reduces their perplexity
 - **Nguyen (NeurIPS 2024)**: for **79%** of LLM next-token distributions on TinyStories and **68%** on Wikipedia, the top-1 prediction agrees with a ruleset built from n-gram statistics of the training data
@@ -675,37 +813,43 @@ For a 4-gram table you can grep the corpus. For an open corpus of trillions of t
 So "just a bigger n-gram" is wrong about the mechanism — and still a surprisingly good first description of what comes out.
 :::
 
-# What does "similar" mean to a vector? The distributional hypothesis, and its trap {.section-title}
+# A trap: what does "similar" mean to a vector? {.section-title}
 
-## At a glance: skip-gram with negative sampling (SGNS)
+## At a glance: a word from the company it keeps (SGNS)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Skip-gram with negative sampling (SGNS)**, what "word2vec" usually means — Mikolov, Sutskever, Chen, Corrado & Dean, *Distributed Representations of Words and Phrases and their Compositionality*, NeurIPS 2013 (arXiv:1310.4546). |
 | **The question** | Skip-gram is "an efficient method for learning high-quality distributed vector representations" — but its softmax over the whole vocabulary is paid at every step. How do you fit it to billions of words? |
 | **The idea** | Two vectors per word, $\mathbf{v}$ as centre, $\mathbf{u}$ as context. Pull the centre toward a word that really appears in its window; push it from $K$ words drawn from the corpus — "a simple alternative to the hierarchical softmax called negative sampling". |
 | **What it added** | A vector for every word from raw text alone, at a cost that no longer depends on $V$. Phrase vectors too, since "Canada" and "Air" cannot be combined into "Air Canada" — a stated limit, with "indifference to word order". |
-| **What it leaves open** | What the objective converges to — a probability, or something else (p50–p52); what "similar" therefore means (p53–p55); one vector per word, and nothing for a word never seen (p56–p57). |
+| **What it leaves open** | What the objective converges to — a probability, or something else (p55–p57); what "similar" therefore means (p58–p60); one vector per word, and nothing for a word never seen (p61–p62). |
+| **Its name** | **Skip-gram with negative sampling (SGNS)**, what "word2vec" usually means — Mikolov, Sutskever, Chen, Corrado & Dean, *Distributed Representations of Words and Phrases and their Compositionality*, NeurIPS 2013 (arXiv:1310.4546). |
 :::
 
 ::: {.footer}
-Mikolov et al. 2013 · the loss: p49 · what it optimizes: p50–p52 · what the space looks like: p53–p56
+Mikolov et al. 2013 · the loss: p54 · what it optimizes: p55–p57 · what the space looks like: p58–p61
 :::
 
 ## The hypothesis becomes a loss function
 
-*You shall know a word by the company it keeps.* Word2vec's skip-gram with negative sampling (SGNS) turns that into an objective:
+*You shall know a word by the company it keeps.* SGNS turns that sentence into a loss:
 
 $$\mathcal{L} = -\log\sigma(\mathbf{u}_o^\top \mathbf{v}_c) \;-\; \sum_{k=1}^{K}\log\sigma(-\mathbf{u}_{w_k}^\top \mathbf{v}_c), \qquad w_k \sim P_n \propto \text{unigram}^{3/4}$$
 
 {{< include assets/w01/sgns.inline.qmd >}}
 
 ::: {.claim}
-Read the second term carefully. **The set of negatives defines what "similar" is going to mean.** Change the negative sampling and you change the geometry.
+**The negatives decide what "similar" is going to mean.**
 :::
 
-## Negative sampling is not an approximate softmax
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** words that mean the same get vectors that point the same way. Corrected on p59.
+:::
+:::
+
+## Negative sampling is not an approximate softmax {.advanced}
 
 **NCE** (noise-contrastive estimation) scores a pair as $\sigma\big(s(w,c) - \log(K\,P_n(w))\big)$. That correction term is what makes it a consistent estimator of the softmax.
 
@@ -721,7 +865,7 @@ So word2vec does not learn $P(\text{context} \mid \text{word})$. It learns **poi
 Misconception 5 of 10 · Dyer (2014) is the clearest four-page account of the difference
 :::
 
-## Why the optimum is $\mathrm{PMI} - \log K$, in three lines
+## Why the optimum is $\mathrm{PMI} - \log K$, in three lines {.advanced}
 
 Fix one pair $(w, c)$ and write $x = \mathbf{u}_w^\top \mathbf{v}_c$. Over the corpus $\mathcal{D}$ it is a positive $\#(w,c)$ times, and — if negatives are drawn from the unigram distribution — a negative about $K\,\#(w)\,\#(c)/|\mathcal{D}|$ times:
 
@@ -756,7 +900,7 @@ Within four words of *love*: *you* 45 times, *juliet* 13 times. Which pair will 
 : {tbl-colwidths="[21,13,22,10,17,17]"}
 
 ::: {.small}
-Training split, lower-cased, the 4,000 most frequent words, four words either side: $\lvert\mathcal{D}\rvert = 1{,}304{,}348$ pairs, $\#(\textit{love}) = 2{,}858$ of them. Natural log; $K = 3$, as in p49's picture.
+Training split, lower-cased, the 4,000 most frequent words, four words either side: $\lvert\mathcal{D}\rvert = 1{,}304{,}348$ pairs, $\#(\textit{love}) = 2{,}858$ of them. Natural log; $K = 3$, as in p54's picture.
 :::
 :::
 
@@ -794,19 +938,29 @@ The nearest neighbour of `love` is `hate`.
 Demo 3 · computed for this course · PPMI + truncated SVD, 4,000-word vocabulary
 :::
 
-## Antonyms beat synonyms
+## Vote: “*good* sits closer to *bad* than to *excellent*”
 
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True**: 0.228 against 0.212. A vector learns which words keep the same company, and opposites keep the same company.
+:::
+
+::: {.fragment}
 | | pair | cosine |
-|---|---|---|
-| **antonym** | love / hate | **0.412** |
-| **antonym** | life / death | **0.404** |
-| **antonym** | good / bad | 0.228 |
-| **antonym** | friend / enemy | 0.220 |
-| **synonym** | good / excellent | 0.212 |
-| **synonym** | sword / blade | 0.163 |
+|:---|:---|---:|
+| **opposite meaning** | love / hate | **0.412** |
+| **opposite meaning** | life / death | **0.404** |
+| **opposite meaning** | good / bad | 0.228 |
+| **opposite meaning** | friend / enemy | 0.220 |
+| **same meaning** | good / excellent | 0.212 |
+| **same meaning** | sword / blade | 0.163 |
+:::
 
-::: {.claim .warn}
-Both synonym pairs score **below** every antonym pair. If cosine measured semantic similarity, this table would be impossible.
+::: {.footer}
+Corrects p54's first picture: the same *company*, not the same *meaning* · w01-data.json
 :::
 
 ## This is not a word2vec quirk
@@ -852,33 +1006,49 @@ Demo 3 · misconception 7 of 10 · superposition: Arora et al. (2018)
 Contextual models fix the first failure and inherit the third. A static vector explains under 5% of the variance of a word's contextual representations (Ethayarajh 2019) — and those representations are not isotropic, which matters for cosine.
 :::
 
-## Half-time: a function instead of a table. Next, context
+## Half-time: two whys and a trap have answers
 
 ![](assets/w01/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-So far: **what is learned, and from what.** From here: how a model carries **more than a fixed window** of context.
+So far: **a language model is a compressor, and a function shares what a table cannot.** From here: how a model carries more than a few words.
 :::
 
 ::: {.footer}
-p23's route · first half: p24–p57 · second half: p59–p73
+p26's picture · first half: p27–p62 · second half: p64–p79
 :::
 
-# What does one cell carry, and what does its gradient do? Recurrence and the additive path {.section-title}
+# How can one small cell read a sentence of any length? Recurrence, and what its gradient does {.section-title}
 
 ## One cell, applied once per token
 
 {{< include assets/w01/rnn.inline.qmd >}}
 
-::: {.claim}
-Any length fits — and the whole past sits in one fixed-size $\mathbf{h}_t$.
+**One set of matrices, used once per token:** a sentence of any length fits.
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** $\mathbf{h}_t$ remembers everything read so far. Corrected on p71.
+:::
 :::
 
 ::: {.footer}
 Recurrent neural network (RNN): $\mathbf{h}_t = \phi(\mathbf{W}\mathbf{h}_{t-1} + \mathbf{U}\mathbf{x}_t)$ · the tokens are this corpus's first line
 :::
 
-## The gradient is a product, and products go to zero
+## One factor per step — and its fiftieth power
+
+{{< include assets/w01/gradprod.inline.qmd >}}
+
+::: {.claim .warn}
+Nothing in $\mathbf{W}$ has to be extreme. A per-step factor of $0.9$ or $1.1$ is enough to lose the signal, or blow it up, inside one sentence.
+:::
+
+::: {.footer}
+Each line is one number multiplied by itself 49 times · why a matrix may stand in for a number: p67
+:::
+
+## The gradient is a product, and products go to zero {.advanced}
 
 $$\frac{\partial \mathcal{L}}{\partial \mathbf{h}_1} = \frac{\partial \mathcal{L}}{\partial \mathbf{h}_T}\prod_{t=2}^{T}\frac{\partial \mathbf{h}_t}{\partial \mathbf{h}_{t-1}}, \qquad \frac{\partial \mathbf{h}_t}{\partial \mathbf{h}_{t-1}} = \mathrm{diag}\big(\phi'(\cdot)\big)\,\mathbf{W}$$
 
@@ -895,15 +1065,7 @@ Either way, the effective memory is far shorter than the sequence.
 Backpropagation through time (BPTT) · the bound and the clipping fix: Pascanu, Mikolov & Bengio (2012)
 :::
 
-## One factor per step — and its fiftieth power
-
-{{< include assets/w01/gradprod.inline.qmd >}}
-
-::: {.claim .warn}
-Nothing in $\mathbf{W}$ has to be extreme. A per-step factor of $0.9$ or $1.1$ is enough to lose the signal, or blow it up, inside one sentence.
-:::
-
-## Two LSTMs, and a line to W4
+## Two LSTMs, and a line to W4 {.advanced}
 
 - **1997** (Hochreiter & Schmidhuber, *Long Short-Term Memory* — LSTM): $\mathbf{c}_t = \mathbf{c}_{t-1} + \mathbf{i}_t \odot \mathbf{g}_t$. Along the cell, the Jacobian is $\mathbf{I}$ — a genuinely **additive path**
 - **2000** (Gers, Schmidhuber & Cummins): add a forget gate, $\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \mathbf{i}_t \odot \mathbf{g}_t$. Now it is $\mathrm{diag}(\mathbf{f}_t)$: still a product, but one the model **learns to hold near 1**. This is the LSTM in use today
@@ -916,7 +1078,7 @@ LSTM: a gated additive path across **time**. Highway networks: gated, across **d
 This lineage is our framing, not those papers' claim · gate equations: ZZM ch 2.5
 :::
 
-## The same wire, drawn three times
+## The same wire, drawn three times {.advanced}
 
 {{< include assets/w01/wire.inline.qmd >}}
 
@@ -928,22 +1090,42 @@ Read the three Jacobians left to right: $\mathbf{I}$, then $\mathrm{diag}(\mathb
 Jacobians ignore the gates' own dependencies · our framing, not the papers' claim
 :::
 
-# What did attention fix — and why could 2017 then drop the recurrence? From seq2seq to the Transformer {.section-title}
+# Why 3: why did a translator need to look back at what it had already read? {.section-title}
 
-## At a glance: attention (Bahdanau, Cho & Bengio 2015)
+## Vote: “50 words or 5, the translator's memory of the sentence is the same size”
+
+A 2014 translator (Sutskever, Vinyals & Le) is two of those cells: one reads the source, word by word; the other writes the translation, starting from the reader's last $\mathbf{h}$.
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** A vector keeps the size it was built with. The longer the sentence, the less room each word gets.
+:::
+
+::: {.fragment}
+{{< include assets/w01/memory-size.inline.qmd >}}
+:::
+
+::: {.footer}
+Why 3 · corrects p65's first picture: $\mathbf{h}_t$ keeps only what fits · 512 is a made-up width
+:::
+
+## At a glance: look back at the source, at every step (attention)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Attention**, in its first working form — Bahdanau, Cho & Bengio, *Neural Machine Translation by Jointly Learning to Align and Translate*, ICLR 2015 (arXiv:1409.0473). The title says *align*; *attention* is the field's word. |
-| **The question** | The 2014 encoder–decoder "encodes a source sentence into a fixed-length vector"; the authors "conjecture that the use of a fixed-length vector is a bottleneck". Cho et al. measured it: quality collapses with length (p67). |
+| **The question** | The 2014 encoder–decoder "encodes a source sentence into a fixed-length vector"; the authors "conjecture that the use of a fixed-length vector is a bottleneck". Cho et al. measured it: quality collapses with length (p73). |
 | **The idea** | Let the decoder "(soft-)search for parts of a source sentence" at every output step: a weight $\alpha_{ti}$ over every encoder state, and $\mathbf{c}_t = \sum_i \alpha_{ti}\mathbf{h}_i$ rebuilt for each target word. No hard alignment is ever chosen. |
 | **What it added** | One neural model "comparable to the existing state-of-the-art phrase-based system" on English-to-French; and "(soft-)alignments found by the model agree well with our intuition" — the sentence a decade of misreading grew from (W3). |
-| **What it leaves open** | Attention *between two sequences* (p69–p70); the dot-product form, one matrix multiply (Luong, p71); what is left once the recurrence is removed (p71–p73). |
+| **What it leaves open** | Attention *between two sequences* (p75–p76); the dot-product form, one matrix multiply (Luong, p77); what is left once the recurrence is removed (p77–p79). |
+| **Its name** | **Attention**, in its first working form — Bahdanau, Cho & Bengio, *Neural Machine Translation by Jointly Learning to Align and Translate*, ICLR 2015 (arXiv:1409.0473). The title says *align*; *attention* is the field's word. |
 :::
 
 ::: {.footer}
-Bahdanau et al. 2015 · symptom p67 · pictures p68, p70 · cross vs. self p69 · lineage p71
+Bahdanau et al. 2015 · symptom p73 · pictures p74, p76 · cross vs. self p75 · lineage p77
 :::
 
 ## Then seq2seq squeezed everything through one vector
@@ -965,10 +1147,10 @@ Instead of one vector, the decoder builds **a different weighted read of the sou
 {{< include assets/w01/seq2seq.inline.qmd >}}
 
 ::: {.claim}
-Left: the whole source must fit through $\mathbf{v}$, whatever its length. Right: the decoder state scores every $\mathbf{h}_i$, and $\mathbf{c}_t$ is rebuilt at every $t$. **Note who asks and who answers** — that is the next slide.
+Left: the whole source must fit through $\mathbf{v}$, whatever its length. Right: the decoder state scores every $\mathbf{h}_i$, and $\mathbf{c}_t$ is rebuilt at every $t$. **Note who asks and who answers.**
 :::
 
-## That attention is cross-attention, not self-attention
+## That attention is cross-attention, not self-attention {.advanced}
 
 The query is the **decoder** state $\mathbf{s}_{t-1}$. The keys and values are the **encoder** states $\mathbf{h}_i$. Query and key/value come from **two different sequences**.
 
@@ -985,7 +1167,7 @@ Keep these apart or W5 will not make sense. *"Why does the model need extra posi
 Misconception 8 of 10
 :::
 
-## Two sequences, or one: the same arrows, drawn side by side
+## Two sequences, or one: the same arrows, drawn side by side {.advanced}
 
 {{< include assets/w01/xattn.inline.qmd >}}
 
@@ -1028,7 +1210,7 @@ Reading question 1, applied to the history of the field itself.
 Misconception 10 of 10
 :::
 
-## What recurrence kept, and what it paid
+## What recurrence kept, and what it paid {.advanced}
 
 At inference an RNN carries a **fixed-size state**; a Transformer carries a KV cache that grows with every token. That advantage is real, and it is not free:
 
@@ -1040,6 +1222,24 @@ So W6's hybrids keep some attention: the recurrent layers collect the inference 
 :::
 
 # Where this goes {.section-title}
+
+## The three whys, asked again
+
+::: {.ask}
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
+:::
+
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · Why is guessing the next word the same job as compressing the text? | [Every yes-or-no answer is one bit, and a better guess needs fewer of them. What is left is the text's own, so never zero (p24, p28, p29).]{.fragment fragment-index=1} |
+| **2** · Most phrases are new. Why can a table say nothing about them, and a function can? | [A table keeps one row per phrase, and rows do not lend. A function gives every word its own numbers and reuses them in every phrase (p43, p44, p49).]{.fragment fragment-index=2} |
+| **3** · Why did a translator need to look back at what it had already read? | [Its memory was one vector, the same size for 5 words or 50. Looking back gives it the whole sentence again, at every step (p71, p74).]{.fragment fragment-index=3} |
+:::
+
+::: {.footer}
+The same three questions as p26 · the trap: *similar* means "same company" (p59)
+:::
 
 ## Ten things this week said no to (1 of 2)
 
@@ -1125,48 +1325,48 @@ Nothing to install. Every demo in this course runs at the front of the room.
 
 | | |
 |:----|:----------------|
-| BPB | bits per byte: total code length in bits over the UTF-8 bytes of the same text (p29) |
-| BPE | Byte Pair Encoding: next week's dictionary-building algorithm (p78; W2) |
-| BPTT | backpropagation through time: the gradient product across the unrolled chain (p61) |
+| BPB | bits per byte: total code length in bits over the UTF-8 bytes of the same text (p33) |
+| BPE | Byte Pair Encoding: next week's dictionary-building algorithm (p85; W2) |
+| BPTT | backpropagation through time: the gradient product across the unrolled chain (p67) |
 | CUDA | NVIDIA's GPU computing platform; first expanded as Compute Unified Device Architecture, a name NVIDIA no longer uses (p9) |
 | DPO | Direct Preference Optimization, W9: the loss whose partition function cancels (p12) |
-| ELMo | Embeddings from Language Models, Peters et al. 2018: one vector per word *in context* (p57) |
+| ELMo | Embeddings from Language Models, Peters et al. 2018: one vector per word *in context* (p62) |
 | FLOPs | floating-point operations: a multiply-add counts as 2 (p16–p17) |
 | GPU | graphics processing unit: the one 16 GB card of the in-class estimate (p18) |
-| GRU | gated recurrent unit: the LSTM's lighter sibling, minimal versions of both train in parallel (p73) |
-| GT | Good–Turing, the frequency-of-frequencies estimate (p36–p37) |
+| GRU | gated recurrent unit: the LSTM's lighter sibling, minimal versions of both train in parallel (p79) |
+| GT | Good–Turing, the frequency-of-frequencies estimate (p40–p41) |
 
 ## Acronyms in this deck, K–P
 
 | | |
 |:----|:----------------|
-| KL | Kullback–Leibler divergence $D_{\mathrm{KL}}(p\,\|\,q)$: the part of the loss training can shrink (p25) |
+| KL | Kullback–Leibler divergence $D_{\mathrm{KL}}(p\,\|\,q)$: the part of the loss training can shrink (p29) |
 | KV | key–value: the cache a Transformer carries at inference, W3's first number (p14, p16) |
-| LLM, LM | (large) language model (p9, p27) |
-| LSTM | Long Short-Term Memory, Hochreiter & Schmidhuber 1997; the forget gate is Gers et al. 2000 (p63) |
-| MLE | maximum likelihood estimate: for an n-gram, a count ratio (p35) |
-| MLX | Apple's array framework for Apple silicon; its authors do not expand the name: demo 2's runtime (p30) |
+| LLM, LM | (large) language model (p9, p31) |
+| LSTM | Long Short-Term Memory, Hochreiter & Schmidhuber 1997; the forget gate is Gers et al. 2000 (p68) |
+| MLE | maximum likelihood estimate: for an n-gram, a count ratio (p39) |
+| MLX | Apple's array framework for Apple silicon; its authors do not expand the name: demo 2's runtime (p34) |
 | MoE | mixture of experts, W6: memory $\propto N_{\text{total}}$, FLOPs $\propto N_{\text{active}}$ (p9, p16) |
-| NCE | noise-contrastive estimation: the method negative sampling is *not* (p50) |
+| NCE | noise-contrastive estimation: the method negative sampling is *not* (p55) |
 | NLP | natural language processing (title) |
-| NPLM | neural probabilistic language model, Bengio et al. 2003 (p44) |
+| NPLM | neural probabilistic language model, Bengio et al. 2003 (p49) |
 | PEFT | parameter-efficient fine-tuning, W8 (p13) |
-| PMI, PPMI | pointwise mutual information, and its positive part with negatives set to zero (p50, p53) |
-| PPL | perplexity, $\exp$ of the mean negative log-likelihood per token (p29) |
+| PMI, PPMI | pointwise mutual information, and its positive part with negatives set to zero (p55, p58) |
+| PPL | perplexity, $\exp$ of the mean negative log-likelihood per token (p33) |
 
 ## Acronyms in this deck, R–Z
 
 | | |
 |:----|:----------------|
-| RAG | retrieval-augmented generation, W12: refuses to compress, looks things up (p25) |
-| ResNet | residual network, He et al. 2015: $\mathbf{x}_{l+1} = \mathbf{x}_l + F(\mathbf{x}_l)$ (p63) |
+| RAG | retrieval-augmented generation, W12: refuses to compress, looks things up (p29) |
+| ResNet | residual network, He et al. 2015: $\mathbf{x}_{l+1} = \mathbf{x}_l + F(\mathbf{x}_l)$ (p68) |
 | RL | reinforcement learning, W9 (p13) |
-| RNN | recurrent neural network: one cell applied once per token (p60) |
-| seq2seq | sequence to sequence, Sutskever, Vinyals & Le 2014: encoder, one vector, decoder (p67) |
+| RNN | recurrent neural network: one cell applied once per token (p65) |
+| seq2seq | sequence to sequence, Sutskever, Vinyals & Le 2014: encoder, one vector, decoder (p73) |
 | SFT | supervised fine-tuning, W8: human demonstrations (p13, p20) |
-| SGNS | skip-gram with negative sampling, the word2vec objective (p48–p49) |
+| SGNS | skip-gram with negative sampling, the word2vec objective (p53–p54) |
 | SSM | state-space model, W6 (p13) |
-| SVD | singular value decomposition: how demo 3 reduces PPMI to 200 dimensions (p53) |
+| SVD | singular value decomposition: how demo 3 reduces PPMI to 200 dimensions (p58) |
 | TTC | test-time compute, W10 (p13) |
-| `UNK` | the unknown-word token: a vocabulary's single id for everything it cannot represent (p33) |
-| UTF-8 | Unicode Transformation Format, 8-bit: 1 byte for a Latin letter, 3 for a common Chinese character (p33) |
+| `UNK` | the unknown-word token: a vocabulary's single id for everything it cannot represent (p37) |
+| UTF-8 | Unicode Transformation Format, 8-bit: 1 byte for a Latin letter, 3 for a common Chinese character (p37) |

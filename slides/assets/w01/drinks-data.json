@@ -1,0 +1,74 @@
+{
+ "note": "invented for W1: the shop, its four drinks and how many of each are sold; questions, totals and entropies are computed",
+ "customers": 8,
+ "drinks": [
+  "bubble tea",
+  "black tea",
+  "green tea",
+  "lemon tea"
+ ],
+ "drinks_zh": [
+  "珍奶",
+  "紅茶",
+  "綠茶",
+  "檸檬茶"
+ ],
+ "sold": [
+  4,
+  2,
+  1,
+  1
+ ],
+ "knows_the_menu": {
+  "answers": [
+   "11",
+   "10",
+   "01",
+   "00"
+  ],
+  "questions": [
+   2,
+   2,
+   2,
+   2
+  ],
+  "total": 16,
+  "per_customer": 2.0
+ },
+ "knows_what_sells": {
+  "answers": [
+   "1",
+   "01",
+   "001",
+   "000"
+  ],
+  "questions": [
+   1,
+   2,
+   3,
+   3
+  ],
+  "total": 14,
+  "per_customer": 1.75
+ },
+ "question_trees_tried": 15,
+ "fewest_possible_total": 14,
+ "entropy_bits": 1.75,
+ "cross_entropy_uniform_bits": 2.0,
+ "kl_bits": 0.25,
+ "two_to_the": {
+  "entropy": 3.36,
+  "cross_entropy_uniform": 4.0
+ },
+ "memory": {
+  "numbers_in_the_vector": 512,
+  "words": [
+   5,
+   50
+  ],
+  "numbers_per_word": [
+   102.4,
+   10.2
+  ]
+ }
+}
