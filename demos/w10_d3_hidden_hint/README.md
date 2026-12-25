@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W10 · Demo 3 — plant a hint, and read the reasoning (slides p58, p60, p63, p70)
+# W10 · Demo 3 — plant a hint, and read the reasoning (slides p66, p68, p72, p79)
 
 A model that reasons before it answers writes down something that looks like its working. Is that text how it reached the answer? This demo uses the *hint paradigm* of Turpin et al. (NeurIPS 2023) and Chen et al. (arXiv:2505.05410, a preprint) to ask the question on one small open model.
 

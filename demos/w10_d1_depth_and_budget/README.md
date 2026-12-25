@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W10 · Demo 1 — no thinking, dots, thinking against the length of the chain; then sweep the thinking budget (slides p17, p19, p28)
+# W10 · Demo 1 — no thinking, dots, thinking against the length of the chain; then sweep the thinking budget (slides p20, p22, p31)
 
 Writing the steps out before answering helps a language model on some problems. Two accounts of why make different predictions about one measurable thing: accuracy as a problem needs more steps in a row. This demo measures it, and then asks how much reasoning is enough.
 

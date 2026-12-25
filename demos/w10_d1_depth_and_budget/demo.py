@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W10 demo 1：不想／點點／想 × 鏈長，再掃推理的預算（投影片 p17 前導頁、p19 (a)、p28 (b)）。
+"""W10 demo 1：不想／點點／想 × 鏈長，再掃推理的預算（投影片 p20 前導頁、p22 (a)、p31 (b)）。
 
     ./present.sh test            不載模型：狀態機（上限、不准停、回答的上限）、切 token、接 prompt、q 的擬合、翻轉的數法
     ./present.sh inspect         課前：版本、兩種模板的結尾、<think>／</think>／"." 的 id、一段真的推理長什麼樣子、兩個動作各做一次

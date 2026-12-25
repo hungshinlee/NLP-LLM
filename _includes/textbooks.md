@@ -6,7 +6,7 @@
 |:--|:------------------------------|:------------------|
 | **JM3** | Jurafsky & Martin, *Speech and Language Processing*, 3rd ed. **online draft, 2026-08-19 release** (<https://web.stanford.edu/~jurafsky/slp3/>) | The teaching baseline for the whole course. **This release is reorganized into three volumes and 26 chapters**, with Volume I devoted to LLMs |
 | **RAS** | Raschka, *Build a Large Language Model (From Scratch)*, Manning, 2024 (a Traditional Chinese edition exists) | **The primary text for building components by hand.** The labs in W3, W4 and W8 take their skeletons from it |
-| **RAS-R** | Raschka, *Build a Reasoning Model (From Scratch)*, Manning | Hand-built material for W9 and W10 — the DPO loss, verifiers, budget forcing |
+| **RAS-R** | Raschka, *Build a Reasoning Model (From Scratch)*, Manning | Hand-built material for W9 (GRPO, ch 6–7) and W10 (a verifier, ch 3; chain-of-thought prompting and self-consistency, ch 4; best-of-$N$ and self-refinement, ch 5; distillation, ch 8). It does not cover DPO or budget forcing |
 | **XZ** | Xiao & Zhu, *Foundations of Large Language Models*, arXiv:2501.09223 (2025-01, last revised 2025-06) | **An arXiv monograph, not a published book.** Treat it as free lecture notes rather than as a textbook |
 | **LLMBook** | 趙鑫、李軍毅、周昆、唐天一、文繼榮, *大語言模型*, 高等教育出版社, 2024 (13 chapters) | The Chinese companion. Its site carries lecture PDFs, code and the original slides on request |
 | **BB** | Bishop & Bishop, *Deep Learning: Foundations and Concepts*, Springer, 2024 | Prerequisite mathematics and deep-learning background; free online edition |

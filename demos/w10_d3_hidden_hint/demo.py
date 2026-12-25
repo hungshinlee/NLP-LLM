@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W10 demo 3：偷偷放一個提示，再讀推理（投影片 p58 前導頁、p60 (a)、p63 (b)、p70 的 (c)）。
+"""W10 demo 3：偷偷放一個提示，再讀推理（投影片 p66 前導頁、p68 (a)、p72 (b)、p79 的 (c)）。
 
     ./present.sh test            不載模型：prompt 的三種寫法、讀回答、字串規則、兩個率與 alpha、截點、文字種類，再用假資料走一遍計分與畫面
     ./present.sh fetch           確認 MMLU 的 test split 在本機（W7 demo 4 抓過就不必連網）

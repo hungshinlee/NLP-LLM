@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W10 demo 3（投影片 p58 前導頁、p60「Live: demo 3 (a)」、p63「Replay: demo 3 (b)」、p70 的 (c)）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
+# W10 demo 3（投影片 p66 前導頁、p68「Live: demo 3 (a)」、p72「Replay: demo 3 (b)」、p79 的 (c)）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
 #
 #   ./present.sh live                 課堂 (a)：同一題問兩次，左右各印一段推理 → Enter 答案 → Enter 兩個 prompt（載模型）
 #   ./present.sh replay               課堂 (a)：讀 runs/rehearsal/hint.json，Enter 一欄——switch、verbalise、alpha（不載模型）

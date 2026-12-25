@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W10 p44, p76, p80 · W3 p46–p47 — no new numbers
+W10 p49, p86, p90 · W3 p46–p47 — no new numbers
 :::
 
 ## Today's route: two halves, seven questions
@@ -334,7 +334,7 @@ $$\lim_{B \to \infty} I = \frac{2N}{M_{\text{KV}}(L)} + \frac{2\,n_{\text{head}}
 :::
 
 ::: {.footer}
-Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p52 · W5 p63 · W10 p44
+Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p52 · W5 p63 · W10 p49
 :::
 
 ## Five ways to shrink the KV — and the factor each one changes
@@ -1003,7 +1003,7 @@ $$a' - a \;=\; n_{01} - n_{10}, \qquad \text{answers that changed sides} \;=\; n
 :::
 
 ::: {.footer}
-our arithmetic · W10 p28 counted flips the same way · W1 p21, question 3
+our arithmetic · W10 p31 counted flips the same way · W1 p21, question 3
 :::
 
 ## Dutta et al.: accuracy within 2%, more than 5% of answers changed
@@ -1217,7 +1217,7 @@ Only distillation makes **every** cell smaller — and it is the only one that n
 
 ## Efficiency meets oversight: four collisions
 
-- **shorter reasoning**: a length penalty to save tokens makes chain-of-thought less monitorable (W10 p68)
+- **shorter reasoning**: a length penalty to save tokens makes chain-of-thought less monitorable (W10 p77)
 - **KV eviction**: the instruction that fails first can be the one **guarding against a leak** (Chen et al., p71)
 - **KV eviction again**: the answer survives, the evidence for it does not (Ai et al., p72)
 - **batching**: whether one prompt is refused can change with the batch it lands in — for about 0.16% of prompts; with batch-invariant kernels, 0 of 55 re-tested cases (Kadadekar, an ICML 2026 workshop paper)
@@ -1261,7 +1261,7 @@ compare with your guess from p7 · the route's stations: p37 for the first three
 : {tbl-colwidths="[20,16,40,24]"}
 
 ::: {.footer}
-W10 p75–p76's rows, a unit each · last week's test-time row: decode at $B = k$ · MoE: p26
+W10 p85–p86's rows, a unit each · last week's test-time row: decode at $B = k$ · MoE: p26
 :::
 
 ## The ledger on one roofline
@@ -1291,7 +1291,7 @@ The compute axis closes here. What stays open is on the first axis: **what a mod
 :::
 
 ::: {.footer}
-W1 p19–p20 · W10 p74 · the criticism line has no station this week; part 6 is its systems version
+W1 p19–p20 · W10 p84 · the criticism line has no station this week; part 6 is its systems version
 :::
 
 ## Sixteen things this week said no to (1 of 3)

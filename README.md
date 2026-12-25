@@ -60,7 +60,7 @@ Most of this repository is *generated*. Files marked ⚙︎ are overwritten on t
 | `docs/site-en.md` | Source of the English prose blocks pulled into Syllabus and Resources (compute ledger, four questions, textbooks, one-paper-per-week, derivations, toolchain) |
 | `weeks/w01.qmd` … `w14.qmd` | ⚙︎ Week pages, filtered from the private course outline by `scripts/build_weeks.py` |
 | `_includes/*.md` | ⚙︎ Generated fragments: course map, weekly schedule, reading table, derivations table, ledger, textbooks, toolchain |
-| `_includes/guides/*.md`, `guides/*.qmd` | ⚙︎ Weekly guides in Chinese (W1–W9 so far), published from the private originals with their private blocks removed; `build_weeks.py` wraps each one in a page of its own, `guides/wNN.qmd`, linked from the week page below the slides link |
+| `_includes/guides/*.md`, `guides/*.qmd` | ⚙︎ Weekly guides in Chinese (W1–W10 so far), published from the private originals with their private blocks removed; `build_weeks.py` wraps each one in a page of its own, `guides/wNN.qmd`, linked from the week page below the slides link |
 | `slides/wNN.qmd`, `slides/theme.scss`, `slides/assets/` | ⚙︎ Slides with speaker notes **stripped**, published from the private originals |
 | `demos/` | ⚙︎ Classroom demo code, rehearsal records, and student-facing READMEs, published by whitelist; `demos/README.md` is the entry point |
 | `handouts/*.pdf` | ⚙︎ Handouts copied from the private repository |

@@ -239,7 +239,7 @@ Huang et al., *OpenTWBench*, arXiv:2610.19848 — a preprint (2026-10); abstract
 ## Validity: do the items test what the conclusion is about?
 
 - **Bean et al. (NeurIPS 2025, Datasets and Benchmarks)**: a systematic review of **445 LLM benchmarks**, by 29 reviewers — the phenomenon named, the task set, and the way it is scored often do not line up
-- **the shape of the metric** decides what you see: a pass/fail threshold draws its own cliff (W7, W10 p21); a wrong answer and "I don't know" are different outcomes, and one number merges them (W12)
+- **the shape of the metric** decides what you see: a pass/fail threshold draws its own cliff (W7, W10 p23); a wrong answer and "I don't know" are different outcomes, and one number merges them (W12)
 - **a perfect score can be a lower bound**: 100% on needle-in-a-haystack says the easiest version is solved (W5 p57)
 
 ::: {.claim}
@@ -247,7 +247,7 @@ Validity is a question about the sentence you are about to write, not about the 
 :::
 
 ::: {.footer}
-Bean et al., arXiv:2511.04703; abstract · W5 p57 · W10 p21
+Bean et al., arXiv:2511.04703; abstract · W5 p57 · W10 p23
 :::
 
 ## "This model scores X on MMLU"
@@ -794,7 +794,7 @@ A readable by-product is not the mechanism. **Each time, the test was the same: 
 :::
 
 ::: {.footer}
-W3 p62–p68 · W10 p57–p63 · W12 p67 · W13 p54 · Jain & Wallace, NAACL 2019
+W3 p62–p68 · W10 p65–p72 · W12 p67 · W13 p54 · Jain & Wallace, NAACL 2019
 :::
 
 ## Superposition: more directions than dimensions
@@ -1298,7 +1298,7 @@ A passed evaluation is a reading, like any other today: **of this model, on thes
 :::
 
 ::: {.footer}
-Misconception 15 · W9 p75 · W10 p66 · W11 p70 · Little; Chen et al.; Ai et al. — see W10, W11
+Misconception 15 · W9 p75 · W10 p75 · W11 p70 · Little; Chen et al.; Ai et al. — see W10, W11
 :::
 
 # Where this goes — and where the course ends {.section-title}
@@ -1451,7 +1451,7 @@ W1 p16 · W11 p84 · W13 p89 · rows of W12 and W13 not all repeated · $\delta$
 | W7 | p82–p83 | MMLU: wrong and seen items · "quality" is a grader's goal | p19, p21, p44 |
 | W8 | p98–p99 | tune every baseline · same score, not the same model | p15, p39 |
 | W9 | p95–p96 | reward up is not the goal up · a verifier checks what it checks | p43, p87 |
-| W10 | p77–p79 | a chain of thought is not a record · threshold cliffs | p54, p17 |
+| W10 | p87–p89 | a chain of thought is not a record · threshold cliffs | p54, p17 |
 | W11 | p87–p89 | flips · temperature 0 · efficiency against oversight | p32, p35, p87 |
 | W12 | p94–p96 | cited is not used · an LLM as judge · private test sets | p54, p51, p25 |
 | W13 | p90–p91 | "done" is an output · reruns · scores not comparable | p54, p35, p27 |

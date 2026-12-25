@@ -1,10 +1,10 @@
 <!-- 由 scripts/make_figs_w10.py 產生，勿手改；投影片用 {{< include assets/w10/bill.inline.qmd >}} 貼入 -->
 ```{=html}
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 416" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-bill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="32" font-size="27" fill="#1f2328" text-anchor="start" font-weight="700">each new token re-reads everything before it</text><polygon points="30,300 270,300 270,60" fill="#c7d7f5" stroke="#0b5cad" stroke-width="1.8"/><text x="30" y="334" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">one chain of 4,096 tokens</text><polygon points="330,300 390,300 390,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,300 458,300 458,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,300 526,300 526,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,300 594,300 594,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="330,236 390,236 390,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,236 458,236 458,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,236 526,236 526,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,236 594,236 594,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="330,172 390,172 390,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,172 458,172 458,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,172 526,172 526,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,172 594,172 594,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="330,108 390,108 390,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,108 458,108 458,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,108 526,108 526,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,108 594,108 594,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><text x="330" y="334" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">16 chains of 256</text><text x="20" y="376" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="369.2" lengthAdjust="spacing">same tokens; the triangles' area is</text><svg x="395.372" y="355.028" width="58.788" height="26.7116" viewBox="0 0 58.788 26.711625"><defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 416" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-bill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="32" font-size="27" fill="#1f2328" text-anchor="start" font-weight="700">each new token re-reads everything before it</text><polygon points="30,300 270,300 270,60" fill="#c7d7f5" stroke="#0b5cad" stroke-width="1.8"/><text x="30" y="334" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">one chain of 4,096</text><polygon points="330,300 390,300 390,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,300 458,300 458,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,300 526,300 526,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,300 594,300 594,240" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="330,236 390,236 390,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,236 458,236 458,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,236 526,236 526,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,236 594,236 594,176" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="330,172 390,172 390,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,172 458,172 458,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,172 526,172 526,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,172 594,172 594,112" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="330,108 390,108 390,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="398,108 458,108 458,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="466,108 526,108 526,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><polygon points="534,108 594,108 594,48" fill="#fde9c8" stroke="#b45309" stroke-width="1.4"/><text x="330" y="334" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">16 chains of 256</text><text x="20" y="376" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="369.2" lengthAdjust="spacing">same tokens; the triangles' area is</text><svg x="395.372" y="355.028" width="58.788" height="26.7116" viewBox="0 0 58.788 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t44-figure_1">
-  <g id="t44-patch_1">
+ <g id="t38-figure_1">
+  <g id="t38-patch_1">
    <path d="M 0 26.711625 
 L 58.788 26.711625 
 L 58.788 0 
@@ -13,11 +13,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t44-text_1">
+  <g id="t38-text_1">
    <!-- $16\times$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t44-Cmr10-31" d="M 594 0 
+     <path id="t38-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -33,7 +33,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t44-Cmr10-36" d="M 1600 -141 
+     <path id="t38-Cmr10-36" d="M 1600 -141 
 Q 1203 -141 937 70 
 Q 672 281 526 617 
 Q 381 953 325 1322 
@@ -88,7 +88,7 @@ Q 997 450 1156 256
 Q 1316 63 1600 63 
 z
 " transform="scale(0.015625)"/>
-     <path id="t44-Cmsy10-a3" d="M 941 184 
+     <path id="t38-Cmsy10-a3" d="M 941 184 
 Q 941 234 972 275 
 L 2303 1600 
 L 972 2931 
@@ -116,17 +116,17 @@ Q 941 138 941 184
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t44-Cmr10-31" transform="translate(0 0.390625)"/>
-    <use xlink:href="#t44-Cmr10-36" transform="translate(50 0.390625)"/>
-    <use xlink:href="#t44-Cmsy10-a3" transform="translate(117.558594 0.390625)"/>
+    <use xlink:href="#t38-Cmr10-31" transform="translate(0 0.390625)"/>
+    <use xlink:href="#t38-Cmr10-36" transform="translate(50 0.390625)"/>
+    <use xlink:href="#t38-Cmsy10-a3" transform="translate(117.558594 0.390625)"/>
    </g>
   </g>
  </g>
 </svg><text x="460.37" y="376" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="78.6" lengthAdjust="spacing">smaller</text><g class="fragment" data-fragment-index="1"><text x="690" y="32" font-size="27" fill="#1f2328" text-anchor="start" font-weight="700">bytes moved per generated token</text><text x="690" y="84" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">one long chain, batch 1</text><rect x="690" y="96" width="430" height="34" rx="4" fill="#c7d7f5" stroke="#0b5cad" stroke-width="1.6"/><svg x="1132" y="101.028" width="49.128" height="26.7116" viewBox="0 0 49.128 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t45-figure_1">
-  <g id="t45-patch_1">
+ <g id="t39-figure_1">
+  <g id="t39-patch_1">
    <path d="M 0 26.711625 
 L 49.128 26.711625 
 L 49.128 0 
@@ -135,11 +135,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t45-text_1">
+  <g id="t39-text_1">
    <!-- $16.7$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t45-Cmr10-31" d="M 594 0 
+     <path id="t39-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -155,7 +155,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t45-Cmr10-36" d="M 1600 -141 
+     <path id="t39-Cmr10-36" d="M 1600 -141 
 Q 1203 -141 937 70 
 Q 672 281 526 617 
 Q 381 953 325 1322 
@@ -210,7 +210,7 @@ Q 997 450 1156 256
 Q 1316 63 1600 63 
 z
 " transform="scale(0.015625)"/>
-     <path id="t45-Cmmi10-3a" d="M 538 353 
+     <path id="t39-Cmmi10-3a" d="M 538 353 
 Q 538 497 644 600 
 Q 750 703 891 703 
 Q 978 703 1062 656 
@@ -222,7 +222,7 @@ Q 750 0 644 106
 Q 538 213 538 353 
 z
 " transform="scale(0.015625)"/>
-     <path id="t45-Cmr10-37" d="M 1113 166 
+     <path id="t39-Cmr10-37" d="M 1113 166 
 Q 1113 522 1175 862 
 Q 1238 1203 1358 1536 
 Q 1478 1869 1648 2189 
@@ -251,18 +251,18 @@ Q 1113 41 1113 166
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t45-Cmr10-31" transform="translate(0 0.421875)"/>
-    <use xlink:href="#t45-Cmr10-36" transform="translate(50 0.421875)"/>
-    <use xlink:href="#t45-Cmmi10-3a" transform="translate(100 0.421875)"/>
-    <use xlink:href="#t45-Cmr10-37" transform="translate(127.685547 0.421875)"/>
+    <use xlink:href="#t39-Cmr10-31" transform="translate(0 0.421875)"/>
+    <use xlink:href="#t39-Cmr10-36" transform="translate(50 0.421875)"/>
+    <use xlink:href="#t39-Cmmi10-3a" transform="translate(100 0.421875)"/>
+    <use xlink:href="#t39-Cmr10-37" transform="translate(127.685547 0.421875)"/>
    </g>
   </g>
  </g>
 </svg><text x="1187.34" y="122" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700" textLength="36.3" lengthAdjust="spacing">GB</text><text x="690" y="160" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the weights are read for 1 token</text><text x="690" y="206" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">16 short chains, one batch</text><rect x="690" y="218" width="27.5863" height="34" rx="4" fill="#fde9c8" stroke="#b45309" stroke-width="1.6"/><svg x="729.586" y="223.028" width="35.328" height="26.7116" viewBox="0 0 35.328 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t46-figure_1">
-  <g id="t46-patch_1">
+ <g id="t40-figure_1">
+  <g id="t40-patch_1">
    <path d="M 0 26.711625 
 L 35.328 26.711625 
 L 35.328 0 
@@ -271,11 +271,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t46-text_1">
+  <g id="t40-text_1">
    <!-- $1.1$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t46-Cmr10-31" d="M 594 0 
+     <path id="t40-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -291,7 +291,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t46-Cmmi10-3a" d="M 538 353 
+     <path id="t40-Cmmi10-3a" d="M 538 353 
 Q 538 497 644 600 
 Q 750 703 891 703 
 Q 978 703 1062 656 
@@ -304,17 +304,17 @@ Q 538 213 538 353
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t46-Cmr10-31" transform="translate(0 0.390625)"/>
-    <use xlink:href="#t46-Cmmi10-3a" transform="translate(50 0.390625)"/>
-    <use xlink:href="#t46-Cmr10-31" transform="translate(77.685547 0.390625)"/>
+    <use xlink:href="#t40-Cmr10-31" transform="translate(0 0.390625)"/>
+    <use xlink:href="#t40-Cmmi10-3a" transform="translate(50 0.390625)"/>
+    <use xlink:href="#t40-Cmr10-31" transform="translate(77.685547 0.390625)"/>
    </g>
   </g>
  </g>
 </svg><text x="771.124" y="244" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700" textLength="36.3" lengthAdjust="spacing">GB</text><text x="690" y="282" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the same read serves 16 tokens</text><text x="690" y="322" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700" textLength="62.8" lengthAdjust="spacing">about</text><svg x="759.039" y="301.028" width="58.788" height="26.7116" viewBox="0 0 58.788 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t47-figure_1">
-  <g id="t47-patch_1">
+ <g id="t41-figure_1">
+  <g id="t41-patch_1">
    <path d="M 0 26.711625 
 L 58.788 26.711625 
 L 58.788 0 
@@ -323,11 +323,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t47-text_1">
+  <g id="t41-text_1">
    <!-- $16\times$ -->
    <g style="fill: #dc2626" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t47-Cmr10-31" d="M 594 0 
+     <path id="t41-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -343,7 +343,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t47-Cmr10-36" d="M 1600 -141 
+     <path id="t41-Cmr10-36" d="M 1600 -141 
 Q 1203 -141 937 70 
 Q 672 281 526 617 
 Q 381 953 325 1322 
@@ -398,7 +398,7 @@ Q 997 450 1156 256
 Q 1316 63 1600 63 
 z
 " transform="scale(0.015625)"/>
-     <path id="t47-Cmsy10-a3" d="M 941 184 
+     <path id="t41-Cmsy10-a3" d="M 941 184 
 Q 941 234 972 275 
 L 2303 1600 
 L 972 2931 
@@ -426,17 +426,17 @@ Q 941 138 941 184
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t47-Cmr10-31" transform="translate(0 0.390625)"/>
-    <use xlink:href="#t47-Cmr10-36" transform="translate(50 0.390625)"/>
-    <use xlink:href="#t47-Cmsy10-a3" transform="translate(117.558594 0.390625)"/>
+    <use xlink:href="#t41-Cmr10-31" transform="translate(0 0.390625)"/>
+    <use xlink:href="#t41-Cmr10-36" transform="translate(50 0.390625)"/>
+    <use xlink:href="#t41-Cmsy10-a3" transform="translate(117.558594 0.390625)"/>
    </g>
   </g>
  </g>
 </svg><text x="824.037" y="322" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700" textLength="104.7" lengthAdjust="spacing">per token</text><text x="690" y="356" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="332.0" lengthAdjust="spacing">in FLOPs the two differ by only</text><svg x="1028.19" y="335.028" width="36.984" height="26.7116" viewBox="0 0 36.984 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t48-figure_1">
-  <g id="t48-patch_1">
+ <g id="t42-figure_1">
+  <g id="t42-patch_1">
    <path d="M 0 26.711625 
 L 36.984 26.711625 
 L 36.984 0 
@@ -445,11 +445,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t48-text_1">
+  <g id="t42-text_1">
    <!-- $7\%$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t48-Cmr10-37" d="M 1113 166 
+     <path id="t42-Cmr10-37" d="M 1113 166 
 Q 1113 522 1175 862 
 Q 1238 1203 1358 1536 
 Q 1478 1869 1648 2189 
@@ -477,7 +477,7 @@ Q 1294 -141 1203 -50
 Q 1113 41 1113 166 
 z
 " transform="scale(0.015625)"/>
-     <path id="t48-Cmr10-25" d="M 891 -231 
+     <path id="t42-Cmr10-25" d="M 891 -231 
 Q 891 -194 909 -166 
 L 3809 4153 
 Q 3425 3938 2963 3938 
@@ -545,16 +545,16 @@ Q 3828 -191 4141 -191
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t48-Cmr10-37"/>
-    <use xlink:href="#t48-Cmr10-25" transform="translate(50 0)"/>
+    <use xlink:href="#t42-Cmr10-37"/>
+    <use xlink:href="#t42-Cmr10-25" transform="translate(50 0)"/>
    </g>
   </g>
  </g>
 </svg></g><text x="409.598" y="410" font-size="19" fill="#6b7280" text-anchor="start" font-weight="400" textLength="572.0" lengthAdjust="spacing">our arithmetic · w10-data.json bill · Qwen3-8B, bf16; lengths and</text><svg x="986.744" y="392.676" width="12.084" height="22.0661" viewBox="0 0 12.084 22.066125"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t49-figure_1">
-  <g id="t49-patch_1">
+ <g id="t43-figure_1">
+  <g id="t43-patch_1">
    <path d="M 0 22.066125 
 L 12.084 22.066125 
 L 12.084 0 
@@ -563,11 +563,11 @@ L 0 22.066125
 z
 " style="fill: none"/>
   </g>
-  <g id="t49-text_1">
+  <g id="t43-text_1">
    <!-- $k$ -->
    <g style="fill: #6b7280" transform="translate(0 17.324437) scale(0.228 -0.228)">
     <defs>
-     <path id="t49-Cmmi10-6b" d="M 341 116 
+     <path id="t43-Cmmi10-6b" d="M 341 116 
 Q 341 153 347 172 
 L 1275 3872 
 Q 1300 3981 1306 4044 
@@ -627,7 +627,7 @@ Q 341 38 341 116
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t49-Cmmi10-6b" transform="translate(0 0.609375)"/>
+    <use xlink:href="#t43-Cmmi10-6b" transform="translate(0 0.609375)"/>
    </g>
   </g>
  </g>
