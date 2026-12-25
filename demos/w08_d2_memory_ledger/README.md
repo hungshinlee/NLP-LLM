@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W8 · Demo 2 — the memory ledger: formula against measured peak (slides p41–p43, p52)
+# W8 · Demo 2 — the memory ledger: formula against measured peak (slides p44–p46, p54)
 
 How much memory does it take to fine-tune an 8B model — all of it, with LoRA, with QLoRA? Part (a) answers with arithmetic from one `config.json`. Part (b) runs the three settings on an Apple M5 Max (64 GB) and puts the measured peak next to the formula.
 
@@ -9,7 +9,7 @@ How much memory does it take to fine-tune an 8B model — all of it, with LoRA, 
 
 ## Two ledgers
 
-The slides' ledger (W4, and p32 this week) is the usual mixed-precision one: a trainable parameter costs 16 bytes — the bf16 weight 2, its gradient 2, an fp32 master copy 4, and Adam's two moments 4 + 4 — and a frozen one costs 2.
+The slides' ledger (W4, and p39 this week) is the usual mixed-precision one: a trainable parameter costs 16 bytes — the bf16 weight 2, its gradient 2, an fp32 master copy 4, and Adam's two moments 4 + 4 — and a frozen one costs 2.
 
 mlx does not store it that way (read from `mlx/optimizers/optimizers.py` and `mlx_lm/tuner/lora.py` at the pinned versions, and measured by the program after every run):
 
@@ -81,7 +81,7 @@ Without `present.sh`: `python ledger.py table`, `python demo.py replay`, and so 
 
 ```
   N      =  8,190,735,360   counted matrix by matrix
-  N_LoRA =     43,646,976   r = 16 on 7 gates (q, k, v, o, gate, up, down) of 36 blocks   = 0.533 % of N
+  N_LoRA =     43,646,976   r = 16 on 7 matrices (q, k, v, o, gate, up, down) of 36 blocks   = 0.533 % of N
 
                                     bytes per parameter    frozen + trained       GB   64 GB 16 GB
   full fine-tuning                  16                                         131.1   no    no

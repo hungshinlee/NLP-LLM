@@ -1547,5 +1547,5 @@ z
    </g>
   </g>
  </g>
-</svg><text x="430.091" y="388" font-size="23" fill="#dc2626" text-anchor="start" font-weight="400" textLength="552.9" lengthAdjust="spacing">stays (8B in bf16: over 16 GB before anything else)</text><text x="40" y="422" font-size="23" fill="#dc2626" text-anchor="start" font-weight="400">not saved, 2 — the activations: backward still needs every layer's input</text><text x="40" y="456" font-size="23" fill="#6b7280" text-anchor="start" font-weight="400">gradient checkpointing saves those instead: store less, recompute in backward (W3)</text></g></svg>
+</svg><text x="430.091" y="388" font-size="23" fill="#dc2626" text-anchor="start" font-weight="400" textLength="393.0" lengthAdjust="spacing">stays, however narrow the notes are</text><text x="40" y="422" font-size="23" fill="#dc2626" text-anchor="start" font-weight="400">not saved, 2 — the activations: backward still needs every layer's input</text><text x="40" y="456" font-size="23" fill="#6b7280" text-anchor="start" font-weight="400">gradient checkpointing saves those instead: store less, recompute in backward (W3)</text></g></svg>
 ```

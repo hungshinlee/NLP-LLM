@@ -129,7 +129,7 @@ $d$ stays the model's width · $z$, $k$, $c$, $\gamma$, $r$ meant other things i
 ::: {.prose}
 | | a fact in the **weights** | a fact in a **passage** |
 |:---|:---|:---|
-| **be updated** | retrain: new facts are learned slowly, and learning them raises hallucination (W8 p22) | replace one entry of the index |
+| **be updated** | retrain: new facts are learned slowly, and learning them raises hallucination (W8 p23) | replace one entry of the index |
 | **point to its source** | no pointer: the fact is spread over the parameters | the passage is the pointer — *can* be shown |
 | **cover the long tail** | accuracy follows how often the fact was seen in pre-training | one copy is enough |
 
@@ -231,7 +231,7 @@ W8's result closes here. Forcing new facts into weights is slow and raises hallu
 :::
 
 ::: {.footer}
-Misconception 1 · W8 p22 · Self-RAG, Search-R1: p86
+Misconception 1 · W8 p23 · Self-RAG, Search-R1: p86
 :::
 
 ## "Add retrieval, and hallucination is solved"

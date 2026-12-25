@@ -45,7 +45,7 @@ format:
           </script>
 ---
 
-# A thousand written answers: what does the compressor learn, and where does it fit? {.section-title}
+# A model that has read trillions of tokens, and a thousand written answers {.section-title}
 
 ## Where we are: week 8 of 14
 
@@ -57,7 +57,7 @@ format:
 
 ::: {.fragment}
 ::: {.claim}
-**Today opens the second entry**: 1,000 (LIMA) to 939,344 (Tülu 3) written answers — and the 128 GB has to fit into 64, or into 16.
+**Today opens the second entry**: between a thousand and a million written answers. And the 128 GB has to fit into 64, or into 16.
 :::
 :::
 
@@ -65,47 +65,43 @@ format:
 W1 p20 · W4 p55 · W7 p81, p84 · w08-data.json lastweek — no new numbers
 :::
 
-## The problem this week handles, in one picture
+## Today's route: three whys, and two more stops
 
-{{< include assets/w08/problem-map.inline.qmd >}}
+{{< include assets/w08/route.inline.qmd >}}
 
-::: {.fragment fragment-index=3}
-::: {.claim}
-SFT teaches **the format** of an answer more than the facts in it; LoRA saves **the optimizer's bytes**, not the weights' — and two methods compared **at one learning rate** were not compared.
-:::
+::: {.small}
+A slide tagged **Advanced** goes one level deeper. None of the three whys depends on it.
 :::
 
 ::: {.footer}
-half-time: p54 · board: p16–p17, p27, p30–p35, p47, p56 · live: p11, p43, p53, p72 · replay: p19, p52, p62, p75
+Why 1: p12–p23 · why 2: p24–p55 · half-time: p56 · why 3: p79–p88 · votes: p13, p35, p41, p58, p83
 :::
 
-## What you should be able to do by the end of today
+## What you should be able to say by the end of today
 
-1. **Write a conversation as tokens** under a chat template; mark where $\mathcal{L}_{\text{SFT}}$ counts, why the end token is learned, why packing must be separated — and when a loss on the prompt does better
-2. **Say what SFT mainly changes** (a format, a sub-distribution) and what teaching new facts through it costs; point to it in demo 1
-3. **Write LoRA** $\mathbf{h} = \mathbf{W}_0\mathbf{x} + s\,\mathbf{B}\mathbf{A}\mathbf{x}$, count $r(d_{\text{in}} + d_{\text{out}})$, split W4's 16 bytes into **14 saved and 2 kept**; compute full / LoRA / QLoRA for an 8B model; FLOPs $6N \to \approx 4N$
-4. **Explain $\mathbf{B} = \mathbf{0}$**, why "the same learning rate" differs across three ways of writing $s$, and LoRA as the course's third low-rank factorization
-5. **Explain QLoRA's three parts** — stored in 4 bits, computed in bf16 — and what "QLoRA" is on the demo machine
-6. **Weigh the evidence that LoRA $\neq$ full fine-tuning** (intruder dimensions; learns less, forgets less; tune the learning rate first) — and say how strong each source is
-7. **Measure forgetting** with W1's ruler; separate three readings of it; give the two explanations of why RL forgets less
-8. **Write task arithmetic, TIES and DARE**, their shared precondition, and when they fail
+**The three whys**
 
-## Two questions for today — one line each, before we start
+1. Why a thousand written answers turn a model that has read trillions of tokens into an **assistant** — and what exactly they change in it
+2. Why an 8B model that takes **128 GB** to fine-tune can be fine-tuned on a **16 GB** card — what is left out, and what still has to be paid
+3. Why a model that learns a new job **gets worse at its old ones** — and how to tell what was lost
+
+**What follows**
+
+4. How to compare two ways of training **fairly** — and what demo 3 would have told you otherwise
+5. What to look at **besides the score** before calling two models the same
+6. When corrections trained for separate jobs can be **added together**, and when they cannot
+
+## One question to keep until p95: one card, a thousand answers
 
 ::: {.ask}
-**(a)** You have an 8B **base** model, a thousand written answers and one 16 GB GPU. **What do you do?**
+You have an 8B model that has only been **pre-trained**, a thousand written answers, and **one 16 GB card**. By tomorrow morning you want an assistant. **What do you do, and what do you expect to go wrong?** Two lines on paper.
 :::
 
-::: {.ask}
-**(b)** Show the base model a question, with no instructions. **What does it write?**
-:::
-
-- Keep your two lines: p88 comes back to both
-- **(a)** is the ledger's optimizer row (W4 p55): $16 \times 8 \times 10^9$ bytes, before a single activation
-- **(b)** is demo 1 (p11)
+- It is the ledger's optimizer row (W4 p55): 16 bytes for every parameter, before a single activation. How many times too big is that for this card?
+- A model that has only been pre-trained is called a **base** model. It has read a great deal; nobody has yet shown it how to answer
 
 ::: {.footer}
-W4 p55 · W1 p20 · Misconception 2 (p22): "SFT teaches the model new knowledge"
+W4 p55 · back on p95
 :::
 
 ## Notation for today: one frozen matrix, one small one
@@ -123,7 +119,7 @@ W4 p55 · W1 p20 · Misconception 2 (p22): "SFT teaches the model new knowledge"
 : {tbl-colwidths="[32,68]"}
 
 ::: {.footer}
-bold capital: a matrix · bold lower-case: a vector · italic: a scalar or a token sequence · $\mathcal{L}$ is a loss, $L$ the context length
+bold capital: a matrix · bold small: a vector · italic: a number, or tokens · $\mathcal{L}$: a loss, $L$: a length
 :::
 
 ## Before Demo 1: the same three questions, base and fine-tuned
@@ -131,7 +127,7 @@ bold capital: a matrix · bold lower-case: a vector · italic: a scalar or a tok
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | Question (b) has an answer you can watch. Before any definition, see what a thousand written answers change: the same model before and after supervised fine-tuning (SFT), the same three questions. |
+| **Why** | Before any definition, see what a thousand written answers change: the same model before and after supervised fine-tuning (SFT), the same three questions. |
 | **What runs** | `Qwen/Qwen3-1.7B-Base` (pre-trained only) and the same model with a LoRA (low-rank adaptation) adapter trained on 1,000 human-written English instruction–answer pairs. Three questions: a fact, an instruction, one in Traditional Chinese. Base: the raw text; fine-tuned: the chat template. Each output in full ($\leq 200$ tokens), then: did it stop by itself, on which token? |
 | **Watch for** | Does the base model answer, or continue a document? Does it stop by itself? What changes after fine-tuning — the facts, or the shape of the reply? And the Chinese question: the training answers were English. |
 :::
@@ -170,26 +166,51 @@ Same weights underneath; one thousand answers on top. **What changed: the facts,
 Demo 1 (a) · live, adapter C rehearsed 2026-11-08 · `w08_d1_sft_base_to_assistant/`
 :::
 
-# Shown a thousand answers, what does the compressor learn? {.section-title}
+# Why 1: it has read trillions of tokens. Why are a thousand answers enough to make it an assistant? {.section-title}
 
-## The library and one shelf: a metaphor for the first half
+## Vote: “After studying a thousand good answers, the model knows more than it did”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It learned **how to answer**: open, say it, stop. What it did not know before, it still does not know.
+:::
+
+::: {.fragment}
+| | the test | before | after |
+|:---|:---|:---|:---|
+| **demo 1** | how tall is Taipei 101? (508 m) | 310 m: wrong | 1,673 m: wrong in a new way |
+| **another model** | taught nothing but facts it did *not* know, then asked about other ones | stopped early: 37.5% right | once it knew them by heart: **25.8%** |
+
+: {tbl-colwidths="[17,37,21,25]"}
+:::
+
+::: {.footer}
+Why 1 · demo 1 (a) · Gekhman et al., EMNLP 2024, Table 2
+:::
+
+## The library and one shelf: a picture for why 1
 
 {{< include assets/w08/shelf.inline.qmd >}}
 
-::: {.claim}
-SFT does not add books. It **points at a shelf the library already has** and teaches that shelf's layout.
+::: {.fragment fragment-index=2}
+::: {.firstpic}
+**Think of it this way first:** fine-tuning adds no books and loses none. It **points at a shelf the library already has**, and teaches that shelf's layout. p80 corrects this.
+:::
 :::
 
 ::: {.footer}
 W1 (the compressor) · W7 (what it is fed) · the bars are a sketch, not a measurement
 :::
 
-## The library and one shelf: what it explains, where it breaks
+## The library, one shelf: what it explains, where it breaks {.advanced}
 
 - Pre-training: the model has read **the whole library** — forum threads, textbooks, exam papers, chat logs — and learned the distribution of every kind of document in it (W1: a compressor; W7: it compresses what it is fed)
 - Supervised fine-tuning (SFT) adds no books. It **fixes where sampling starts** — on the shelf "an assistant answering a user" — and teaches that shelf's **layout**: who speaks, when to stop
-- It explains three things today: why a thousand examples are enough (p20); why teaching new facts this way backfires (p22); why other shelves get worse (p75)
-- **Where it breaks**: the weights *do* change, and some of what SFT teaches was never on any shelf (a new control token); "superficial" is a hypothesis, not a law (p20); and the person pointing stands outside the library — the answers were written by someone else (W9)
+- It explains three things today: why a thousand examples are enough (p21); why teaching new facts this way backfires (p23); why other shelves get worse (p81)
+- **Where it breaks**: the weights *do* change, and some of what SFT teaches was never on any shelf (a new control token); "superficial" is a hypothesis, not a law (p21); and the person pointing stands outside the library — the answers were written by someone else (W9)
 
 ::: {.footer}
 W1 (the compressor) · W7 (what it is fed) · Zhou et al. 2023 §2
@@ -220,7 +241,7 @@ $$\mathcal{L}_{\text{SFT}}(\boldsymbol{\theta}) = -\frac{1}{|\mathcal{R}|}\sum_{
 Misconception 1: "only the assistant's tokens should carry the loss" · mlx-lm 872ae88
 :::
 
-## One batch, two answers: the same loss, divided three ways
+## One batch, two answers: one loss, divided three ways {.advanced}
 
 | made-up batch | tokens | nats per token | sum |
 |:---|:---|:---|:---|
@@ -252,7 +273,7 @@ Three numbers, one model. Two training losses can be compared only if both were 
 all numbers made up · nat: W1's unit, $-\ln$ of a probability · mlx-lm 872ae88 `default_loss`
 :::
 
-## Packing: three examples in one row — then keep them apart
+## Packing: three examples in one row, then kept apart {.advanced}
 
 {{< include assets/w08/packing.inline.qmd >}}
 
@@ -266,7 +287,7 @@ all numbers made up · nat: W1's unit, $-\ln$ of a probability · mlx-lm 872ae88
 Krell et al. (a preprint) · Kundu et al. (a preprint) · mlx-lm 872ae88 `iterate_batches`
 :::
 
-## Live + replay: demo 1 (b) and (c) — the mask, printed; two adapters
+## Live + replay: demo 1 (b, c) — the mask, three adapters
 
 - **(b), live**: one training example, token by token, with the positions that carry the loss marked; and the logit the base model gives `<|im_start|>` — was it ever trained?
 - **(c), replay**: three adapters, same data, seed, steps and learning rate: A with `--mask-prompt`, B without (mlx-lm's default), C = A plus LoRA on the **embedding rows** (the LM head is tied to them)
@@ -331,37 +352,79 @@ Next week says the same of preference training: it reshapes which answers are pr
 Misconception 2: "SFT teaches the model new knowledge" · W7 · W9 · W12
 :::
 
-# Sixteen bytes a parameter, a 64 GB machine: what can be left out? {.section-title}
+# Why 2: fine-tuning it takes 128 GB. Why can a 16 GB card do it? {.section-title}
 
-## A side road beside every gate: a metaphor for the second half
+## Milk went up today. Which cup goes up the most?
 
-- W4's **residual stream** is a bus: every block reads from it and adds back to it. Each read ($\mathbf{W}^Q, \mathbf{W}^K, \mathbf{W}^V$, gate, up) and each write ($\mathbf{W}^O$, down) passes a matrix — **a gate**
-- LoRA: beside each gate, a **narrow side road** — squeeze to $r$ dimensions, widen back — whose output is added to the gate's. The gates themselves are **frozen**
-- it explains: the trunk does not get smaller (p40); the road exists in training and can vanish in use (p39); one trunk, many roads (p39, p84); the roads join a **shared** bus, so corrections from different tasks live in one coordinate system (p86)
-- **Where it breaks**: roads do interfere (p66, p84); "narrow" is rank, not size — the update can be large; and a road is a weight, shared by every token that passes
+{{< include assets/w08/note-look.inline.qmd >}}
 
-::: {.claim}
-Freeze the trunk. Learn only **a narrow road beside each gate**.
+::: {.ask}
+On your fingers: **1** a small tea latte · **2** a large tea latte · **3** a large black tea
 :::
 
 ::: {.footer}
-W4 (the residual stream, as a bus) · He et al. 2022
+Invented prices · note-data.json
 :::
 
-## At a glance: LoRA (Hu et al. 2022)
+## Count it: seven numbers for twelve prices
+
+{{< include assets/w08/note-count.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.claim}
+**Two.** One note can only say *these drinks* × *these sizes*. How many notes it takes depends on **how many separate things have to change**.
+:::
+:::
+
+::: {.footer}
+One part of milk went up by 1 · invented prices · note-data.json
+:::
+
+## Swap the words: list → weights, note → LoRA
+
+| the drinks shop | a model | its name today |
+|:---|:---|:---|
+| the printed list, not to be touched | one matrix of pre-trained weights | **frozen**, $\mathbf{W}_0$ |
+| one note: a number per drink × per size | one narrow correction: a column × a row | $\mathbf{B}\mathbf{A}$, **LoRA** |
+| how much one part of milk went up | how much the notes count | the **scale**, $s$ |
+| how many notes are taped up | how many separate things they can change | the **rank**, $r$ |
+| at the till: the list, plus the notes | run both, and add | **not merged** |
+| after closing: print one new list | write the notes into the weights | **merged**, $\mathbf{W}_0 + s\,\mathbf{B}\mathbf{A}$ |
+
+: {tbl-colwidths="[36,38,26]"}
+
+::: {.fragment}
+**Where the shop stops being like a model:**
+
+- the shop knows why the price went up; a model's notes start **blank** and are corrected step by step, until the answers come out right (p34)
+- a shop has one list; a model has hundreds, **seven in every block**, each with its own notes (p31)
+- a price is for one drink; a weight is used in **every job** the model does (p80)
+:::
+
+::: {.footer}
+From here on, a pile of $r$ notes is drawn as a **side road** of width $r$, beside its matrix
+:::
+
+## At a glance: a new job, the weights left alone (LoRA)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *LoRA: Low-Rank Adaptation of Large Language Models*, Hu et al., ICLR 2022 (arXiv:2106.09685). |
-| **The question** | How do you adapt a very large pre-trained model to a task without training — and storing — a full copy of its weights for every task? |
-| **The idea** | Freeze $\mathbf{W}_0$. Learn a correction $\Delta\mathbf{W} = s\,\mathbf{B}\mathbf{A}$ of rank $r$ beside it, starting from $\mathbf{B} = \mathbf{0}$. After training, fold it into $\mathbf{W}_0$. |
-| **What it added** | On GPT-3 175B: **$10{,}000\times$** fewer trainable parameters, **$3\times$** less GPU memory, **no additional inference latency** (the abstract). Its main experiments adapted only $\mathbf{W}_q$ and $\mathbf{W}_v$. |
-| **What it leaves open** | Where the roads go (p28–p29); what is saved and what is not (p32–p33); what "the same learning rate" means (p34); whether the result is the same model (p56 on). |
+| **The question** | How do you adapt a very large model to a new job without training, and storing, a full copy of its weights for every job? |
+| **The idea** | Freeze $\mathbf{W}_0$. Beside it, learn a correction $\Delta\mathbf{W} = s\,\mathbf{B}\mathbf{A}$ of rank $r$, starting blank: $\mathbf{B} = \mathbf{0}$. |
+| **What it added** | On GPT-3 175B: **$10{,}000\times$** fewer numbers to train, **$3\times$** less GPU memory. |
+| **What it leaves open** | Where to put the notes (p31); how many (p35); what is saved and what is not (p39–p40); whether the result is the same model (p57 on). |
+| **Its name** | *LoRA: Low-Rank Adaptation of Large Language Models*, Hu et al., ICLR 2022. |
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** you pay only for the numbers you train — about **half a percent** of them. p39 corrects this.
+:::
 :::
 
 ::: {.footer}
-Hu et al. 2022, abstract, §4.1, §5.1 · mechanism: p26–p34 · JM3 §8.2
+arXiv:2106.09685, abstract, §4.1 · mechanism: p29–p43 · JM3 §8.2
 :::
 
 ## LoRA, with the edges labelled
@@ -374,30 +437,28 @@ $$\mathbf{h} = \mathbf{W}_0\mathbf{x} + s\,\mathbf{B}\mathbf{A}\mathbf{x}, \qqua
 Hu et al. §4.1 · column vectors, $\mathbf{h} = \mathbf{W}\mathbf{x}$ as in W3–W4 · mlx-lm stores $\mathbf{A}^\top$, $\mathbf{B}^\top$ (notes)
 :::
 
-## LoRA, by hand: a $3 \times 3$ gate and a road one number wide
+## LoRA, by hand: the price list and one note
 
-$$\mathbf{W}_0 = \begin{bmatrix} 2 & 0 & 1 \\ 0 & 1 & 0 \\ 1 & 0 & 1 \end{bmatrix}\ \text{(frozen)}, \quad \mathbf{A} = \begin{bmatrix} 1 & 1 & 0 \end{bmatrix}, \quad \mathbf{B} = \begin{bmatrix} 0.1 \\ 0 \\ -0.2 \end{bmatrix}, \quad s = 2, \quad \mathbf{x} = \begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix}$$
+$$\mathbf{W}_0 = \begin{bmatrix} 45 & 55 & 65 \\ 35 & 45 & 55 \\ 25 & 30 & 35 \\ 40 & 50 & 60 \end{bmatrix}\ \text{(frozen)}, \quad \mathbf{B} = \begin{bmatrix} 2 \\ 1 \\ 0 \\ 0 \end{bmatrix}, \quad \mathbf{A} = \begin{bmatrix} 1 & 2 & 3 \end{bmatrix}, \quad s = 1, \quad \mathbf{x} = \begin{bmatrix} 0 \\ 1 \\ 2 \end{bmatrix}$$
 
-- **the gate**: $\mathbf{W}_0\mathbf{x} = (3,\ 2,\ 2)$
-- [**the road**: squeeze, $\mathbf{A}\mathbf{x} = 1 + 2 + 0 = 3$, a single number; widen, $s\,\mathbf{B} \cdot 3 = (0.6,\ 0,\ -1.2)$]{.fragment fragment-index=1}
-- [**add**: $\mathbf{h} = (3.6,\ 2,\ 0.8)$]{.fragment fragment-index=2}
-- [**merge**, and the road is gone: the same answer from one matrix]{.fragment fragment-index=3}
+One medium cup and two large ones, of every drink: what does each drink come to?
 
-::: {.fragment fragment-index=3}
-$$(\mathbf{W}_0 + s\,\mathbf{B}\mathbf{A})\,\mathbf{x} = \begin{bmatrix} 2.2 & 0.2 & 1 \\ 0 & 1 & 0 \\ 0.6 & -0.4 & 1 \end{bmatrix}\begin{bmatrix} 1 \\ 2 \\ 1 \end{bmatrix} = \begin{bmatrix} 3.6 \\ 2 \\ 0.8 \end{bmatrix}$$
-:::
+- **the list**: $\mathbf{W}_0\mathbf{x} = (185,\ 155,\ 100,\ 170)$
+- [**the note**: squeeze, $\mathbf{A}\mathbf{x} = 0 + 2 + 6 = 8$, a single number; widen, $s\,\mathbf{B} \cdot 8 = (16,\ 8,\ 0,\ 0)$]{.fragment fragment-index=1}
+- [**add**: $\mathbf{h} = \mathbf{W}_0\mathbf{x} + s\,\mathbf{B}\mathbf{A}\mathbf{x} = (201,\ 163,\ 100,\ 170)$]{.fragment fragment-index=2}
+- [**merge**: write the note into the list, and take the note down. The first row becomes $47,\ 59,\ 71$, and $59 + 2 \cdot 71 = 201$: the same bill from one matrix]{.fragment fragment-index=3}
 
 ::: {.fragment fragment-index=4}
 ::: {.claim}
-A rank-1 road asks the input **one question**, $\mathbf{A}\mathbf{x}$, and writes the answer along **one direction**, $\mathbf{B}$. Rank $r$: $r$ questions.
+One note asks the input **one question**, $\mathbf{A}\mathbf{x}$, and writes the answer along **one direction**, $\mathbf{B}$. Rank $r$: $r$ questions.
 :::
 :::
 
 ::: {.footer}
-made-up numbers · p26's formula with $d_{\text{in}} = d_{\text{out}} = 3$, $r = 1$ · merging in use: p39
+p26's list and note · $d_{\text{out}} = 4$ drinks, $d_{\text{in}} = 3$ sizes, $r = 1$ · merging in use: p42
 :::
 
-## Where the side roads go in a block: seven gates
+## Where the notes go: seven matrices in every block
 
 {{< include assets/w08/lora-block.inline.qmd >}}
 
@@ -405,19 +466,19 @@ made-up numbers · p26's formula with $d_{\text{in}} = d_{\text{out}} = 3$, $r =
 Hu §5.1: $\mathbf{W}_q$, $\mathbf{W}_v$ only · mlx-lm: all Linears, last 16 blocks; not the embedding
 :::
 
-## Series or parallel: an adapter is a box, LoRA is a road
+## Series or parallel: an adapter is a box, LoRA is a road {.advanced}
 
 {{< include assets/w08/adapter-lora.inline.qmd >}}
 
 ::: {.claim}
-An adapter **sits on** the stream; LoRA **runs beside** a gate — and because it is linear, it can be folded into the gate.
+An adapter **sits on** the stream; LoRA **runs beside** a matrix — and because it is linear, it can be folded into that matrix.
 :::
 
 ::: {.footer}
 Houlsby et al., ICML 2019 · He et al., ICLR 2022 Spotlight
 :::
 
-## $\mathbf{B} = \mathbf{0}$: start at the base model — and who moves first
+## $\mathbf{B} = \mathbf{0}$: start at the base model — and who moves first {.advanced}
 
 - at step 0, $\Delta\mathbf{W} = s\,\mathbf{B}\mathbf{A} = \mathbf{0}$: the model **is** the base model, not a perturbed copy
 
@@ -440,21 +501,21 @@ Work it out: what if **both** start at zero? What if **both** start random?
 Hu et al. §4.1 · mlx-lm: `lora_a` uniform $\pm 1/\sqrt{d_{\text{in}}}$, `lora_b` zero
 :::
 
-## Two steps, by hand: $\mathbf{B}$ moves first, then $\mathbf{A}$
+## Two steps, by hand: a blank note corrects itself {.advanced}
 
-- p27's gate, road and input, but now $\mathbf{B}$ starts at zero, and the output should have been $\mathbf{t} = (4,\ 2,\ 0)$
+- The shop has forgotten **why** prices went up. It sees only the bills: p30's order should have come to $\mathbf{t} = (201,\ 163,\ 100,\ 170)$, and the note starts blank, $\mathbf{B} = \mathbf{0}$
 - $\mathcal{L} = \tfrac{1}{2}\Vert\mathbf{h} - \mathbf{t}\Vert^2$, so $\partial\mathcal{L}/\partial\mathbf{h} = \mathbf{h} - \mathbf{t}$; plain gradient descent, $\eta = 0.01$
 
 | | step 1 | step 2 |
 |:---|:---|:---|
-| $\mathbf{B}$ | $(0,\ 0,\ 0)$ | [$(0.06,\ 0,\ -0.12)$]{.fragment fragment-index=2} |
-| $\mathbf{h}$ | $(3,\ 2,\ 2)$ | [$(3.36,\ 2,\ 1.28)$]{.fragment fragment-index=2} |
-| $\mathcal{L}$ | $2.50$ | [$1.02$]{.fragment fragment-index=2} |
-| $\partial\mathcal{L}/\partial\mathbf{h}$ | $(-1,\ 0,\ 2)$ | [$(-0.64,\ 0,\ 1.28)$]{.fragment fragment-index=2} |
-| $\partial\mathcal{L}/\partial\mathbf{B} = s\,\frac{\partial\mathcal{L}}{\partial\mathbf{h}}(\mathbf{A}\mathbf{x})^\top$ | [$(-6,\ 0,\ 12)$]{.fragment fragment-index=1} | [$(-3.84,\ 0,\ 7.68)$]{.fragment fragment-index=2} |
-| $\partial\mathcal{L}/\partial\mathbf{A} = s\,\mathbf{B}^\top\frac{\partial\mathcal{L}}{\partial\mathbf{h}}\,\mathbf{x}^\top$ | [$\mathbf{(0,\ 0,\ 0)}$]{.fragment fragment-index=1} | [$(-0.38,\ -0.77,\ -0.38)$]{.fragment fragment-index=2} |
+| $\mathbf{B}$ | $(0,\ 0,\ 0,\ 0)$ | [$(1.28,\ 0.64,\ 0,\ 0)$]{.fragment fragment-index=2} |
+| $\mathbf{h}$ | $(185,\ 155,\ 100,\ 170)$ | [$(195.2,\ 160.1,\ 100,\ 170)$]{.fragment fragment-index=2} |
+| $\mathcal{L}$ | $160$ | [$20.7$]{.fragment fragment-index=2} |
+| $\partial\mathcal{L}/\partial\mathbf{h}$ | $(-16,\ -8,\ 0,\ 0)$ | [$(-5.76,\ -2.88,\ 0,\ 0)$]{.fragment fragment-index=2} |
+| $\partial\mathcal{L}/\partial\mathbf{B} = s\,\frac{\partial\mathcal{L}}{\partial\mathbf{h}}(\mathbf{A}\mathbf{x})^\top$ | [$(-128,\ -64,\ 0,\ 0)$]{.fragment fragment-index=1} | [$(-46.1,\ -23.0,\ 0,\ 0)$]{.fragment fragment-index=2} |
+| $\partial\mathcal{L}/\partial\mathbf{A} = s\,\mathbf{B}^\top\frac{\partial\mathcal{L}}{\partial\mathbf{h}}\,\mathbf{x}^\top$ | [$\mathbf{(0,\ 0,\ 0)}$]{.fragment fragment-index=1} | [$(0,\ -9.2,\ -18.4)$]{.fragment fragment-index=2} |
 
-: {tbl-colwidths="[40,26,34]"}
+: {tbl-colwidths="[40,28,32]"}
 
 ::: {.fragment fragment-index=3}
 ::: {.claim}
@@ -463,68 +524,33 @@ $\mathbf{A}$ hears about the error only **through $\mathbf{B}$**. While $\mathbf
 :::
 
 ::: {.footer}
-made-up numbers · $\mathbf{A} = [\,1\ 1\ 0\,]$, $s = 2$ · under Adam the zeros are the same
+p30's numbers · $\mathbf{A} = [\,1\ 2\ 3\,]$, $s = 1$ · under Adam the zeros are the same
 :::
 
-## The 16 bytes, re-counted: 14 gone, 2 kept — and the activations kept too
-
-{{< include assets/w08/bytes-lora.inline.qmd >}}
-
-::: {.footer}
-Misconception 3: "LoRA saves the weights' memory" · W4 p55
-:::
-
-## The three walks, re-counted: about $4N$ per token, not $2N$
-
-{{< include assets/w08/three-walks.inline.qmd >}}
-
-::: {.footer}
-W4 p50 · W1 p17 · the blog: "slightly more than ⅔" · Hu §4.2: "a 25% speedup"
-:::
-
-## $s$ and $\eta$ are tangled: three ways to write the scale
-
-- Adam moves each entry of $\mathbf{B}$ by about $\eta$ per step, so $\Delta\mathbf{W} = s\,\mathbf{B}\mathbf{A}$ moves in proportion to $s\,\eta$: **early in training, doubling $s \approx$ doubling $\eta$**. Hu et al. say it too: under Adam, tuning $\alpha$ is roughly tuning the learning rate
-
-| who | the scale $s$ | mlx-lm's default ($r = 8$), written their way |
-|:---|:---|:---|
-| Hu et al. | $\alpha / r$ — "set $\alpha$ to the first $r$ we try" | $\alpha = 160$ |
-| rsLoRA, rank-stabilized (a preprint) | $\alpha / \sqrt{r}$ — $\alpha/r$ collapses the gradient at large rank | $\alpha \approx 57$ |
-| mlx-lm | `scale`, used as $s$ itself; no `alpha` key | `scale = 20` |
-
-: {tbl-colwidths="[18,50,32]"}
-
-::: {.claim}
-"LR $= 10^{-5}$" is **not the same step** in three frameworks. Learning rates do not transfer — between papers, or between tools.
-:::
-
-::: {.footer}
-Kalajdzievski 2023 (no venue found) · mlx-lm 872ae88 `lora_parameters` · LoRA+, ICML 2024
-:::
-
-## One learning rate, four tools: what a step is worth
+## Vote: “The more notes the better: use the largest rank that fits”
 
 ::: {.ask}
-A paper uses $r = 16$, $\alpha = 32$, and reports its best learning rate: $5 \times 10^{-5}$. You use mlx-lm with its default scale. **What do you type?**
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
-| who, at $r = 16$ | $s$ | $\eta = 10^{-5}$ gives $s\,\eta =$ | for $s\,\eta = 10^{-4}$, set $\eta$ to |
-|:---|:---|:---|:---|
-| Hu et al., $\alpha = r$ | $1$ | [$1 \times 10^{-5}$]{.fragment fragment-index=1} | [$1 \times 10^{-4}$]{.fragment fragment-index=2} |
-| the paper above, $\alpha = 32$ | $2$ | [$2 \times 10^{-5}$]{.fragment fragment-index=1} | [$\mathbf{5 \times 10^{-5}}$]{.fragment fragment-index=2} |
-| rsLoRA, $32/\sqrt{16}$ | $8$ | [$8 \times 10^{-5}$]{.fragment fragment-index=1} | [$1.25 \times 10^{-5}$]{.fragment fragment-index=2} |
-| mlx-lm, `scale = 20` | $20$ | [$2 \times 10^{-4}$]{.fragment fragment-index=1} | [$\mathbf{5 \times 10^{-6}}$]{.fragment fragment-index=2} |
-
-: {tbl-colwidths="[30,10,30,30]"}
-
-::: {.fragment fragment-index=3}
-::: {.claim}
-A LoRA learning rate alone is **half a number**. Report $s$ beside it, or report $s\,\eta$.
+::: {.claim .fragment}
+**It depends** — on how many separate things have to change. Two specials took two notes; a third would have had nothing to say.
 :::
+
+::: {.fragment}
+| | what there is to learn | how many notes it took |
+|:---|:---|:---|
+| the drinks shop | two separate specials | 2 |
+| **reinforcement learning** | one number per attempt: right, or wrong | **1** keeps up with training everything (a blog post) |
+| **new code** | 20 billion tokens of it | **256** is not enough: 0.224 on the test, against 0.263 |
+
+: {tbl-colwidths="[23,33,44]"}
+
+And with the usual scale, $s = \alpha/r$, every extra note makes each one count for less: past a point, many notes learn no more than a few (rsLoRA, a preprint).
 :::
 
 ::: {.footer}
-arithmetic from p34 · keeping $s\,\eta$ fixed is a starting point, not a law: sweep around it (p56)
+Why 2 · Schulman et al. 2025, a blog post · Biderman et al. 2024, Table S1 · Kalajdzievski 2023
 :::
 
 ## A thousand weights, ten requirements: how many knobs?
@@ -541,21 +567,21 @@ What sets the number of knobs is **how many things have to come out right** — 
 Li et al. 2018, §2 · $\mathbf{P}$ is random; LoRA learns its directions · the line: our arithmetic
 :::
 
-## Why a narrow road is enough — mostly
+## Why a few notes are enough — mostly {.advanced}
 
 - **intrinsic dimension**: the last slide's number of knobs, measured on real networks (Li et al., ICLR 2018). Aghajanyan et al. (ACL 2021): RoBERTa on MRPC (Microsoft Research Paraphrase Corpus) reaches 90% of full fine-tuning with **200** parameters, projected back; larger and longer-pre-trained models have **lower** intrinsic dimension
 - an **empirical observation, not a theorem** — and full fine-tuning learns perturbations of **$10$–$100\times$ higher rank** than typical LoRA settings (Biderman et al.): low rank is a **constraint**, not free
 - theory, in one setting: LoRA training converges to a low-rank, small-norm global minimum — or **fails loudly** at a high-rank, large-norm one; zero initialisation and weight decay favour the first (Kim et al., ICML 2025 Oral)
 
 ::: {.claim}
-The update a task needs usually lives in a small subspace. **When it does not** — new code, new mathematics, a new language — the road is too narrow (p68, p76).
+The update a task needs usually lives in a small subspace. **When it does not** — new code, new mathematics, a new language — a few notes are too few (p74, p82).
 :::
 
 ::: {.footer}
 Li et al. 2018 · Aghajanyan et al. 2021 · Biderman et al., TMLR 2024 · Kim et al. 2025
 :::
 
-## Low rank, the third time: one factorization, three jobs
+## Low rank, the third time: one factorization, three jobs {.advanced}
 
 {{< include assets/w08/low-rank.inline.qmd >}}
 
@@ -565,6 +591,52 @@ SGNS: low rank **training produced**. MLA: low rank to shrink **a state**. LoRA:
 
 ::: {.footer}
 W1 p56 · W3 p43 (*used as a design*), W3 p45 · GaLore, ICML 2024 Oral — named only
+:::
+
+## The 16 bytes, re-counted: 14 gone, 2 still there
+
+{{< include assets/w08/bytes-lora.inline.qmd >}}
+
+::: {.fragment fragment-index=4}
+::: {.firstpic}
+**Corrects p28:** the notes are cheap, but the list still hangs on the wall. You pay 2 bytes for every weight you did **not** train, and for every activation.
+:::
+:::
+
+::: {.footer}
+Misconception 3: "LoRA saves the weights' memory" · W4 p55
+:::
+
+## The three walks, re-counted: about $4N$ per token, not $2N$
+
+{{< include assets/w08/three-walks.inline.qmd >}}
+
+::: {.footer}
+W4 p50 · W1 p17 · the blog: "slightly more than ⅔" · Hu §4.2: "a 25% speedup"
+:::
+
+## Vote: “LoRA saves memory while you train, and none when the model is used”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** Reprint the price list, and it still has twelve prices. A merged model is exactly as big as the one you started from.
+:::
+
+::: {.fragment}
+| | while you train | when you use it |
+|:---|:---|:---|
+| train everything | 16 bytes for every weight | the same size as before |
+| LoRA, **merged** | 2 for every weight, 16 for every number on the notes | **exactly** the same size as before |
+| LoRA, notes kept beside the list | the same | half a percent **bigger** |
+
+: {tbl-colwidths="[30,42,28]"}
+:::
+
+::: {.footer}
+Why 2 · bytes: p39 · half a percent: Qwen3-8B, $r = 16$, every matrix of every block
 :::
 
 ## Training and using are two different pictures
@@ -605,8 +677,8 @@ Misconception 4: "LoRA is model compression" · W6 p83, Misconception 1, returns
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | The ledger's 128 GB was a nominal 8B at 16 bytes. Put a real model's shape into p32's formulas: full fine-tuning, LoRA and QLoRA (LoRA over a 4-bit copy, p45), against this machine's 64 GB and the project's 16 GB. |
-| **What runs** | A terminal; pure standard library. It reads `Qwen/Qwen3-8B`'s `config.json`, counts $N$ matrix by matrix, counts $N_{\text{LoRA}}$ for $r = 16$ on all seven gates of every block, and prints $M_{\text{full}}$, $M_{\text{LoRA}}$, $M_{\text{QLoRA}}$ (two ways of storing 4 bits) and the FLOPs per token, $6N$ against $\approx 4N$. Part (b), after the next section, is the measured peak (p52). |
+| **Why** | The ledger's 128 GB was a nominal 8B at 16 bytes. Put a real model's shape into p39's formulas: full fine-tuning, LoRA and QLoRA (LoRA over a 4-bit copy, p48), against this machine's 64 GB and the project's 16 GB. |
+| **What runs** | A terminal; pure standard library. It reads `Qwen/Qwen3-8B`'s `config.json`, counts $N$ matrix by matrix, counts $N_{\text{LoRA}}$ for $r = 16$ beside all seven matrices of every block, and prints $M_{\text{full}}$, $M_{\text{LoRA}}$, $M_{\text{QLoRA}}$ (two ways of storing 4 bits) and the FLOPs per token, $6N$ against $\approx 4N$. Part (b), after the next section, is the measured peak (p54). |
 | **Watch for** | Before the Enter key: does a bf16 LoRA of an 8B model fit in 16 GB? Which term of $M_{\text{LoRA}}$ is the big one — the frozen weights or the adapter? |
 :::
 
@@ -626,53 +698,45 @@ Part (a) is a calculator: one config file in, three memory bills out.
 Demo 2 · `demos/w08_d2_memory_ledger` · how it runs · as rehearsed
 :::
 
-## Live: demo 2 (a) — Qwen3-8B: full, LoRA, QLoRA, against 64 GB and 16 GB
+## Live: demo 2 (a) — three bills for one 8B model
 
 | | bytes per parameter | GB | fits 64 GB? | fits 16 GB? |
 |:---|:---|:---|:---|:---|
 | full fine-tuning | $16$ | | | |
 | LoRA, $r = 16$, bf16 base | $2 + 16N_{\text{LoRA}}/N$ | | | |
-| QLoRA, NF4 + double quantization | $b_{\text{q}} + 16N_{\text{LoRA}}/N$ | | | |
-| QLoRA, mlx's 4-bit | $b_{\text{q}} + 16N_{\text{LoRA}}/N$ | | | |
+| QLoRA, 4 bits stored the paper's way | $b_{\text{q}} + 16N_{\text{LoRA}}/N$ | | | |
+| QLoRA, 4 bits stored mlx's way | $b_{\text{q}} + 16N_{\text{LoRA}}/N$ | | | |
 
 : {tbl-colwidths="[32,26,14,14,14]"}
 
 - $N =$ __________ $\quad N_{\text{LoRA}} =$ __________ $\quad$ FLOPs per token: $6N$ against __________
-- all bytes before a single activation; $b_{\text{q}}$: the bytes per parameter of the 4-bit copy (p48, p50)
+- all bytes before a single activation; $b_{\text{q}}$: the bytes per parameter of the 4-bit copy (p51, p53)
 
 ::: {.footer}
 Demo 2 (a) · live · `w08_d2_memory_ledger/` · GB = $10^9$ bytes
 :::
 
-# The frozen copy is 16 GB. Can it be stored in 4 bits? {.section-title}
+# Why 2, continued: the frozen weights alone fill the card. Can the last two bytes shrink? {.section-title}
 
-## At a glance: QLoRA (Dettmers et al. 2023)
+## At a glance: keep the frozen copy in 4 bits (QLoRA)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *QLoRA: Efficient Finetuning of Quantized LLMs*, Dettmers et al., NeurIPS 2023 Oral (arXiv:2305.14314). |
-| **The question** | The frozen weights are only ever read, never updated. Can they be stored in 4 bits, with the adapters trained on top? |
-| **The idea** | Three parts: a 4-bit type built for normally distributed weights (4-bit NormalFloat, **NF4**); quantizing the quantization constants too (**double quantization**); and **paged optimizers** for memory spikes. Every matmul dequantizes to bf16 first; only the adapters get gradients. |
-| **What it added** | A **65B** model fine-tuned on **a single 48 GB GPU** (the abstract) — the reason fine-tuning moved onto one card. |
-| **What it leaves open** | What 4 bits per weight look like (p46–p48); what precision the arithmetic is in (p49); what "QLoRA" means on a Mac (p50). |
+| **The question** | The frozen weights are only ever read, never changed. Can they be stored in 4 bits, with the notes trained on top? |
+| **The idea** | Store each weight as **the nearest of sixteen levels**. Whenever a matrix is used, turn it back into bf16 first. Keep the notes in full precision: they are the only thing being trained. |
+| **What it added** | A **65B** model fine-tuned on **a single 48 GB GPU** — the reason fine-tuning moved onto one card. |
+| **What it leaves open** | What 4 bits per weight look like (p49); what precision the arithmetic is in (p52); what the machine really uses (p54). |
+| **Its name** | *QLoRA: Efficient Finetuning of Quantized LLMs*, Dettmers et al., NeurIPS 2023 Oral. **Q** is for *quantized*: stored in fewer bits. |
 :::
 
 ::: {.footer}
-Dettmers et al. 2023, abstract, §3 · HOLLM ch 12 · JM3 ch 8 has no QLoRA section
+arXiv:2305.14314, abstract, §3 · HOLLM ch 12 · JM3 ch 8 has no QLoRA section
 :::
 
-## NF4: sixteen levels on the normal's quantiles, not sixteen equal steps
+## Six weights through four bits, and back
 
-{{< include assets/w08/nf4.inline.qmd >}}
-
-$$q_i = \tfrac{1}{2}\Big(Q_X\big(\tfrac{i}{2^k + 1}\big) + Q_X\big(\tfrac{i + 1}{2^k + 1}\big)\Big), \qquad k = 4$$
-
-::: {.footer}
-Dettmers et al. Eq. (4) · levels: bitsandbytes · histogram and bars: a toy (notes)
-:::
-
-## Weights through four bits, and back
+Four bits can spell sixteen numbers, 0 to 15. Keep one table of sixteen **levels** between $-1$ and $1$, and store only which one is nearest.
 
 | weight | $\div\ 0.120$ | nearest of the 16 levels | stored | read back |
 |:---|:---|:---|:---|:---|
@@ -686,18 +750,28 @@ Dettmers et al. Eq. (4) · levels: bitsandbytes · histogram and bars: a toy (no
 : {tbl-colwidths="[16,16,28,18,22]"}
 
 ::: {.fragment fragment-index=3}
-- a block of 64 weights: $64 \times 16 = 1{,}024$ bits before; $64 \times 4 + 32 = 288$ after, the 32 being the one constant, $0.120$
+- 64 weights: $64 \times 16 = 1{,}024$ bits before; $64 \times 4 + 32 = 288$ after (32 for the one constant, $0.120$)
 
 ::: {.claim}
-Four bits do not hold the weight. They hold **which of sixteen levels is nearest** — and one shared constant turns it back.
+Four bits hold **which level is nearest**. One shared constant turns it back.
 :::
 :::
 
 ::: {.footer}
-six of a block of 64; the weights are made up, $0.120$ is the block's largest · levels: p46
+six of a block of 64; the weights are made up, $0.120$ is the block's largest · levels: p50
 :::
 
-## Double quantization: the constants are quantized too
+## NF4: sixteen levels on the normal's quantiles, not sixteen equal steps {.advanced}
+
+{{< include assets/w08/nf4.inline.qmd >}}
+
+$$q_i = \tfrac{1}{2}\Big(Q_X\big(\tfrac{i}{2^k + 1}\big) + Q_X\big(\tfrac{i + 1}{2^k + 1}\big)\Big), \qquad k = 4$$
+
+::: {.footer}
+NF4: 4-bit NormalFloat, Dettmers et al. Eq. (4) · levels: bitsandbytes · histogram and bars: a toy
+:::
+
+## Double quantization: the constants are quantized too {.advanced}
 
 - NF4 needs one **absmax** per block of 64 weights, kept in fp32: $32/64 = 0.5$ bit per parameter — an eighth of the 4 bits again
 
@@ -725,7 +799,7 @@ Nothing is computed in 4 bits. The gradient reaches $\mathbf{X}$ through the deq
 Misconception 5: "QLoRA trains in 4 bits" · Dettmers et al. Eq. (5), row vectors
 :::
 
-## Paged optimizers — and what "QLoRA" means on this machine
+## Paged optimizers — and what "QLoRA" means on this machine {.advanced}
 
 - **paged optimizers**, QLoRA's third part: NVIDIA's unified memory pages optimizer state to CPU RAM when the GPU runs short, and back for the update — it absorbs memory **spikes**
 - on the M5 Max, CPU and GPU share **one** 64 GB pool: there is nowhere else to page to (our reading); MPS has no CPU offload either — what does not fit, does not fit
@@ -740,28 +814,14 @@ Same name, different format, same idea. Before comparing two "QLoRA" numbers, ch
 Dettmers et al. §3 · mlx-lm 872ae88
 :::
 
-## DoRA: weight-decomposed — magnitude and direction, learned separately
-
-$$\mathbf{W}' = \mathbf{m}\;\frac{\mathbf{W}_0 + \mathbf{B}\mathbf{A}}{\Vert \mathbf{W}_0 + \mathbf{B}\mathbf{A} \Vert_c}$$
-
-- $\Vert\cdot\Vert_c$: the norm of each **column**; $\mathbf{m} \in \mathbb{R}^{1 \times d_{\text{in}}}$: one trainable magnitude per column, starting at $\Vert\mathbf{W}_0\Vert_c$
-- the **direction** is updated by LoRA; the **magnitude** by $\mathbf{m}$ — two things full fine-tuning changes together
-- one column by hand: $(3, 4)$ has length $5$ and direction $(0.6, 0.8)$. LoRA turns it to $(4, 3)$, length still $5$; then $\mathbf{m}$ goes from $5$ to $6$: $(4.8,\ 3.6)$
-- in mlx-lm: `--fine-tune-type dora`
-- one of the nine variants in Lee et al.: once each has its own tuned learning rate, within 1–2% of plain LoRA (p57)
-
-::: {.footer}
-Liu et al., *DoRA: Weight-Decomposed Low-Rank Adaptation*, ICML 2024 Oral, Eq. (5)
-:::
-
 ## Replay: demo 2 (b) — the measured peak, against two ledgers
 
 | run | ledger, 16 bytes | as mlx stores it | peak, 256 tokens | peak, 1,024 tokens | 1,024, checkpointed |
 |:---|:---|:---|:---|:---|:---|
-| LoRA, $r = 16$ · Qwen3-8B, bf16 | 17.1 GB | 17.1 GB | 20.1 GB | 30.3 GB | 19.8 GB |
-| QLoRA, $r = 16$ · Qwen3-8B, mlx 4-bit | 5.3 GB | 5.3 GB | 8.3 GB | 17.9 GB | 7.4 GB |
-| full fine-tuning · Qwen3-1.7B-Base | 27.5 GB | 11.9 GB | 13.4 GB | 17.4 GB | 13.9 GB |
-| full fine-tuning · Qwen3-8B | 131 GB | 58.1 GB | not run | | |
+| LoRA, $r = 16$ · Qwen3-8B, bf16 | 17.1 GB | 17.1 GB | [20.1 GB]{.fragment fragment-index=1} | [30.3 GB]{.fragment fragment-index=1} | [19.8 GB]{.fragment fragment-index=1} |
+| QLoRA, $r = 16$ · Qwen3-8B, mlx 4-bit | 5.3 GB | 5.3 GB | [8.3 GB]{.fragment fragment-index=1} | [17.9 GB]{.fragment fragment-index=1} | [7.4 GB]{.fragment fragment-index=1} |
+| full fine-tuning · Qwen3-1.7B-Base | 27.5 GB | 11.9 GB | [13.4 GB]{.fragment fragment-index=1} | [17.4 GB]{.fragment fragment-index=1} | [13.9 GB]{.fragment fragment-index=1} |
+| full fine-tuning · Qwen3-8B | 131 GB | 58.1 GB | [not run]{.fragment fragment-index=1} | | |
 
 : {tbl-colwidths="[34,13,14,13,13,13]"}
 
@@ -772,10 +832,10 @@ Predict: by how much does each peak exceed what mlx stores — and which column 
 :::
 
 ::: {.footer}
-Demo 2 (b) · replay · `w08_d2_memory_ledger/` · mlx 0.32.2, mlx-lm 872ae88 (software) · rehearsed 2026-11-10 (`peaks.json`)
+Demo 2 (b) · replay · mlx 0.32.2, mlx-lm 872ae88 · rehearsed 2026-11-10 (`peaks.json`)
 :::
 
-## Live: demo 1 (d) — twenty slides in one line, a dozen steps
+## Live: demo 1 (d) — the first half in one line, a dozen steps
 
 ```bash
 mlx_lm.lora -c lora_embed.yaml --model Qwen/Qwen3-1.7B-Base \
@@ -793,28 +853,52 @@ mlx_lm.lora -c lora_embed.yaml --model Qwen/Qwen3-1.7B-Base \
 : {tbl-colwidths="[20,40,40]"}
 
 ::: {.claim}
-`lora`: a side road. `-1`: beside every gate of every block. `-c`: $r = 16$, and the embedding rows. `--mask-prompt`: loss on $y$ only. The machine prints the bill.
+`lora`: notes. `-1`: beside every matrix of every block. `-c`: $r = 16$, and the embedding rows. `--mask-prompt`: loss on $y$ only. The machine prints the bill.
 :::
 
 ::: {.footer}
-Demo 1 (d) · live · mlx-lm 872ae88 · rehearsed 2026-11-08 · peak memory from the training callback
+Demo 1 (d) · live · mlx-lm 872ae88 · rehearsed 2026-11-08 · peak memory: the training log
 :::
 
-## Half-time: it can be trained — what did the cheap run buy?
+## Half-time: two whys answered. Next, what the cheap run cost
 
 ![](assets/w08/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-So far: **what is learned, and how to afford it.** From here: is the cheap model the same model — and what did it cost?
+So far, **a little is enough**: few answers, because it could already do the job; few gigabytes, because most of the model is left alone. From here: **what did that cost?**
 :::
 
 ::: {.footer}
-p5's route · first half: p12–p53 · second half: p55–p86
+p5's picture · why 1: p12–p23 · why 2: p24–p55 · to come: p57–p92
 :::
 
-# A tenth of the memory: is it the same model? {.section-title}
+# Trained for a fraction of the memory. Is it the same model? {.section-title}
 
-## Comparing two methods: was the learning rate tuned for each?
+## Vote: “Both methods were given the same learning rate, so the comparison is fair”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Each method has a learning rate that suits it best. Give both the same one, and you find out whose best happened to be closer.
+:::
+
+::: {.fragment}
+| loss after training, lower is better | $\eta = 10^{-5}$ | $\eta = 10^{-4}$ | $\eta = 10^{-3}$ | each at its own best |
+|:---|:---|:---|:---|:---|
+| method A | **1.90** | 1.95 | 2.20 | 1.90 |
+| method B | 2.20 | 1.95 | **1.90** | 1.90 |
+| **who wins?** | A, clearly | nobody | B, clearly | **nobody** |
+
+: {tbl-colwidths="[34,15,15,15,21]"}
+:::
+
+::: {.footer}
+The same model? · the losses are invented
+:::
+
+## Comparing two methods: was each one tuned?
 
 {{< include assets/w08/fixed-lr.inline.qmd >}}
 
@@ -824,6 +908,51 @@ At one $\eta$, comparing $\mathcal{L}_{\text{LoRA}}(\eta)$ with $\mathcal{L}_{\t
 
 ::: {.footer}
 W1 p21, question 1: "Was the baseline actually tuned?" · the two curves: a sketch
+:::
+
+## $s$ and $\eta$ are tangled: three ways to write the scale {.advanced}
+
+- Adam moves each entry of $\mathbf{B}$ by about $\eta$ per step, so $\Delta\mathbf{W} = s\,\mathbf{B}\mathbf{A}$ moves in proportion to $s\,\eta$: **early in training, doubling $s \approx$ doubling $\eta$**. Hu et al. say it too: under Adam, tuning $\alpha$ is roughly tuning the learning rate
+
+| who | the scale $s$ | mlx-lm's default ($r = 8$), written their way |
+|:---|:---|:---|
+| Hu et al. | $\alpha / r$ — "set $\alpha$ to the first $r$ we try" | $\alpha = 160$ |
+| rsLoRA, rank-stabilized (a preprint) | $\alpha / \sqrt{r}$ — $\alpha/r$ collapses the gradient at large rank | $\alpha \approx 57$ |
+| mlx-lm | `scale`, used as $s$ itself; no `alpha` key | `scale = 20` |
+
+: {tbl-colwidths="[18,50,32]"}
+
+::: {.claim}
+"LR $= 10^{-5}$" is **not the same step** in three frameworks. Learning rates do not transfer — between papers, or between tools.
+:::
+
+::: {.footer}
+Kalajdzievski 2023 (no venue found) · mlx-lm 872ae88 `lora_parameters` · LoRA+, ICML 2024
+:::
+
+## One learning rate, four tools: what a step is worth {.advanced}
+
+::: {.ask}
+A paper uses $r = 16$, $\alpha = 32$, and reports its best learning rate: $5 \times 10^{-5}$. You use mlx-lm with its default scale. **What do you type?**
+:::
+
+| who, at $r = 16$ | $s$ | $\eta = 10^{-5}$ gives $s\,\eta =$ | for $s\,\eta = 10^{-4}$, set $\eta$ to |
+|:---|:---|:---|:---|
+| Hu et al., $\alpha = r$ | $1$ | [$1 \times 10^{-5}$]{.fragment fragment-index=1} | [$1 \times 10^{-4}$]{.fragment fragment-index=2} |
+| the paper above, $\alpha = 32$ | $2$ | [$2 \times 10^{-5}$]{.fragment fragment-index=1} | [$\mathbf{5 \times 10^{-5}}$]{.fragment fragment-index=2} |
+| rsLoRA, $32/\sqrt{16}$ | $8$ | [$8 \times 10^{-5}$]{.fragment fragment-index=1} | [$1.25 \times 10^{-5}$]{.fragment fragment-index=2} |
+| mlx-lm, `scale = 20` | $20$ | [$2 \times 10^{-4}$]{.fragment fragment-index=1} | [$\mathbf{5 \times 10^{-6}}$]{.fragment fragment-index=2} |
+
+: {tbl-colwidths="[30,10,30,30]"}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+A LoRA learning rate alone is **half a number**. Report $s$ beside it, or report $s\,\eta$.
+:::
+:::
+
+::: {.footer}
+arithmetic from p60 · keeping $s\,\eta$ fixed is a starting point, not a law: sweep around it (p59)
 :::
 
 ## Lee et al. 2026: nine variants, one vanilla, every learning rate tuned
@@ -843,14 +972,28 @@ Tune the learning rate for each, and most of the gaps the variants reported **va
 Misconception 6: "LoRA variants improve year on year" · arXiv:2602.04998 v2 · assigned
 :::
 
-## *LoRA Without Regret*: specific, checkable — and a blog post
+## DoRA: weight-decomposed — magnitude and direction, learned separately {.advanced}
+
+$$\mathbf{W}' = \mathbf{m}\;\frac{\mathbf{W}_0 + \mathbf{B}\mathbf{A}}{\Vert \mathbf{W}_0 + \mathbf{B}\mathbf{A} \Vert_c}$$
+
+- $\Vert\cdot\Vert_c$: the norm of each **column**; $\mathbf{m} \in \mathbb{R}^{1 \times d_{\text{in}}}$: one trainable magnitude per column, starting at $\Vert\mathbf{W}_0\Vert_c$
+- the **direction** is updated by LoRA; the **magnitude** by $\mathbf{m}$ — two things full fine-tuning changes together
+- one column by hand: $(3, 4)$ has length $5$ and direction $(0.6, 0.8)$. LoRA turns it to $(4, 3)$, length still $5$; then $\mathbf{m}$ goes from $5$ to $6$: $(4.8,\ 3.6)$
+- in mlx-lm: `--fine-tune-type dora`
+- one of the nine variants in Lee et al.: once each has its own tuned learning rate, within 1–2% of plain LoRA (p62)
+
+::: {.footer}
+Liu et al., *DoRA: Weight-Decomposed Low-Rank Adaptation*, ICML 2024 Oral, Eq. (5)
+:::
+
+## *LoRA Without Regret*: specific, checkable — and a blog post {.advanced}
 
 - by John Schulman with others at Thinking Machines, *Connectionism*, 2025-09-29 — **a blog post, not peer-reviewed**
 - LoRA's best learning rate is **consistently about $10\times$** full fine-tuning's (about $15\times$ for very short runs)
 - apply it to **every layer, the MLP above all**: on Llama-3.1-8B, attention-only at rank 256 does worse than MLP-only at rank 128, at about the same parameter count
 - **less tolerant of large batches** than full fine-tuning — and more rank does not fix it
 - in reinforcement learning (**RL**), **even rank 1** matches full fine-tuning (W9)
-- a forward plus backward pass: slightly more than ⅔ of full fine-tuning's FLOPs (p33)
+- a forward plus backward pass: slightly more than ⅔ of full fine-tuning's FLOPs (p40)
 
 ::: {.claim}
 Influential and specific — and a blog. Its weight here comes from **agreeing with sources that are not**.
@@ -866,7 +1009,7 @@ Schulman & Thinking Machines, DOI 10.64434/tml.20250929 · read 2026-11-08
 | source | kind | shows | limit |
 |:---|:---|:---|:---|
 | **Lee et al.** 2026 | workshop posters | nine variants within 1–2%, each tuned | all nine on one 0.6B model |
-| **the blog** 2025 | a blog post | LoRA's best LR $\approx 10\times$ full fine-tuning's | not peer-reviewed |
+| **Schulman et al.** 2025 | a blog post | LoRA's best LR $\approx 10\times$ full fine-tuning's | not peer-reviewed |
 | **Biderman et al.** 2024 | TMLR | LoRA's best LR an order of magnitude higher | two domains |
 
 : {tbl-colwidths="[22,18,36,24]"}
@@ -877,17 +1020,17 @@ Three separate experiments pointing one way: **medium** evidence — enough to c
 :::
 
 ::: {.footer}
-Biderman et al. §4.7, App. B · the blog cites Biderman's Fig. S1 · W1 p21
+Biderman et al. §4.7, App. B · the blog post cites Biderman's Fig. S1 · W1 p21
 :::
 
-## Before Demo 3: two learning-rate sweeps, LoRA and full fine-tuning
+## Before Demo 3: two learning-rate sweeps, side by side
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p56's two curves were drawn by hand. Make them: one model, one dataset, LoRA and full fine-tuning, each swept over its own learning rates. |
-| **What runs** | Rehearsed in advance and replayed: `Qwen/Qwen3-1.7B-Base`, demo 1's data. LoRA with $r = 16$ on every gate of every block, and full fine-tuning; five learning rates each, $2 \times 10^{-6}$–$7 \times 10^{-5}$ for full and $10^{-6}$–$3.5 \times 10^{-5}$ for LoRA (mlx units); same seed, steps, batch and mask; validation loss every 25 steps, held-out loss at the end. |
-| **Watch for** | Where is each curve's minimum, and what is their ratio — in the blog's units ($\alpha = 2r$), against its $10\times$? Then run both at full fine-tuning's best: how much worse does LoRA *look*? |
+| **Why** | p59's two curves were drawn by hand. Make them: one model, one dataset, LoRA and full fine-tuning, each swept over its own learning rates. |
+| **What runs** | Rehearsed in advance and replayed: `Qwen/Qwen3-1.7B-Base`, demo 1's data. LoRA with $r = 16$ beside every matrix of every block, and full fine-tuning; five learning rates each, about a factor of 35 from the smallest to the largest; same seed, steps, batch and mask; validation loss every 25 steps, held-out loss at the end. |
+| **Watch for** | Where is the lowest point of each curve, and how far apart are the two lowest losses? And if you had tried only **one** learning rate, what would you have written? |
 :::
 
 ::: {.footer}
@@ -918,53 +1061,59 @@ Demo 3 · replay · one model, one dataset, one seed: **not a replication** · r
 
 | | full fine-tuning | LoRA, $r = 16$ | ratio or gap |
 |:--------------------|:--------|:--------|:--------------|
-| best learning rate, mlx units (in $\alpha = 2r$ units the ratio is $4.8\times$) | $5 \times 10^{-6}$ | $2.4 \times 10^{-6}$ | $0.48\times$ |
+| best learning rate, in our tool's units | $5 \times 10^{-6}$ | $2.4 \times 10^{-6}$ | $0.48\times$ |
 | loss, each at its own best | 1.934 | 1.924 | $-0.010$ |
 | loss, both at full fine-tuning's best | 1.934 | 1.928 | $-0.006$ |
-| loss, LoRA at full's $\eta$ *copied in $\alpha = 2r$ units* | 1.934 | 1.980 | $+0.046$ |
+| loss, LoRA at full's $\eta$, *copied from another tool* | 1.934 | 1.980 | $+0.046$ |
 
 : {tbl-colwidths="[40,20,20,20]"}
 
 ::: {.claim}
-Each at its own best: a gap of **0.010**, LoRA ahead. One learning rate copied across in the wrong units: **0.046**, LoRA behind. The sweep is the comparison.
+Each at its own best: a gap of **0.010**, LoRA ahead. One learning rate, copied across tools: **0.046**, LoRA behind. The sweep is the comparison.
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** the best losses are the same, so it is the same model, made for less. p74 corrects this.
+:::
 :::
 
 ::: {.footer}
-Demo 3 · `curves.json` (cross, ratio) · base 2.717 · one seed · p56's formula
+Demo 3 · `curves.json` (cross, ratio) · base 2.717 · one seed · p59's formula
 :::
 
-## Where LoRA still goes wrong: which gates, how wide, how big a batch
+## Where LoRA still goes wrong: which matrices, how wide, how big a batch {.advanced}
 
-- **attention only**: worse even at matched parameter count (the blog); at larger budgets the FFN uses capacity better (He et al.) — yet the original LoRA adapted only $\mathbf{W}_q$, $\mathbf{W}_v$ (p25): on Qwen3-8B at ${r = 16}$, 7.7M trainable numbers instead of the seven gates' 43.6M
+- **attention only**: worse even at matched parameter count (the blog); at larger budgets the FFN uses capacity better (He et al.) — yet the original LoRA adapted only $\mathbf{W}_q$, $\mathbf{W}_v$: on Qwen3-8B at ${r = 16}$, 7.7M trainable numbers instead of the seven matrices' 43.6M
 - **rank**: it saturates, depending on the task; a large rank with $s = \alpha/r$ collapses the gradient (rsLoRA, a preprint)
 - **batch**: in some settings LoRA tolerates large batches worse than full fine-tuning, and more rank does not help (the blog)
 - the counter-intuitive one: in **RL, rank 1** is enough — an episode brings back one scalar reward (W9)
 
 ::: {.claim}
-Configuring LoRA is three choices, not one: **which gates**, **how wide** — and the learning rate that goes with both.
+Configuring LoRA is three choices, not one: **which matrices**, **how wide** — and the learning rate that goes with both.
 :::
 
 ::: {.footer}
 Misconception 7: "attention-only is enough" · Misconception 8: "the larger the rank, the better"
 :::
 
-## At a glance: intruder dimensions (Shuttleworth et al. 2025)
+## At a glance: what fine-tuning leaves behind in the weights (intruder dimensions)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *LoRA vs Full Fine-tuning: An Illusion of Equivalence*, Shuttleworth et al., NeurIPS 2025 (arXiv:2410.21228, v3, October 2025). |
 | **The question** | When LoRA and full fine-tuning reach the same score, are the resulting **weights** the same? |
-| **The idea** | Compare the singular vectors of each fine-tuned matrix with those of the pre-trained one. Full fine-tuning's top directions stay close to old ones; LoRA's include **new, high-ranking directions** — *intruder dimensions*. |
-| **What it added** | (v3 abstract) LoRA has them, full fine-tuning does not; **forgetting is concentrated on them** — scale them down and the pre-training distribution comes back while the task barely drops; in continual learning they **accumulate**. |
-| **What it leaves open** | How to count them (p66, demo 4); why LoRA forgets less (p68); what "forgetting" means at all (p74 on). |
+| **The idea** | Take each big matrix apart into its main patterns, the strongest first, before and after fine-tuning. Then ask of each strong pattern afterwards: was anything like it there before? |
+| **What it added** | After full fine-tuning: yes, the old patterns, tilted a little. After LoRA, some of the strongest are **new**, like none of the old ones. And **the forgetting sits on them**: shrink them, and the model reads old text clearly better again, while the new job barely suffers. |
+| **What it leaves open** | How to count them (p72); why LoRA still forgets less (p74); what "forgetting" is (p80 on). |
+| **Its name** | The new patterns are **intruder dimensions**. *LoRA vs Full Fine-tuning: An Illusion of Equivalence*, Shuttleworth et al., NeurIPS 2025. |
 :::
 
 ::: {.footer}
-assigned reading: Def. 3.1, Alg. 1, Fig. 4, and the section that scales them down
+arXiv:2410.21228 v3 · assigned: Def. 3.1, Alg. 1, Fig. 4, and the section that shrinks them
 :::
 
-## Definition 3.1: unlike every old direction, not just one
+## Definition 3.1: unlike every old direction, not just one {.advanced}
 
 {{< include assets/w08/intruder.inline.qmd >}}
 
@@ -974,14 +1123,14 @@ assigned reading: Def. 3.1, Alg. 1, Fig. 4, and the section that scales them dow
 Shuttleworth et al. Def. 3.1, Fig. 4 ($k = 10$) · the matrices: a sketch · $\mathbf{V}$: not attention's
 :::
 
-## An intruder, by hand: a little of everything
+## An intruder, by hand: a little of everything {.advanced}
 
 ::: {.ask}
 The old directions already span the whole space. How can a new one be unlike **every** one of them?
 :::
 
 - four dimensions; $\mathbf{W}_0 = \mathrm{diag}(4, 3, 2, 1)$, so the old directions are the four axes
-- add one road of size $\sigma$ along $\mathbf{b} = (\tfrac12, \tfrac12, \tfrac12, \tfrac12)$: $\;\mathbf{W}' = \mathbf{W}_0 + \sigma\,\mathbf{b}\mathbf{b}^\top$
+- add one note of size $\sigma$ along $\mathbf{b} = (\tfrac12, \tfrac12, \tfrac12, \tfrac12)$: $\;\mathbf{W}' = \mathbf{W}_0 + \sigma\,\mathbf{b}\mathbf{b}^\top$
 
 | $\sigma$ | the new top direction $\mathbf{u}'_1$ | its largest $\lvert\cos\rvert$ with an axis | an intruder at $\epsilon = 0.7$? |
 |:---|:---|:---|:---|
@@ -1005,11 +1154,11 @@ made-up matrix, computed · Shuttleworth et al., App. A.2 and App. D
 ## Learns less, forgets less — and where the forgetting lives
 
 - **Biderman et al.** (TMLR 2024, Featured Certification): on programming and mathematics, standard low-rank settings **substantially underperform** full fine-tuning — but **better keep** the base model's performance outside the target domain
-- **Shuttleworth et al.**: LoRA's weights are a **different solution**, and its forgetting **sits in** the intruder dimensions: shrink the top one in every matrix to 30% and one model lost 0.1% on its task but a **third** of its forgetting. "Forgets less" is **not guaranteed**: at large learning rates, with many intruders, LoRA forgot *more* than full fine-tuning
+- **Shuttleworth et al.** (NeurIPS 2025): LoRA's weights are a **different solution**, and its forgetting **sits in** the intruders: shrink the top one in every matrix to 30%, and one model lost 0.1% on its task but a **third** of its forgetting. "Forgets less" is **not guaranteed**: at large learning rates, with many intruders, LoRA forgot *more* than full fine-tuning
 - side by side: one says *not the same*; the other says *not the same is sometimes the point* — and "forgets less" may be the first paper's mechanism, **kept small** (our reading)
 
-::: {.claim}
-Equal scores can hide **different weights** — and different weights keep different things.
+::: {.firstpic}
+**Corrects p69:** the same best score, but not the same model. The two moved the weights in different directions, and kept different things.
 :::
 
 ::: {.footer}
@@ -1030,7 +1179,7 @@ On code, about three quarters of "forgets less" is **"learned less"**. At equal 
 Llama-2-7B · on mathematics there is no gap at 20B tokens: 0.616 against 0.618 (Table S4)
 :::
 
-## Before Demo 4: ten lines of SVD, written live
+## Before Demo 4: five lines of SVD, written live {.advanced}
 
 ::: {.prose}
 | | |
@@ -1041,10 +1190,10 @@ Llama-2-7B · on mathematics there is no gap at 20B tokens: 0.616 against 0.618 
 :::
 
 ::: {.footer}
-Demo 4 · `demos/w08_d4_intruders_forgetting` · (a) live, (b) replay (p75) · rehearsed 2026-11-08
+Demo 4 · `demos/w08_d4_intruders_forgetting` · (a) live, (b) replay (p81) · rehearsed 2026-11-08
 :::
 
-## Demo 4: how it runs
+## Demo 4: how it runs {.advanced}
 
 {{< include assets/w08/demo4-flow.inline.qmd >}}
 
@@ -1056,7 +1205,7 @@ An intruder: a top singular direction of the fine-tuned matrix that resembles no
 Demo 4 · `demos/w08_d4_intruders_forgetting` · how it runs · as rehearsed
 :::
 
-## Live: demo 4 (a) — count the intruders
+## Live: demo 4 (a) — count the intruders {.advanced}
 
 | matrix | run | intruders, $\epsilon = 0.3$ | $\epsilon = 0.5$ | $\epsilon = 0.7$ |
 |:---|:---|:---|:---|:---|
@@ -1076,34 +1225,35 @@ n_intruders = (best < eps).sum()
 ```
 
 ::: {.footer}
-Demo 4 (a) · live · $k = 10$ · rehearsed 2026-11-08: every cell was 0 — the table below says why
+Demo 4 (a) · live · $k = 10$ · rehearsed 2026-11-08
 :::
 
-# It forgets less. Forgets what — and measured how? {.section-title}
+# Why 3: it learned the new job. Why does it get worse at the old ones, and what exactly was lost? {.section-title}
 
-## Catastrophic interference: where the word comes from
+## Every job uses the same numbers
 
-- **McCloskey & Cohen** (1989): train a connectionist network on one task, then on another, and the second **overwrites** the first — *catastrophic interference*. The term starts here
-- **EWC**, elastic weight consolidation (Kirkpatrick et al., PNAS 2017): estimate how much each weight mattered to the old task (its Fisher information) and tie each to its old value with a spring, ${\tfrac{\lambda}{2} F_i\,(\theta_i - \theta_i^{*})^2}$. With $\lambda = 1$, moving by $0.1$ costs $0.05$ where $F_i = 10$, and $0.0005$ where $F_i = 0.1$
-- in LLMs: from 1B to 7B, continual fine-tuning forgets across the board, and in that range more for larger models; general instruction tuning softens it (Luo et al., IEEE TASLP 2025)
-- in the library: sampling from one shelf, every other shelf gets less of the probability
+- In the shop, one note for two specials also moved **two cups nobody asked about** (p26): every number on a note reaches a whole row or a whole column
+- In a model it is worse. Translating, answering, writing code: **every job runs through the same weights**. Move them for the new one, and all the old ones move too
+- And nobody notices. Training looks at the **new** answers only; what the same step did to an old job is not in the loss, so nothing pulls it back
+- It has had a name since 1989: **catastrophic interference** (McCloskey & Cohen), today *catastrophic forgetting*. In language models of 1B to 7B, training on one job after another generally brings it on (Luo et al.)
+- [Advanced]{.advtag} **EWC** ties each weight to its old value with a spring, stiffer where the old job needed it more: $\tfrac{\lambda}{2} F_i\,(\theta_i - \theta_i^{*})^2$. With $\lambda = 1$, moving by $0.1$ costs $0.05$ where $F_i = 10$, and $0.0005$ where $F_i = 0.1$
 
-::: {.claim}
-Forgetting is the price of the second entry. Before arguing about it, **measure it**.
+::: {.firstpic}
+**Corrects p14:** no book was added, but the books on the other shelves did change. One set of weights holds the whole library.
 :::
 
 ::: {.footer}
-McCloskey & Cohen 1989 · Kirkpatrick et al. 2017 · Luo et al. 2025 · W2 p84
+McCloskey & Cohen 1989 · Luo et al. 2025 · elastic weight consolidation: Kirkpatrick et al. 2017
 :::
 
 ## Replay: demo 4 (b) — W1's ruler, a third time
 
 | held-out text | base | after LoRA | after full fine-tuning |
 |:---|:---|:---|:---|
-| W1's English paragraph (753 B, one window) | 0.848 | 0.844 (−0.004) | 0.845 (−0.003) |
-| W1's **Traditional Chinese** paragraph (627 B, one window) | 1.050 | 1.051 (+0.001) | 1.052 (+0.002) |
-| a Wikipedia sample (W7 demo 3; 1.06 MB) | 0.805 | 0.812 (+0.007) | 0.812 (+0.007) |
-| FineWeb-Edu's own tail (W7 demo 3; 1.05 MB) | 0.715 | 0.721 (+0.005) | 0.720 (+0.005) |
+| W1's English paragraph (753 B, one window) | 0.848 | [0.844 (−0.004)]{.fragment fragment-index=1} | [0.845 (−0.003)]{.fragment fragment-index=1} |
+| W1's **Traditional Chinese** paragraph (627 B, one window) | 1.050 | [1.051 (+0.001)]{.fragment fragment-index=1} | [1.052 (+0.002)]{.fragment fragment-index=1} |
+| a Wikipedia sample (W7 demo 3; 1.06 MB) | 0.805 | [0.812 (+0.007)]{.fragment fragment-index=1} | [0.812 (+0.007)]{.fragment fragment-index=1} |
+| FineWeb-Edu's own tail (W7 demo 3; 1.05 MB) | 0.715 | [0.721 (+0.005)]{.fragment fragment-index=1} | [0.720 (+0.005)]{.fragment fragment-index=1} |
 
 : {tbl-colwidths="[40,20,20,20]"}
 
@@ -1115,23 +1265,49 @@ Predict: which row rises most after fine-tuning — and which of the two runs ri
 :::
 
 ::: {.footer}
-Demo 4 (b) · replay · W1 demo 2 · W7 demo 3 · rehearsed 2026-11-08 (`runs/rehearsal/forgetting.json`)
+Demo 4 (b) · replay · rehearsed 2026-11-08 (`runs/rehearsal/forgetting.json`)
 :::
 
-## A new language needs new rows: W2's debt, paid here
+## A new language needs new rows: W2's debt, paid here {.advanced}
 
 - W2 p84's route back for a short-changed language: **extend the vocabulary, then keep pre-training** — Breeze-7B added 29,873 tokens to Mistral's vocabulary
 - every new token brings a **new embedding row that starts from nothing**: $29{,}873 \times 4{,}096 = 122$M new numbers, about three times a whole $r = 16$ adapter on that model. Continued pre-training has to fill them — and the old abilities pay
-- **the side roads do not reach it**: mlx-lm's LoRA wraps the Linears inside the blocks; the embedding and the LM head sit outside (p28)
+- **the notes do not reach it**: mlx-lm's LoRA wraps the Linears inside the blocks; the embedding and the LM head sit outside (p31)
 - the baseline remedy (Ibrahim et al., TMLR 2024): **re-warm** the learning rate, **re-decay** it, and **replay** some old data — enough to match re-training from scratch, at 405M and 10B
 - Taiwan LLM (Lin & Chen, a technical report): from Llama 2, continued pre-training → SFT → feedback SFT, for Traditional Chinese (Taiwan)
 
 ::: {.claim}
-A new language needs new rows in the embedding table — and **LoRA's side roads do not reach them**.
+A new language needs new rows in the embedding table — and **LoRA's notes do not reach them**.
 :::
 
 ::: {.footer}
 W2 p90, Misconception 9, returns here · Breeze-7B §2.1 · Ibrahim et al. 2024
+:::
+
+## Vote: “It gets an old question wrong now, so that knowledge is gone”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment fragment-index=1}
+**It depends.** Ask in another way first. If the answer comes back, nothing was lost: it was only pushed aside.
+:::
+
+::: {.fragment fragment-index=2}
+| the capital of Australia? | model 1 | model 2 | model 3 |
+|:---|:---|:---|:---|
+| asked as before | "Sydney." ✗ | writes a Python function ✗ | "Canberra", after three paragraphs ✓ |
+| W1's ruler on old text (0.81 before) | **1.35** | 0.82 | 0.81 |
+| asked in another language | ✗ | Canberra ✓ | ✓ |
+| **what happened** | [**overwritten**]{.fragment fragment-index=3} | [**pushed aside**]{.fragment fragment-index=3} | [**drifted**: it knows, but behaves differently]{.fragment fragment-index=3} |
+| seen in real models | [small networks, 1989]{.fragment fragment-index=3} | [Alpaca: −57 points asked in English, −29 in French]{.fragment fragment-index=3} | [80B, on legal data: knowledge +0.4%, multilingual −16.4%]{.fragment fragment-index=3} |
+
+: {tbl-colwidths="[25,17,28,30]"}
+:::
+
+::: {.footer}
+Why 3 · the three models are made up; the ruler is bits per byte · Kotha et al. §5 · CapTrack §1
 :::
 
 ## "Forgot" has three readings — measure them separately
@@ -1139,7 +1315,7 @@ W2 p90, Misconception 9, returns here · Breeze-7B §2.1 · Ibrahim et al. 2024
 ::: {.prose}
 | reading | what happened | measured by |
 |:---|:---|:---|
-| **overwritten** | the knowledge is gone (McCloskey & Cohen) | old-distribution text, in bits per byte (p75) |
+| **overwritten** | the knowledge is gone (McCloskey & Cohen) | old-distribution text, in bits per byte (p81) |
 | **pushed aside** | still there; the model no longer infers the task — Kotha et al.'s *conjugate prompting*, Zheng et al.'s *spurious forgetting* | ask differently: does it come back? |
 | **drift** | behaviour degrades systematically (CapTrack, up to 80B) | a battery of behaviours, not one score |
 
@@ -1154,48 +1330,21 @@ Three numbers, not one: **the text, the task, and whether asking differently bri
 Misconception 10: "forgetting means erasing" · Kotha 2024 · Zheng 2025 · CapTrack 2026
 :::
 
-## One question, three patients
+## Paying less: old text, smaller steps — and a cost the ruler does not show
 
-::: {.ask}
-Three fine-tuned models, one old fact: the capital of Australia. Two of them now get it wrong. Which one has **lost** it?
-:::
+- **Put some old text back in** (*replay*), and the loss can see the old jobs again. With the learning rate warmed up and brought down once more, that was enough to match training from scratch, at 405M and at 10B parameters (Ibrahim et al., TMLR 2024)
+- **Take smaller steps.** Fine-tuning for one domain at $10^{-6}$ rather than $2 \times 10^{-5}$ scored about the same there and lost much less elsewhere (Lin et al., ICLR 2026): the learning rate, for the second time today. No method removes the trade-off entirely
+- **A cost the ruler does not show** is *calibration*: when the model is 80% sure, is it right 80% of the time? GPT-4's technical report, Fig. 8 (**not peer-reviewed**): off by 0.007 on average before post-training, by 0.074 after
 
-| | patient 1 | patient 2 | patient 3 |
-|:---|:---|:---|:---|
-| asked as before | "Sydney." ✗ | writes a Python function ✗ | "Canberra", after three paragraphs ✓ |
-| W1's ruler on old text (0.81 before) | [**1.35**]{.fragment fragment-index=1} | [0.82]{.fragment fragment-index=1} | [0.81]{.fragment fragment-index=1} |
-| asked in another language | [✗]{.fragment fragment-index=2} | [Canberra ✓]{.fragment fragment-index=2} | [✓]{.fragment fragment-index=2} |
-| **reading** | [**overwritten**]{.fragment fragment-index=3} | [**pushed aside**]{.fragment fragment-index=3} | [**drift**]{.fragment fragment-index=3} |
-| seen in | [McCloskey & Cohen]{.fragment fragment-index=3} | [Alpaca, in-context tasks: −57 points in English, −29 in French]{.fragment fragment-index=3} | [on legal data, MMLU-Pro +0.4%; multilingual −16.4%]{.fragment fragment-index=3} |
-
-: {tbl-colwidths="[22,18,29,31]"}
-
-::: {.fragment fragment-index=4}
 ::: {.claim}
-The score alone cannot tell patient 1 from patient 2, and does not notice patient 3 is ill.
-:::
+Let it see the old jobs, and move less. One cost stays off the ruler: **how sure it is** may stop matching how often it is right.
 :::
 
 ::: {.footer}
-the patients: made up; the ruler: bits per byte · Kotha et al. §5 · CapTrack §1
+OpenAI, GPT-4 Technical Report, 2023 · calibration returns when we deploy: W11
 :::
 
-## Paying less: a smaller learning rate — and the cost no ruler shows
-
-- **Lin et al.** (ICLR 2026): in domain-specific SFT, a **smaller learning rate** ($10^{-6}$ rather than $2 \times 10^{-5}$) substantially reduces the loss of general ability — the learning rate, for the second time today — though no method removes the trade-off entirely
-- a cost bits per byte does not see: **calibration** — whether the model's confidence matches how often it is right
-- GPT-4's technical report, Fig. 8 — **a technical report, not peer-reviewed**: the pre-trained model is well calibrated (expected calibration error 0.007); after post-training, much less so (0.074)
-- calibration returns when we deploy (W11)
-
-::: {.claim}
-The learning rate is the cheapest knob against forgetting. **Confidence** is the cost no bits-per-byte shows.
-:::
-
-::: {.footer}
-Lin et al., ICLR 2026 · OpenAI, GPT-4 Technical Report, Fig. 8 · W11
-:::
-
-## Calibration, by hand: the same 210 right answers
+## Calibration, by hand: the same 210 right answers {.advanced}
 
 $$\text{expected calibration error} = \sum_{b} \frac{n_b}{n}\,\big\lvert\, \text{right}_b - \text{confidence}_b \,\big\rvert$$
 
@@ -1217,7 +1366,7 @@ It answers as well as before. It has only become **surer than it should be** —
 :::
 
 ::: {.footer}
-made-up questions, tuned to land near p79's 0.007 and 0.074 · Guo et al. 2017, Eq. (3)
+made-up questions, tuned to land near p85's 0.007 and 0.074 · Guo et al. 2017, Eq. (3)
 :::
 
 ## Why RL forgets less: two explanations, one bridge to W9
@@ -1233,10 +1382,10 @@ Both explanations say the same thing about SFT: **the demonstrations were not th
 :::
 
 ::: {.footer}
-Misconception 11: "SFT forgets, RL does not" · W9 · the library's third limit (p14)
+Misconception 11: "SFT forgets, RL does not" · Shenfeld et al. · Chen et al. · W9
 :::
 
-## Same task, two lessons: how far did the model move?
+## Same task, two lessons: how far did the model move? {.advanced}
 
 | ways to answer one question | the base model | keep what was right: RL-like | copy the demonstration: SFT-like |
 |:---|:---|:---|:---|
@@ -1261,9 +1410,9 @@ Both now solve it every time. One of them moved **five times as far** to get the
 made-up probabilities, both lessons taken to the limit · Shenfeld et al. 2026, Lemma 5.1, Table 1
 :::
 
-# One side road per task: can the roads be added up? {.section-title}
+# One set of notes per job. Can they all go on the same list? {.section-title}
 
-## Task vectors: soups and arithmetic
+## Adding the corrections up: task vectors
 
 {{< include assets/w08/merge.inline.qmd >}}
 
@@ -1275,7 +1424,7 @@ $$\boldsymbol{\tau}_j = \boldsymbol{\theta}_j - \boldsymbol{\theta}_{\text{pre}}
 Wortsman et al., ICML 2022 · Ilharco et al., ICLR 2023 · the two arrows: made up
 :::
 
-## Merging by hand: average, TIES, DARE
+## Merging by hand: average, TIES, DARE {.advanced}
 
 {{< include assets/w08/merge-hand.inline.qmd >}}
 
@@ -1286,12 +1435,12 @@ Wortsman et al., ICML 2022 · Ilharco et al., ICLR 2023 · the two arrows: made 
 Yadav et al., NeurIPS 2023 · Yu et al., ICML 2024 · the eight values and the coin flips: made up
 :::
 
-## The precondition is a shared start — and where merging breaks
+## The precondition is a shared start — and where it breaks
 
-- a task vector is a **small** move from **one** $\boldsymbol{\theta}_{\text{pre}}$; two of them are written in the **same coordinates** — and that coordinate system is W4's residual stream, the bus every layer shares
-- different bases share no coordinates: there is nothing to add
-- **where it breaks**: sign conflicts (what TIES repairs); diminishing returns: with $k$ experts merged, the distance to the best loss merging can reach shrinks roughly as $1/k$ (Wang et al., ICML 2026); weaker bases merge worse, and in-domain merging still trails multi-task training (MergeBench, NeurIPS 2025 D&B); and DARE's own caveat — after continued pre-training the deltas reach about 0.03, and it may fail
-- the same trick inside pre-training: averaging checkpoints from a constant learning rate gains, and predicts the annealed model (Li et al., NeurIPS 2025) — W7's warmup–stable–decay
+- A note says *third row, second column*. It means something only on **the list it was written for**. Models fine-tuned from one $\boldsymbol{\theta}_{\text{pre}}$ share that list; W4's residual stream, which every layer reads and writes, is what keeps their coordinates the same. From different starts there is nothing to add
+- **Where it still breaks**: two jobs pull one weight in opposite directions, and cancel (*sign conflicts*); each model added brings less, the distance to the best that merging can reach shrinks roughly as $1/k$ (Wang et al., ICML 2026); weaker bases merge worse, and merging still trails training on all the jobs at once (MergeBench, NeurIPS 2025 D&B)
+- **The change must be small**: fine-tuning usually moves a weight by less than 0.002; after continued pre-training it can be about 0.03, and merging may fail (Yu et al., ICML 2024)
+- The same trick works inside pre-training: averaging checkpoints taken at a constant learning rate gains, and predicts the model you get after the rate comes down (Li et al., NeurIPS 2025)
 
 ::: {.claim}
 Merging works because fine-tuning moves **little**, from a **shared** start. Take away either, and it breaks.
@@ -1303,15 +1452,38 @@ Misconception 12: "merging is weight averaging" · W4 p80, Misconception 1, retu
 
 # Where this goes {.section-title}
 
-## The opening questions, answered
+## The three whys, asked again
 
 ::: {.ask}
-p7 asked: (a) an 8B base model, a thousand answers, one 16 GB GPU — what do you do? (b) Shown a question, what does a base model write?
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
 :::
 
-- **(a) Not full fine-tuning**: 131 GB for Qwen3-8B (p43). Not a bf16 LoRA either: the frozen weights alone pass 16 GB (p32). **QLoRA**: 5–7 GB before activations (p50) — and then tune the learning rate *for LoRA*; do not borrow full fine-tuning's (p56–p62)
-- **(b) Demo 1 answered it** (p11): compare your line with that table. What SFT changes is mostly the format and which shelf to sample from (p20); new facts are what it does badly (p22)
-- and the cheap model is **not the same model**: different weights (p66), less learned and less forgotten (p68) — and "forgotten" means three things, measured with W1's ruler (p75, p77)
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · It has read trillions of tokens. Why are a thousand answers enough to make it an assistant? | [It could already do most of it. They show it which kind of text to write, in what shape, and when to stop. New facts do not get in this way, and forcing them costs old ones (p13, p21, p23).]{.fragment fragment-index=1} |
+| **2** · 128 GB to fine-tune it. Why can a 16 GB card do it? | [Leave the weights alone and learn a few notes. What never changes needs no gradient and no optimizer: 14 of 16 bytes. The other 2 are kept in 4 bits, and restored to be used (p26, p39, p52).]{.fragment fragment-index=2} |
+| **3** · It learned a new job. Why do the old ones get worse, and what was lost? | [One set of weights does every job, and training looks only at the new one. Gone, or only pushed aside? It takes more than one question to tell (p80, p83, p84).]{.fragment fragment-index=3} |
+:::
+
+::: {.footer}
+The same three questions as p5
+:::
+
+## The question you kept: one 16 GB card, a thousand answers
+
+::: {.ask}
+Take out your two lines from p7. You want an assistant by tomorrow morning: **what do you do, and what goes wrong?**
+:::
+
+- **Make it fit.** Not full fine-tuning: 131 GB. Not plain LoRA either: 17. Freeze the weights, keep them in 4 bits, learn a few notes beside each matrix: **5–7 GB**, before activations (p46, p54)
+- **Teach the shape of an answer.** The chat template, the loss on the answers only, the end token; and check that the notes reach the rows of any new token, or it will never stop (p16, p17, p20)
+- **Tune the learning rate for this method.** Do not borrow another method's, or another tool's (p58, p69)
+- **Expect** no new knowledge (p13), a confidence you can no longer take at its word (p85), and old jobs that got worse where nobody looked. Test those too (p80, p83)
+
+::: {.claim}
+SFT teaches **the format** of an answer more than the facts in it. LoRA saves **the optimizer's bytes**, not the weights'. And two methods compared **at one learning rate** were not compared.
+:::
 
 ::: {.footer}
 compare with your two lines from p7 · W9: from demonstrations to preferences
@@ -1389,11 +1561,11 @@ Same master as W7 p81 (W1 p16, W3–W6) · one row rewritten · bytes: $b$, $b_{
 ## Next week: from demonstrations to preferences
 
 - the supervision axis now has **two entries**. A demonstration says *answer like this*; it never says *this answer is better than that one*. W9 opens the third: **human preference** — and the model trained this week is its $\pi_{\text{ref}}$
-- three things to have ready: a response's log-probability is a **sum over its tokens** (today's $\mathcal{L}_{\text{SFT}}$); the **sigmoid** and logistic regression (W1's SGNS); the **KL divergence**, W1's cross-entropy minus the entropy (p81)
+- three things to have ready: a response's log-probability is a **sum over its tokens** (today's $\mathcal{L}_{\text{SFT}}$); the **sigmoid** and logistic regression (W1's SGNS); the **KL divergence**, W1's cross-entropy minus the entropy (p87)
 - the optimizer row returns in W9 (two models in memory); quantization and calibration in W11; retrieval as the channel for new facts in W12
 
 ::: {.ask}
-Before then: **Lee et al.**, in full — read it as a methods review, with p56 and p59 in hand; and **Shuttleworth et al.**: Definition 3.1, Algorithm 1, Figure 4 and the section that scales intruders down.
+Before then: **Lee et al.**, in full — read it as a methods review, with p59 and p65 in hand; and **Shuttleworth et al.**: Definition 3.1, Algorithm 1, Figure 4 and the section that scales intruders down.
 :::
 
 ::: {.claim}
@@ -1405,7 +1577,7 @@ Two entries ticked. Next week the model is told not what to write, but **which o
 ::: {.cite}
 **Textbooks** · Jurafsky & Martin, *Speech and Language Processing*, 3rd ed., **2026-08-19 draft release**, ch 8 *Post-training*: §8.1 Instruction Tuning, §8.2 Parameter Efficient Fine Tuning (LoRA) are this week; §8.3–8.4 are W9; no section on QLoRA, chat templates, forgetting or merging (table of contents checked 2026-11-08) · Raschka, *Build a Large Language Model (From Scratch)*, ch 7, Appendix E · Alammar & Grootendorst, *Hands-On Large Language Models*, ch 12
 
-**SFT** · Ouyang et al., NeurIPS 2022 (arXiv:2203.02155) · Wei et al., FLAN, ICLR 2022 (arXiv:2109.01652) · Zhou et al., *LIMA*, NeurIPS 2023 (arXiv:2305.11206) — §2 · Lin et al., *URIAL*, ICLR 2024 (arXiv:2312.01552) — §2.2, Fig. 3 · Gekhman et al., EMNLP 2024 (arXiv:2405.05904) — Tables 1–2 · Lambert et al., *Tülu 3*, COLM 2025 (arXiv:2411.15124) — Table 7 · Huerta-Enochian & Ko, EMNLP 2024 (arXiv:2401.13586) · Shi et al., NeurIPS 2024 (arXiv:2405.14394) · Krell et al., arXiv:2107.02027 — a preprint · Kundu et al., arXiv:2407.09105 — a preprint · Pletenev et al., Findings of NAACL 2025 (arXiv:2502.14502)
+**SFT** · Ouyang et al., NeurIPS 2022 (arXiv:2203.02155) · Wei et al., FLAN, ICLR 2022 (arXiv:2109.01652) · Zhou et al., *LIMA*, NeurIPS 2023 (arXiv:2305.11206) — §2; its base model had read 1.4T tokens (Touvron et al., *LLaMA*, arXiv:2302.13971) · Lin et al., *URIAL*, ICLR 2024 (arXiv:2312.01552) — §2.2, Fig. 3 · Gekhman et al., EMNLP 2024 (arXiv:2405.05904) — Tables 1–2 · Lambert et al., *Tülu 3*, COLM 2025 (arXiv:2411.15124) — Table 7 · Huerta-Enochian & Ko, EMNLP 2024 (arXiv:2401.13586) · Shi et al., NeurIPS 2024 (arXiv:2405.14394) · Krell et al., arXiv:2107.02027 — a preprint · Kundu et al., arXiv:2407.09105 — a preprint · Pletenev et al., Findings of NAACL 2025 (arXiv:2502.14502)
 
 **PEFT, LoRA, QLoRA** · Houlsby et al., ICML 2019 (arXiv:1902.00751) · He et al., ICLR 2022 Spotlight (arXiv:2110.04366) · Hu et al., *LoRA*, ICLR 2022 (arXiv:2106.09685) — §4.1, §4.2, §5.1 · Li et al., ICLR 2018 (arXiv:1804.08838) — §2 · Aghajanyan et al., ACL 2021 (arXiv:2012.13255) · Kalajdzievski, *rsLoRA*, arXiv:2312.03732 — a preprint · Hayou et al., *LoRA+*, ICML 2024 (arXiv:2402.12354) · Meng et al., *PiSSA* (Principal Singular values and Singular vectors Adaptation), NeurIPS 2024 Spotlight (arXiv:2404.02948) · Zhao et al., *GaLore*, ICML 2024 Oral (arXiv:2403.03507) · Kim et al., ICML 2025 Oral (arXiv:2502.09376) · Dettmers et al., *QLoRA*, NeurIPS 2023 Oral (arXiv:2305.14314) — §3, Eq. (4)–(5) · Liu et al., *DoRA*, ICML 2024 Oral (arXiv:2402.09353) — Eq. (5) · Han et al., TMLR 2024 (arXiv:2403.14608) — a survey
 :::
@@ -1419,7 +1591,7 @@ Two entries ticked. Next week the model is told not what to write, but **which o
 
 **Merging** · Wortsman et al., ICML 2022 (arXiv:2203.05482) · Ilharco et al., ICLR 2023 (arXiv:2212.04089) · Yadav et al., *TIES*, NeurIPS 2023 (arXiv:2306.01708) · Yu et al., *DARE*, ICML 2024 (arXiv:2311.03099) — §4.6 · He et al., *MergeBench*, NeurIPS 2025 D&B (arXiv:2505.10833) · Wang et al., ICML 2026 (arXiv:2509.24244) · Li et al., NeurIPS 2025 (arXiv:2505.12082) · Yang et al., ACM Computing Surveys 58(8), 2026 (arXiv:2408.07666) — a survey
 
-**Software, data and figures** · mlx-lm at commit 872ae88 and bitsandbytes `functional.py` (main), both read 2026-11-08, and mlx 0.32.2 `optimizers.py`, read 2026-11-10 — **software, not papers** · the `config.json` of Qwen/Qwen3-8B and Qwen/Qwen3-1.7B-Base (2026-11-08). Every number on these slides is arithmetic on those two configs (p32–p33, p43, p50, p52), W4's ledger (p4, p32), the NF4 table and a labelled toy (p46), a paper's stated formula (p48, p85), or copied from an abstract or a cited section (all others). The curves on p56, the matrices on p66 and the arrows on p84 are sketches. The worked examples on p17, p21 (top row), p27, p31, p35, p47, p51, p67, p74, p78, p80, p82 and p85 start from **made-up inputs**; p36 is Li et al.'s own toy; p69 is redrawn from Biderman et al.'s tables; Mistral 7B's shape on p76 is Table 1 of arXiv:2310.06825. Demo numbers come from each demo's `runs/rehearsal/`: **demo 1**, 2026-11-08 (p11, p19, p53); **demo 2**, 2026-11-10 (p43, p52); **demo 3**, 2026-11-08 (p62); **demo 4**, 2026-11-08 (p72, p75). The tables on p43 and p72 are empty on purpose: they are filled live.
+**Software, data and figures** · mlx-lm at commit 872ae88 and bitsandbytes `functional.py` (main), both read 2026-11-08, and mlx 0.32.2 `optimizers.py`, read 2026-11-10 — **software, not papers** · the `config.json` of Qwen/Qwen3-8B and Qwen/Qwen3-1.7B-Base (2026-11-08). Every number on these slides is arithmetic on those two configs (p39–p40, p46, p53, p54), W4's ledger (p4, p39), the NF4 table and a labelled toy (p50), a paper's stated formula (p51, p91), or copied from an abstract or a cited section (all others). The curves on p59, the matrices on p72 and the arrows on p90 are sketches. The drinks shop (p25–p27, p30, p34) and the examples on p18, p22 (top row), p49, p58, p61, p63, p73, p80, p83, p86, p88 and p91 start from **made-up inputs**; p36 is Li et al.'s own toy; p75 is redrawn from Biderman et al.'s tables; Mistral 7B's shape on p82 is Table 1 of arXiv:2310.06825. Demo numbers come from each demo's `runs/rehearsal/`: **demo 1**, 2026-11-08 (p11, p20, p55); **demo 2**, 2026-11-10 (p46, p54); **demo 3**, 2026-11-08 (p68, p69); **demo 4**, 2026-11-08 (p78, p81). The tables on p46 and p78 are empty on purpose: they are filled live.
 :::
 
 ## Acronyms in this deck, A–F
@@ -1429,10 +1601,10 @@ Two entries ticked. Next week the model is told not what to write, but **which o
 | bf16, fp32 | bfloat16; IEEE single precision (W4) |
 | CPU, GPU | central / graphics processing unit (W1) |
 | D&B | the Datasets & Benchmarks track of NeurIPS (W7) |
-| DARE | Drop And REscale, Yu et al. 2024 (p85) |
-| DoRA | Weight-Decomposed Low-Rank Adaptation, Liu et al. 2024 (p51) |
-| DQ | double quantization: QLoRA's second part, Dettmers et al. 2023 (p45) |
-| EWC | elastic weight consolidation, Kirkpatrick et al. 2017 (p74) |
+| DARE | Drop And REscale, Yu et al. 2024 (p91) |
+| DoRA | Weight-Decomposed Low-Rank Adaptation, Liu et al. 2024 (p63) |
+| DQ | double quantization: QLoRA's second part, Dettmers et al. 2023 (p51) |
+| EWC | elastic weight consolidation, Kirkpatrick et al. 2017 (p80) |
 | FFN | feed-forward network: the MLP sub-layer (W4) |
 | FLOPs | floating-point operations (W1) |
 
@@ -1442,9 +1614,9 @@ Two entries ticked. Next week the model is told not what to write, but **which o
 |:----|:----------------|
 | GaLore | Gradient Low-Rank Projection, Zhao et al. 2024 (p38) |
 | GPT | generative pre-trained Transformer (W4) |
-| KL | Kullback–Leibler (divergence) (p81) |
+| KL | Kullback–Leibler (divergence) (p87) |
 | KV | key–value (cache) (W3) |
-| LIMA | *Less Is More for Alignment*, Zhou et al. 2023 (p20) |
+| LIMA | *Less Is More for Alignment*, Zhou et al. 2023 (p21) |
 | LLM, LM | large language model (W1); language model — *LM head*: the output layer (W4) |
 | LoRA | low-rank adaptation, Hu et al. 2022 (p9) |
 | LR | learning rate (W4) |
@@ -1459,25 +1631,25 @@ Two entries ticked. Next week the model is told not what to write, but **which o
 | MoE | mixture of experts (W6) |
 | MPS | Metal Performance Shaders: PyTorch's backend for the Apple GPU (W4 demos) |
 | MRPC | Microsoft Research Paraphrase Corpus (p37) |
-| NF4 | 4-bit NormalFloat, Dettmers et al. 2023 (p45) |
+| NF4 | 4-bit NormalFloat, Dettmers et al. 2023 (p50) |
 | PEFT | parameter-efficient fine-tuning (W4 p55; the title) |
-| PiSSA | Principal Singular values and Singular vectors Adaptation (named p57; full name p94) |
+| PiSSA | Principal Singular values and Singular vectors Adaptation (named p62; full name p101) |
 | PMI | pointwise mutual information (W1) |
 
 ## Acronyms in this deck, Q–Z
 
 | | |
 |:----|:----------------|
-| QLoRA | LoRA over a quantized (4-bit) base, Dettmers et al. 2023 (p41) |
-| RL | reinforcement learning (p58) |
+| QLoRA | LoRA over a quantized (4-bit) base, Dettmers et al. 2023 (p44) |
+| RL | reinforcement learning (p35) |
 | RMSNorm | root-mean-square normalization (W4) |
-| rsLoRA | rank-stabilized LoRA, Kalajdzievski 2023 (p34) |
-| SDFT | Self-Distillation Fine-Tuning, Shenfeld et al. 2026 (p81) |
+| rsLoRA | rank-stabilized LoRA, Kalajdzievski 2023 (p60) |
+| SDFT | Self-Distillation Fine-Tuning, Shenfeld et al. 2026 (p87) |
 | SFT | supervised fine-tuning (p9) |
 | SGNS | skip-gram with negative sampling (W1) |
 | SiLU | sigmoid linear unit (W4) |
-| SVD | singular value decomposition (p66) |
-| TIES | TrIm, Elect Sign & Merge, Yadav et al. 2023 (p85) |
-| URIAL | Untuned LLMs with Restyled In-context ALignment, Lin et al. 2024 (p20) |
+| SVD | singular value decomposition (p72) |
+| TIES | TrIm, Elect Sign & Merge, Yadav et al. 2023 (p91) |
+| URIAL | Untuned LLMs with Restyled In-context ALignment, Lin et al. 2024 (p21) |
 | WSD | warmup–stable–decay (W7) |
 | ZeRO | Zero Redundancy Optimizer (W4) |

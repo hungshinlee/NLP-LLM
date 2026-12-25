@@ -1,0 +1,209 @@
+{
+ "note": "invented for W8: prices, parts of milk and cup sizes; the rule is parts x size x what one part went up by",
+ "drinks": [
+  "tea latte",
+  "bubble tea",
+  "black tea",
+  "lemon tea"
+ ],
+ "sizes": [
+  "S",
+  "M",
+  "L"
+ ],
+ "prices": [
+  [
+   45,
+   55,
+   65
+  ],
+  [
+   35,
+   45,
+   55
+  ],
+  [
+   25,
+   30,
+   35
+  ],
+  [
+   40,
+   50,
+   60
+  ]
+ ],
+ "parts": [
+  2,
+  1,
+  0,
+  0
+ ],
+ "times": [
+  1,
+  2,
+  3
+ ],
+ "one_part_up": 1,
+ "extra": [
+  [
+   2,
+   4,
+   6
+  ],
+  [
+   1,
+   2,
+   3
+  ],
+  [
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0
+  ]
+ ],
+ "new_prices": [
+  [
+   47,
+   59,
+   71
+  ],
+  [
+   36,
+   47,
+   58
+  ],
+  [
+   25,
+   30,
+   35
+  ],
+  [
+   40,
+   50,
+   60
+  ]
+ ],
+ "numbers": {
+  "list": 12,
+  "note": 7
+ },
+ "specials": {
+  "want": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    -5
+   ],
+   [
+    0,
+    -5,
+    0
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "one_note": [
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    -5,
+    -5
+   ],
+   [
+    0,
+    -5,
+    -5
+   ],
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  "one_note_unwanted": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ]
+  ],
+  "two_notes": [
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     -5
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     -5,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  ],
+  "rank_wanted": 2
+ },
+ "svd": {
+  "singular_values": [
+   161.228,
+   2.341,
+   0.0
+  ],
+  "first_share_of_squares": 0.99979,
+  "first_pattern_alone_off_by_at_most": 1.33,
+  "note": "the price list itself, taken apart: the strongest pattern (one level per drink x one level per size) already gives every price"
+ }
+}
