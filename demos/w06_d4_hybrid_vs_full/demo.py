@@ -19,7 +19,7 @@
     只 eval cache 的 state，記 cache 張量的 bytes、Δactive、Δpeak、秒數。這裡多做的一件事：把 cache 樹走一遍——Falcon-H1 每層是
     CacheList(ArraysCache(size=2), KVCache)，ArraysCache 沒有 nbytes——把 KV（keys／values）、SSM 狀態（4 維）、conv 狀態（3 維）
     分開加總。公式：KV 每 token 2 · n_attn · n_kv · d_head · b；固定狀態 = 探針量到的狀態張量 bytes（與 L 無關，逐列核對）。
-(b) 任務沿 W5 demo 3（`../w05_d3_lost_in_middle/demo.py`，同樣 import）：Liu et al. §4 的合成 key-value retrieval，K 固定為 W5 的 81／326、
+(b) 任務沿 W5 demo 3（`../w05_d3_lost_in_middle/demo.py`，同樣 import）：Liu et al. §3 的合成 key-value retrieval，K 固定為 W5 的 81／326、
     seed 相同，所以兩個模型答的是 W5 問 Llama 3.1 8B 的同一批題；判定、表、答錯的種類都是 W5 的函數。
 
 相依：mlx、mlx-lm（git commit 釘在 ../versions.lock）。Python 3.11+（tomllib）。

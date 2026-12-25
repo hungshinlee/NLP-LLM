@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W5 p55 · W5 p62 · W3 demo 2 rehearsal 2026-09-29 (16 GiB at 128k) · w05-data.json
+W5 p65 · W5 p72 · W3 demo 2 rehearsal 2026-09-29 (16 GiB at 128k) · w05-data.json
 :::
 
 ## The problem this week handles, in one picture
@@ -111,7 +111,7 @@ First half p10–p38 · half-time p39 · second half p40–p74
 - (b) is the ledger's KV row: W3 p35 said "W6 the mechanism"
 
 ::: {.footer}
-W1 p16 · W3 p35 · W5 p55 · Misconception 1: "MoE is model compression"
+W1 p16 · W3 p35 · W5 p65 · Misconception 1: "MoE is model compression"
 :::
 
 ## Notation for today: two routes, two sets of letters
@@ -916,7 +916,7 @@ Dao & Gu §6 · mlx-lm `ssm.py` 2026-10-18 · Katharopoulos §3.4
 - so there is nothing to extrapolate and nothing to repair: no PI, no NTK-aware, no YaRN. Length generalisation rides on decay and locality — **a different inductive bias, not an absence of one**
 
 ::: {.footer}
-W1 p79 · W5 p68 · Misconception 7: "a fixed state has no position information"
+W1 p79 · W5 p79 · Misconception 7: "a fixed state has no position information"
 :::
 
 # The bill: when the notebook is smaller, and what it cannot pay {.section-title}
@@ -1012,7 +1012,7 @@ Demo 4 · replay + live · `w06_d4_hybrid_vs_full/` · rehearsed 2026-10-19 · W
 : {tbl-colwidths="[17,53,12,18]"}
 
 ::: {.footer}
-Same master as W1 p16, W3 p74, W4 p58, W5 p55 · one row filled, one row added · bytes: $b$
+Same master as W1 p16, W3 p74, W4 p58, W5 p65 · one row filled, one row added · bytes: $b$
 :::
 
 # 2026: three routes, none has won — and why the table decides {.section-title}
@@ -1033,7 +1033,7 @@ Du et al. 2510.26692 · Waleffe et al. 2406.07887 · DeepSeek-AI 2512.02556
 
 ## Open weights are not open methods; why one team went back
 
-- **Two absences to say out loud**: Qwen3-Next has **no technical report** — a blog post and a model card, yet it is a baseline in 2026 papers; **Llama 4 has none either** (W5 p19). Their designs can only be cited from model cards, and these slides say so every time
+- **Two absences to say out loud**: Qwen3-Next has **no technical report** — a blog post and a model card, yet it is a baseline in 2026 papers; **Llama 4 has none either** (W5 p20). Their designs can only be cited from model cards, and these slides say so every time
 - **MiniMax-M2's team post, 2025-10-29** (on behalf of the pre-training lead), three reasons for returning to full attention — a **company post, not peer-reviewed**:
   1. evaluation cannot see the gap: hybrids matched full attention on early benchmarks; the deficits showed in multi-hop reasoning later — "the real bottleneck is the limitations of evaluation"
   2. linear attention is "far more sensitive to numerical precision" — the state is a long running sum (p31), and in bf16 $256 + 1 = 256$

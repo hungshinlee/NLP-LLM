@@ -334,7 +334,7 @@ $$\lim_{B \to \infty} I = \frac{2N}{M_{\text{KV}}(L)} + \frac{2\,n_{\text{head}}
 :::
 
 ::: {.footer}
-Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p52 · W5 p53 · W10 p44
+Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p52 · W5 p63 · W10 p44
 :::
 
 ## Five ways to shrink the KV — and the factor each one changes
@@ -354,7 +354,7 @@ Each one makes $M_{\text{KV}}$ smaller, and $L_c$ longer by the same factor. **T
 :::
 
 ::: {.footer}
-W3 p42 · W5 p56, p59 · W6 p62 · KIVI: ICML 2024 · KVQuant: NeurIPS 2024 · NSA: ACL 2025
+W3 p42 · W5 p66, p69 · W6 p62 · KIVI: ICML 2024 · KVQuant: NeurIPS 2024 · NSA: ACL 2025
 :::
 
 ## Replay: demo 1 (b), (c) — the batch sweep, and a long context
@@ -1084,12 +1084,12 @@ StreamingLLM made a long conversation **stable** (W5). Stable was never the same
 :::
 
 ::: {.footer}
-Misconception 12: "KV eviction is nearly free" · Ai, He & Guo, Findings of EMNLP 2026 · W5 p63
+Misconception 12: "KV eviction is nearly free" · Ai, He & Guo, Findings of EMNLP 2026 · W5 p73
 :::
 
 ## The cache carries position stamps
 
-- a cached key is stored **after** the rotary position embedding has rotated it: the position is baked in (W5 p26)
+- a cached key is stored **after** the rotary position embedding has rotated it: the position is baked in (W5 p32)
 - so a cache can be **reused across requests only from a shared prefix** — the same tokens at the same positions
 - after eviction, the keys that remain still carry their **original** absolute positions (W5 demo 4's two kinds of sink)
 - and this is why KVQuant quantizes keys **before** the rotation: afterwards, the same content looks different at every position
@@ -1340,7 +1340,7 @@ W1 p19–p20 · W10 p74 · the criticism line has no station this week; part 6 i
 ## Next week: the context can be long, and now it has a price
 
 - **W12 — retrieval-augmented generation and context engineering.** If a model can take 100,000 tokens of context, is retrieval still needed?
-- two things to have ready: **W5's lost-in-the-middle result** (W5 p44–p48) — can it use what it takes in; and today's **$L_c$** (p23) — what taking it in costs, per token, for everyone in the batch
+- two things to have ready: **W5's lost-in-the-middle result** (W5 p52–p56) — can it use what it takes in; and today's **$L_c$** (p23) — what taking it in costs, per token, for everyone in the batch
 - today the KV cache became something to ship, store and reuse (p36). Next week: **what to put in the context in the first place**
 
 ::: {.ask}

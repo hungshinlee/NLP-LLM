@@ -1,0 +1,67 @@
+{
+ "note": "invented for W5: the clock without numbers and the kitten; angles and turns are computed",
+ "looks": {
+  "tilt_deg": 17,
+  "asleep_h": 2,
+  "awake_h": 5,
+  "deg_per_hour": 30,
+  "hours": 3
+ },
+ "naps": {
+  "starts_h": [
+   1,
+   5,
+   9
+  ],
+  "hours": 3,
+  "deg": 90,
+  "same_as_hours": 15
+ },
+ "kitten": {
+  "days": 243,
+  "fast_turns": 486,
+  "slow_deg_end_of_august": 239.7,
+  "slow_deg_1_november": 299.8,
+  "slow_deg_1_december": 329.4
+ },
+ "one_pair": {
+  "deg_per_place": 30,
+  "query_place": 4,
+  "key_place": 3,
+  "query_starts": 0,
+  "key_starts": 30,
+  "query_ends": 120,
+  "key_ends": 120,
+  "score": 1.0,
+  "score_by_distance": {
+   "0": 0.866,
+   "1": 1.0,
+   "2": 0.866,
+   "3": 0.5,
+   "4": 0.0,
+   "13": 1.0
+  }
+ },
+ "slower": {
+  "pairs": 64,
+  "base": 10000.0,
+  "L_train": 8192,
+  "L_target": 32768,
+  "s": 4,
+  "slowest_places_per_turn": 54410,
+  "slowest_deg_seen": 54.2,
+  "slowest_deg_at_target": 216.8,
+  "slowest_deg_after": 54.2,
+  "fastest_deg_per_place": 57.3,
+  "fastest_deg_after": 14.3,
+  "fastest_turns_seen": 1304,
+  "never_finish_a_turn": 14
+ },
+ "bill": {
+  "seconds": {
+   "32768": 17.1,
+   "131072": 194.8
+  },
+  "source": "demos/w03_d2_kv_memory curve.json (2026-09-29)"
+ }
+}

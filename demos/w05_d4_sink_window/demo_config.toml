@@ -1,10 +1,10 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W5 demo 4（投影片 p62「Replay (if time): demo 4 — a sliding window with and without the sink」）的設定
+# W5 demo 4（投影片 p72「Replay (if time): demo 4 — keep only the last 512?」）的設定
 #
 # 改這個檔就能換文字、換視窗長度、換 sink 數、換模型，不必動程式。
 
 [demo]
-title = "W5 · Replay (if time): demo 4 — a sliding window with and without the sink"
+title = "W5 · Replay (if time): demo 4 — keep only the last 512?"
 # 滑動視窗留最近幾個 token 的 KV（不含 sink）。大綱〈課堂 demo 建議〉4：W = 512。
 window = 512
 # 保留最前面幾個 token 的 KV。大綱寫 4（StreamingLLM 的值要核對 §3；投影片本體只寫 n_sink）。

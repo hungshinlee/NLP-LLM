@@ -45,7 +45,70 @@ format:
           </script>
 ---
 
-# The hole W3 left open: what does writing the position down buy? {.section-title}
+## The numbers fell off the clock. How long did you sleep?
+
+::: {.ask}
+The numbers fell off your wall clock, and you hung it back crooked. You look at it. You sleep. You look again. **How many hours** did you sleep? Show it on your fingers.
+:::
+
+{{< include assets/w05/clock-looks.inline.qmd >}}
+
+::: {.fragment fragment-index=1}
+::: {.firstpic}
+**Think of it this way first:** one hand is enough. Look twice, and you can read any gap. The next slide corrects this.
+:::
+:::
+
+::: {.footer}
+An invented clock; an hour is 30°, as on a real one · clock-data.json
+:::
+
+## Count it: one hand, then a slower one
+
+{{< include assets/w05/clock-count.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.ask}
+In November, which hand points where the kitten has **never** seen it point? **1** the fast one · **2** the slow one · **3** both
+:::
+:::
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+**The slow one.** The fast hand has pointed everywhere, 486 times over. The slow one has never finished a single turn.
+:::
+:::
+
+::: {.footer}
+Corrects p2's first picture · an invented clock and kitten, real angles · clock-data.json
+:::
+
+## Swap the words: the clock becomes a position
+
+| the clock | inside a language model | its name today |
+|:---|:---|:---|
+| the moment you look | which place a token stands in, from the start | a **position**, $m$ or $n$ |
+| where the hand points at that moment | its query and key, turned more at every place | a rotation, $\mathbf{R}_m$: **RoPE** |
+| the angle between the two looks | how many places apart two tokens stand | the **relative position**, $m - n$ |
+| one hand, and how fast it goes | one pair of numbers, and how fast it turns | its **frequency**, $\theta_i$ |
+| how long one full turn takes | how many places one full turn takes | its **wavelength**, $\lambda_i$ |
+| the months the kitten has lived | the longest text the model was trained on | the **training length**, $L_{\text{train}}$ |
+
+: {tbl-colwidths="[28,43,29]"}
+
+::: {.fragment}
+**Where the clock stops being like a model:**
+
+- two hands here; one attention head has **64 pairs** (p28)
+- a clock's hands start from the same mark; a token's start from **what the word means** (p24)
+- the kitten gets used to November; a trained model has **stopped learning** (p46)
+:::
+
+::: {.footer}
+RoPE: Rotary Position Embedding (p23) · come back to these rows when a symbol gets in the way
+:::
+
+# Where does a model get the order of the words from? {.section-title}
 
 ## Where we are: week 5 of 14
 
@@ -55,75 +118,101 @@ format:
 
 {{< include assets/w05/last-week.inline.qmd >}}
 
-::: {.fragment}
+::: {.fragment fragment-index=1}
 ::: {.claim}
-**Week 4's block has nothing positional in it, and it learned order anyway — from the mask.** So the question is not "how does the model know the order"; it is what writing the position down *buys*.
+**Nothing in a pile says where its word stands.** The Norm and the FFN look at one pile at a time; attention finds the others by **what is in them**, not by where they are.
 :::
 :::
 
 ::: {.footer}
-W4 p13–p16 · W4 demo 1 rehearsal 2026-10-06 (W4 p40) · W3 p61 · right half: schematic
+The pile: W4 p4, p13 · what attention looks at: W3 p3–p4 · piles drawn, not measured
 :::
 
 ## The problem this week handles, in one picture
 
 {{< include assets/w05/problem-map.inline.qmd >}}
 
+::: {.fragment fragment-index=2}
 ::: {.claim}
-Three claims hide inside "a 128k context window": the architecture **allows** it, the model **uses** it, and you can **afford** it. Today measures all three — separately.
+**“Reads 128k tokens” is three claims in one:** it can take the text in, it can use it, and you can pay for it. Today looks at them one at a time.
+:::
 :::
 
 ::: {.footer}
-On the board: p22–24, p32, p53 · replayed: p38, p48, p62
+Both numbers from Llama 3.1 8B's config.json · the bar is drawn to scale: 8,192 is one sixteenth of it
 :::
 
-## Today's route: two halves, six questions
+## Today's route: three whys, and what lies between them
 
 {{< include assets/w05/route.inline.qmd >}}
 
-::: {.footer}
-First half p8–p41 · half-time p42 · second half p43–p63
+::: {.small}
+A slide tagged **Advanced** goes one level deeper. None of the three whys depends on it.
 :::
 
-## What you should be able to do by the end of today
+::: {.footer}
+Why 1: p22–p35 · why 2: p36–p49 · half-time: p50 · why 3: p51–p60 · votes: p12, p25, p37, p57, p62
+:::
 
-1. Restate W3 p61 and **compare five ways to write the position** — learned absolute, sinusoidal, ALiBi, RoPE, NoPE — saying how each breaks at a length it never saw
-2. **Derive RoPE's relativity** from $\mathbf{R}_m^\top\mathbf{R}_n = \mathbf{R}_{n-m}$; state that it lives in $\mathbf{q}^\top\mathbf{k}$ alone, so the KV cache holds (W3 p21) and MLA's absorption does not commute with it (W3 p45)
-3. Explain extrapolation failure with the wavelength $\lambda_i$; say what **PI, NTK-aware and YaRN** each repair and cost; **read Llama 3.1's `rope_scaling`** and name which one it ships
-4. Explain the **attention sink** as softmax's doing, and why **StreamingLLM** stays stable — and why that is not long-context ability
-5. State the **lost-in-the-middle** design; say why NIAH is a lower bound and what RULER and NoLiMa add
-6. Fill the ledger's long-context row for a real `config.json`: which term is $\propto L$, which $\propto L^2$, where they cross; state the **budget view of sparse attention**
+## What you should be able to say by the end of today
 
-## Notation for today: positions, angles, lengths
+**The three whys**
+
+1. Why a token stamped with **its own place** is read by **how far apart** it stands — with the clock, and in three lines — and how far that reaches
+2. Why a model trained on 8,000 tokens **breaks at 32,000**: which pairs go first, and what each way of slowing them down repairs and costs
+3. Why **“128k” on the label** is not the same as being able to use 128k: what that number is about, and what a perfect test score does not show
+
+**What lies between them**
+
+4. Five ways to write a position down, and what each loses at a length it never saw
+5. The three costs of reading more text; why four times the text takes more than four times the wait
+6. Why keeping the first few tokens stops a sliding window from collapsing — and why that is not long-context ability [Advanced]{.advtag}
+
+## Notation for today: places, angles, lengths
 
 | | |
 |:---|:---|
-| $m$, $n$ · $k$ · $L$, $L_{\text{train}}$, $L_{\text{target}}$ | two **positions**: the query's and the key's · an offset between positions · context length; the longest seen in training; the one wanted |
-| $\mathbf{q}_m$, $\mathbf{k}_n$ · $s_{mn}$ · $\mathbf{S}$, $\mathbf{M}$ | W3's query and key, at positions $m$ and $n$ · the **score** between them · the score matrix and the mask |
-| $\mathbf{P}$ · $\mathbf{p}_m$ | a **permutation** matrix (p9–p10); on p14 the table of learned position vectors · the position vector added at $m$ |
-| $\theta_i$ · $b$ · $\lambda_i = 2\pi/\theta_i$ | the $i$-th **frequency**, $\theta_i = b^{-2i/d_{\text{head}}}$ · the **base** (bytes per element is $b_{\text{elem}}$ this week) · the $i$-th wavelength |
-| $\mathbf{R}(\alpha)$ · $\mathbf{R}_m$ | a $2 \times 2$ rotation by the angle $\alpha$ · RoPE's rotation at position $m$, one $2 \times 2$ block per pair |
-| $r_i = L_{\text{train}}/\lambda_i$ · $s = L_{\text{target}}/L_{\text{train}}$ | turns pair $i$ completed in training · the scale factor of a repair (**not** a score) |
-| $\mu_h$ · YaRN's $\alpha$, $\beta$ | ALiBi's slope for head $h$ · two thresholds on $r_i$ (this $\alpha$ is **not** the angle) |
-| $K$, $Q$ · $W$, $n_{\text{sink}}$ · $M_{\text{KV}}$ | demo 3: key–value pairs, questions per position · a cache window and the first tokens it keeps · the KV cache, in bytes |
+| $m$, $n$ · $k$ · $L$, $L_{\text{train}}$, $L_{\text{target}}$ | two **places**: the query's and the key's · how many places apart · length of the text; the longest seen in training; the one wanted |
+| $\mathbf{q}_m$, $\mathbf{k}_n$ · $s_{mn}$ · $\mathbf{S}$, $\mathbf{M}$ | W3's query and key, at places $m$ and $n$ · the **score** between them · the table of scores, and the mask |
+| $\theta_i$ · $b$ · $\lambda_i = 2\pi/\theta_i$ | how fast pair $i$ turns: its **frequency**, $\theta_i = b^{-2i/d_{\text{head}}}$ · the **base** · its wavelength, in places per turn |
+| $\mathbf{R}(\alpha)$ · $\mathbf{R}_m$ | a turn by the angle $\alpha$, a $2 \times 2$ matrix · RoPE's turn at place $m$, one $2 \times 2$ block per pair |
+| $r_i = L_{\text{train}}/\lambda_i$ · $s = L_{\text{target}}/L_{\text{train}}$ | how many turns pair $i$ finished in training · how many times longer we want to read (**not** a score) |
+| $\mathbf{P}$ · $\mathbf{p}_m$ · $\mu_h$ · YaRN's $\alpha$, $\beta$ | Advanced slides only: a shuffle (p13), a table of positions (p17) · the vector added at place $m$ · ALiBi's slope · two thresholds on $r_i$ |
+| $K$, $Q$ · $W$, $n_{\text{sink}}$ | demo 3: key–value pairs, questions per place · demo 4: a cache window, and the first tokens it keeps |
+| $M_{\text{KV}}$ · $b_{\text{elem}}$ · $N$, $n_{\text{layer}}$, $d$ | the KV cache, in bytes · bytes per number (W1–W4 wrote $b$; this week $b$ is the base) · as in W1, W4 |
 
-: {tbl-colwidths="[30,70]"}
-
-::: {.footer}
-bold capital: a matrix · bold lower-case: a vector · italic: a scalar · $i$ indexes pairs of dimensions, $h$ heads
-:::
-
-## W3 p61, restated
-
-- **No mask**: $\mathrm{Attn}(\mathbf{P}\mathbf{X}) = \mathbf{P}\,\mathrm{Attn}(\mathbf{X})$ for any permutation $\mathbf{P}$ — attention addresses by content and has no idea where anything is
-- **Causal mask**: row $t$ sees exactly $t$ keys. The symmetry breaks (p10), and the count leaks position once there is an anchor (p11); a causal LM with **no positional term learns to use it** (Haviv et al. 2022) — W4's tiny GPT is the specimen on p4
-- So "without positional encoding the model cannot tell order" is **false** for a causal LM. It was true of the un-masked encoder; that is where the sentence comes from
+: {tbl-colwidths="[32,68]"}
 
 ::: {.footer}
-W3 p61 · Haviv et al., Findings of EMNLP 2022 · Misconception 1: "no positions, no order"
+bold capital: a matrix · bold lower-case: a vector · italic: a scalar · $i$ counts pairs, $h$ counts heads
 :::
 
-## Why the mask breaks it: scores move, the mask stays
+## Vote: “a language model with no positions written into it cannot tell which word came first”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It may only look back. The 5th word sees 5 words, itself included; the 100th sees 100. The queue gives the place away.
+:::
+
+::: {.fragment}
+| perplexity: lower is better | positions written in | nothing written |
+|:-----------------|:------:|:------:|
+| **a language model**: each word sees only what came before it | 13.05 | 13.10 |
+| **a fill-in-the-blank model**: each word sees the whole sentence | 4.06 | **147** |
+
+: {tbl-colwidths="[60,21,19]"}
+
+**Keep one question until p76:** if the queue already gives the order away, what does *writing the position down* buy? Write one sentence.
+:::
+
+::: {.footer}
+Haviv et al., EMNLP Findings 2022, Tables 1 and 4 · compare within a row, not across · W3 p60
+:::
+
+## Why the mask gives it away {.advanced}
 
 {{< include assets/w05/maskperm.inline.qmd >}}
 
@@ -131,7 +220,7 @@ W3 p61 · Haviv et al., Findings of EMNLP 2022 · Misconception 1: "no positions
 $$\mathrm{Attn}_{\mathbf{M}}(\mathbf{P}\mathbf{X}) = \mathbf{P}\,\mathrm{softmax}\big(\mathbf{S} + \mathbf{P}^\top\mathbf{M}\mathbf{P}\big)\,\mathbf{V} = \mathbf{P}\,\mathrm{Attn}_{\mathbf{P}^\top\mathbf{M}\mathbf{P}}(\mathbf{X})$$
 
 ::: {.claim}
-Shuffling the input = keeping the order under **another mask**. With no mask, $\mathbf{P}^\top\mathbf{0}\,\mathbf{P} = \mathbf{0}$; the causal $\mathbf{M}$ is its own shuffle only when nothing moves.
+Shuffling the words = keeping the order under **another mask**. With no mask, nothing changes; the causal one changes with any shuffle.
 :::
 :::
 
@@ -142,287 +231,330 @@ Checked (`w05-data.json`, float64, $n = 6$): no mask $8.9 \times 10^{-16}$ · ca
 :::
 
 ::: {.footer}
-$\mathbf{S}$: the logits $s_{mn}$ · $\mathbf{M}$: $0$ allowed, $-\infty$ masked (W3 p17) · without a mask: W3 p61
+$\mathbf{S}$: the scores $s_{mn}$ · $\mathbf{M}$: $0$ allowed, $-\infty$ masked (W3 p17) · $\mathbf{P}$: a shuffle · without a mask: W3 p61
 :::
 
-## A count is a position only with an anchor
+## Seeing $t$ words is not knowing $t$: something has to stand out {.advanced}
 
 {{< include assets/w05/anchor.inline.qmd >}}
 
 ::: {.fragment fragment-index=4}
 ::: {.claim}
-Haviv et al. **conjecture** this channel; Kazemnejad et al. **prove** a first layer can build it. Whether trained models use it has not been shown.
-:::
-:::
-
-::: {.fragment fragment-index=5}
-::: {.ask}
-If the mask already lets the model learn its position, what does an **explicit** position buy? Write one sentence. Keep it: we come back to it at p65.
+Haviv et al. **conjecture** that this is how a model finds its place; Kazemnejad et al. **prove** one layer could. Nobody has shown that trained models do it this way.
 :::
 :::
 
 ::: {.footer}
-Haviv 2022 · Kazemnejad 2023, Thm 1 (§5.1, App. C.1) · **NoPE** = no positional encoding: p19
+Haviv et al. 2022 · Kazemnejad et al. 2023, Theorem 1 (§5.1, App. C.1)
 :::
 
-# Five ways to write it — and how each breaks past the length it saw {.section-title}
+# Five ways to write it down — and what each loses past the length it saw {.section-title}
 
-## The timestamp: absolute, relative, and a rotation
+## Three kinds of stamp: a number, a distance, a turn
 
 {{< include assets/w05/stamps.inline.qmd >}}
 
-::: {.footer}
-the week's metaphor · it fails at NoPE (no stamp, still a position) and at the sink (p59)
+::: {.claim}
+The third writes down **its own place** — and what comes out is **the distance**. How?
 :::
 
-## Learned absolute and sinusoidal: the stamp is added to $\mathbf{x}$
+::: {.footer}
+The stamp: where the hand of p2 points at the moment the token arrives · the five ways: p21
+:::
 
-| | the stamp | where | past the table |
+## Learned absolute and sinusoidal: the stamp is added to $\mathbf{x}$ {.advanced}
+
+| | the stamp | who | past the length it saw |
 |:---|:---|:---|:---|
-| **learned absolute** | $\mathbf{x}_m \leftarrow \mathbf{x}_m + \mathbf{p}_m$, $\mathbf{P} \in \mathbb{R}^{L_{\max} \times d}$ a lookup table | GPT-2, BERT | $m \geq L_{\max}$: **undefined** — not worse, absent |
-| **sinusoidal** | $\mathbf{p}_m[2i, 2i{+}1] = \sin(m\theta_i), \cos(m\theta_i)$, $\theta_i = b^{-2i/d}$ | Vaswani 2017 | defined everywhere; extrapolates in principle, not in practice (Press et al.'s control) |
+| **learned absolute** | $\mathbf{x}_m \leftarrow \mathbf{x}_m + \mathbf{p}_m$, one learned row per place: a table $\mathbf{P} \in \mathbb{R}^{L_{\max} \times d}$ | GPT-2, BERT | $m \geq L_{\max}$: **no such row** |
+| **sinusoidal** | the same sum, but $\mathbf{p}_m[2i, 2i{+}1] = \sin(m\theta_i), \cos(m\theta_i)$, with $\theta_i = b^{-2i/d}$ | Vaswani et al. 2017 | defined everywhere, yet worse at once: perplexity $20.1 \to 43.5$ at twice the length |
 
-: {tbl-colwidths="[18,46,14,22]"}
+: {tbl-colwidths="[17,44,15,24]"}
 
-$$\text{after adding: } (\mathbf{x}_m + \mathbf{p}_m)^\top \mathbf{W}^Q \mathbf{W}^{K\top} (\mathbf{x}_n + \mathbf{p}_n) = \underbrace{\mathbf{x}_m^\top(\cdot)\mathbf{x}_n}_{\text{content}} + \underbrace{\mathbf{x}_m^\top(\cdot)\mathbf{p}_n + \mathbf{p}_m^\top(\cdot)\mathbf{x}_n}_{\text{content} \times \text{position}} + \underbrace{\mathbf{p}_m^\top(\cdot)\mathbf{p}_n}_{\text{position}}$$
+$$(\mathbf{x}_m + \mathbf{p}_m)^\top (\cdot) (\mathbf{x}_n + \mathbf{p}_n) = \underbrace{\mathbf{x}_m^\top(\cdot)\mathbf{x}_n}_{\text{content}} + \underbrace{\mathbf{x}_m^\top(\cdot)\mathbf{p}_n + \mathbf{p}_m^\top(\cdot)\mathbf{x}_n}_{\text{content} \times \text{position}} + \underbrace{\mathbf{p}_m^\top(\cdot)\mathbf{p}_n}_{\text{position}}$$
 
 ::: {.claim}
-Sinusoidal and RoPE use the **same frequencies** $\theta_i$. The difference is the verb: one *adds* the stamp to $\mathbf{x}$, the other *multiplies* it into $\mathbf{q}, \mathbf{k}$ — and addition leaves cross terms that carry absolute position. The thing RoPE multiplies by? Already inside the sinusoid — next slide.
+Sinusoidal and RoPE use the **same frequencies**. The difference is the verb: one *adds* the stamp to $\mathbf{x}$, the other *turns* $\mathbf{q}$ and $\mathbf{k}$ by it. Adding leaves cross terms that still know where the pair stands.
 :::
 
 ::: {.footer}
-Vaswani et al. 2017 §3.5 · JM3 ch 7 · RAS ch 2 (the GPT-2 table, by hand) · $(\cdot) = \mathbf{W}^Q\mathbf{W}^{K\top}$
+Vaswani et al. 2017 §3.5 · trained at 512, read at 1,012: Press et al. 2022, Table 2 · $(\cdot) = \mathbf{W}^Q\mathbf{W}^{K\top}$
 :::
 
-## Sinusoidal, drawn: $d/2$ clocks, one stamp
+## Sinusoidal, drawn: a row of clocks {.advanced}
 
 {{< include assets/w05/sinusoid-clocks.inline.qmd >}}
 
 ::: {.fragment fragment-index=4}
-$$\begin{pmatrix}\cos (m{+}k)\theta_i\\ \sin (m{+}k)\theta_i\end{pmatrix} = \underbrace{\begin{pmatrix}\cos k\theta_i & -\sin k\theta_i\\ \sin k\theta_i & \cos k\theta_i\end{pmatrix}}_{\mathbf{R}(k\theta_i)\text{ — no } m \text{ in it}}\begin{pmatrix}\cos m\theta_i\\ \sin m\theta_i\end{pmatrix} \qquad\Rightarrow\qquad \mathbf{p}_{m+k} = \mathbf{R}_k\,\mathbf{p}_m$$
+$$\begin{pmatrix}\cos (m{+}k)\theta_i\\ \sin (m{+}k)\theta_i\end{pmatrix} = \underbrace{\begin{pmatrix}\cos k\theta_i & -\sin k\theta_i\\ \sin k\theta_i & \cos k\theta_i\end{pmatrix}}_{\mathbf{R}(k\theta_i)\text{: no } m \text{ in it}}\begin{pmatrix}\cos m\theta_i\\ \sin m\theta_i\end{pmatrix} \qquad\Rightarrow\qquad \mathbf{p}_{m+k} = \mathbf{R}_k\,\mathbf{p}_m$$
 :::
 
 ::: {.fragment fragment-index=5}
 ::: {.claim}
-Vaswani §3.5 chose the sinusoid because $PE_{pos+k}$ is "a linear function of $PE_{pos}$" — that function **is a rotation**. Sinusoidal *adds* it to $\mathbf{x}$ and hopes $\mathbf{W}^Q\mathbf{W}^{K\top}$ learns to use it; RoPE (p18) *applies* it to $\mathbf{q}, \mathbf{k}$.
+Vaswani et al. chose it because $PE_{pos+k}$ is "a linear function of $PE_{pos}$". That function **is a turn**. Sinusoidal adds the clock to $\mathbf{x}$ and hopes the model learns to use it; RoPE turns $\mathbf{q}$ and $\mathbf{k}$ with it.
 :::
 :::
 
 ::: {.footer}
-toy $d = 8$, $b = 10^4$ · $(\cos, \sin)$ here, $(\sin, \cos)$ in Vaswani: the same turn · Vaswani 2017 §3.5
+toy: $d = 8$, $b = 10^4$ · $(\cos, \sin)$ here, $(\sin, \cos)$ in the paper: the same turn
 :::
 
-## Relative bias: Shaw → T5 → ALiBi — the stamp is a penalty
+## Relative bias: the stamp is a penalty for distance {.advanced}
 
-- **Shaw et al. 2018**: a learned embedding per relative distance, added inside the attention score; **T5**: the same, bucketed, one scalar bias per head — both learned, both capped at a maximum distance
-- **ALiBi** — Attention with Linear Biases (Press et al. 2021): no embedding at all. For a causal head $h$, with $m \geq n$,
+- **Shaw et al. 2018**: a learned vector for every distance, added inside the score. **T5**: one learned number per *range* of distances, per head. Both stop at a maximum distance
+- **ALiBi** (Attention with Linear Biases, Press et al. 2022): nothing learned at all. For a head $h$, with the key behind the query,
   $$s_{mn} \leftarrow s_{mn} - \mu_h\,(m - n)$$
-  $\mu_h$ is a **fixed geometric sequence across heads, not learned** — each head penalises distance at its own rate
+  each head takes points off at **its own fixed rate** $\mu_h$
 
-- **buys**: the only one of the five that extrapolates "from the factory" — trained at 1024, it matches sinusoidal at 2048 (abstract)
-- **gives up**: position can only be a **monotone decay** — "look exactly $k$ back", or any non-monotone dependence, is not expressible
+- **buys**: the only one of the five that holds up on longer text as it comes — trained at 512 tokens, perplexity $19.7$ at 512 and $18.3$ at 12,512
+- **gives up**: it can only say *further is less*. “Look exactly one word back” is a shape it cannot make
 
 ::: {.small}
-With 8 heads the slopes are $1/2, 1/4, \dots, 1/256$ (§3). For a key 8 back, the steepest head subtracts $4$: its weight, before normalising, is multiplied by $e^{-4} = 0.018$. The flattest subtracts $1/32$: multiplied by $0.97$.
+With 8 heads the rates are $1/2, 1/4, \dots, 1/256$. For a key 8 places back, the steepest head takes off $4$: its share, before normalising, is multiplied by $e^{-4} = 0.018$. The flattest takes off $1/32$: multiplied by $0.97$.
 :::
 
 ::: {.footer}
-Shaw et al., NAACL 2018 · Raffel et al. 2020 (T5) · Press et al., arXiv:2108.12409 — slopes: §3
+Shaw et al., NAACL 2018 · Raffel et al. 2020 (T5) · Press et al., ICLR 2022, §3, Table 2
 :::
 
-## At a glance: Rotary Position Embedding (RoPE)
-
-::: {.prose}
-| | |
-|:---|:-----------------|
-| **Name** | **Rotary Position Embedding** (RoPE), Su et al., *RoFormer: Enhanced Transformer with Rotary Position Embedding*, arXiv:2104.09864 (2021; v5 2023). RoPE is the method; RoFormer is the model the paper built with it. |
-| **The question** | How to put position into a Transformer at all — the abstract opens by surveying "various methods to integrate positional information". Adding a stamp to $\mathbf{x}$ leaves cross terms (p14–p15); a penalty on the logit is relative but inexpressive (p16). |
-| **The idea** | Encode the *absolute* position "with a rotation matrix" applied to $\mathbf{q}$ and $\mathbf{k}$, so that the dot product carries only the *relative* one — "explicit relative position dependency in self-attention formulation" (abstract). |
-| **What it added** | Three properties the abstract lists: "the flexibility of sequence length", "decaying inter-token dependency with increasing relative distances", and compatibility with linear self-attention. The first is what this week tests; the third returns in W6. |
-| **What it leaves open** | Lengths never trained (section 4, p32–p41); the base $b$ as a design choice with a floor (p40); the half of attention it does not touch — $\mathbf{V}$ and the mask (p24); a key stamped once and stored (p25–p26). |
-:::
-
-::: {.footer}
-Su et al. 2021 · definition: p18 · derivation: p22–p24 · demo 1: p29 · past $L_{\text{train}}$: section 4
-:::
-
-## RoPE: the stamp is a rotation of $\mathbf{q}$ and $\mathbf{k}$
-
-$$\mathbf{q}_m \leftarrow \mathbf{R}_m \mathbf{q}_m, \qquad \mathbf{k}_n \leftarrow \mathbf{R}_n \mathbf{k}_n, \qquad \mathbf{R}_m = \mathrm{diag}\big(\mathbf{R}(m\theta_0), \dots, \mathbf{R}(m\theta_{d_{\text{head}}/2 - 1})\big)$$
-
-$$\mathbf{R}(\alpha) = \begin{pmatrix}\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha\end{pmatrix}$$
-
-- $\theta_i = b^{-2i/d_{\text{head}}}$, $i = 0, \dots, d_{\text{head}}/2 - 1$: the **same frequencies as sinusoidal** — and the **same rotation** (p15), now applied to $\mathbf{q}, \mathbf{k}$ per head instead of added to $\mathbf{x}$
-- the base: $b = 10^4$ in RoFormer; $5 \times 10^5$ in the Llama 3 family (p40–p41 say why it moved)
-- in code there is no matrix: the pair $(x_{2i}, x_{2i+1})$ becomes $(x_{2i}\cos m\theta_i - x_{2i+1}\sin m\theta_i,\ x_{2i}\sin m\theta_i + x_{2i+1}\cos m\theta_i)$ — "rotate-half"
-- **$\mathbf{V}$ is not rotated.** Position enters the logit and nowhere else
-
-::: {.claim}
-A stamp of *absolute* position that the dot product turns into a *relative* one. The next section proves that sentence in three lines.
-:::
-
-::: {.footer}
-Su et al., RoFormer, arXiv:2104.09864 §3
-:::
-
-## NoPE: nothing written — what is known, in four rungs
+## Nothing written (NoPE): what is known, in four rungs {.advanced}
 
 {{< include assets/w05/nope-evidence.inline.qmd >}}
 
 ::: {.fragment fragment-index=4}
 ::: {.claim}
-Rungs 1–3 are real. None of them is a large model shipped without positions; what shipped took the idea **for a few layers**. "NoPE's advantage was adopted" is the sentence — not "positional encoding is obsolete".
+Rungs 1 to 3 are real, and none of them is a large model shipped without positions. What shipped took the idea **for a few layers** — not “positions are obsolete”.
 :::
 :::
 
 ::: {.footer}
-NoPE = no positional encoding · mechanism: p10–p11 · Haviv 2022 · Kazemnejad 2023 · Meta blog · Misconception 2: "NoPE is best"
+NoPE: no positional encoding · how it could work: p13–p14 · Misconception 2: “NoPE is best”
 :::
 
-## The five side by side
+## The five side by side: what each one loses on longer text
 
 ::: {.prose}
-| scheme | what is written | past $L_{\text{train}}$, a length never seen |
+| how | what is written | on text longer than it was trained on |
 |:---|:---|:---|
-| **learned absolute** | a row of a table, added to $\mathbf{x}$ | undefined — the row does not exist |
-| **sinusoidal** | $\sin, \cos$ of $m\theta_i$, added to $\mathbf{x}$ (p15) | defined, never trained on; perplexity rises |
-| **ALiBi** | a fixed penalty $\mu_h(m-n)$ on the logit | most robust of the five; least expressive |
-| **RoPE** | that rotation, applied to $\mathbf{q}, \mathbf{k}$ | slow pairs hit unseen phases (section 4) |
-| **NoPE** | nothing; the mask alone (p10–p11) | holds on small synthetic tasks (p19); not shipped alone |
+| **a table** (learned absolute) | a row per place, added to the token | there is no row for the new places |
+| **a formula** (sinusoidal) | a row of sines and cosines, added to the token | it can be computed, but the model never learned to read it |
+| **a penalty** (ALiBi) | points off the score, more for every place apart | holds up best; all it can say is *further is less* |
+| **a turn** (RoPE) | query and key, each turned by its own place | breaks. Which part, and why: why 2 |
+| **nothing** (NoPE) | the queue does it (p12) | no large model ships it alone |
 
-: {tbl-colwidths="[21,35,44]"}
+: {tbl-colwidths="[25,37,38]"}
 :::
 
 ::: {.claim}
-Only RoPE gets relativity from **structure** and keeps the full $\mathbf{q}^\top\mathbf{k}$ — it earns the week's one full derivation.
+**Llama, Qwen and DeepSeek all turn.** Each token is stamped with its own place, and gets read by the distance. Why?
 :::
 
 ::: {.footer}
-Press 2021 · Su 2021 · Kazemnejad 2023 · demo 2 (p38): NoPE and RoPE in one setting
+ALiBi: Attention with Linear Biases · NoPE: no positional encoding · one by one: p17–p20
 :::
 
-# RoPE on the board: why an absolute stamp reads as relative {.section-title}
+# Why 1: each token is stamped with its own place — why is it read by the distance? {.section-title}
 
-## $d_{\text{head}} = 2$: one rotation, one line
+## At a glance: turn each token by its own place, read only the difference (RoPE)
 
-$$(\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_n\mathbf{k}) = \mathbf{q}^\top\,\mathbf{R}_m^\top\mathbf{R}_n\,\mathbf{k}, \qquad \mathbf{R}_m = \mathbf{R}(m\theta) = \begin{pmatrix}\cos m\theta & -\sin m\theta\\ \sin m\theta & \cos m\theta\end{pmatrix}$$
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **The question** | How do you write down where a token stands, so that what gets read is **how far apart** two tokens are — wherever they stand? |
+| **The idea** | Turn the query by an angle that grows with its place. Turn the key by its own. Compare the two: only the difference between the angles is left. |
+| **What it added** | The distance comes out of the geometry; nothing has to be learned for it, and no table runs out. A key is turned once, stored, and never touched again (p32). |
+| **What it leaves open** | Text longer than training (why 2, p36–p49). And only the *score* is read this way: what a token hands over is not turned (p30). |
+| **Its name** | **Rotary Position Embedding** (RoPE), from Su et al., *RoFormer: Enhanced Transformer with Rotary Position Embedding*, arXiv:2104.09864 (2021). RoPE is the method, RoFormer the model they built with it. |
+:::
+
+::: {.footer}
+Su et al. 2021 · one pair, drawn: p24 · by hand: p26 · in three lines: p27 · written as code: p35
+:::
+
+## One hand, two words: each is turned by its own place
+
+{{< include assets/w05/one-pair.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+**The score is how closely the two hands agree.** Each was turned by its own place; neither was ever told where the other one stands.
+:::
+:::
+
+::: {.footer}
+Made-up angles: 30° a place · one pair of numbers, drawn as one hand · clock-data.json
+:::
+
+## Vote: “move the same two words further into the text, and the score between them stays the same”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on how the place was written.** Turned in: always the same. Added on: it moves.
+:::
+
+::: {.fragment}
+| the same query and key, one place apart, standing at | turned in | added on |
+|:-----------------|:----:|:----:|
+| places 1 and 0 | $1$ | $3.73$ |
+| places 4 and 3 | $1$ | $1.73$ |
+| places 7 and 6 | $1$ | $-0.27$ |
+
+: {tbl-colwidths="[62,19,19]"}
+
+::: {.small}
+Same two words, same distance. When the place is **added** to each word, the score still knows where in the text the pair stands.
+:::
+:::
+
+::: {.footer}
+Why 1 · the same two words as on p24 · made-up angles · w05-data.json (worked.p26)
+:::
+
+## By hand: one pair of numbers, 30° a place
+
+| the pair stands at $(m, n)$ | the query, turned $m$ steps | the key: starts at $30^\circ$, turned $n$ steps | between them | score |
+|:---:|:---:|:---:|:---:|:---:|
+| $(1, 0)$ | $30^\circ$ | $30^\circ + 0^\circ = 30^\circ$ | $0^\circ$ | $1$ |
+| $(4, 3)$ | $120^\circ$ | $30^\circ + 90^\circ = 120^\circ$ | $0^\circ$ | $1$ |
+| $(7, 6)$ | $210^\circ$ | $30^\circ + 180^\circ = 210^\circ$ | $0^\circ$ | $1$ |
+
+: {tbl-colwidths="[21,20,33,15,11]"}
 
 ::: {.fragment fragment-index=1}
-$$\mathbf{R}_m^\top\mathbf{R}_n = \mathbf{R}(-m\theta)\,\mathbf{R}(n\theta) = \mathbf{R}_{n-m}
-\ \Longrightarrow\ \mathbf{q}^\top\mathbf{R}_{n-m}\mathbf{k} = \|\mathbf{q}\|\|\mathbf{k}\|\cos\big(\phi_{qk} + (n-m)\theta\big)$$
+Now keep the query where it is, and move the key further back:
+
+| how many places back, $m - n$ | $0$ | $1$ | $2$ | $3$ | $4$ | … | $13$ |
+|:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| score | $0.87$ | $\mathbf{1}$ | $0.87$ | $0.50$ | $0$ | … | [$\mathbf{1}$]{.fragment fragment-index=2} |
+
+: {tbl-colwidths="[36,9,9,9,9,9,8,11]"}
 :::
+
+::: {.fragment fragment-index=2}
+::: {.claim}
+**Where the pair stands drops out; how far apart it stands stays in.** But 13 places back looks exactly like 1: one hand is not enough.
+:::
+:::
+
+::: {.footer}
+Made up: $\mathbf{q} = (1, 0)$, $\mathbf{k}$ of length 1 at $30^\circ$ · the same two words as on p24
+:::
+
+## The same thing in three lines
+
+$$\begin{aligned}
+(\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_n\mathbf{k}) &= \mathbf{q}^\top\,\mathbf{R}_m^\top\,\mathbf{R}_n\,\mathbf{k} && \text{turn each by its own place, then compare}\\
+\mathbf{R}_m^\top\,\mathbf{R}_n &= \mathbf{R}_{n-m} && \text{back } m \text{ steps, forward } n \text{ steps}\\
+\Longrightarrow\quad \mathbf{q}^\top\mathbf{R}_{n-m}\mathbf{k} &= \|\mathbf{q}\|\,\|\mathbf{k}\|\cos\big(\phi_{qk} + (n-m)\theta\big) && \text{only } n - m \text{ is left}
+\end{aligned}$$
 
 {{< include assets/w05/rotation.inline.qmd >}}
 
 ::: {.fragment fragment-index=2}
 ::: {.small}
-Checked numerically (`w05-data.json`, float64): $m - n$ fixed, $m$ shifted over ten values — the RoPE score moves by $1.9 \times 10^{-15}$; the *additive* sinusoidal stamp, same shift, moves by $9.6$ (the cross terms of p14).
+Checked in float64: shift $m$ and $n$ together, ten times; the score moves by $1.9 \times 10^{-15}$, the last digit's rounding.
 :::
 :::
 
 ::: {.footer}
-the key step: $\mathbf{R}_m^\top\mathbf{R}_n = \mathbf{R}_{n-m}$ · demo 1 checks it (p29)
+$\mathbf{R}_m$: turn by $m\theta$ · $\phi_{qk}$: the angle before turning, $30^\circ$ on p26 · Su et al. 2021, §3.2
 :::
 
-## The three lines, by hand: one pair, $30^\circ$ per position
+## One hand is not enough: 64 of them, each slower than the last
 
-::: {.small}
-Made up, for round angles: $\theta = 30^\circ$, $\mathbf{q} = (1, 0)$, $\mathbf{k}$ of length 1 at $\phi_{qk} = 30^\circ$. The key sits **one position before** the query.
-:::
-
-| $(m, n)$ | $\mathbf{q}$ turned by $m\theta$ | $\mathbf{k}$ turned by $n\theta$ | RoPE: $\cos(\text{gap})$ | *added* stamp: content $+$ cross $+$ position |
-|:---|:---:|:---:|:---:|:---|
-| $(1, 0)$ | $30^\circ$ | $30^\circ + 0^\circ$ | $\cos 0^\circ = 1$ | [$0.866 + 2 + 0.866 = 3.732$]{.fragment fragment-index=1} |
-| $(4, 3)$ | $120^\circ$ | $30^\circ + 90^\circ$ | $\cos 0^\circ = 1$ | [$0.866 + 0 + 0.866 = 1.732$]{.fragment fragment-index=1} |
-| $(7, 6)$ | $210^\circ$ | $30^\circ + 180^\circ$ | $\cos 0^\circ = 1$ | [$0.866 - 2 + 0.866 = -0.268$]{.fragment fragment-index=1} |
-
-: {tbl-colwidths="[9,16,17,17,41]"}
-
-::: {.fragment fragment-index=2}
-::: {.small}
-The same $\mathbf{q}$ and $\mathbf{k}$; now change the distance instead of the place:
-:::
-
-| how far back the key is, $m - n$ | $0$ | $1$ | $2$ | $3$ | $4$ |
-|:---|:---:|:---:|:---:|:---:|:---:|
-| RoPE's score, $\cos(\phi_{qk} - (m-n)\,\theta)$ | $0.87$ | $\mathbf{1.00}$ | $0.87$ | $0.50$ | $0.00$ |
-
-: {tbl-colwidths="[40,12,12,12,12,12]"}
+{{< include assets/w05/wavelengths.inline.qmd >}}
 
 ::: {.claim}
-**Where the pair stands drops out; how far apart it stands stays in.** This $\mathbf{q}, \mathbf{k}$ even peak **one token back** — a shape ALiBi's penalty cannot make (p16).
-:::
+Trained on 8,192 tokens, **14 of the 64 hands never finish a turn**. Remember those 14: they come back.
 :::
 
 ::: {.footer}
-Made-up vectors, $\mathbf{W}^Q = \mathbf{W}^K = \mathbf{I}$ · the added stamp: p14's four terms · demo 1 runs both (p29)
+One head: 128 numbers = 64 pairs = 64 hands · arithmetic from $\theta_i = b^{-2i/d_{\text{head}}}$
 :::
 
-## Any $d_{\text{head}}$: pairs never mix, and $\mathbf{V}$ stays put
+## RoPE, defined: one small turn for every pair {.advanced}
+
+$$\mathbf{q}_m \leftarrow \mathbf{R}_m \mathbf{q}_m, \qquad \mathbf{k}_n \leftarrow \mathbf{R}_n \mathbf{k}_n, \qquad \mathbf{R}_m = \mathrm{diag}\big(\mathbf{R}(m\theta_0), \dots, \mathbf{R}(m\theta_{d_{\text{head}}/2 - 1})\big)$$
+
+$$\mathbf{R}(\alpha) = \begin{pmatrix}\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha\end{pmatrix}, \qquad \theta_i = b^{-2i/d_{\text{head}}}, \quad i = 0, \dots, d_{\text{head}}/2 - 1$$
+
+- the **same frequencies** as the sinusoid, and the **same turn** (p18), now applied to $\mathbf{q}$ and $\mathbf{k}$ in every head instead of added to $\mathbf{x}$
+- the base: $b = 10^4$ in RoFormer, $5 \times 10^5$ in the Llama 3 family (p48–p49 say why it moved)
+- in code there is no matrix: the pair $(x_{2i}, x_{2i+1})$ becomes $(x_{2i}\cos m\theta_i - x_{2i+1}\sin m\theta_i,\ x_{2i}\sin m\theta_i + x_{2i+1}\cos m\theta_i)$ — “rotate-half”
+- **$\mathbf{V}$ is not turned.** The place enters the score and nowhere else
+
+::: {.footer}
+Su et al., RoFormer, arXiv:2104.09864, §3
+:::
+
+## 64 pairs at once: they never mix — and the value is not turned {.advanced}
 
 $$\langle \mathbf{R}_m\mathbf{q}_m,\ \mathbf{R}_n\mathbf{k}_n \rangle = \mathrm{Re}\!\left(\sum_{i=0}^{d_{\text{head}}/2-1} q_{m,i}\,\overline{k_{n,i}}\; e^{\mathrm{i}(m-n)\theta_i}\right), \qquad q_{m,i} = q_{m,2i} + \mathrm{i}\,q_{m,2i+1}$$
 
 {{< include assets/w05/blocks.inline.qmd >}}
 
 ::: {.ask}
-Fill in the two gaps yourselves: why does block-diagonality make the pairs independent? And why can $\mathbf{V}$ **not** be rotated the same way?
+Two gaps, yours to fill: why can each pair be worked out on its own? And why may $\mathbf{V}$ **not** be turned the same way?
 :::
 
 ::: {.footer}
-RoFormer §3.2–3.3 · Misconception 3: "RoPE makes attention depend only on relative position"
+RoFormer §3.2–3.3 · Misconception 3: “RoPE makes attention depend only on relative position”
 :::
 
-## Two consequences, both promised in W3
+## Two debts from W3: the cache still holds, and MLA needs a second key {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
-**(a) The KV cache holds — W3 p21**
+**(a) The KV cache is still correct — W3 p21**
 
-$\mathbf{R}_n\mathbf{k}_n$ depends on $n$ alone. Rotate the key once, when token $n$ arrives, and store it: later queries at any $m$ get $m - n$ for free.
+$\mathbf{R}_n\mathbf{k}_n$ depends on $n$ alone. Turn the key once, when token $n$ arrives, and store it: every later query, at any $m$, reads $m - n$ for free.
 
-- the cached key is the *rotated* key: a stamped key cannot be re-stamped; the query's position is never needed at cache time
+- what is stored is the *turned* key; it is never turned again
 :::
 ::: {.column width="50%"}
-**(b) MLA's absorption breaks — W3 p45**
+**(b) MLA's shortcut stops working — W3 p45**
 
-MLA caches a latent $\mathbf{c}_t$ and folds $\mathbf{W}^{UK}$ into the query. With RoPE:
+MLA stores a short summary $\mathbf{c}_n$ and folds the matrix that unpacks it, $\mathbf{W}^{UK}$, into the query. With RoPE:
 
 $$\mathbf{q}_m^\top\,\mathbf{R}_m^\top\,\mathbf{R}_n\,\mathbf{W}^{UK}\mathbf{c}_n$$
 
-$\mathbf{R}_n$ sits between $\mathbf{W}^{UK}$ and $\mathbf{c}_n$ and changes with $n$ — no single matrix absorbs it. The rotation acts on head-dimension pairs; $\mathbf{c}_t$ is not that space.
+$\mathbf{R}_n$ sits in the way, and it is different for every $n$: no single matrix can be folded in.
 
-- DeepSeek-V2's answer: a small *decoupled* key carrying position, cached beside $\mathbf{c}_t$
+- DeepSeek-V2's answer: a second, small key that carries the place, stored beside $\mathbf{c}_n$
 :::
 :::
 
 ::: {.claim}
-Same three lines: **the cache is correct**; **MLA needs a second key**.
+Same three lines, two facts for engineers: **the cache is correct**, and **MLA needs a second key**.
 :::
 
 ::: {.footer}
-W3 p21 · W3 p45 · DeepSeek-AI, arXiv:2405.04434 §2.1
+W3 p21 · W3 p45 · DeepSeek-AI, arXiv:2405.04434, §2.1
 :::
 
-## Where the stamp goes: prefill, decode, and the cache
+## Where the turn happens: once, before the key is stored
 
 {{< include assets/w05/rope-block.inline.qmd >}}
 
 ::: {.claim}
-**Stamped once, by its own $n$, before the cache — and never re-stamped.** Prefill stamps all $L$ at once; decode stamps one.
+**A key is turned once, by its own place, and then stored.** Whoever reads it later turns only itself.
 :::
 
 ::: {.footer}
-order as in mlx-lm `llama.py` (demo 4) · schematic
+prefill: read the whole prompt at once · decode: write one token at a time (W3)
 :::
 
-## Before Demo 1: the proof, run on a machine
+## Before Demo 1: the three lines, run on a machine
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p22–p24 proved on the board that the score depends on $m - n$ alone; p25–p26 drew the consequences and placed the stamp in the block. Written as code, the proof becomes a number: how close to exact it holds, and what breaks the property. |
-| **What runs** | An editor and a terminal; plain `torch`, pinned to the CPU in float64 — Metal has no double, W3 Demo 1's reason. Three functions written live, with the three tests run after each; after two minutes, the finished `rope_final.py` takes over. Then the wavelengths of all 64 pairs (p30). |
-| **Expect** | Test (a) — fix $m - n$, shift $m$ — should hold to floating-point rounding; if it does not, the rotation is wrong. Tests (b) and (c) are controls: what each one does is the prediction you make two slides on. |
+| **Why** | On the board the score depends on $m - n$ alone. Written as code, that sentence becomes a number: how exactly does it hold — and what breaks it? |
+| **What runs** | An editor and a terminal. Three short functions, written live, with three tests run after each. Plain `torch` on the CPU, 64 bits per number. Then a table of how fast each of the 64 pairs turns (p28). |
+| **Expect** | Test (a) shifts the pair through the text: the score should not move, except in the last digit. If it does, the turn is wrong. Tests (b) and (c) break something on purpose: what they do is yours to predict, two slides on. |
 :::
 
 ::: {.footer}
@@ -434,30 +566,29 @@ Demo 1 · code: `demos/w05_d1_rope_check` · plain torch, CPU, float64
 {{< include assets/w05/demo1-flow.inline.qmd >}}
 
 ::: {.small}
-Test (a) is the proof. Tests (b) and (c) are controls: guess what each will do.
+Test (a) is the three lines. In (b) and (c) something is broken on purpose: guess what each will do.
 :::
 
 ::: {.footer}
 Demo 1 · `demos/w05_d1_rope_check` · how it runs · as rehearsed
 :::
 
-## Live: demo 1 — RoPE's relativity, checked to float64
+## Live: demo 1 — the three lines, checked to the last digit
 
 ::: {.columns}
-::: {.column width="50%"}
+::: {.column width="48%"}
 **Write, in this order**
 
-1. `rope_angles(d_head, base)` → $\theta_i$, $i = 0, \dots, d_{\text{head}}/2 - 1$
-2. `rotate(x, m, theta)` — the pairwise rotation by $m\theta_i$
+1. `rope_angles(d_head, base)` — how fast each pair turns, $\theta_i$
+2. `rotate(x, m, theta)` — turn every pair by $m\theta_i$
 3. `score(q, k, m, n, theta)` — $(\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_n\mathbf{k})$
 :::
-::: {.column width="50%"}
-**Tests — predict each before it runs**
+::: {.column width="52%"}
+**Tests: predict each one before it runs**
 
-- **(a)** fix $m - n$, shift $m$ over ten values: max difference of the score → $10^{-15}$?
-- **(b)** control: the *additive* sinusoidal stamp under the same shift — does the score move? If so, in which of its four terms?
-- **(c)** rotate $\mathbf{v}$ as well — does the attention output change with $m$? And its norm?
-- then the picture on the next slide: $d_{\text{head}}/2$ wavelengths against $L_{\text{train}}$
+- **(a)** move the pair together to ten places: how much does the score change?
+- **(b)** the place **added** instead of turned. p25 said it moves; with 64 pairs and random numbers, by how much?
+- **(c)** turn $\mathbf{v}$ as well: does what attention hands over change with the place? Does its length?
 :::
 :::
 
@@ -465,98 +596,133 @@ Demo 1 · `demos/w05_d1_rope_check` · how it runs · as rehearsed
 Demo 1 · live coding, `torch` on CPU, float64 · `w05_d1_rope_check/` · rehearsed 2026-10-12
 :::
 
-## The wavelengths: $d_{\text{head}}/2$ hands, from $2\pi$ to $2\pi b$
+# Why 2: trained on 8,000 tokens — why does it break at 32,000? {.section-title}
 
-{{< include assets/w05/wavelengths.inline.qmd >}}
+## Vote: “trained on 8,192 tokens, read at 32,768: the pairs that turn slowest are the ones that break”
 
-::: {.claim}
-**A pair whose $\lambda_i = 2\pi/\theta_i$ exceeds $L_{\text{train}}$ never saw a full turn** — section 4 is about that set.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** The fast hands have pointed everywhere, a thousand times over. The slow ones never finished a turn.
+:::
+
+::: {.fragment}
+| the hand | one turn takes | in 8,192 tokens it turned | pointing, at 32,768 |
+|:-------|:------:|:----------:|:------------:|
+| **the fastest** | 6 tokens | 1,304 times: every direction seen | somewhere it has been |
+| **the slowest** | 54,410 tokens | 0.15 times: from $0^\circ$ to $54^\circ$ | at $217^\circ$: **never seen** |
+
+: {tbl-colwidths="[16,20,36,28]"}
+
+::: {.small}
+In a head of 64 pairs, 14 never finish a turn (p28).
+:::
 :::
 
 ::: {.footer}
-arithmetic from $\theta_i = b^{-2i/d_{\text{head}}}$ · Barbero et al. 2024 (Gemma 7B, abstract)
+Why 2 · arithmetic for 64 pairs, $b = 10^4$ · w05-data.json (rope, worked.p38)
 :::
 
-# Past the training length: which pairs break, and what each repair costs {.section-title}
+## Neighbours are fine. What breaks is the far pairs
 
-## The phase argument: which pairs break, and why
+::: {.ask}
+RoPE reads only the distance, and at place 30,000 two neighbours are still one place apart. So why does anything break?
+:::
 
 {{< include assets/w05/phase.inline.qmd >}}
 
-::: {.small}
-p30's slowest pair: $r = 8192/54{,}410 = 0.15$. Training showed it $54^\circ$ of its circle; position $32{,}768$ puts it at $217^\circ$.
-:::
-
+::: {.fragment fragment-index=2}
 ::: {.claim}
-$r_i = L_{\text{train}}/\lambda_i$: **turns completed in training**. $r_i \geq 1$, every phase seen; $r_i < 1$, an arc — past $L_{\text{train}}$ the pair lands where the weights have never been.
+**Every word is compared with everything before it.** At new distances the slow hands give scores it has never met, and softmax hands them a share.
+:::
 :::
 
 ::: {.footer}
-Chen et al. 2023 · Misconception 4: "RoPE extrapolates for free"
+Chen et al. 2023, §2.2, Table 1 · Misconception 4: “RoPE extrapolates for free”
 :::
 
-## Three repairs, one figure: what each one does to $\theta_i$
+## Slow the hands down: new distances land on old angles
+
+::: {.ask}
+No retraining. You may change one thing only: how fast the hands turn. What do you do?
+:::
+
+{{< include assets/w05/slower.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.firstpic}
+**Think of it this way first:** slow every hand down four times, and a text four times as long fits. Corrected on p42, measured on p46.
+:::
+:::
+
+::: {.footer}
+The slowest of the 64 hands, $b = 10^4$ · 8,192 → 32,768: four times as long
+:::
+
+## Three ways to slow them down, in one figure {.advanced}
 
 {{< include assets/w05/scaling.inline.qmd >}}
 
 ::: {.footer}
-Chen et al. 2306.15595 · bloc97, r/LocalLLaMA 2023-06 (a forum post) · Peng et al. 2309.00071
+PI: Chen et al. 2306.15595 · NTK-aware: a forum post, June 2023 · YaRN: Peng et al. 2309.00071
 :::
 
-## Each repair, formally — and its bill
+## Each way, formally — and its bill {.advanced}
 
-| repair | what moves ($s = L_{\text{target}}/L_{\text{train}}$) | what it buys | what it costs |
+| way | what moves ($s = L_{\text{target}}/L_{\text{train}}$) | what it buys | what it costs |
 |:---|:---|:---|:---|
-| **PI** | $\theta_i \leftarrow \theta_i/s$, every $i$ ($\equiv m \leftarrow m/s$) | every phase back in range | local resolution $\div s$; needs fine-tuning ("minimal", abstract) |
-| **NTK-aware** | $b \leftarrow b\,s^{\,d_{\text{head}}/(d_{\text{head}}-2)}$ | high frequencies untouched; no fine-tuning (the post's claim) | the long end still drifts: perplexity rises past the target |
-| **YaRN** | $r_i > \beta$ untouched · $r_i < \alpha$: $\theta_i/s$ · ramp between · logits $\times(0.1\ln s + 1)^2$ | abstract: $10\times$ fewer tokens, $2.5\times$ fewer steps than before | short context must be **re-measured** (Qwen2.5-1M's abstract: "no degradation") |
+| **PI** | $\theta_i \leftarrow \theta_i/s$, every $i$ | every distance back in range | one step no longer looks like one step; a little more training needed |
+| **NTK-aware** | $b \leftarrow b\,s^{\,d_{\text{head}}/(d_{\text{head}}-2)}$ | the fast hands stay; works without training (the post's claim) | some slow hands still overshoot |
+| **YaRN** | $r_i > \beta$: untouched · $r_i < \alpha$: $\theta_i/s$ · a ramp between · scores $\times(0.1\ln s + 1)^2$ | abstract: $10\times$ fewer tokens and $2.5\times$ fewer steps than earlier methods | the short text must be **measured again** |
 
-: {tbl-colwidths="[13,35,24,28]"}
+: {tbl-colwidths="[13,34,25,28]"}
 
 ::: {.small}
-Why that exponent: the slowest pair is $\theta_{d_{\text{head}}/2-1} = b^{-(d_{\text{head}}-2)/d_{\text{head}}}$, so $b \leftarrow b\,s^{d_{\text{head}}/(d_{\text{head}}-2)}$ multiplies it by $s^{-1}$ exactly, while $\theta_0 = b^0 = 1$ does not move. Names: NTK-aware — *neural tangent kernel*, the post's word for it; YaRN — *Yet another RoPE extensioN*.
+Why that exponent: the slowest pair turns at $b^{-(d_{\text{head}}-2)/d_{\text{head}}}$, so $b \leftarrow b\,s^{d_{\text{head}}/(d_{\text{head}}-2)}$ divides it by exactly $s$, while the fastest, $\theta_0 = b^0 = 1$, does not move. Names: NTK — *neural tangent kernel*, the post's word; YaRN — *Yet another RoPE extensioN*.
 :::
 
 ::: {.claim}
-None of the three touches a trained weight. All three change what the model *sees*; the bill is paid in resolution, in drift, or in a second round of evaluation.
+None of the three touches a trained weight. They change what the model **sees**.
 :::
 
 ::: {.footer}
-Chen et al. 2023 · bloc97 2023 (forum post) · Peng et al. 2023, v3 2026-02 · Ding et al. 2024
+Chen et al. 2023 · bloc97 2023, a forum post · Peng et al. 2023, v3 · Qwen2.5-1M, 2501.15383
 :::
 
-## The three repairs, by hand: three pairs, 8k stretched to 32k
+## By hand: three hands, three ways to slow them down
 
 ::: {.small}
-p33's setting: $d_{\text{head}} = 128$, $b = 10^4$, $s = 4$. Every entry is an angle, $\theta_i'$ times a distance. [**Red**]{style="color:#dc2626;"}: not what training taught.
+**PI**: every hand four times slower. **NTK-aware**: the slower the hand, the more it is slowed. **YaRN**: only the hands that never finished a turn. Each entry is an angle; [**red**]{style="color:#dc2626;"} is one that training never taught.
 :::
 
-| pair, and the angle to look at | training showed | no repair | PI | NTK-aware | YaRN |
+| the hand, and what we look at | in training | nothing done | PI | NTK-aware | YaRN |
 |:---|:---:|:---:|:---:|:---:|:---:|
-| **fastest**, $i = 0$<br>between two neighbours | $57^\circ$ | $57^\circ$ | [$\color{#dc2626}{\mathbf{14^\circ}}$]{.fragment fragment-index=1} | [$57^\circ$]{.fragment fragment-index=2} | [$57^\circ$]{.fragment fragment-index=3} |
-| **slow**, $i = 55$<br>at distance 32k | $0^\circ$ to $171^\circ$ | $\color{#dc2626}{\mathbf{686^\circ}}$ | [$171^\circ$]{.fragment fragment-index=1} | [$\color{#dc2626}{\mathbf{204^\circ}}$]{.fragment fragment-index=2} | [$171^\circ$]{.fragment fragment-index=3} |
-| **slowest**, $i = 63$<br>at distance 32k | $0^\circ$ to $54^\circ$ | $\color{#dc2626}{\mathbf{217^\circ}}$ | [$54^\circ$]{.fragment fragment-index=1} | [$54^\circ$]{.fragment fragment-index=2} | [$54^\circ$]{.fragment fragment-index=3} |
+| **the fastest**:<br>two neighbours | $57^\circ$ | $57^\circ$ | [$\color{#dc2626}{\mathbf{14^\circ}}$]{.fragment fragment-index=1} | [$57^\circ$]{.fragment fragment-index=2} | [$57^\circ$]{.fragment fragment-index=3} |
+| **a slow one** (number 55):<br>32,768 places apart | $0^\circ$ to $171^\circ$ | $\color{#dc2626}{\mathbf{686^\circ}}$ | [$171^\circ$]{.fragment fragment-index=1} | [$\color{#dc2626}{\mathbf{204^\circ}}$]{.fragment fragment-index=2} | [$171^\circ$]{.fragment fragment-index=3} |
+| **the slowest** (number 63):<br>32,768 places apart | $0^\circ$ to $54^\circ$ | $\color{#dc2626}{\mathbf{217^\circ}}$ | [$54^\circ$]{.fragment fragment-index=1} | [$54^\circ$]{.fragment fragment-index=2} | [$54^\circ$]{.fragment fragment-index=3} |
 
-: {tbl-colwidths="[30,18,13,13,13,13]"}
+: {tbl-colwidths="[31,17,14,12,14,12]"}
 
 ::: {.fragment fragment-index=3}
 ::: {.claim}
-**PI** rescues the slow hands and blunts the fast one. **NTK-aware** spares the fast one and leaves a slow one $33^\circ$ past its arc. **YaRN** gets all three right — its bill is not an angle (p34).
+**Slow every hand down, and one step no longer looks like one step.** So the later two leave the fast hands alone.
 :::
 :::
 
 ::: {.footer}
-arithmetic on p34's formulas · NTK-aware: 13 of the 14 slow pairs overshoot, by up to a third
+Corrects p39's first picture · PI: position interpolation · where the three come from: p40–p41
 :::
 
-## Before Demo 2: what happens past the training length?
+## Before Demo 2: read four times past the training length
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p32–p34 said which pairs break past $L_{\text{train}}$ and what PI and NTK-aware do about it. Measure it on a model small enough to retrain: last week's tiny GPT, trained at length 256, read at 1,024. |
-| **What runs** | Recorded before class, replayed here. W4's tiny GPT retrained twice from the same seed — NoPE, and RoPE with $b = 10^4$ — then the RoPE model with [PI ($s = 4$)]{style="white-space: nowrap;"} and with NTK-aware, without retraining. On screen: the average loss at each position of a 1,024-character window, one line per model. |
-| **Watch for** | Draw the four lines first. Which is lowest inside 256, and what each does past it — against the dashed line at $\ln 65$, the loss of guessing uniformly among the 65 characters. |
+| **Why** | The angles say which hands go wrong. They do not say how badly the model fails, or how much slowing the hands down really repairs. That has to be measured, on a model small enough to train here. |
+| **What runs** | Recorded before class. Last week's tiny GPT, trained twice on 256 characters at a time: once with nothing written, once with RoPE. Then the RoPE model again, not retrained, its hands slowed down in two ways: PI and NTK-aware. All four read 1,024 characters. |
+| **Watch for** | How well each one guesses the next character, place by place. Draw the four lines first: which is best inside 256, and what does each one do past it? |
 :::
 
 ::: {.footer}
@@ -568,35 +734,53 @@ Demo 2 · code: `demos/w05_d2_extrapolation` · torch on MPS · rehearsed, repla
 {{< include assets/w05/demo2-flow.inline.qmd >}}
 
 ::: {.small}
-Trained at 256, read at 1,024: everything past the dashed line is new to the model.
+Trained on 256 characters at a time, read at 1,024: everything past 256 is new to the model.
 :::
 
 ::: {.footer}
 Demo 2 · `demos/w05_d2_extrapolation` · how it runs · as rehearsed
 :::
 
-## Replay: demo 2 — NoPE vs. RoPE, then PI and NTK-aware without retraining
+## Replay: demo 2 — four readings of the same 1,024 characters
 
 {{< include assets/w05/extrap.inline.qmd >}}
 
-::: {.fragment fragment-index=5}
-| | NoPE (W4) | RoPE | RoPE + PI ($s = 4$) | RoPE + NTK-aware |
-|:---|:---|:---|:---|:---|
-| loss at positions $< 256$ (nats/char) | $1.50$ | $1.62$ | $4.69$ | $1.74$ |
-| loss at positions $256$–$1024$ | $2.71$ | $3.84$ | $4.80$ | $2.36$ |
+::: {.footer}
+Demo 2 · replay · `w05_d2_extrapolation/` · trained on 256 characters at a time · nats: W4 p31
+:::
 
-: {tbl-colwidths="[28,18,18,18,18]"}
+## What the replay showed: slow only what has to be slowed
+
+| average loss, lower is better | nothing written | RoPE | RoPE + PI | RoPE + NTK-aware |
+|:------------|:---:|:---:|:---:|:---:|
+| **inside 256**, the length it was trained on | $1.50$ | $1.62$ | $\color{#dc2626}{\mathbf{4.69}}$ | $1.74$ |
+| **from 256 to 1,024** | $2.71$ | $3.84$ | $\color{#dc2626}{\mathbf{4.80}}$ | $\mathbf{2.36}$ |
+
+: {tbl-colwidths="[36,16,14,16,18]"}
+
+::: {.claim}
+**Slow every hand, and it can no longer read even what it was trained on.** One step stopped looking like one step; $4.17$ is guessing at random.
+:::
+
+::: {.fragment}
+A real model, trained on 2,048 tokens and read at 8,192, is more forgiving, and in another order:
+
+| LLaMA 7B, perplexity | nothing done | PI, no more training | PI, 200 more steps |
+|:------------|:---:|:---:|:---:|
+| read at 8,192 | over $1{,}000$ | $16.1$ | $7.1$ |
+
+: {tbl-colwidths="[34,20,24,22]"}
 :::
 
 ::: {.footer}
-Demo 2 · replay · `w05_d2_extrapolation/` · W4 demo 1's setup + RoPE $b = 10^4$ · $\ln 65 = 4.17$
+Demo 2: one run, one seed · Chen et al. 2306.15595, Tables 1, 3 (at its own 2,048: 7.2)
 :::
 
-## Live: Llama 3.1's `rope_scaling`, as shipped
+## Live: open a real model, and see how it slows its hands down
 
 ::: {.columns}
 ::: {.column width="46%"}
-From W3 demo 2's `config.json`:
+Llama 3.1 8B, `config.json`:
 
 ```{.json code-line-numbers="false"}
 "max_position_embeddings": 131072,
@@ -610,23 +794,26 @@ From W3 demo 2's `config.json`:
 }
 ```
 
-Three bands on $\lambda_i$: below $8192/4$ untouched; above $8192/1$ divided by 8; between, a linear blend in $8192/\lambda_i$.
+Hands that turned at least four times in 8,192 places: untouched. Hands that never finished a turn: **8 times slower**. In between, a ramp.
 :::
 ::: {.column width="54%"}
 ![](assets/w05/llama3.svg){.nostretch width="100%"}
+:::
+:::
 
-- YaRN's bands, parameterised by wavelength instead of turns; no temperature
-- $8 \times 8192 = 65{,}536 \neq 131{,}072$: this block is not the whole story — the model was also *trained* up to 128k, in stages (herd paper §3.4.2; p41)
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** the file says 131,072, so this model can use 131,072 tokens. Corrected on p57.
 :::
 :::
 
 ::: {.footer}
-Grattafiori et al., arXiv:2407.21783 §3.4.2 · `transformers` llama3 rope · values: W3 demo 2
+$8 \times 8{,}192 = 65{,}536$, not 131,072: the rest was more training (p49) · the file: W3 demo 2
 :::
 
-## Why the base has a floor: a match must still win at distance $k$
+## Why the base has a floor {.advanced}
 
-$$\mathbb{E}[\text{score of an identical key}] - \mathbb{E}[\text{score of a random key}] \;\propto\; B(k) = \textstyle\sum_{i} \cos(k\,\theta_i)$$
+$$\mathbb{E}[\text{score of the matching key}] - \mathbb{E}[\text{score of a random key}] \;\propto\; B(k) = \textstyle\sum_{i} \cos(k\,\theta_i)$$
 
 {{< include assets/w05/base-floor.inline.qmd >}}
 
@@ -640,57 +827,57 @@ The advantage first falls below zero at distance $1{,}707$, then $18{,}438$, the
 Men et al. 2024, Thm 1 · their Table 2: 128k asks for $b \geq 7.8 \times 10^6$ · not a strict bound
 :::
 
-## As shipped: Llama 3's base, and the climb from 8k to 128k
+## As shipped: how Llama 3 climbed from 8k to 128k {.advanced}
 
-- **Men et al. 2024**: below the floor, "long-context ability" is superficial — perplexity stays low, retrieval fails (abstract). "Raise $b$" is therefore a design decision, not a free knob
-- **Llama 3** ships $b = 5 \times 10^5$ (§3.2), citing Xiong et al. 2023: effective up to 32k. More pairs never complete a turn at 8k — p30's 29 vs. 14 — which is the point: those are the slow hands that distance needs
-- **From 8k to 128k** the base was not enough: the 405B trained on in six stages (§3.4.2). A stage passed only when short-context scores had **recovered** and needle-in-a-haystack was **perfect** at that length
-- the three repairs plus a larger base are **the toolbox every 2024–2026 long-context release draws from**; the `rope_scaling` block is where to look first
+- **A larger base**: $5 \times 10^5$ instead of $10^4$ (§3.2). Llama 3 cites Xiong et al. 2023 for it: good up to 32k. More hands never finish a turn, 29 instead of 14 (p28) — on purpose: those are the slow hands that distance needs
+- **A base that is too small** looks fine until you ask for something: perplexity stays low, finding a line fails (Men et al. 2024, abstract)
+- **Then real long text**: the 405B went from 8k to 128k in six steps (§3.4.2). It moved on only when its scores on short text had **fully recovered**, and when it found a sentence hidden in the longer text **every time** (needle in a haystack, p58)
+- so a long-context release is **slower hands plus more training**; `rope_scaling` in the config is where to look first
 
 ::: {.claim}
-Every repair has a bill, and the base has a floor. "Extended to 128k" is a sentence about $\theta_i$, not about what the model can do at 128k — that is the next section.
+“Extended to 128k” is a sentence about **how far the hands were set to go**, not about what the model can do there. That is why 3.
 :::
 
 ::: {.footer}
-Men et al. 2405.14591 · Grattafiori et al. 2407.21783 §3.2, §3.4.2 · Xiong et al. 2309.16039 §4.1
+Grattafiori et al. 2407.21783, §3.2, §3.4.2 · Xiong et al. 2309.16039, §4.1 · Men et al. 2405.14591
 :::
 
-## Half-time: the position is written down. Next, use the length
+## Half-time: each word knows its place. Next, use the length
 
 ![](assets/w05/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-So far: **how position gets in, why RoPE reads as relative, and what breaks past the training length.** From here: can the model use the length, what it costs, and what the sink buys.
+So far: **each token is turned by its own place, so what gets read is the distance — up to the distances it has seen.** From here: is a long text really used, and what does it cost?
 :::
 
 ::: {.footer}
-p6's picture · first half: p8–p41 · second half: p43–p63
+p9's picture · five ways: p15–p21 · why 1: p22–p35 · why 2: p36–p49 · still to come: p51–p73
 :::
 
-# Can it use what it can take? Nominal vs. effective length {.section-title}
+# Why 3: the label says 128k — why is that not the same as using 128k? {.section-title}
 
-## At a glance: Lost in the Middle
+## At a glance: move only the answer, and watch the score (Lost in the Middle)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Lost in the Middle: How Language Models Use Long Contexts**, Liu et al., TACL 12 (2024), 157–173 (arXiv:2307.03172). Not a method — an experimental design, and this week's reading in full. |
-| **The question** | Models accept long inputs, but "relatively little is known about how well they use longer context" (abstract). |
-| **The idea** | Hold everything fixed and move one thing: the position of the relevant information inside the context — on multi-document question answering and on a synthetic key–value retrieval task (§2, §4). |
-| **What it added** | A shape. "Performance is often highest when relevant information occurs at the beginning or end of the input context" and "significantly degrades" when it is in the middle — the U — "even for explicitly long-context models" (abstract). The nominal/effective split of this section starts here. |
-| **What it leaves open** | Whether the U survives a newer model and a cleaner task (demo 3, p46–p48); what a needle test misses (p49–p50); how to read any long-context number at all (p51). |
+| **The question** | Models take long texts in. How well do they **use** them? In 2023, very little was known. |
+| **The idea** | Keep everything the same and move one thing: where in the long text the answer sits. Then plot the score against that place. |
+| **What it added** | A shape. Best when the answer is at the beginning or the end, clearly worse in the middle: a U. For most of the models they tried, including some built for long text. |
+| **What it leaves open** | Does a newer model still do it (demo 3, p54–p56)? What does a good score show (p57)? What should you ask before believing any such number (p60)? |
+| **Its name** | ***Lost in the Middle: How Language Models Use Long Contexts***, Liu et al., TACL 12 (2024). Not a method: an experiment, and this week's reading in full. |
 :::
 
 ::: {.footer}
-Liu et al., TACL 12 (2024) · the design: p45 · demo 3: p48 · the evaluations after it: p49–p50
+Liu et al., TACL 12 (2024), 157–173, arXiv:2307.03172 · the design: p53 · our own run: p56
 :::
 
-## Lost in the middle: the design, before the result
+## The design: only the answer's place moves
 
 {{< include assets/w05/lostmiddle.inline.qmd >}}
 
 ::: {.footer}
-Liu et al., Lost in the Middle, TACL 12 (2024) §2, §4 · this week's reading, in full
+Liu et al., TACL 12 (2024), §2 and §3 · the U is a sketch, not a measurement
 :::
 
 ## Before Demo 3: does this model lose the middle?
@@ -698,13 +885,13 @@ Liu et al., Lost in the Middle, TACL 12 (2024) §2, §4 · this week's reading, 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p45 showed the design: move only the answer's position, measure accuracy. Run its cleanest version (Liu et al. §4) on this laptop, with the model W3 Demo 2 measured. |
-| **What runs** | $K$ random UUID key–value pairs as JSON; ask for one key's value. The answer pair sits at position $1, \lfloor K/4 \rfloor, \lfloor K/2 \rfloor, \lfloor 3K/4 \rfloor, K$; $Q = 20$ questions each; exact match. Llama 3.1 8B Instruct, 4-bit MLX, at $K = 81$ ($\approx 4.1\text{k}$ tokens) and $K = 326$ ($\approx 16.2\text{k}$). Three questions live; the table from the rehearsal. |
-| **Watch for** | Whether the paper's U appears — accuracy against the answer's position — and whether it deepens from $4\text{k}$ to $16\text{k}$. |
+| **Why** | The paper tried the models of 2023. Try the one on this laptop, the Llama 3.1 8B of W3 demo 2, on the cleanest version of the test: keys and values (Liu et al., §3). |
+| **What runs** | A long list of random keys, each with a random value. The question: what is the value of *this* key? The right pair sits first, a quarter of the way in, in the middle, at three quarters, or last; 20 questions for each place. Two lists: 81 pairs, about 4,000 tokens, and 326 pairs, about 16,000. |
+| **Watch for** | Whether the U appears, and whether it gets deeper from 4,000 tokens to 16,000. |
 :::
 
 ::: {.footer}
-Demo 3 · code: `demos/w05_d3_lost_in_middle` · MLX, Apple silicon only
+Demo 3 · code: `demos/w05_d3_lost_in_middle` · MLX · three questions live, the rest rehearsed
 :::
 
 ## Demo 3: how it runs
@@ -719,60 +906,72 @@ Only one thing moves between the five prompts: where the answer sits.
 Demo 3 · `demos/w05_d3_lost_in_middle` · how it runs · as rehearsed
 :::
 
-## Replay + live: demo 3 — key-value retrieval, answer at five positions
+## Replay + live: demo 3 — the answer in five places
 
 ::: {.columns}
 ::: {.column width="50%"}
-**Live**: three questions on the $\approx 16\text{k}$ file — answer at the beginning, the middle, the end — watch the reply.
+**Live**: three questions on the long list, with the answer at the beginning, in the middle, at the end. Watch the reply.
 
-**Then**: the rehearsal's table — $Q = 20$ questions at each of the five positions, both sizes.
+**Then**: the table from the rehearsal, 20 questions for each place, both lengths.
 
 ::: {.ask}
-Before the table: which answer position is lowest, and which context size drops more?
+Before the table: which place is worst, and which length drops more?
 :::
 :::
 ::: {.column width="50%"}
 ::: {.fragment}
-| answer position | $\approx 4\text{k}$ | $\approx 16\text{k}$ |
+| the answer sits | 4,000 tokens | 16,000 tokens |
 |:---|:---:|:---:|
-| $1$ | $20/20$ | $20/20$ |
-| $\lfloor K/4 \rfloor$ | $20/20$ | $20/20$ |
-| $\lfloor K/2 \rfloor$ | $20/20$ | $20/20$ |
-| $\lfloor 3K/4 \rfloor$ | $20/20$ | $20/20$ |
-| $K$ | $20/20$ | $20/20$ |
+| first | $20/20$ | $20/20$ |
+| a quarter in | $20/20$ | $20/20$ |
+| in the middle | $20/20$ | $20/20$ |
+| at three quarters | $20/20$ | $20/20$ |
+| last | $20/20$ | $20/20$ |
 
 : {tbl-colwidths="[40,30,30]"}
 
-*exact-match accuracy over $Q = 20$ questions; rehearsed 2026-10-12, replayed — $200/200$, every reply a bare UUID*
+::: {.small}
+Correct means every character of the value. $200$ out of $200$, rehearsed 2026-10-12.
+:::
 :::
 :::
 :::
 
 ::: {.footer}
-Demo 3 · `w05_d3_lost_in_middle/` · Llama 3.1 8B 4-bit, MLX · rehearsed 2026-10-12
+Demo 3 · `w05_d3_lost_in_middle/` · Llama 3.1 8B, 4-bit, MLX · rehearsed 2026-10-12
 :::
 
-## NIAH is a lower bound: what each evaluation takes away
+## Vote: “200 right out of 200: this model can use all 16,000 tokens”
 
-| | source | the needle | what it removes; what the abstract reports |
-|:---|:---|:---|:---|
-| **NIAH** (needle in a haystack) | Kamradt, GitHub 2023-11 — a repository, not a paper | one exact string, no distractors, the question overlaps it verbatim | nothing — this *is* the easy setting |
-| **RULER** | COLM 2024 | several needles; multi-hop tracing; aggregation | single needle, single hop · most models degrade sharply with length; about half hold at 32k |
-| **NoLiMa** | ICML 2025 | needle and question share almost no words; the model must associate | literal matching · 13 models drop sharply; chain-of-thought does not close the gap |
-| **HELMET** | ICLR 2025 | seven application-centric categories, to 128k | across 59 models, **NIAH scores do not predict downstream performance** |
-| **Context Rot** | Chroma, 2025-07 — a company report, not peer-reviewed | 18 models; longer input, less reliable output | — |
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
 
-: {tbl-colwidths="[12,22,30,36]"}
+::: {.claim .warn .fragment}
+**False.** It can **find a line it was given the exact words of**, and copy what comes next. That is all the test asked.
+:::
+
+::: {.fragment}
+| ask for something else, and… | what was seen |
+|:----------|:-----------------|
+| **the same 326 pairs**, another 8B model | right out of 20, first place to last: $16 \cdot 5 \cdot 3 \cdot 3 \cdot 19$. The U is back |
+| **no shared words** between question and line | at 32,000 tokens, 11 of 13 models fall below half of their own short-text score (NoLiMa) |
+| **real tasks**: summaries, questions about books | 59 models: scores on this kind of test do **not reliably predict** them (HELMET) |
+
+: {tbl-colwidths="[37,63]"}
+
+**p47's first picture, corrected:** 131,072 says how far the hands were set, and trained, to go. It does not say how much of the text gets used.
+:::
 
 ::: {.footer}
-Hsieh et al. 2404.06654 · Modarressi et al. 2502.05167 · Yen et al. 2410.02694 — HELMET: *How to Evaluate Long-context Language Models Effectively and Thoroughly* · Misconception 5
+Why 3 · W6 demo 4 · Modarressi et al. (NoLiMa), ICML 2025 · Yen et al. (HELMET), ICLR 2025
 :::
 
-## The needles, side by side: what each test asks of the model
+## Five questions: which one can be answered by copying?
 
-| | hidden somewhere in the long text | the question | what the model has to do |
+| the test | hidden somewhere in the long text | the question | what the model has to do |
 |:---|:---|:---|:---|
-| **NIAH** | *The code of the lab door is 4471.* | *What is the code of the lab door?* | copy: the question's own words lead to the line |
+| **NIAH**<br>one needle | *The code of the lab door is 4471.* | *What is the code of the lab door?* | find the same words, then copy |
 | [**RULER**<br>several needles]{.fragment fragment-index=1} | [*The code of the lab door is 4471.* …<br>*The code of the lab door is 8082.*]{.fragment fragment-index=1} | [*What are all the codes of the lab door?*]{.fragment fragment-index=1} | [not stop at the first one]{.fragment fragment-index=1} |
 | [**RULER**<br>tracing]{.fragment fragment-index=1} | [`X1 = 4471` … `X2 = X1` … `X3 = X2`]{.fragment fragment-index=1} | [*Which variables hold 4471?*]{.fragment fragment-index=1} | [hop: the last line never mentions 4471]{.fragment fragment-index=1} |
 | [**RULER**<br>aggregation]{.fragment fragment-index=1} | [a long list of words]{.fragment fragment-index=1} | [*Which three words appear most often?*]{.fragment fragment-index=1} | [read every line; there is no needle]{.fragment fragment-index=1} |
@@ -782,76 +981,120 @@ Hsieh et al. 2404.06654 · Modarressi et al. 2502.05167 · Yen et al. 2410.02694
 
 ::: {.fragment fragment-index=2}
 ::: {.claim}
-Each later test takes away one thing NIAH gives for free: **the single needle, the single hop, the needle itself, the shared words.**
+**Only the first can be answered by copying.** Each of the others takes away one thing that made it easy.
 :::
 :::
 
 ::: {.footer}
-Examples: ours, in each benchmark's format · RULER, Table 2 · NoLiMa §2, Table 2
+NIAH: needle in a haystack; demo 3 was one · the examples are ours, in each test's format
 :::
 
-## Reading a long-context score: three questions, and the needle's design
+## Where the five come from — and what each study found {.advanced}
+
+| | source | what it takes away | what the abstract reports |
+|:---|:---|:---|:---|
+| **NIAH** (needle in a haystack) | Kamradt, GitHub, 2023-11: a repository, not a paper | nothing: the easy setting | — |
+| **RULER** | COLM 2024 | the single needle, the single step | 17 models; about half still hold at 32k |
+| **NoLiMa** | ICML 2025 | the shared words | 13 models; at 32k, 11 fall below half of their short-text score |
+| **HELMET** | ICLR 2025: *How to Evaluate Long-context Language Models Effectively and Thoroughly* | the made-up task: seven real kinds, up to 128k | 59 models; NIAH-like scores **do not reliably predict** the real tasks |
+| **Context Rot** | Chroma, 2025-07: a company report, not peer-reviewed | — | 18 models; the longer the input, the less reliable the output |
+
+: {tbl-colwidths="[14,33,22,31]"}
+
+::: {.claim}
+A perfect needle score is a **health check**, not a grade.
+:::
+
+::: {.footer}
+RULER 2404.06654 · NoLiMa 2502.05167 · HELMET 2410.02694 · Misconception 5: p57
+:::
+
+## Before you believe a long-context number, ask four things
 
 ::: {.columns}
-::: {.column width="50%"}
-**"A 128k context window" splits into three claims**
+::: {.column width="46%"}
+**“128k” is three claims in one**
 
-- (a) **nominal** length — what the architecture allows: `max_position_embeddings`, the `rope_scaling` block (section 4)
-- (b) **effective** length — what the model can use: lost-in-the-middle, RULER, NoLiMa (this section)
-- (c) **cost** — $M_{\text{KV}} \propto L$, prefill $\propto L^2$ (next section)
+- **nominal** length: how far the hands were set, `max_position_embeddings` — why 2
+- **effective** length: how much of it the model can use — why 3
+- **cost**: what you pay to fill it — next
 
-Marketing speaks almost only of (a).
+The label states only the first.
 :::
-::: {.column width="50%"}
-**Before trusting a long-context number, ask**
+::: {.column width="54%"}
+**And for any score, ask**
 
-1. Does the needle share words with the question? Then it is a copy test
-2. Where was the needle placed — mid-paragraph, or at a boundary? (the U is a position effect)
-3. "$k$ tokens" of which tokenizer? (W2: the same text is not the same length twice)
-4. Single fact, or aggregation / tracing / association?
+1. Does the question share words with the line? Then it is a copying test
+2. Where in the text was the answer put?
+3. Tokens of *whose* tokenizer? The same 326 pairs are $16{,}300$ tokens to Llama and $22{,}200$ to Qwen3
+4. One fact — or several to add up, follow, or connect?
 :::
 :::
 
 ::: {.claim}
-A long-context score is only readable **together with its needle**. That is the third question this course asks of a paper, applied to a benchmark.
+A long-context score only means something **together with its question**.
 :::
 
 ::: {.footer}
-Misconception 6: "longer context is better" — the week's central correction · W2 p18 · W14
+Misconception 6: “a longer context window is better” · tokenizers: W2 p18 · evaluation: W14
 :::
 
-# What it costs to take them in: three powers of $L$ {.section-title}
+# The bill: what does reading four times as much cost? {.section-title}
 
-## Three terms, three powers of $L$
-
-The ledger's two formulas (W1 p16, W3 p74, W4 p58), with $b_{\text{elem}}$ for bytes per element — $b$ is the base this week:
-
-$$C_{\text{pre}} \approx 2NL + 2\,n_{\text{layer}}L^2 d, \qquad C_{\text{dec}} \approx 2N + 4\,n_{\text{layer}}Ld \ \text{ per token}$$
-
-$$M_{\text{KV}} = 2\,n_{\text{layer}}\,n_{\text{kv}}\,d_{\text{head}}\,L\,b_{\text{elem}}$$
-
-| cost | the term that grows with $L$ | power | overtakes the weight side at |
-|:---|:---|:---:|:---|
-| **KV cache** | $M_{\text{KV}} \propto L$ | $L^1$ | 4-bit 8B: the cache passes the weights near 32k (W3 demo 2) |
-| **decode**, per token | $4\,n_{\text{layer}}Ld$ | $L^1$ | $= 2N$ at $L = N/(2\,n_{\text{layer}}d) \approx 6d$ |
-| **prefill**, per request | $2\,n_{\text{layer}}L^2 d$ | $L^2$ | $= 2NL$ at $L = N/(n_{\text{layer}}d) \approx 12d$ — **128k is past it** for $d = 4096$ |
-
-: {tbl-colwidths="[18,30,10,42]"}
+## Vote: “from 32,000 tokens to 128,000 is four times the text — and more than ten times the wait”
 
 ::: {.ask}
-Treat $L$ as the variable. Which of the three is the first to hurt a *server*, and which the first to hurt a *single user*? Answer before the next slide.
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** Four times as many tokens, and each of them looks back at four times as much. One part of the work grows four times, the other sixteen.
+:::
+
+::: {.fragment}
+| this laptop, Llama 3.1 8B (W3 demo 2) | tokens read | waiting for the first word |
+|:--------|:---:|:---:|
+| **a long report** | 32,768 | 17 seconds |
+| **the most the label allows** | 131,072 | **195 seconds** |
+| | $4\times$ | $11.4\times$ |
+
+: {tbl-colwidths="[46,24,30]"}
+
+::: {.small}
+Where it lands between $4\times$ and $16\times$ depends on how much of the work is looking back: the next slides.
+:::
 :::
 
 ::: {.footer}
-$12d$: W3 p51 · decode's roofline point does not move: W3 p47
+The bill · measured 2026-09-29: curve.json of W3 demo 2 · 4-bit weights, M5 Max
 :::
 
-## Llama 3.1 8B by the formula — and what W3 already measured
+## Three costs, and how each one grows with the text
+
+$$\underbrace{C_{\text{pre}} \approx 2NL + 2\,n_{\text{layer}}L^2 d}_{\text{read the whole text, once}} \qquad \underbrace{C_{\text{dec}} \approx 2N + 4\,n_{\text{layer}}Ld}_{\text{write one token}} \qquad \underbrace{M_{\text{KV}} = 2\,n_{\text{layer}}\,n_{\text{kv}}\,d_{\text{head}}\,L\,b_{\text{elem}}}_{\text{keep, for every token read}}$$
+
+| what you pay | the part that grows with $L$ | four times the text | it takes over when |
+|:---|:---|:---:|:---|
+| **the wait** for the first word | $2\,n_{\text{layer}}L^2 d$: every token looks back at every token | $16\times$ | $L > N/(n_{\text{layer}}d) \approx 12d$, about 49,000 tokens for $d = 4{,}096$ |
+| **each word** after that | $4\,n_{\text{layer}}Ld$: one token looks back at every token | $4\times$ | $L \approx 6d$ |
+| **memory** | $M_{\text{KV}}$: two short rows per token, per layer | $4\times$ | near 32,000 tokens it passes the 4-bit weights (W3) |
+
+: {tbl-colwidths="[18,40,14,28]"}
+
+::: {.ask}
+Which of the three hurts a **server** first, and which one hurts **you**, waiting alone? Answer before the next slide.
+:::
+
+::: {.footer}
+The ledger: W1 p16, W3 p74, W4 p58 · $b_{\text{elem}}$: bytes per number; $b$ is the base this week
+:::
+
+## Llama 3.1 8B: what the formulas say, and what W3 measured
 
 {{< include assets/w05/cost.inline.qmd >}}
 
 ::: {.footer}
-$N$: W4 demo 1 · config, timings: W3 demo 2 · Misconception 7: "the bottleneck is $O(L^2)$ compute"
+W3 demo 2, W4 demo 1 · Misconception 7: “the long-context bottleneck is $O(L^2)$ compute”
 :::
 
 ## The ledger, week 5: the long-context row
@@ -872,161 +1115,182 @@ $N$: W4 demo 1 · config, timings: W3 demo 2 · Misconception 7: "the bottleneck
 Same master as W1 p16, W3 p74, W4 p58 · one row added this week · bytes: $b_{\text{elem}}$
 :::
 
-## Sparse attention, the budget view (mechanisms: W6, W11)
+## Look back at some of it, not all: sparse attention {.advanced}
 
-If each query reads only $k$ keys: the attention side per layer per token goes from $4Ld$ to $4kd$; the KV read per step from $M_{\text{KV}}$ to $(k/L)\,M_{\text{KV}}$ — **if** only the selected keys are read.
+If every query reads only $k$ keys instead of all $L$, the looking-back work falls from $4Ld$ to $4kd$ per layer and token, and the KV **read** at each step falls to $k/L$ of it.
 
 ::: {.small}
-The 8B at 128k with $k = 4{,}096$ (made up), so $k/L = 1/32$: the attention side falls from $4.28$ to $0.13$ times $2N$, the KV *read* per step from 16 GiB to 0.5. The KV *stored* stays 16 GiB, unless the other keys are really dropped.
+The 8B at 128k with $k = 4{,}096$ (made up), $1/32$ of the text: looking back drops from $4.28$ to $0.13$ times the weights' work, the KV *read* per step from 16 GiB to 0.5. The KV *kept* is still 16 GiB, unless the other keys are really thrown away.
 :::
 
-| how the $k$ are chosen | examples | what it cannot do |
+| how the $k$ are chosen | examples | the catch |
 |:---|:---|:---|
-| **fixed pattern**<br>no choice to make | sliding window; StreamingLLM's sinks + window (p59) | see anything outside the pattern |
-| **eviction** at inference<br>scored, then dropped | H₂O (Heavy-Hitter Oracle): keep the "heavy hitters" by accumulated attention (NeurIPS 2023) | be seen in training: an approximation the model never learned to live with |
-| **trainable selection**<br>part of the model | **NSA** (Native Sparse Attention; ACL 2025 best paper): compress + select + window, end-to-end · **DSA** (DeepSeek Sparse Attention; V3.2): shipped · **MoBA** (Mixture of Block Attention): block selection, preprint | nothing by construction; the cost moves into the selector's quality and hardware alignment |
+| **a fixed pattern** | only the last few hundred; or the first few and the last few hundred (StreamingLLM, p69) | whatever is outside the pattern is gone |
+| **scored while running**, the rest dropped | H₂O (Heavy-Hitter Oracle): keep the keys that have been read most so far (NeurIPS 2023) | the model never practised living without them |
+| **learned** as part of the model | **NSA** (Native Sparse Attention; ACL 2025 best paper) · **DSA** (DeepSeek Sparse Attention; shipped in V3.2) · **MoBA** (Mixture of Block Attention; preprint) | the choosing must be good, and must suit the hardware |
 
-: {tbl-colwidths="[20,48,32]"}
+: {tbl-colwidths="[21,49,30]"}
 
 ::: {.claim}
-Never "can we save" — **which $k$, chosen how, and is the choice trained?**
+Not “can we save”, but **which $k$, chosen how, and learned or not**.
 :::
 
 ::: {.footer}
-Yuan et al. 2502.11089 · DeepSeek-AI 2512.02556 · Lu et al. 2502.13189 · Zhang et al. 2306.14048
+How they work: W6, W11 · NSA 2502.11089 · DSA 2512.02556 · MoBA 2502.13189 · H₂O 2306.14048
 :::
 
-# What softmax forces, put to use: stable is not informed {.section-title}
+# Keep the first few tokens: it stops crashing — does it know more? {.section-title .advanced}
 
-## At a glance: StreamingLLM
+## At a glance: keep the first few tokens, slide a window over the rest (StreamingLLM) {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **StreamingLLM**, Xiao et al., *Efficient Streaming Language Models with Attention Sinks*, ICLR 2024 (arXiv:2309.17453). The name is the framework's; "attention sink" is the observation it rests on (W3 p58). |
-| **The question** | Deployment "in streaming applications such as multi-round dialogue" (abstract): caching every KV "consumes extensive memory", and models "cannot generalize to longer texts than the training sequence length". |
-| **The idea** | The first tokens act as a sink — "strong attention scores towards initial tokens … even if they are not semantically important". Keep their KV, slide a window over the rest; no fine-tuning. |
-| **What it added** | The abstract's claims: stable language modelling "with up to 4 million tokens and more", and "up to 22.2× speedup" over recomputing the window; a pre-training variant with a placeholder token as a dedicated sink. |
-| **What it leaves open** | What the window forgets (p63); where the kept tokens sit — original positions or re-indexed inside the cache (demo 4, p62); whether the sink belongs to the token or to position 0 (p62). |
+| **The question** | A conversation that never ends: keeping every key eats the memory, and past the training length the model breaks anyway. Can it simply keep the last stretch? |
+| **The idea** | Almost. Keep the last stretch **and the first few tokens**, whatever they are. No retraining. |
+| **What it added** | An explanation of why the plain window collapses, and a repair of a few lines. The abstract claims steady text “with up to 4 million tokens and more”; we have not measured that. |
+| **What it leaves open** | What has left the window is gone (p73). Is it the first *words* that matter, or the first *places* (p72)? |
+| **Its name** | **StreamingLLM**, Xiao et al., *Efficient Streaming Language Models with Attention Sinks*, ICLR 2024 (arXiv:2309.17453). The “sink” is what the first tokens turn out to be (W3 p58). |
 :::
 
 ::: {.footer}
-Xiao et al., ICLR 2024 · mechanism: p59 · demo 4: p62 · what it is not: p63
+Xiao et al., ICLR 2024 · the mechanism: p69 · demo 4: p72 · what it is not: p73
 :::
 
-## Sink → StreamingLLM: keep the first few, slide the rest
+## Why the plain window collapses {.advanced}
 
 {{< include assets/w05/sink-window.inline.qmd >}}
 
 ::: {.fragment fragment-index=1}
 ::: {.claim}
-**Stable is not informed.** This is not long-context ability: whatever left the window is gone — not crashing $\neq$ being able to use.
+Many heads park the weight they have no use for on the **first tokens**. Throw those away, and the parked weight lands on the real words — all at once.
 :::
 :::
 
 ::: {.footer}
-Xiao et al., ICLR 2024 §3 · Gu et al., ICLR 2025 · W3 p58–p59 · Misconception 8: "the sink is a bug"
+Xiao et al. 2024, §3.1 · Gu et al. 2025 · 73%: W3 demo 3 · Misconception 8: “the sink is a bug”
 :::
 
-## Before Demo 4 (if time): a window, with and without the sink
+## Before Demo 4: with and without the first few tokens {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p59 drew three caches and claimed that the window without the sink collapses while keeping the first few tokens does not. Measure it on a text longer than the window. |
-| **What runs** | Recorded before class, replayed here: W1's tinyshakespeare opening (20,000 characters, 5,455 tokens) through Llama 3.1 8B (4-bit MLX), per-token perplexity under each cache — full; a sliding window of $W = 512$; the window plus the first $n_{\text{sink}}$ tokens. One line per cache, before and after token $W$. |
-| **Watch for** | What the window without the sink does right after token $W$ — and whether keeping the sink brings it back to the full cache's level. |
+| **Why** | The picture says the plain window collapses, and that keeping a few tokens at the front saves it. Measure both, on a text longer than the window. |
+| **What runs** | Recorded before class. The opening of Shakespeare, 5,455 tokens, read one token at a time by Llama 3.1 8B. The only difference is what it may keep: everything; the last 512; the last 512 plus the first few. |
+| **Watch for** | What the plain window does right after token 512. And when the first few are kept: is it as good as keeping everything? |
 :::
 
 ::: {.footer}
 Demo 4 · code: `demos/w05_d4_sink_window` · MLX · if time: skip this slide and the next two
 :::
 
-## Demo 4 (if time): how it runs
+## Demo 4: how it runs {.advanced}
 
 {{< include assets/w05/demo4-flow.inline.qmd >}}
 
 ::: {.small}
-If time. The last two caches differ only in where the kept tokens are placed.
+If time. The last two differ only in where the kept tokens are said to stand.
 :::
 
 ::: {.footer}
 Demo 4 · `demos/w05_d4_sink_window` · how it runs · as rehearsed
 :::
 
-## Replay (if time): demo 4 — a sliding window with and without the sink
+## Replay (if time): demo 4 — keep only the last 512? {.advanced}
 
 ::: {.columns}
-::: {.column width="50%"}
+::: {.column width="48%"}
 ::: {.ask}
-Past token $W$: what does the window without the sink do — and does keeping the sink bring it back to the full cache?
+Past token 512: what does the plain window do? With the first few kept, is it as good as keeping everything?
 :::
 
-**Why four rows, not three**: `mlx-lm`'s `RotatingKVCache(keep)` keeps the first tokens **at their original positions** (checked in the source: $\mathbf{q}, \mathbf{k}$ are rotated at `cache.offset` *before* the cache) — the §3 re-indexing is a small cache written by hand; both are run.
+**Why four rows, not three**: the library keeps the first tokens **where they originally stood**, further and further behind. The paper gives them new places, always just in front of the window. The last row does that, in thirty lines of our own.
 :::
-::: {.column width="50%"}
+::: {.column width="52%"}
 ::: {.fragment}
-| cache | perplexity, tokens $< W$ | perplexity, tokens $\geq W$ |
+| what it may keep | before token 512 | after |
 |:---|:---:|:---:|
-| full | $5.64$ | $6.46$ |
-| window, no sink | $5.64$ | $\mathbf{620}$ |
-| window + sink, original positions | $5.64$ | $14.9$ |
-| window + sink, re-indexed (§3) | $5.64$ | $14.9$ |
+| everything | $5.64$ | $6.46$ |
+| the last 512 | $5.64$ | $\mathbf{620}$ |
+| the last 512 + the first four | $5.64$ | $14.9$ |
+| the same, given new places | $5.64$ | $14.9$ |
 
-: {tbl-colwidths="[44,28,28]"}
+: {tbl-colwidths="[52,26,22]"}
 
-*rehearsed 2026-10-12 (Llama 3.1 8B Instruct, 4-bit MLX), replayed in class; the first prediction after the first token is evicted costs $18.9$ nats against $0.5$*
+::: {.small}
+Perplexity, lower is better. The very first guess after a token is dropped: $18.9$ nats, against $0.5$ when everything is kept.
+:::
 :::
 :::
 :::
 
 ::: {.footer}
-Demo 4 · `w05_d4_sink_window/` · if time · rehearsed 2026-10-12 · the sink is a word, not BOS
+Demo 4 · `w05_d4_sink_window/` · Llama 3.1 8B Instruct, 4-bit, MLX · rehearsed 2026-10-12
 :::
 
-## Stable is not informed: what StreamingLLM solves, and what it does not
+## Stable is not informed: what it solves, and what it does not {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
 **What it solves**
 
-- an **unbounded stream** without the perplexity collapse at $L > W$
-- memory **bounded**: $n_{\text{sink}} + W$ tokens of KV, whatever the stream length
-- no retraining; the sink is already there
+- text that **never ends**, without the collapse
+- memory with a **ceiling**: 516 tokens of KV, 64.5 MiB, after ten thousand words or a million. Keeping all of 128k takes 16 GiB
+- nothing to retrain: the sink is already there
 :::
 ::: {.column width="50%"}
 **What it does not**
 
-- **effective length**: anything that left the window is gone — a question about the first chapter gets no better answer than it would from the last $W$ tokens
-- the three repairs of section 4 are about *seeing* far positions; this is about *not seeing* them gracefully
-- late 2023's common misreading: "infinite context" — it is infinite *input*, finite *memory*
+- **use a long text**: what has left the window is gone. Ask about chapter one, and it knows no more than the last 512 tokens tell it
+- slowing the hands (why 2) makes far places *readable*; this makes it calm about *not reading* them
 :::
 :::
 
 ::: {.claim}
-Two axes, not one: **does it crash** and **can it use**. StreamingLLM moves the first to "no" and the second not at all. That is a feature, as long as it is read as one.
+Two questions, not one: **does it crash**, and **can it use what it read**? StreamingLLM settles the first and leaves the second exactly where it was.
 :::
 
 ::: {.footer}
-Xiao et al., ICLR 2024 · Misconception 9: "StreamingLLM solved long context"
+516 = 512 + 4, at 128 KiB each · Misconception 9: “StreamingLLM solved long context”
 :::
 
 # Where this goes {.section-title}
 
-## The opening question, answered
+## The three whys, asked again
 
 ::: {.ask}
-p11 asked: if the mask already lets the model learn position, what does an **explicit** position buy?
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
 :::
 
-- **Not order.** W4's model had order from the mask alone (p4)
-- **Extrapolation you can reason about**: with RoPE the failure has a mechanism — $r_i < 1$ pairs enter unseen phases (p32) — and therefore repairs that act on $\theta_i$ alone (p33–p41). A model that infers position from the mask has no knob to turn
-- **Resolution at long range**: $d_{\text{head}}/2$ frequencies from $2\pi$ to $2\pi b$ give every distance scale its own channel (p30); the base is a design decision with a floor (p40)
-- **And a bill, independent of the encoding**: $M_{\text{KV}} \propto L$, decode $\propto L$, prefill $\propto L^2$ — the ledger's new row (p55), the reason W6 replaces what produces the KV
-- **And a gap the encoding cannot close**: nominal $\neq$ effective (p51); the needle's design decides what a score means
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · Each token is stamped with its own place. Why is it read by the distance? | [Each is turned by its own place. Put two side by side, and only the difference between the turns is left (p3, p25, p27).]{.fragment fragment-index=1} |
+| **2** · Trained on 8,000 tokens. Why does it break at 32,000? | [The slow hands never finished a turn in training. At longer distances they point where the model has never looked (p3, p37, p38).]{.fragment fragment-index=2} |
+| **3** · The label says 128k. Why is that not the same as using 128k? | [It says how far the hands were set to go. A perfect score shows it can find a line that looks like the question (p47, p57, p58).]{.fragment fragment-index=3} |
+:::
 
 ::: {.footer}
-compare with your sentence from p11 · Misconception 10: "with 1M context, RAG is over" — W12
+The same three questions as p9
+:::
+
+## The question you kept: what does writing it down buy?
+
+::: {.ask}
+Take out your sentence from p12: if the queue already gives the order away, what does *writing the position down* buy?
+:::
+
+- **Not the order.** Last week's model had it, with nothing written (p12)
+- **Something you can repair.** When a turned model breaks on longer text, you know which hands went wrong, and you can slow those down (p42, p46). A model that counts the queue has nothing to adjust
+- **A sharp sense of distance, near and far.** Fast hands for neighbours, slow hands for thousands of places back (p28)
+
+::: {.claim}
+What it does **not** buy: using the whole text (p57), or reading it for free (p62).
+:::
+
+::: {.footer}
+The bill: W6 · Misconception 10: “with a million tokens of context, retrieval is over”: W12
 :::
 
 ## Ten things this week said no to (1 of 2)
@@ -1034,11 +1298,11 @@ compare with your sentence from p11 · Misconception 10: "with 1M context, RAG i
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **1** · no positional encoding, no order | a causal LM infers position from the mask; W4's model is the specimen | — |
-| **2** · NoPE extrapolates best, so positional encoding is redundant | true on small synthetic tasks; no pure-NoPE LM above 7B; Llama 4 interleaves a few NoPE layers | W6 |
-| **3** · RoPE makes attention depend only on relative position | only the $\mathbf{q}^\top\mathbf{k}$ term; $\mathbf{V}$, the mask and the sink all use absolute position | W11 |
-| **4** · RoPE extrapolates for free | $r_i < 1$ pairs enter unseen phases; every repair has a bill; `rope_scaling` is the shipped evidence | — |
-| **5** · NIAH at 100% means the long context works | one exact string, no distractors, literal overlap — a lower bound; RULER, NoLiMa, HELMET each remove one concession | W14 |
+| **1** · nothing written, so the model cannot tell the order | a language model may only look back; how much it sees gives the place away | — |
+| **2** · NoPE reads long text best, so positions are redundant | it breaks later, not never; no large model ships without them, Llama 4 leaves them out of a few layers | W6 |
+| **3** · RoPE makes attention depend only on relative position | only the score; the value is not turned, and the mask still goes by the place itself | W11 |
+| **4** · RoPE reads any length for free | the slow hands meet angles they never saw; every way of slowing them down has a price | — |
+| **5** · a perfect needle test means the long context works | it means copying works: one line, one step, the same words | W14 |
 
 : {tbl-colwidths="[34,54,12]"}
 :::
@@ -1048,27 +1312,27 @@ compare with your sentence from p11 · Misconception 10: "with 1M context, RAG i
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **6** · a longer context window is better | three claims — nominal, effective, cost — measured three ways; marketing states the first | W12 |
-| **7** · the long-context bottleneck is attention's $O(L^2)$ compute | prefill's $L^2$ term leads only past $12d$; decode is bound by KV bandwidth, linear in $L$, at a roofline point that does not move | W11 |
-| **8** · the attention sink is a bug | softmax's normalisation; sigmoid attention shows none ($\leq 1$B) | — |
-| **9** · StreamingLLM solved long context | an unbounded stream without collapse; whatever left the window is gone | W11 |
-| **10** · with 1M tokens of context, RAG is over | cost, attribution and updates do not go away; the evidence says hybrid | W12 |
+| **6** · a longer context window is better | which length: what it can take in, what it can use, what you can pay for? The label states the first | W12 |
+| **7** · the long-text bottleneck is $O(L^2)$ compute | for reading, past $12d$; for writing it is moving the KV out of memory, linear in $L$ | W11 |
+| **8** · the attention sink is a bug | the shares must add up to 100%; without that rule, small models show no sink | — |
+| **9** · StreamingLLM solved long context | it no longer crashes; what left the window is still gone | W11 |
+| **10** · with a million tokens of context, retrieval is over | putting everything in often answers better, and costs far more each time; and it cannot say where the answer came from | W12 |
 
 : {tbl-colwidths="[34,54,12]"}
 :::
 
-## Next week: when the KV itself is too expensive
+## Next week: when the memory itself is too expensive
 
-- Today's row: $M_{\text{KV}} \propto L$, decode's attention side $\propto L$ — **at 128k the cache is close to four times the 4-bit weights** (W3 demo 2). Sparse attention changes *which* keys are read; next week changes *what produces them*
-- **W6, three routes**: MoE (FLOPs $\propto N_{\text{active}}$, memory $\propto N_{\text{total}}$), state-space models (SSMs: a fixed-size state — the "notebook" that never stamps a time), linear attention; where each breaks
-- position returns in a new form: an SSM carries order in its recurrence, with no $\theta_i$ to extrapolate
+- Read 128,000 tokens, and what has to be kept is **nearly four times the size of the model** (16 GiB against 4.2, W3 demo 2). It only grows, one token at a time
+- Next week replaces what produces it: a notebook of **fixed size**, written over as you read — *state-space models*, *linear attention*
+- And the other half of the bill, the weights: call in only a few of them for each token — *mixture of experts*
 
 ::: {.ask}
-Before then: **RoFormer §3** (the derivation you saw on the board), **Liu et al., Lost in the Middle** (the whole paper), and **YaRN §3** (the bands and the temperature; read the 2026 v3).
+Before then: **Liu et al., Lost in the Middle**, all of it. **RoFormer §3**, the three lines you saw on the board. **YaRN §3**, if you want the three ways to slow the hands down (read the 2026 version, v3).
 :::
 
 ::: {.claim}
-Five weeks in: the unit (W2), what it may attend to (W3), what carries the result (W4), **where** each token is and what many of them cost (W5) — next week, whether a growing cache is the only way.
+Five weeks in: the unit (W2), whom it may read (W3), what carries the result (W4), and now **where each token stands, and what a long text costs**. Next week: must the memory keep growing?
 :::
 
 ## Sources (1 of 2)
@@ -1076,9 +1340,9 @@ Five weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 ::: {.cite}
 **Textbooks** · Jurafsky & Martin, *Speech and Language Processing*, 3rd ed., **2026-08-19 draft release** — ch 7, the positional-encoding section · Raschka, *Build a Large Language Model (From Scratch)* — ch 2, closing section (GPT-2's learned absolute positions, by hand) · Prince, *Understanding Deep Learning* — ch 12, positional encoding
 
-**Positional encodings** · Vaswani et al., *Attention Is All You Need*, NeurIPS 2017 (arXiv:1706.03762) — §3.5, the sinusoid · Su et al., *RoFormer: Enhanced Transformer with Rotary Position Embedding*, arXiv:2104.09864 (2021; v5 2023) · Shaw, Uszkoreit & Vaswani, *Self-Attention with Relative Position Representations*, NAACL 2018 (arXiv:1803.02155) · Press, Smith & Lewis, *Train Short, Test Long*, arXiv:2108.12409 (2021; v2 2022) — ALiBi · Haviv et al., *Transformer Language Models without Positional Encodings Still Learn Positional Information*, Findings of EMNLP 2022 · Kazemnejad et al., *The Impact of Positional Encoding on Length Generalization in Transformers*, NeurIPS 2023 (arXiv:2305.19466) · Barbero et al., *Round and Round We Go! What makes Rotary Positional Encodings useful?*, arXiv:2410.06205 (2024; v3 2025) · Meta AI, *The Llama 4 herd*, April 2025 — **a blog post, not a paper** (iRoPE)
+**Positional encodings** · Vaswani et al., *Attention Is All You Need*, NeurIPS 2017 (arXiv:1706.03762) — §3.5, the sinusoid · Su et al., *RoFormer: Enhanced Transformer with Rotary Position Embedding*, arXiv:2104.09864 (2021; v5 2023) · Shaw, Uszkoreit & Vaswani, *Self-Attention with Relative Position Representations*, NAACL 2018 (arXiv:1803.02155) · Press, Smith & Lewis, *Train Short, Test Long*, ICLR 2022 (arXiv:2108.12409) — ALiBi; Table 2 · Haviv et al., *Transformer Language Models without Positional Encodings Still Learn Positional Information*, Findings of EMNLP 2022 — Tables 1 and 4 · Kazemnejad et al., *The Impact of Positional Encoding on Length Generalization in Transformers*, NeurIPS 2023 (arXiv:2305.19466) — Thm 1, Thm 2, App. F · Barbero et al., *Round and Round We Go! What makes Rotary Positional Encodings useful?*, ICLR 2025 (arXiv:2410.06205) · Meta AI, *The Llama 4 herd*, April 2025 — **a blog post, not a paper** (iRoPE)
 
-**Extrapolation** · Chen et al., *Extending Context Window of Large Language Models via Positional Interpolation*, arXiv:2306.15595 · bloc97, *NTK-Aware Scaled RoPE allows LLaMA models to have extended (8k+) context size without any fine-tuning*, r/LocalLLaMA, June 2023 — **a forum post, not a paper** · Peng et al., *YaRN: Efficient Context Window Extension of Large Language Models*, arXiv:2309.00071 (2023; **v3 February 2026**) · Men et al., *Base of RoPE Bounds Context Length*, arXiv:2405.14591 — Thm 1, Table 2 · Liu et al., *Scaling Laws of RoPE-based Extrapolation*, ICLR 2024 (arXiv:2310.05209) · Grattafiori et al., *The Llama 3 Herd of Models*, arXiv:2407.21783 — §3.2 (the base), §3.4.2 (8k to 128k) · Xiong et al., *Effective Long-Context Scaling of Foundation Models*, arXiv:2309.16039 — §4.1, the base change · Ding et al., *LongRoPE*, arXiv:2402.13753
+**Extrapolation** · Chen et al., *Extending Context Window of Large Language Models via Positional Interpolation*, arXiv:2306.15595 — §2.2, Tables 1 and 3 · bloc97, *NTK-Aware Scaled RoPE allows LLaMA models to have extended (8k+) context size without any fine-tuning*, r/LocalLLaMA, June 2023 — **a forum post, not a paper** · Peng et al., *YaRN: Efficient Context Window Extension of Large Language Models*, arXiv:2309.00071 (2023; **v3 February 2026**) · Men et al., *Base of RoPE Bounds Context Length*, arXiv:2405.14591 — Thm 1, Table 2 · Liu et al., *Scaling Laws of RoPE-based Extrapolation*, ICLR 2024 (arXiv:2310.05209) · Grattafiori et al., *The Llama 3 Herd of Models*, arXiv:2407.21783 — §3.2 (the base), §3.4.2 (8k to 128k) · Xiong et al., *Effective Long-Context Scaling of Foundation Models*, arXiv:2309.16039 — §4.1, the base change · Ding et al., *LongRoPE*, arXiv:2402.13753 · Yang et al., *Qwen2.5-1M Technical Report*, arXiv:2501.15383 — the abstract
 :::
 
 ## Sources (2 of 2)
@@ -1088,53 +1352,51 @@ Five weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 
 **Sinks, streaming, sparse** · Xiao et al., *Efficient Streaming Language Models with Attention Sinks*, ICLR 2024 (arXiv:2309.17453) · Gu et al., *When Attention Sink Emerges in Language Models: An Empirical View*, ICLR 2025 Spotlight (arXiv:2410.10781) · Yuan et al., *Native Sparse Attention*, ACL 2025 best paper (arXiv:2502.11089) · DeepSeek-AI, *DeepSeek-V3.2*, arXiv:2512.02556 · Lu et al., *MoBA*, arXiv:2502.13189 (preprint) · Zhang et al., *H₂O: Heavy-Hitter Oracle*, NeurIPS 2023 (arXiv:2306.14048)
 
-**Data and figures** · Every number on these slides is arithmetic on the definitions ($\theta_i$, $\lambda_i$, the three repairs, the two ledger formulas, the shuffle check on p10), or read from earlier rehearsal records: W3 demo 2's `curve.json` (Llama 3.1 8B's `config.json` fields, KV bytes, prefill timings, 2026-09-29) and W4 demo 1's `tests.json`/`train.json` ($N$ to the parameter; the tiny GPT's 2.18 bits/char, 2026-10-06), W3 demo 3 (the 0.73 on p59). Made-up examples, marked: p23, p50, $k$ on p56. The U-curve, the stamps, the phase circles, the cache rows and the shuffled grids of p10–p11 are schematics. **All four demos were rehearsed on 2026-10-12**; the records are in each demo's `runs/rehearsal/`, and the curves and tables on p38, p48 and p62 are those measurements.
+**Data and figures** · Most numbers here are arithmetic on the definitions (how fast each pair turns, the three ways to slow them down, the two ledger formulas, the shuffle check on p13), or are read from rehearsal records: W3 demo 2 (Llama 3.1 8B's `config.json`, KV bytes, timings, 2026-09-29), W3 demo 3 (the 73% on p69), W4 demo 1 (the parameter count; the tiny GPT, 2026-10-06), W6 demo 4 (Qwen3-8B on p57, 2026-10-19). **All four demos of this week were rehearsed on 2026-10-12**: p45, p46, p56 and p72 are those measurements. Made up: the clock and the kitten (p2–p4), the angles of p24–p26, the questions of p58, $k$ on p66. Drawings, not measurements: the piles (p7), the stamps (p16), the U on p53, the cache rows (p69).
 
-**Search terms, not citations** · *Qwen2.5-1M technical report dual chunk attention* · *DeepSeek-V4 million-token context* — examples of nominal length; no scores quoted
+**A search term, not a citation** · *DeepSeek-V4 million-token context*: a label with a longer number on it; no scores quoted
 :::
 
-## Acronyms in this deck, A–J
+## Acronyms in this deck, A–K
 
 | | |
 |:----|:----------------|
-| ALiBi | Attention with Linear Biases, Press et al. 2021 (p16) |
-| BOS, `<bos>` | beginning-of-sequence token: the anchor of p11 (W1) |
+| ALiBi | Attention with Linear Biases, Press et al. 2022 (p21) |
+| BOS, `<bos>` | beginning-of-sequence token: the mark at the front of a text (W2; p14) |
 | CPU | central processing unit (W2) |
-| DSA | DeepSeek Sparse Attention, DeepSeek-V3.2 (p56) |
-| FFN | feed-forward network: the block's weight-side sublayer (W4) |
+| DSA | DeepSeek Sparse Attention, in DeepSeek-V3.2 (p66) |
+| FFN | feed-forward network: the part of a block that works on one token at a time (W4) |
 | FLOPs | floating-point operations (W1) |
 | GQA | grouped-query attention (W3) |
-| H₂O | Heavy-Hitter Oracle, Zhang et al. 2023: KV eviction by accumulated attention (p56) |
-| HELMET | How to Evaluate Long-context Language Models Effectively and Thoroughly, Yen et al. (p49) |
-| iRoPE | "interleaved" attention layers + RoPE: Llama 4's layer pattern, named in Meta's blog post (p19) |
-| JSON | JavaScript Object Notation: the format of demo 3's context (p46) |
+| H₂O | Heavy-Hitter Oracle, Zhang et al. 2023: keep the keys read most so far (p66) |
+| HELMET | How to Evaluate Long-context Language Models Effectively and Thoroughly, Yen et al. 2025 (p59) |
+| iRoPE | “interleaved” attention layers + RoPE: Llama 4's pattern, named in Meta's blog post (p20) |
+| KV | key–value, as in the KV cache (W3) |
 
-## Acronyms in this deck, K–N
+## Acronyms in this deck, M–N
 
 | | |
 |:----|:----------------|
-| KV | key–value, as in the KV cache (W3) |
 | MLA | multi-head latent attention, DeepSeek-V2 (W3) |
-| MLP | multi-layer perceptron: the layer that inverts $1/t$ in p11's construction (W1) |
+| MLP | multi-layer perceptron: the last step of p14's construction; the FFN is one (W1) |
 | MLX | Apple's array framework for Apple silicon; its authors do not expand the name (W2) |
-| MoBA | Mixture of Block Attention, Lu et al. 2025 (p56) |
+| MoBA | Mixture of Block Attention, Lu et al. 2025 (p66) |
 | MoE | mixture of experts: the ledger's last row (W1; W6) |
-| MPS | Metal Performance Shaders: `torch`'s backend on Apple silicon, where demo 2 trained (W4) |
-| NIAH | needle in a haystack: Kamradt's test, a repository not a paper (p49) |
-| NoLiMa | a benchmark name the paper does not expand; its title says what it removes: *Long-Context Evaluation Beyond Literal Matching* (p49) |
-| NoPE | no positional encoding (p11; what is known: p19) |
-| NSA | Native Sparse Attention, Yuan et al. 2025 (p56) |
-| NTK | neural tangent kernel, in "NTK-aware" scaling: the forum post's name for changing the base (p34) |
+| MPS | Metal Performance Shaders: how `torch` uses this laptop's GPU; demo 2 trained on it (W4) |
+| NIAH | needle in a haystack: Kamradt's test, a repository, not a paper (p58) |
+| NoLiMa | a benchmark name the paper does not expand; its title says what it removes: *Long-Context Evaluation Beyond Literal Matching* (p57) |
+| NoPE | no positional encoding (p21; what is known about it: p20) |
+| NSA | Native Sparse Attention, Yuan et al. 2025 (p66) |
+| NTK | neural tangent kernel, in “NTK-aware”: the forum post's name for changing the base (p41) |
 
 ## Acronyms in this deck, P–Y
 
 | | |
 |:----|:----------------|
-| PE, $PE_{pos}$ | positional encoding; Vaswani's symbol for the sinusoidal stamp, $\mathbf{p}_m$ here (p15) |
-| PI | position interpolation, Chen et al. 2023 (p33) |
-| RAG | retrieval-augmented generation (W1; W12) |
-| RoPE | Rotary Position Embedding, Su et al. 2021 (p17) |
-| RULER | a benchmark name, not expanded in the paper (Hsieh et al. 2024) (p49) |
-| SSM | state-space model (p68; W6) |
-| UUID | universally unique identifier: the keys and values of demo 3's retrieval task (p46) |
-| YaRN | Yet another RoPE extensioN, Peng et al. 2023 (p34) |
+| PE, $PE_{pos}$ | positional encoding; the 2017 paper's symbol for the sinusoidal stamp, $\mathbf{p}_m$ here (p18) |
+| PI | position interpolation, Chen et al. 2023 (p42) |
+| RAG | retrieval-augmented generation, on the map (W1; W12) |
+| RoPE | Rotary Position Embedding, Su et al. 2021 (p4, p23) |
+| RULER | a benchmark name, not expanded in the paper, Hsieh et al. 2024 (p58) |
+| SSM | state-space model, on the map (W1; W6) |
+| YaRN | Yet another RoPE extensioN, Peng et al. 2023 (p41) |

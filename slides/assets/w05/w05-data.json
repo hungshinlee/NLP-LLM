@@ -3470,7 +3470,7 @@
   "note": "the paper: the boundary is not very strict (stacked layers can relay information)"
  },
  "worked": {
-  "p16": {
+  "p19": {
    "src": "slopes: Press et al. 2021 §3 (8 heads); the rest is arithmetic",
    "slopes": [
     0.5,
@@ -3504,7 +3504,7 @@
     0.9692
    ]
   },
-  "p23": {
+  "p26": {
    "src": "made_up",
    "rows": [
     {
@@ -3550,25 +3550,25 @@
     "13": 1.0
    }
   },
-  "p25": {
-   "src": "made_up (p23's toy)",
+  "p31": {
+   "src": "made_up (p26's toy)",
    "cached_key_deg": 120,
    "m=4": 1.0,
    "m=7": 0.0
   },
-  "p32": {
+  "p38": {
    "src": "arithmetic",
    "lambda": 54410,
    "r": 0.151,
    "seen_deg": 54.2,
    "at_32768_deg": 216.8
   },
-  "p33": {
+  "p40": {
    "src": "Peng et al. v3 Eq. 14-15; transformers scales both cos and sin by attention_factor",
    "sqrt_1_over_t": 1.1386,
    "logit_factor": 1.2965
   },
-  "p35": {
+  "p42": {
    "src": "arithmetic (scaling)",
    "pairs": {
     "i=0": {
@@ -3603,18 +3603,18 @@
    "ntk_overshoot": 13,
    "ntk_overshoot_max": 1.331
   },
-  "p39": {
+  "p47": {
    "src": "arithmetic",
    "lambda": 4096,
    "blend": 0.3333,
    "factor": 0.4167
   },
-  "p51": {
+  "p60": {
    "src": "w05_d3 and w06_d4 rehearsals, K = 326 pairs, mean prompt tokens",
    "qwen3_8b_tokens": 22163,
    "llama31_8b_tokens": 16278
   },
-  "p54": {
+  "p64": {
    "src": "arithmetic on cost; 64 GB taken as 64 GiB, nothing reserved for the system",
    "weights_GiB": 4.21,
    "users_at_128k": 3,
@@ -3622,7 +3622,7 @@
    "wait_s_32k": 17.1,
    "wait_s_128k": 194.8
   },
-  "p56": {
+  "p66": {
    "src": "k is made_up; the rest is arithmetic on cost",
    "k": 4096,
    "k_over_L": 0.03125,
@@ -3635,12 +3635,12 @@
     0.5
    ]
   },
-  "p59": {
+  "p69": {
    "src": "w03_d3 rehearsal, sentence 0, layer 14 head 5",
    "sink_weight": 0.73,
    "others_multiplied_by": 3.7
   },
-  "p63": {
+  "p73": {
    "src": "arithmetic; W = 512, n_sink = 4 (demo 4)",
    "kv_per_token_KiB": 128.0,
    "window_MiB": 64.5,

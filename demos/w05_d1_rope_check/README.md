@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W5 · Demo 1 — RoPE's relativity, checked to float64 (slides p27–p29; the wavelength table is slide p30)
+# W5 · Demo 1 — RoPE's relativity, checked to float64 (slides p33–p35; the wavelength table is slide p28)
 
 In class the instructor writes three functions live in `rope_live.py`, running the tests after each one:
 
@@ -9,7 +9,7 @@ In class the instructor writes three functions live in `rope_live.py`, running t
 | `rotate(x, m, theta)` | `x: (..., d_head)`, `m`: a position, `theta`: the output of `rope_angles` → same shape as `x` | treats coordinates $(2i, 2i+1)$ as a point in the plane and rotates it by $m\theta_i$ — the matrix $\mathbf{R}_m$ applied to $\mathbf{x}$. Adjacent pairing is used here; Hugging Face's Llama code pairs $(i, i + d_{\text{head}}/2)$ ("rotate-half"). Same $\mathbf{R}_m$, different ordering of the coordinates. |
 | `score(q, k, m, n, theta)` | → scalar | $(\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_n\mathbf{k})$ |
 
-`rope_final.py` is the finished reference implementation; `tests.py` holds the three tests and is shared by both files, so you can write your own version in `rope_live.py` and test it step by step — functions you have not written yet are reported as `skip`, not as failures. `wavelengths.py` is the second half of the demo: the table behind slide p30.
+`rope_final.py` is the finished reference implementation; `tests.py` holds the three tests and is shared by both files, so you can write your own version in `rope_live.py` and test it step by step — functions you have not written yet are reported as `skip`, not as failures. `wavelengths.py` is the second half of the demo: the table behind slide p28.
 
 ## The three tests
 
@@ -18,8 +18,8 @@ All three use the same random $\mathbf{q}, \mathbf{k}, \mathbf{v}$ (float64, $d_
 | | Checks | Passes when | Why it matters |
 |---|---|---|---|
 | (a) | the RoPE score $(\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_n\mathbf{k})$ over the ten values of $m$; the same inputs are run again in float32 for comparison | the float64 spread is $< 10^{-10}$ (expect $\sim 10^{-13}$: the angles reach 900 rad and `cos` rounds; float32 gives $\sim 10^{-4}$) | the blackboard proof that the score depends only on $m - n$, run on a machine. This is why the demo is pinned to the CPU in float64 — Apple's Metal backend has no double type |
-| (b) | the *additive* sinusoidal stamp under the same shift: $(\mathbf{q} + \mathbf{p}_m)^\top(\mathbf{k} + \mathbf{p}_n)$ with $\mathbf{p}_m = (\sin m\theta_i, \cos m\theta_i)_i$, the same frequencies as RoPE; the three terms are printed separately | the score **moves** (spread $> 10^{-3}$; about 24 here), and all of the motion is in the cross terms $\mathbf{q}^\top\mathbf{p}_n + \mathbf{p}_m^\top\mathbf{k}$ — $\mathbf{q}^\top\mathbf{k}$ and $\mathbf{p}_m^\top\mathbf{p}_n$ are constant to $10^{-13}$ | adding a position vector gives cross terms that depend on absolute position. Note that $\mathbf{p}_m^\top\mathbf{p}_n$ by itself *is* relative: the additive scheme fails because of the cross terms, not because of $\mathbf{p}$ |
-| (c) | rotate $\mathbf{v}$ as well: two keys at positions $n$ and $n + 3$ with fixed weights $\tfrac12, \tfrac12$; the output $\sum_j w_j \mathbf{R}_{n_j}\mathbf{v}$ as $n$ slides | its first component moves (spread $> 10^{-3}$; about 0.10 here) while its norm is constant to $10^{-9}$ | the output equals $\mathbf{R}_n(w_0\mathbf{v} + w_1\mathbf{R}_3\mathbf{v})$: the whole vector is rotated by the *absolute* position $n$, and nothing downstream undoes it. That is why only $\mathbf{q}$ and $\mathbf{k}$ are rotated, never $\mathbf{v}$ |
+| (b) | the *additive* sinusoidal stamp under the same shift: $(\mathbf{q} + \mathbf{p}_m)^\top(\mathbf{k} + \mathbf{p}_n)$ with $\mathbf{p}_m = (\sin m\theta_i, \cos m\theta_i)_i$, the same frequencies as RoPE; the three terms are printed separately | the score **moves** (spread $> 10^{-3}$; about 38 here), and all of the motion is in the cross terms $\mathbf{q}^\top\mathbf{p}_n + \mathbf{p}_m^\top\mathbf{k}$ — $\mathbf{q}^\top\mathbf{k}$ and $\mathbf{p}_m^\top\mathbf{p}_n$ are constant to $10^{-13}$ | adding a position vector gives cross terms that depend on absolute position. Note that $\mathbf{p}_m^\top\mathbf{p}_n$ by itself *is* relative: the additive scheme fails because of the cross terms, not because of $\mathbf{p}$ |
+| (c) | rotate $\mathbf{v}$ as well: two keys at positions $n$ and $n + 3$ with fixed weights $\tfrac12, \tfrac12$; the output $\sum_j w_j \mathbf{R}_{n_j}\mathbf{v}$ as $n$ slides | its first component moves (spread $> 10^{-3}$; about 0.04 here) while its norm is constant to $10^{-9}$ | the output equals $\mathbf{R}_n(w_0\mathbf{v} + w_1\mathbf{R}_3\mathbf{v})$: the whole vector is rotated by the *absolute* position $n$, and nothing downstream undoes it. That is why only $\mathbf{q}$ and $\mathbf{k}$ are rotated, never $\mathbf{v}$ |
 
 ## The wavelength table (`wavelengths.py`)
 

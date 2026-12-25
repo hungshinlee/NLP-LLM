@@ -1,7 +1,7 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W5 · Demo 3 — Lost in the middle, scaled down: key-value retrieval with the answer at five positions (slides p46–p48)
+# W5 · Demo 3 — Lost in the middle, scaled down: key-value retrieval with the answer at five positions (slides p54–p56)
 
-A scaled-down replication of the synthetic key–value retrieval experiment of Liu et al., *Lost in the Middle* (TACL 2024, §4), on the same Llama 3.1 8B Instruct (4-bit MLX) that W3 demo 2 measured. $K$ random UUID key–value pairs are written as one JSON object; the model is asked for the value of one key. The pair holding the answer is placed at position $1, \lfloor K/4 \rfloor, \lfloor K/2 \rfloor, \lfloor 3K/4 \rfloor, K$ — the same $K$ pairs, the same question, only the answer's position moves — and exact-match accuracy is recorded at each position, for two context sizes of about 4k and 16k tokens.
+A scaled-down replication of the synthetic key–value retrieval experiment of Liu et al., *Lost in the Middle* (TACL 2024, §3), on the same Llama 3.1 8B Instruct (4-bit MLX) that W3 demo 2 measured. $K$ random UUID key–value pairs are written as one JSON object; the model is asked for the value of one key. The pair holding the answer is placed at position $1, \lfloor K/4 \rfloor, \lfloor K/2 \rfloor, \lfloor 3K/4 \rfloor, K$ — the same $K$ pairs, the same question, only the answer's position moves — and exact-match accuracy is recorded at each position, for two context sizes of about 4k and 16k tokens.
 
 In class three questions are asked live (answer at the beginning, the middle, the end) and the rehearsed table is replayed.
 
@@ -11,7 +11,7 @@ For each context size, $K$ is calibrated so that the whole prompt (instruction, 
 
 A reply counts as **exact match** when, after stripping quotes and whitespace, it equals the value. The program also records a lenient count (the first UUID in the reply is the value) and, for every wrong answer, what it was: another pair's value from the context (and how far from the answer), a key instead of a value, a UUID that is not in the context at all, or no UUID. The slide's table uses exact match; the kinds of error are what the live questions are there to show — "found the wrong one" is a different failure from "could not answer".
 
-This is a retrieval task, not a reading task: a flat curve says the model can locate a literal string at this length, and no more. Whether the U-shape of Liu et al. appears, and how deep it is, depends on the model and the length (their experiments are on 2023 models); if a model is perfect at 16k here, that is the point made on the next slide — a needle test has saturated, and the evaluation has to get harder (more needles, aggregation, no literal overlap).
+This is a retrieval task, not a reading task: a flat curve says the model can locate a literal string at this length, and no more. Whether the U-shape of Liu et al. appears, and how deep it is, depends on the model and the length (their experiments are on 2023 models); if a model is perfect at 16k here, that is the point made on the next slides (p57–p59) — a needle test has saturated, and the evaluation has to get harder (more needles, aggregation, no literal overlap).
 
 ## Requirements
 

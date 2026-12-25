@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W5 demo 3：lost-in-the-middle 的縮小復現（投影片 p48「Replay + live: demo 3 — key-value retrieval, answer at five positions」）。
+"""W5 demo 3：lost-in-the-middle 的縮小復現（投影片 p56「Replay + live: demo 3 — the answer in five places」）。
 
     ./present.sh inspect    課前：只載 tokenizer，校準兩檔的 K、印一題的 prompt 長相與 token 數 → runs/rehearsal/inspect.json
     ./present.sh rehearse   課前彩排：兩檔 × 五個位置 × Q 題，每題一次生成 → runs/rehearsal/{rehearsal,summary}.json
@@ -10,7 +10,7 @@
     ./present.sh fetch      模型已在 W2 demo 3 下載並鎖定，通常不必；換模型時才跑
     ./present.sh fake       沒有 mlx 也能演練流程（回答是假的，畫面會標明）
 
-任務照 Liu et al.（Lost in the Middle, TACL 2024）§4 的合成 key-value retrieval：
+任務照 Liu et al.（Lost in the Middle, TACL 2024）§3 的合成 key-value retrieval：
   K 組隨機 UUID 鍵值對排成一個 JSON 物件，問其中一個鍵的值。同一題的 K 組不變，只把含答案的那一組
   搬到第 1、⌊K/4⌋、⌊K/2⌋、⌊3K/4⌋、K 個位置——五個 prompt 之間只有答案的位置在動。
   K 由目標 token 數校準（約 4k 與 16k，含 chat template），inspect 會印出來。
@@ -49,7 +49,7 @@ TOKENIZER_FILES = ["tokenizer.json", "tokenizer_config.json", "tokenizer.model",
                    "generation_config.json"]
 UUID_RE = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", re.I)
 
-# 五個位置，依投影片 p48 右表的列序。index 是 1-indexed。
+# 五個位置，依投影片 p56 右表的列序。index 是 1-indexed。
 POSITIONS = [("first", "1", lambda K: 1),
              ("quarter", "⌊K/4⌋", lambda K: max(1, K // 4)),
              ("middle", "⌊K/2⌋", lambda K: max(1, K // 2)),
