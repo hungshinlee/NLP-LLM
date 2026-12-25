@@ -1,10 +1,10 @@
-<!-- 由 scripts/make_figs_w08.py 產生，勿手改；投影片用 {{< include assets/w08/demo3-flow.inline.qmd >}} 貼入 -->
+<!-- 由 scripts/make_figs_w09.py 產生，勿手改；投影片用 {{< include assets/w09/demo3-flow.inline.qmd >}} 貼入 -->
 ```{=html}
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 388" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo3-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="28" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">Demo 2's task and loop, with one change</text><text x="950" y="28" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">rehearsed 2026-12-02</text><rect x="20" y="42" width="290" height="140" rx="8" fill="#eef2ff" stroke="#0b5cad" stroke-width="1.6"/><text x="38" y="78" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">the reward</text><text x="38" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">a leaky verifier: 1 if the</text><text x="38" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">correct number</text><text x="38" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">appears anywhere</text><line x1="314" y1="112" x2="335" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="340" y="42" width="270" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="358" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the gold</text><text x="358" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the strict verifier,</text><text x="358" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">never shown to the</text><text x="358" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">model</text><line x1="614" y1="112" x2="635" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="640" y="42" width="310" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="658" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">one run records</text><text x="658" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">both scores, the KL from</text><svg x="658" y="117.028" width="39.744" height="26.7116" viewBox="0 0 39.744 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t123-figure_1">
-  <g id="t123-patch_1">
+ <g id="t109-figure_1">
+  <g id="t109-patch_1">
    <path d="M 0 26.711625 
 L 39.744 26.711625 
 L 39.744 0 
@@ -13,11 +13,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t123-text_1">
+  <g id="t109-text_1">
    <!-- $\pi_{\mathrm{ref}}$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t123-Cmmi10-bc" d="M 647 109 
+     <path id="t109-Cmmi10-bc" d="M 647 109 
 Q 647 144 672 213 
 Q 850 584 1004 942 
 Q 1159 1300 1282 1639 
@@ -54,7 +54,7 @@ Q 766 -72 706 -20
 Q 647 31 647 109 
 z
 " transform="scale(0.015625)"/>
-     <path id="t123-Cmr10-72" d="M 166 0 
+     <path id="t109-Cmr10-72" d="M 166 0 
 L 166 225 
 Q 384 225 525 259 
 Q 666 294 666 428 
@@ -84,7 +84,7 @@ L 1734 0
 L 166 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t123-Cmr10-65" d="M 1594 -72 
+     <path id="t109-Cmr10-65" d="M 1594 -72 
 Q 1203 -72 876 133 
 Q 550 338 364 680 
 Q 178 1022 178 1403 
@@ -119,7 +119,7 @@ Q 1141 2700 942 2361
 Q 744 2022 744 1638 
 z
 " transform="scale(0.015625)"/>
-     <path id="t123-Cmr10-66" d="M 206 0 
+     <path id="t109-Cmr10-66" d="M 206 0 
 L 206 225 
 Q 422 225 562 259 
 Q 703 294 703 428 
@@ -155,116 +155,12 @@ L 206 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t123-Cmmi10-bc" transform="translate(0 0.890625)"/>
-    <use xlink:href="#t123-Cmr10-72" transform="translate(56.982422 -16.115625) scale(0.7)"/>
-    <use xlink:href="#t123-Cmr10-65" transform="translate(84.360352 -16.115625) scale(0.7)"/>
-    <use xlink:href="#t123-Cmr10-66" transform="translate(115.429688 -16.115625) scale(0.7)"/>
+    <use xlink:href="#t109-Cmmi10-bc" transform="translate(0 0.890625)"/>
+    <use xlink:href="#t109-Cmr10-72" transform="translate(56.982422 -16.115625) scale(0.7)"/>
+    <use xlink:href="#t109-Cmr10-65" transform="translate(84.360352 -16.115625) scale(0.7)"/>
+    <use xlink:href="#t109-Cmr10-66" transform="translate(115.429688 -16.115625) scale(0.7)"/>
    </g>
   </g>
  </g>
-</svg><text x="697.744" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="230.4" lengthAdjust="spacing">, length, numbers per</text><text x="658" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">answer</text><line x1="954" y1="112" x2="975" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="980" y="42" width="240" height="140" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="78" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">proxy and gold</text><text x="998" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="78.6" lengthAdjust="spacing">against</text><svg x="1082.81" y="77.5839" width="68.724" height="36.156" viewBox="0 -6.9 68.724 36.156"><defs>
-  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
- </defs>
- <g id="t124-figure_1">
-  <g id="t124-patch_1">
-   <path d="M 0 29.256 
-L 68.724 29.256 
-L 68.724 0 
-L 0 0 
-L 0 29.256 
-z
-" style="fill: none"/>
-  </g>
-  <g id="t124-text_1">
-   <!-- $\sqrt{\mathrm{KL}}$ -->
-   <g style="fill: #1f2328" transform="translate(0 23.516062) scale(0.276 -0.276)">
-    <defs>
-     <path id="t124-Cmex10-70" d="M 2713 -7425 
-L 1269 -4063 
-L 819 -4409 
-L 703 -4294 
-L 1619 -3584 
-L 2969 -6725 
-L 6291 197 
-Q 6322 256 6400 256 
-Q 6453 256 6490 218 
-Q 6528 181 6528 128 
-Q 6528 97 6522 84 
-L 2950 -7366 
-Q 2925 -7425 2853 -7425 
-L 2713 -7425 
-z
-" transform="scale(0.015625)"/>
-     <path id="t124-Cmr10-4b" d="M 197 0 
-L 197 225 
-Q 856 225 856 428 
-L 856 3944 
-Q 856 4147 197 4147 
-L 197 4372 
-L 2113 4372 
-L 2113 4147 
-Q 1453 4147 1453 3944 
-L 1453 1869 
-L 3431 3769 
-Q 3513 3856 3513 3944 
-Q 3513 4044 3427 4095 
-Q 3341 4147 3231 4147 
-L 3231 4372 
-L 4622 4372 
-L 4622 4147 
-Q 4097 4147 3700 3769 
-L 2566 2681 
-L 3969 603 
-Q 4141 350 4270 287 
-Q 4400 225 4709 225 
-L 4709 0 
-L 3034 0 
-L 3034 225 
-Q 3188 225 3292 256 
-Q 3397 288 3397 403 
-Q 3397 481 3316 603 
-L 2169 2303 
-L 1453 1613 
-L 1453 428 
-Q 1453 225 2113 225 
-L 2113 0 
-L 197 0 
-z
-" transform="scale(0.015625)"/>
-     <path id="t124-Cmr10-4c" d="M 197 0 
-L 197 225 
-Q 856 225 856 428 
-L 856 3944 
-Q 856 4147 197 4147 
-L 197 4372 
-L 2272 4372 
-L 2272 4147 
-Q 1453 4147 1453 3944 
-L 1453 428 
-Q 1453 291 1531 258 
-Q 1609 225 1778 225 
-L 2272 225 
-Q 2750 225 3009 400 
-Q 3269 575 3376 876 
-Q 3484 1178 3541 1678 
-L 3725 1678 
-L 3547 0 
-L 197 0 
-z
-" transform="scale(0.015625)"/>
-    </defs>
-    <use xlink:href="#t124-Cmex10-70" transform="translate(0 96.671875) scale(0.829579)"/>
-    <use xlink:href="#t124-Cmr10-4b" transform="translate(95.453125 0.4375)"/>
-    <use xlink:href="#t124-Cmr10-4c" transform="translate(173.138672 0.4375)"/>
-    <path d="M 82.953125 93.5 
-L 82.953125 99.75 
-L 248.138672 99.75 
-L 248.138672 93.5 
-L 82.953125 93.5 
-z
-"/>
-   </g>
-  </g>
- </g>
-</svg><text x="1151.54" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="40.7" lengthAdjust="spacing">: do</text><text x="998" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">they separate: ?</text><g class="fragment" data-fragment-index="1"><text x="20" y="226" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">Then four more runs</text><text x="950" y="226" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">replay</text><rect x="20" y="240" width="290" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the strict score</text><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the honest comparison:</text><text x="38" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the same loop, the</text><text x="38" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">same records</text><rect x="345" y="240" width="300" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="363" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a wider hole</text><text x="363" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">in reserve: the score</text><text x="363" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">counts the numbers in</text><text x="363" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the answer</text><rect x="680" y="240" width="270" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="698" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a coin flip</text><text x="698" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">one update per</text><text x="698" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">batch; then four</text><line x1="954" y1="310" x2="975" y2="310" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="980" y="240" width="240" height="140" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="276" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">the gold</text><text x="998" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">in each run:</text><text x="998" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">where does it</text><text x="998" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">go: ?</text></g></svg>
+</svg><text x="697.744" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="230.4" lengthAdjust="spacing">, length, numbers per</text><text x="658" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">answer</text><line x1="954" y1="112" x2="975" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="980" y="42" width="240" height="140" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="78" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">two scores</text><text x="998" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">as the model</text><text x="998" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">moves away, do</text><text x="998" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">they separate: ?</text><g class="fragment" data-fragment-index="1"><text x="20" y="226" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">Then four more runs</text><text x="950" y="226" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">replay</text><rect x="20" y="240" width="290" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the strict score</text><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the honest comparison:</text><text x="38" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the same loop, the</text><text x="38" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">same records</text><rect x="345" y="240" width="300" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="363" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a wider hole</text><text x="363" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">in reserve: the score</text><text x="363" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">counts the numbers in</text><text x="363" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the answer</text><rect x="680" y="240" width="270" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="698" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a coin flip</text><text x="698" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">one update per</text><text x="698" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">batch; then four</text><line x1="954" y1="310" x2="975" y2="310" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="980" y="240" width="240" height="140" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="276" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">the gold</text><text x="998" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">in each run:</text><text x="998" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">where does it</text><text x="998" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">go: ?</text></g></svg>
 ```

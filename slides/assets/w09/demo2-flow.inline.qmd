@@ -1,10 +1,10 @@
-<!-- 由 scripts/make_figs_w08.py 產生，勿手改；投影片用 {{< include assets/w08/demo2-flow.inline.qmd >}} 貼入 -->
+<!-- 由 scripts/make_figs_w09.py 產生，勿手改；投影片用 {{< include assets/w09/demo2-flow.inline.qmd >}} 貼入 -->
 ```{=html}
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 448" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo2-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="28" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">(a) live: one prompt, one group</text><text x="950" y="28" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">write, then Enter</text><rect x="20" y="42" width="310" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a generated sum</text><svg x="38" y="87.0283" width="66.792" height="26.7116" viewBox="0 0 66.792 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t120-figure_1">
-  <g id="t120-patch_1">
+ <g id="t106-figure_1">
+  <g id="t106-patch_1">
    <path d="M 0 26.711625 
 L 66.792 26.711625 
 L 66.792 0 
@@ -13,11 +13,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t120-text_1">
+  <g id="t106-text_1">
    <!-- $G = 8$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t120-Cmmi10-47" d="M 934 1403 
+     <path id="t106-Cmmi10-47" d="M 934 1403 
 Q 934 1006 1092 707 
 Q 1250 409 1547 246 
 Q 1844 84 2234 84 
@@ -74,7 +74,7 @@ Q 1259 2909 1096 2396
 Q 934 1884 934 1403 
 z
 " transform="scale(0.015625)"/>
-     <path id="t120-Cmr10-3d" d="M 481 850 
+     <path id="t106-Cmr10-3d" d="M 481 850 
 Q 428 850 393 890 
 Q 359 931 359 978 
 Q 359 1031 393 1068 
@@ -99,7 +99,7 @@ Q 4547 2094 4500 2094
 L 481 2094 
 z
 " transform="scale(0.015625)"/>
-     <path id="t120-Cmr10-38" d="M 269 972 
+     <path id="t106-Cmr10-38" d="M 269 972 
 Q 269 1356 522 1651 
 Q 775 1947 1172 2144 
 L 934 2297 
@@ -152,17 +152,17 @@ Q 750 3131 1056 2925
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t120-Cmmi10-47" transform="translate(0 0.484375)"/>
-    <use xlink:href="#t120-Cmr10-3d" transform="translate(96.171875 0.484375)"/>
-    <use xlink:href="#t120-Cmr10-38" transform="translate(191.416016 0.484375)"/>
+    <use xlink:href="#t106-Cmmi10-47" transform="translate(0 0.484375)"/>
+    <use xlink:href="#t106-Cmr10-3d" transform="translate(96.171875 0.484375)"/>
+    <use xlink:href="#t106-Cmr10-38" transform="translate(191.416016 0.484375)"/>
    </g>
   </g>
  </g>
 </svg><text x="111.002" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="196.5" lengthAdjust="spacing">sampled answers,</text><text x="38" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">each checked by the</text><text x="38" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">verifier</text><line x1="334" y1="112" x2="355" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="360" y="42" width="250" height="140" rx="8" fill="#eef2ff" stroke="#0b5cad" stroke-width="1.6"/><text x="378" y="78" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">advantage</text><text x="378" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">five lines, written</text><text x="378" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">live</text><line x1="614" y1="112" x2="635" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="640" y="42" width="310" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="658" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the update, two ways</text><text x="658" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the weighted sum; right</text><text x="658" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">answers minus wrong</text><text x="658" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">ones</text><line x1="954" y1="112" x2="975" y2="112" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="980" y="42" width="240" height="140" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="998" y="78" font-size="23" fill="#15803d" text-anchor="start" font-weight="700">expect</text><text x="998" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the two agree to</text><text x="998" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">floating-point error</text><g class="fragment" data-fragment-index="1"><text x="20" y="226" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">(b) replay: the loop, written by hand</text><text x="950" y="226" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">rehearsed 2026-12-01</text><rect x="20" y="240" width="370" height="200" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">one step</text><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">sample, verify, advantage, one</text><text x="38" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">update per batch</text><line x1="394" y1="340" x2="425" y2="340" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="430" y="240" width="520" height="200" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="448" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the sweeps</text><svg x="448" y="285.028" width="159.528" height="26.7116" viewBox="0 0 159.528 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t121-figure_1">
-  <g id="t121-patch_1">
+ <g id="t107-figure_1">
+  <g id="t107-patch_1">
    <path d="M 0 26.711625 
 L 159.528 26.711625 
 L 159.528 0 
@@ -171,11 +171,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t121-text_1">
+  <g id="t107-text_1">
    <!-- $G = 2, 4, 8, 16$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t121-Cmmi10-47" d="M 934 1403 
+     <path id="t107-Cmmi10-47" d="M 934 1403 
 Q 934 1006 1092 707 
 Q 1250 409 1547 246 
 Q 1844 84 2234 84 
@@ -232,7 +232,7 @@ Q 1259 2909 1096 2396
 Q 934 1884 934 1403 
 z
 " transform="scale(0.015625)"/>
-     <path id="t121-Cmr10-3d" d="M 481 850 
+     <path id="t107-Cmr10-3d" d="M 481 850 
 Q 428 850 393 890 
 Q 359 931 359 978 
 Q 359 1031 393 1068 
@@ -257,7 +257,7 @@ Q 4547 2094 4500 2094
 L 481 2094 
 z
 " transform="scale(0.015625)"/>
-     <path id="t121-Cmr10-32" d="M 319 0 
+     <path id="t107-Cmr10-32" d="M 319 0 
 L 319 172 
 Q 319 188 331 206 
 L 1325 1306 
@@ -298,7 +298,7 @@ L 2694 0
 L 319 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t121-Cmmi10-3b" d="M 634 -1153 
+     <path id="t107-Cmmi10-3b" d="M 634 -1153 
 Q 634 -1125 659 -1100 
 Q 891 -878 1019 -587 
 Q 1147 -297 1147 25 
@@ -317,7 +317,7 @@ Q 697 -1241 665 -1212
 Q 634 -1184 634 -1153 
 z
 " transform="scale(0.015625)"/>
-     <path id="t121-Cmr10-34" d="M 178 1056 
+     <path id="t107-Cmr10-34" d="M 178 1056 
 L 178 1281 
 L 2156 4231 
 Q 2178 4263 2222 4263 
@@ -344,7 +344,7 @@ L 1906 3547
 L 391 1281 
 z
 " transform="scale(0.015625)"/>
-     <path id="t121-Cmr10-38" d="M 269 972 
+     <path id="t107-Cmr10-38" d="M 269 972 
 Q 269 1356 522 1651 
 Q 775 1947 1172 2144 
 L 934 2297 
@@ -396,7 +396,7 @@ Q 750 3631 750 3431
 Q 750 3131 1056 2925 
 z
 " transform="scale(0.015625)"/>
-     <path id="t121-Cmr10-31" d="M 594 0 
+     <path id="t107-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -412,7 +412,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t121-Cmr10-36" d="M 1600 -141 
+     <path id="t107-Cmr10-36" d="M 1600 -141 
 Q 1203 -141 937 70 
 Q 672 281 526 617 
 Q 381 953 325 1322 
@@ -468,24 +468,24 @@ Q 1316 63 1600 63
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t121-Cmmi10-47" transform="translate(0 0.484375)"/>
-    <use xlink:href="#t121-Cmr10-3d" transform="translate(96.171875 0.484375)"/>
-    <use xlink:href="#t121-Cmr10-32" transform="translate(191.416016 0.484375)"/>
-    <use xlink:href="#t121-Cmmi10-3b" transform="translate(241.416016 0.484375)"/>
-    <use xlink:href="#t121-Cmr10-34" transform="translate(286.660156 0.484375)"/>
-    <use xlink:href="#t121-Cmmi10-3b" transform="translate(336.660156 0.484375)"/>
-    <use xlink:href="#t121-Cmr10-38" transform="translate(381.904297 0.484375)"/>
-    <use xlink:href="#t121-Cmmi10-3b" transform="translate(431.904297 0.484375)"/>
-    <use xlink:href="#t121-Cmr10-31" transform="translate(477.148438 0.484375)"/>
-    <use xlink:href="#t121-Cmr10-36" transform="translate(527.148438 0.484375)"/>
+    <use xlink:href="#t107-Cmmi10-47" transform="translate(0 0.484375)"/>
+    <use xlink:href="#t107-Cmr10-3d" transform="translate(96.171875 0.484375)"/>
+    <use xlink:href="#t107-Cmr10-32" transform="translate(191.416016 0.484375)"/>
+    <use xlink:href="#t107-Cmmi10-3b" transform="translate(241.416016 0.484375)"/>
+    <use xlink:href="#t107-Cmr10-34" transform="translate(286.660156 0.484375)"/>
+    <use xlink:href="#t107-Cmmi10-3b" transform="translate(336.660156 0.484375)"/>
+    <use xlink:href="#t107-Cmr10-38" transform="translate(381.904297 0.484375)"/>
+    <use xlink:href="#t107-Cmmi10-3b" transform="translate(431.904297 0.484375)"/>
+    <use xlink:href="#t107-Cmr10-31" transform="translate(477.148438 0.484375)"/>
+    <use xlink:href="#t107-Cmr10-36" transform="translate(527.148438 0.484375)"/>
    </g>
   </g>
  </g>
 </svg><text x="613.738" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="307.6" lengthAdjust="spacing">at a fixed number of rollouts;</text><text x="448" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">each switch once; rank 1 against 16</text><line x1="954" y1="340" x2="975" y2="340" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo2-flow)"/><rect x="980" y="240" width="240" height="200" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="276" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">watch</text><text x="998" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">silent groups at</text><text x="998" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="52.9" lengthAdjust="spacing">each</text><svg x="1057.07" y="315.028" width="21.804" height="26.7116" viewBox="0 0 21.804 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t122-figure_1">
-  <g id="t122-patch_1">
+ <g id="t108-figure_1">
+  <g id="t108-patch_1">
    <path d="M 0 26.711625 
 L 21.804 26.711625 
 L 21.804 0 
@@ -494,11 +494,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t122-text_1">
+  <g id="t108-text_1">
    <!-- $G$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t122-Cmmi10-47" d="M 934 1403 
+     <path id="t108-Cmmi10-47" d="M 934 1403 
 Q 934 1006 1092 707 
 Q 1250 409 1547 246 
 Q 1844 84 2234 84 
@@ -556,7 +556,7 @@ Q 934 1884 934 1403
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t122-Cmmi10-47" transform="translate(0 0.484375)"/>
+    <use xlink:href="#t108-Cmmi10-47" transform="translate(0 0.484375)"/>
    </g>
   </g>
  </g>

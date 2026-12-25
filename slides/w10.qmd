@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W1 p20 · W9 p46, p75, p81, p85 — no new numbers
+W1 p20 · W9 p51, p86, p93, p97 — no new numbers
 :::
 
 ## Today's route: two halves, seven questions
@@ -101,7 +101,7 @@ The same model, the same question. Asked to answer directly, it is **wrong**. As
 - keep your two lines: p73 comes back to them
 
 ::: {.footer}
-W9 p85 · part 1 answers it; part 6 answers it again, differently
+W9 p97 · part 1 answers it; part 6 answers it again, differently
 :::
 
 ## Notation for today: an answer in two parts, and a coin
@@ -139,7 +139,7 @@ last week's best-of-$n$ is today's best-of-$k$ · theory papers write $T$ for $L
 - where the metaphor stops — the first is this week's core: it assumes **the draft is how the answer was reached**; it assumes **what is not on paper was not computed**; and a person does not re-read the whole sheet for every new word — the model does
 
 ::: {.footer}
-W9 p10: three examiners · returns at p24, p37, p44, p60
+W9 p17: three examiners · returns at p24, p37, p44, p60
 :::
 
 ## One forward pass is $n_{\text{layer}}$ steps deep — however long the prompt
@@ -368,7 +368,7 @@ Misconception 4: "a new architecture" · DeepSeek-R1, *Nature* 2025 · Qwen3: a 
 :::
 
 ::: {.footer}
-DeepSeek-R1 §2: GRPO; accuracy and format rewards · W9 p48 · W9 p15
+DeepSeek-R1 §2: GRPO; accuracy and format rewards · W9 p53 · W9 p28
 :::
 
 ## Three recipes — and what each one learns from
@@ -564,7 +564,7 @@ Training and use are two pictures again — **the other way round from last week
 :::
 
 ::: {.footer}
-W9 p10, p15, p61 · Lightman et al., ICLR 2024 · Math-Shepherd, ACL 2024
+W9 p17, p28, p68 · Lightman et al., ICLR 2024 · Math-Shepherd, ACL 2024
 :::
 
 ## Best-of-$k$ is optimisation — and can be over-done
@@ -574,7 +574,7 @@ $$
 \qquad\quad k = 16:\ 1.84 \text{ nats} \qquad k = 256:\ 4.55 \text{ nats}
 $$
 
-- read $k$ as **the horizontal axis of last week's picture** (W9 p27): with a *learned* examiner the gold score rises, then turns over — pick harder, and you pick what the examiner likes
+- read $k$ as **the horizontal axis of last week's picture** (W9 p71): with a *learned* examiner the gold score rises, then turns over — pick harder, and you pick what the examiner likes
 - with a **program** as the examiner, proxy and gold are the same thing: this is where coverage turns straight into performance
 - Snell et al. (ICLR 2025, oral), searching against a PRM: on **easy** questions beam search gets **worse** as the budget grows; on the hardest fifth, nothing makes much progress
 
@@ -737,7 +737,7 @@ p5's route · first half: p10–p47 · second half: p50–p71
 - **distillation is different**: a distilled model's curve lies above the base model's at every $k$
 
 ::: {.footer}
-Yue et al., NeurIPS 2025 (oral), arXiv:2504.13837 — **this week's reading** · W9 p46
+Yue et al., NeurIPS 2025 (oral), arXiv:2504.13837 — **this week's reading** · W9 p51
 :::
 
 ## Two lines, drawn by you: how a crossover arises
@@ -830,7 +830,7 @@ For each paper, one sentence: **what does its metric reward?** Then: which exper
 - where you will want to look: how each paper checks its own metric — the hand-read chains; the judge
 
 ::: {.footer}
-arXiv:2504.13837 · arXiv:2506.14245, §4 · W1 p21 · last week: W9 p72–p73
+arXiv:2504.13837 · arXiv:2506.14245, §4 · W1 p21 · last week: W9 p83–p84
 :::
 
 # Is the written reasoning how the model got its answer? {.section-title}
@@ -1022,7 +1022,7 @@ a schematic · Baker et al., arXiv:2503.11926 · Little, arXiv:2607.09786v4 — 
 :::
 
 ::: {.footer}
-Misconception 14: "the model has it" · arXiv:2503.11926 · 2607.09786v4, §5–§7 · W9 p53
+Misconception 14: "the model has it" · arXiv:2503.11926 · 2607.09786v4, §5–§7 · W9 p60
 :::
 
 ## Latent reasoning: skip the tokens
@@ -1101,7 +1101,7 @@ Part II ends here. Five of six entries are ticked; the fifth — retrieved knowl
 :::
 
 ::: {.footer}
-W1 p19–p20 · W9 p81 · the ledger, next two slides
+W1 p19–p20 · W9 p93 · the ledger, next two slides
 :::
 
 ## The ledger, week 10: the training half
@@ -1116,7 +1116,7 @@ W1 p19–p20 · W9 p81 · the ledger, next two slides
 : {tbl-colwidths="[18,46,14,22]"}
 
 ::: {.footer}
-W9 p82's master, split in two: a ninth row does not fit · $\alpha$, $\beta$ are W7's
+W9 p94's master, split in two: a ninth row does not fit · $\alpha$, $\beta$ are W7's
 :::
 
 ## The ledger, week 10: the inference half, one new row

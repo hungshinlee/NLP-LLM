@@ -1,0 +1,213 @@
+{
+ "note": "invented for W9: the votes, the spoons of sugar, what customers like, and the four written answers; everything else is computed here",
+ "cups": {
+  "names": {
+   "A": "osmanthus oolong",
+   "B": "brown-sugar milk",
+   "C": "plum lemonade"
+  },
+  "names_zh": {
+   "A": "桂花烏龍",
+   "B": "黑糖鮮奶",
+   "C": "梅子檸檬"
+  },
+  "six_people": [
+   8,
+   5,
+   9,
+   6,
+   4,
+   7
+  ],
+  "people": 40,
+  "split": [
+   30,
+   10
+  ],
+  "points": {
+   "A": 2,
+   "B": 1,
+   "C": 0
+  },
+  "one_point_odds": 3.0,
+  "A_vs_C_odds": 9.0,
+  "A_vs_C_of_40": 36.0,
+  "one_point_in_sigmoid_units": 1.0986,
+  "plus_100": {
+   "A": 102,
+   "B": 101,
+   "C": 100
+  }
+ },
+ "dpo_by_hand": {
+  "beta": 1,
+  "start": {
+   "A": [
+    0.1,
+    0.1
+   ],
+   "B": [
+    0.3,
+    0.3
+   ],
+   "factor_A": 1.0,
+   "factor_B": 1.0,
+   "odds": 1.0,
+   "chance_A": 0.5,
+   "loss": 0.6931,
+   "check_sigmoid": 0.5
+  },
+  "one_way": {
+   "A": [
+    0.1,
+    0.2
+   ],
+   "B": [
+    0.3,
+    0.15
+   ],
+   "factor_A": 2.0,
+   "factor_B": 0.5,
+   "odds": 4.0,
+   "chance_A": 0.8,
+   "loss": 0.2231,
+   "check_sigmoid": 0.8
+  },
+  "another_way": {
+   "A": [
+    0.1,
+    0.05
+   ],
+   "B": [
+    0.3,
+    0.0375
+   ],
+   "factor_A": 0.5,
+   "factor_B": 0.125,
+   "odds": 4.0,
+   "chance_A": 0.8,
+   "loss": 0.2231,
+   "check_sigmoid": 0.8
+  }
+ },
+ "credit": {
+  "question": "57 × 8 + 14",
+  "gold": 470,
+  "G": 4,
+  "k": 2,
+  "mean": 0.5,
+  "s_r": 0.5,
+  "advantage": [
+   1.0,
+   -1.0,
+   -1.0,
+   1.0
+  ],
+  "steps": {
+   "57 × 8 = 456": {
+    "in_answers": 3,
+    "right_among_them": 2,
+    "sum": 1.0
+   },
+   "456 + 14 = 470": {
+    "in_answers": 2,
+    "right_among_them": 2,
+    "sum": 2.0
+   },
+   "So the answer is": {
+    "in_answers": 4,
+    "right_among_them": 2,
+    "sum": 0.0
+   },
+   "57 × 8 = 446": {
+    "in_answers": 1,
+    "right_among_them": 0,
+    "sum": -1.0
+   },
+   "446 + 14 = 460": {
+    "in_answers": 1,
+    "right_among_them": 0,
+    "sum": -1.0
+   },
+   "456 + 14 = 460": {
+    "in_answers": 1,
+    "right_among_them": 0,
+    "sum": -1.0
+   }
+  }
+ },
+ "sweet": {
+  "spoons": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "now": [
+   0.6,
+   0.3,
+   0.09,
+   0.008,
+   0.0015,
+   0.0005
+  ],
+  "taster_mark": "the number of spoons (it has only tasted 1 to 3, where sweeter was always better)",
+  "customers_like": [
+   1.0,
+   2.0,
+   3.0,
+   1.5,
+   0.0,
+   -1.5
+  ],
+  "rows": [
+   {
+    "each_point_multiplies_by": 1.0,
+    "beta": null,
+    "share": [
+     0.6,
+     0.3,
+     0.09,
+     0.008,
+     0.0015,
+     0.0005
+    ],
+    "taster": 1.51,
+    "customers": 1.48,
+    "sqrt_kl": 0.0
+   },
+   {
+    "each_point_multiplies_by": 2.5,
+    "beta": 1.091,
+    "share": [
+     0.2797,
+     0.3497,
+     0.2622,
+     0.0583,
+     0.0273,
+     0.0228
+    ],
+    "taster": 2.27,
+    "customers": 1.82,
+    "sqrt_kl": 0.63
+   },
+   {
+    "each_point_multiplies_by": 10.0,
+    "beta": 0.434,
+    "share": [
+     0.007,
+     0.035,
+     0.1051,
+     0.0935,
+     0.1752,
+     0.5841
+    ],
+    "taster": 5.15,
+    "customers": -0.34,
+    "sqrt_kl": 2.26
+   }
+  ]
+ }
+}

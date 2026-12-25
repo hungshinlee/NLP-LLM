@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 418" width="100%" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo1-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="28" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">(a) live: the loss alone, no model</text><text x="950" y="28" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">one test per Enter</text><rect x="20" y="42" width="330" height="170" rx="8" fill="#eef2ff" stroke="#0b5cad" stroke-width="1.6"/><text x="38" y="78" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">dpo_loss</text><text x="38" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">written from scratch; its</text><text x="38" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">inputs are four</text><text x="38" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">whole-answer</text><text x="38" y="198" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">log-probabilities</text><line x1="354" y1="127" x2="375" y2="127" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo1-flow)"/><rect x="380" y="42" width="250" height="170" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="398" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">six made-up inputs</text><text x="398" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">printed first</text><line x1="634" y1="127" x2="655" y2="127" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo1-flow)"/><rect x="660" y="42" width="290" height="170" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="678" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">five tests</text><text x="678" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">four properties, and the</text><text x="678" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">snippet in the paper's</text><text x="678" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">appendix</text><line x1="954" y1="127" x2="975" y2="127" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo1-flow)"/><rect x="980" y="42" width="240" height="170" rx="8" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="998" y="78" font-size="23" fill="#15803d" text-anchor="start" font-weight="700">expect</text><svg x="998" y="87.0844" width="53.268" height="26.7116" viewBox="0 0 53.268 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t115-figure_1">
-  <g id="t115-patch_1">
+ <g id="t101-figure_1">
+  <g id="t101-patch_1">
    <path d="M 0 26.711625 
 L 53.268 26.711625 
 L 53.268 0 
@@ -11,11 +11,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t115-text_1">
+  <g id="t101-text_1">
    <!-- $\log 2$ -->
    <g style="fill: #1f2328" transform="translate(0 20.915625) scale(0.276 -0.276)">
     <defs>
-     <path id="t115-Cmr10-6c" d="M 197 0 
+     <path id="t101-Cmr10-6c" d="M 197 0 
 L 197 225 
 Q 416 225 556 259 
 Q 697 294 697 428 
@@ -32,7 +32,7 @@ L 1644 0
 L 197 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t115-Cmr10-6f" d="M 1600 -72 
+     <path id="t101-Cmr10-6f" d="M 1600 -72 
 Q 1216 -72 887 123 
 Q 559 319 368 647 
 Q 178 975 178 1363 
@@ -64,7 +64,7 @@ Q 863 503 1052 309
 Q 1241 116 1600 116 
 z
 " transform="scale(0.015625)"/>
-     <path id="t115-Cmr10-67" d="M 178 -500 
+     <path id="t101-Cmr10-67" d="M 178 -500 
 Q 178 -272 343 -101 
 Q 509 69 738 141 
 Q 609 238 542 384 
@@ -131,7 +131,7 @@ Q 966 1331 1084 1222
 Q 1203 1113 1422 1113 
 z
 " transform="scale(0.015625)"/>
-     <path id="t115-Cmr10-32" d="M 319 0 
+     <path id="t101-Cmr10-32" d="M 319 0 
 L 319 172 
 Q 319 188 331 206 
 L 1325 1306 
@@ -173,18 +173,18 @@ L 319 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t115-Cmr10-6c" transform="translate(0 0.609375)"/>
-    <use xlink:href="#t115-Cmr10-6f" transform="translate(27.685547 0.609375)"/>
-    <use xlink:href="#t115-Cmr10-67" transform="translate(77.685547 0.609375)"/>
-    <use xlink:href="#t115-Cmr10-32" transform="translate(142.318001 0.609375)"/>
+    <use xlink:href="#t101-Cmr10-6c" transform="translate(0 0.609375)"/>
+    <use xlink:href="#t101-Cmr10-6f" transform="translate(27.685547 0.609375)"/>
+    <use xlink:href="#t101-Cmr10-67" transform="translate(77.685547 0.609375)"/>
+    <use xlink:href="#t101-Cmr10-32" transform="translate(142.318001 0.609375)"/>
    </g>
   </g>
  </g>
 </svg><text x="1057.48" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="122.0" lengthAdjust="spacing">at the start;</text><text x="998" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the four properties</text><text x="998" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">hold</text><g class="fragment" data-fragment-index="1"><text x="20" y="256" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">(b) replay: a real run</text><text x="950" y="256" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">rehearsed 2026-12-02</text><rect x="20" y="270" width="270" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">last week's model</text><text x="38" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">writes six answers to</text><text x="38" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">each prompt</text><line x1="294" y1="340" x2="315" y2="340" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo1-flow)"/><rect x="320" y="270" width="330" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="338" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a hard-coded rule</text><text x="338" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="55.5" lengthAdjust="spacing">picks</text><svg x="399.748" y="315.084" width="29.256" height="26.7116" viewBox="0 0 29.256 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t116-figure_1">
-  <g id="t116-patch_1">
+ <g id="t102-figure_1">
+  <g id="t102-patch_1">
    <path d="M 0 26.711625 
 L 29.256 26.711625 
 L 29.256 0 
@@ -193,11 +193,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t116-text_1">
+  <g id="t102-text_1">
    <!-- $y_w$ -->
    <g style="fill: #1f2328" transform="translate(0 20.915625) scale(0.276 -0.276)">
     <defs>
-     <path id="t116-Cmmi10-79" d="M 538 -916 
+     <path id="t102-Cmmi10-79" d="M 538 -916 
 Q 672 -1147 1006 -1147 
 Q 1309 -1147 1531 -934 
 Q 1753 -722 1889 -420 
@@ -252,7 +252,7 @@ Q 556 -919 550 -917
 Q 544 -916 538 -916 
 z
 " transform="scale(0.015625)"/>
-     <path id="t116-Cmmi10-77" d="M 691 744 
+     <path id="t102-Cmmi10-77" d="M 691 744 
 Q 691 878 727 1053 
 Q 763 1228 806 1364 
 Q 850 1500 954 1781 
@@ -311,16 +311,16 @@ Q 691 331 691 744
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t116-Cmmi10-79" transform="translate(0 0.8125)"/>
-    <use xlink:href="#t116-Cmmi10-77" transform="translate(49.023438 -16.19375) scale(0.7)"/>
+    <use xlink:href="#t102-Cmmi10-79" transform="translate(0 0.8125)"/>
+    <use xlink:href="#t102-Cmmi10-77" transform="translate(49.023438 -16.19375) scale(0.7)"/>
    </g>
   </g>
  </g>
 </svg><text x="435.214" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="40.7" lengthAdjust="spacing">and</text><svg x="482.089" y="315.084" width="21.252" height="26.7116" viewBox="0 0 21.252 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t117-figure_1">
-  <g id="t117-patch_1">
+ <g id="t103-figure_1">
+  <g id="t103-patch_1">
    <path d="M 0 26.711625 
 L 21.252 26.711625 
 L 21.252 0 
@@ -329,11 +329,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t117-text_1">
+  <g id="t103-text_1">
    <!-- $y_l$ -->
    <g style="fill: #1f2328" transform="translate(0 20.915625) scale(0.276 -0.276)">
     <defs>
-     <path id="t117-Cmmi10-79" d="M 538 -916 
+     <path id="t103-Cmmi10-79" d="M 538 -916 
 Q 672 -1147 1006 -1147 
 Q 1309 -1147 1531 -934 
 Q 1753 -722 1889 -420 
@@ -388,7 +388,7 @@ Q 556 -919 550 -917
 Q 544 -916 538 -916 
 z
 " transform="scale(0.015625)"/>
-     <path id="t117-Cmmi10-6c" d="M 281 519 
+     <path id="t103-Cmmi10-6c" d="M 281 519 
 Q 281 538 286 575 
 Q 291 613 295 648 
 Q 300 684 300 703 
@@ -418,16 +418,16 @@ Q 281 259 281 519
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t117-Cmmi10-79" transform="translate(0 0.8125)"/>
-    <use xlink:href="#t117-Cmmi10-6c" transform="translate(49.023438 -16.19375) scale(0.7)"/>
+    <use xlink:href="#t103-Cmmi10-79" transform="translate(0 0.8125)"/>
+    <use xlink:href="#t103-Cmmi10-6c" transform="translate(49.023438 -16.19375) scale(0.7)"/>
    </g>
   </g>
  </g>
 </svg><text x="503.341" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="109.8" lengthAdjust="spacing">: a shorter</text><text x="338" y="366" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">answer that ends properly</text><text x="338" y="396" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">wins</text><line x1="654" y1="340" x2="675" y2="340" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo1-flow)"/><rect x="680" y="270" width="270" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="698" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">DPO with LoRA</text><text x="698" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="187.0" lengthAdjust="spacing">at three values of</text><svg x="891.229" y="315.028" width="15.732" height="26.7116" viewBox="0 0 15.732 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t118-figure_1">
-  <g id="t118-patch_1">
+ <g id="t104-figure_1">
+  <g id="t104-patch_1">
    <path d="M 0 26.711625 
 L 15.732 26.711625 
 L 15.732 0 
@@ -436,11 +436,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t118-text_1">
+  <g id="t104-text_1">
    <!-- $\beta$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t118-Cmmi10-af" d="M 172 -1241 
+     <path id="t104-Cmmi10-af" d="M 172 -1241 
 Q 153 -1241 137 -1219 
 Q 122 -1197 122 -1178 
 L 1106 2778 
@@ -500,15 +500,15 @@ Q 2181 2591 2106 2553
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t118-Cmmi10-af" transform="translate(0 0.484375)"/>
+    <use xlink:href="#t104-Cmmi10-af" transform="translate(0 0.484375)"/>
    </g>
   </g>
  </g>
 </svg><line x1="954" y1="340" x2="975" y2="340" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo1-flow)"/><rect x="980" y="270" width="240" height="140" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="306" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">the loss falls</text><svg x="998" y="315.3" width="150.144" height="27.6" viewBox="0 0 150.144 27.6"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t119-figure_1">
-  <g id="t119-patch_1">
+ <g id="t105-figure_1">
+  <g id="t105-patch_1">
    <path d="M 0 27.6 
 L 150.144 27.6 
 L 150.144 0 
@@ -517,11 +517,11 @@ L 0 27.6
 z
 " style="fill: none"/>
   </g>
-  <g id="t119-text_1">
+  <g id="t105-text_1">
    <!-- $\log\pi_{\boldsymbol{\theta}}(y_w \mid x)$ -->
    <g style="fill: #1f2328" transform="translate(0 20.7) scale(0.276 -0.276)">
     <defs>
-     <path id="t119-Cmr10-6c" d="M 197 0 
+     <path id="t105-Cmr10-6c" d="M 197 0 
 L 197 225 
 Q 416 225 556 259 
 Q 697 294 697 428 
@@ -538,7 +538,7 @@ L 1644 0
 L 197 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmr10-6f" d="M 1600 -72 
+     <path id="t105-Cmr10-6f" d="M 1600 -72 
 Q 1216 -72 887 123 
 Q 559 319 368 647 
 Q 178 975 178 1363 
@@ -570,7 +570,7 @@ Q 863 503 1052 309
 Q 1241 116 1600 116 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmr10-67" d="M 178 -500 
+     <path id="t105-Cmr10-67" d="M 178 -500 
 Q 178 -272 343 -101 
 Q 509 69 738 141 
 Q 609 238 542 384 
@@ -637,7 +637,7 @@ Q 966 1331 1084 1222
 Q 1203 1113 1422 1113 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmmi10-bc" d="M 647 109 
+     <path id="t105-Cmmi10-bc" d="M 647 109 
 Q 647 144 672 213 
 Q 850 584 1004 942 
 Q 1159 1300 1282 1639 
@@ -674,7 +674,7 @@ Q 766 -72 706 -20
 Q 647 31 647 109 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-STIXGeneral-BoldItalic-3b8" d="M 3123 3251 
+     <path id="t105-STIXGeneral-BoldItalic-3b8" d="M 3123 3251 
 Q 3123 1754 2189 582 
 Q 1670 -83 966 -83 
 Q 512 -83 246 237 
@@ -701,7 +701,7 @@ Q 1242 102 1530 653
 Q 1818 1222 2080 2086 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmr10-28" d="M 1984 -1588 
+     <path id="t105-Cmr10-28" d="M 1984 -1588 
 Q 1628 -1306 1370 -942 
 Q 1113 -578 948 -165 
 Q 784 247 703 697 
@@ -727,7 +727,7 @@ L 2016 -1600
 Q 1984 -1600 1984 -1588 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmmi10-79" d="M 538 -916 
+     <path id="t105-Cmmi10-79" d="M 538 -916 
 Q 672 -1147 1006 -1147 
 Q 1309 -1147 1531 -934 
 Q 1753 -722 1889 -420 
@@ -782,7 +782,7 @@ Q 556 -919 550 -917
 Q 544 -916 538 -916 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmmi10-77" d="M 691 744 
+     <path id="t105-Cmmi10-77" d="M 691 744 
 Q 691 878 727 1053 
 Q 763 1228 806 1364 
 Q 850 1500 954 1781 
@@ -840,7 +840,7 @@ Q 1203 -72 947 129
 Q 691 331 691 744 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmsy10-6a" d="M 763 -1484 
+     <path id="t105-Cmsy10-6a" d="M 763 -1484 
 L 763 4684 
 Q 763 4734 800 4767 
 Q 838 4800 891 4800 
@@ -853,7 +853,7 @@ Q 838 -1600 800 -1567
 Q 763 -1534 763 -1484 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmmi10-78" d="M 500 184 
+     <path id="t105-Cmmi10-78" d="M 500 184 
 Q 613 97 819 97 
 Q 1019 97 1172 289 
 Q 1325 481 1381 709 
@@ -915,7 +915,7 @@ Q 813 409 723 309
 Q 634 209 500 184 
 z
 " transform="scale(0.015625)"/>
-     <path id="t119-Cmr10-29" d="M 416 -1600 
+     <path id="t105-Cmr10-29" d="M 416 -1600 
 Q 359 -1600 359 -1544 
 Q 359 -1516 372 -1503 
 Q 1466 -434 1466 1600 
@@ -937,17 +937,17 @@ L 416 -1600
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t119-Cmr10-6c"/>
-    <use xlink:href="#t119-Cmr10-6f" transform="translate(27.685547 0)"/>
-    <use xlink:href="#t119-Cmr10-67" transform="translate(77.685547 0)"/>
-    <use xlink:href="#t119-Cmmi10-bc" transform="translate(142.318001 0)"/>
-    <use xlink:href="#t119-STIXGeneral-BoldItalic-3b8" transform="translate(199.300423 -17.00625) scale(0.7)"/>
-    <use xlink:href="#t119-Cmr10-28" transform="translate(240.74776 0)"/>
-    <use xlink:href="#t119-Cmmi10-79" transform="translate(279.56612 0)"/>
-    <use xlink:href="#t119-Cmmi10-77" transform="translate(328.589557 -17.00625) scale(0.7)"/>
-    <use xlink:href="#t119-Cmsy10-6a" transform="translate(402.564557 0)"/>
-    <use xlink:href="#t119-Cmmi10-78" transform="translate(447.808698 0)"/>
-    <use xlink:href="#t119-Cmr10-29" transform="translate(504.888776 0)"/>
+    <use xlink:href="#t105-Cmr10-6c"/>
+    <use xlink:href="#t105-Cmr10-6f" transform="translate(27.685547 0)"/>
+    <use xlink:href="#t105-Cmr10-67" transform="translate(77.685547 0)"/>
+    <use xlink:href="#t105-Cmmi10-bc" transform="translate(142.318001 0)"/>
+    <use xlink:href="#t105-STIXGeneral-BoldItalic-3b8" transform="translate(199.300423 -17.00625) scale(0.7)"/>
+    <use xlink:href="#t105-Cmr10-28" transform="translate(240.74776 0)"/>
+    <use xlink:href="#t105-Cmmi10-79" transform="translate(279.56612 0)"/>
+    <use xlink:href="#t105-Cmmi10-77" transform="translate(328.589557 -17.00625) scale(0.7)"/>
+    <use xlink:href="#t105-Cmsy10-6a" transform="translate(402.564557 0)"/>
+    <use xlink:href="#t105-Cmmi10-78" transform="translate(447.808698 0)"/>
+    <use xlink:href="#t105-Cmr10-29" transform="translate(504.888776 0)"/>
    </g>
   </g>
  </g>

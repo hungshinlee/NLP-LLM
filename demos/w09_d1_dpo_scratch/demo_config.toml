@@ -1,5 +1,5 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W9 demo 1（投影片 p35 前導頁、p36 示意圖、p37「Live: demo 1 (a)」、p38–p39「Replay: demo 1 (b)」）的設定
+# W9 demo 1（投影片 p40 前導頁、p41 示意圖、p42「Live: demo 1 (a)」、p44–p45「Replay: demo 1 (b)」）的設定
 #
 # 改這個檔就能換 β 的網格、規則的門檻、取樣幾段、訓練幾步，不必動程式。
 # 模型、adapter、旁路（rank、scale、接在哪些層）讀 demo 2 的 demo_config.toml（../w09_d2_grpo_scratch/）——三個 demo 同一個 π_ref。
@@ -77,9 +77,9 @@ runs = ["beta005", "beta01", "beta05"]
 rows = ["beta005", "beta01", "beta05"]
 # replay 逐步印曲線的那一個 run。
 curve = "beta01"
-# p38 最後一欄用哪一段文字的 bits per byte。
+# p44 最後一欄用哪一段文字的 bits per byte。
 ruler_key = "wikipedia"
-# replay 第六段（p39 底下那一行）印第幾個沒看過的 prompt：0 起算；2026-12-02 彩排後定 1（What is Kefir?——第 0 題訓練前的回答本身就是錯的）。
+# replay 第六段（p45 底下那一行）印第幾個沒看過的 prompt：0 起算；2026-12-02 彩排後定 1（What is Kefir?——第 0 題訓練前的回答本身就是錯的）。
 example = 1
 
 [eval]

@@ -60,7 +60,7 @@
 | `docs/site-en.md` | Syllabus 與 Resources 引用的英文段落來源（算力帳本、四個問題、教科書、每週一篇論文、推導、工具鏈） |
 | `weeks/w01.qmd` … `w14.qmd` | ⚙︎ 每週頁面，由 `scripts/build_weeks.py` 從 private 大綱過濾產生 |
 | `_includes/*.md` | ⚙︎ 產生的片段：課程地圖、週次表、閱讀表、推導表、帳本、教科書、工具鏈 |
-| `_includes/guides/*.md`、`guides/*.qmd` | ⚙︎ 每週的中文導讀（目前有 W1–W8），從 private 正本刪掉 private 區塊後發佈；`build_weeks.py` 把它做成自己一頁 `guides/wNN.qmd`，從那一週的頁面、投影片連結的下面連過去 |
+| `_includes/guides/*.md`、`guides/*.qmd` | ⚙︎ 每週的中文導讀（目前有 W1–W9），從 private 正本刪掉 private 區塊後發佈；`build_weeks.py` 把它做成自己一頁 `guides/wNN.qmd`，從那一週的頁面、投影片連結的下面連過去 |
 | `slides/wNN.qmd`、`slides/theme.scss`、`slides/assets/` | ⚙︎ **剝除講稿**後的投影片，從 private 正本發佈 |
 | `demos/` | ⚙︎ 課堂 demo 程式、彩排紀錄與學生版 README，白名單制發佈；入口是 `demos/README.md` |
 | `handouts/*.pdf` | ⚙︎ 從 private repo 複製過來的講義 |
