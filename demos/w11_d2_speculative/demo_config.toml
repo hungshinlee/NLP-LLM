@@ -1,5 +1,5 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W11 demo 2（投影片 p45 前導頁、p46 示意圖、p47「Live: demo 2 (a)」、p49「Replay: demo 2 (b)」）的設定
+# W11 demo 2（投影片 p50 前導頁、p51 示意圖、p52「Live: demo 2 (a)」、p54「Replay: demo 2 (b)」）的設定
 #
 # 改這個檔就能換模型、換網格，不必動程式。prompt 在 prompts.toml。
 
@@ -13,7 +13,7 @@ enable_thinking = false
 # 預估的權重（target + 它的 draft）超過這個數就不載。
 memory_limit_gb = 48.0
 
-# ── (a) 五個測試的輸入（投影片 p42 的那一組）──────────────────
+# ── (a) 五個測試的輸入（投影片 p47 的那一組）──────────────────
 [live]
 p = [0.5, 0.3, 0.15, 0.05]
 q = [0.4, 0.4, 0.1, 0.1]
@@ -83,9 +83,9 @@ temperature = 0.0
 sum_min = 0.85
 sum_pq = 0.34
 wrong_redraw = [0.475, 0.345, 0.1225, 0.0575]
-# p48 的課堂練習：alpha、c → S(4)、S(8)、S(16)
+# p53 的課堂練習：alpha、c → S(4)、S(8)、S(16)
 exercise = { alpha = 0.8, c = 0.05, S4 = 2.80, S8 = 3.09, S16 = 2.72 }
-# p48 的三條曲線：alpha、c、最好的 gamma、那裡的 S
+# p53 的三條曲線：alpha、c、最好的 gamma、那裡的 S
 curves = [[0.8, 0.05, 8, 3.09], [0.8, 0.2, 4, 1.87], [0.6, 0.05, 4, 1.92]]
 # demo 1 的彩排紀錄（「驗一趟」的修正線讀它的 (b)：models.<target>.b.<B>.step_ms）
 demo1_record = "../w11_d1_two_roofs/runs/rehearsal/roofs.json"

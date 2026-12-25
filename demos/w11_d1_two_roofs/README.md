@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W11 · Demo 1 — two roofs: measuring the roofline on this machine (slides p15–p17, p25)
+# W11 · Demo 1 — two roofs: measuring the roofline on this machine (slides p18–p20, p29)
 
 A language model does two different jobs with the same forward pass. *Prefill* reads a prompt: many tokens go through the weights at once. *Decode* writes: one token per step, and every step has to bring all the weights through memory again. The roofline model says a step takes at least
 

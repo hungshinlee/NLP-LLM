@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W11 demo 1（投影片 p15 前導頁、p16 示意圖、p17「Live: demo 1 (a)」、p25「Replay: demo 1 (b), (c)」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
+# W11 demo 1（投影片 p18 前導頁、p19 示意圖、p20「Live: demo 1 (a)」、p29「Replay: demo 1 (b), (c)」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
 #
 #   ./present.sh live                 課堂 (a)：載 bf16 的模型，Enter 三次——讀一千個 token、寫 64 個、並排（之後印彩排的兩個模型）
 #   ./present.sh replay               (a) 的彩排紀錄：兩個模型的 prefill 與 decode、量到的兩片屋頂（不載模型）

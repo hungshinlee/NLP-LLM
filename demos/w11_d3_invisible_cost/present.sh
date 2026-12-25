@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W11 demo 3（投影片 p65 前導頁、p66 示意圖、p67「Replay: demo 3 (a)」、p70「Replay: demo 3 (b)」、p76「Live: demo 3 (c)」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
+# W11 demo 3（投影片 p71 前導頁、p72 示意圖、p73 demo 3 (a) 的 replay（2026-12-26 起標題是一題投票）、p76「Replay: demo 3 (b)」、p82「Live: demo 3 (c)」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
 #
 #   ./present.sh live-det             課堂 (c)：一個 prompt 單獨送兩次，再併進一個 batch 送，逐 token 對齊上色；最後印彩排的表
 #                                     （--batch 16、--mode equal、--model q4、--prompt det-zh、--fixed）

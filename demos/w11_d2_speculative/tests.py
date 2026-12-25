@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W11 demo 2 (a)：speculative_step 的五個測試（投影片 p47）。numpy 與標準函式庫，不載模型。
+"""W11 demo 2 (a)：speculative_step 的五個測試（投影片 p52）。numpy 與標準函式庫，不載模型。
 
     1  抽 n 次，輸出的經驗分布與 p 的差在取樣誤差內
     2  draft 抽的那一個被留下的比例 = sum min(p, q)

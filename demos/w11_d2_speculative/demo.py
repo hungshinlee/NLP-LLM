@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W11 demo 2：speculative decoding——十行、五個測試，再掃 gamma（投影片 p45–p47、p49）。
+"""W11 demo 2：speculative decoding——十行、五個測試，再掃 gamma（投影片 p50–p52、p54）。
 
     ./present.sh live            課堂 (a)：speculative_live.py 寫好之後跑——五個測試，Enter 一個（不載模型）
     ./present.sh live --final    寫錯了：用參考實作 speculative_final.py
@@ -750,7 +750,7 @@ def show_drafts(t: dict) -> None:
     print(f"  {GREY}c: the draft's time per token ÷ the target's.  alpha: drafts kept ÷ drafts actually checked, pooled over γ.{RESET}")
     print(f"  {GREY}Σ p·q and Σ min(p, q): from the two models' logits along the target's own text. The library keeps a draft only if the target's{RESET}")
     print(f"  {GREY}own sample is the same token, so alpha should sit near Σ p·q (a little below it if agreements come in runs: a rejection is followed{RESET}")
-    print(f"  {GREY}at once by another check). Σ min is what the rejection rule of p42 would keep. At T = 0 the two are equal.{RESET}")
+    print(f"  {GREY}at once by another check). Σ min is what the rejection rule of p47 would keep. At T = 0 the two are equal.{RESET}")
 
 
 def show_curves(t: dict) -> None:
@@ -829,7 +829,7 @@ def show_greedy(t: dict) -> None:
 
 
 CAVEAT = ("one machine, one family of models, {n} prompts written for this demo, one run per cell; thermal state and background load are not "
-          "controlled; the acceptance rule is the library's (match-only), not the rejection rule of p42.")
+          "controlled; the acceptance rule is the library's (match-only), not the rejection rule of p47.")
 
 
 def show_all(cfg: dict, rec: dict, stop: bool = True) -> None:
@@ -1071,17 +1071,17 @@ def cmd_test(args, cfg):
     check("zeros on either side: output still p, and a token with p = 0 never comes out", emp[2] == 0 and abs(emp[0] - 0.7) < 0.02, f"{emp}")
 
     banner("test — the arithmetic against the slides' numbers")
-    check("Σ min(p, q) and Σ p·q on the example of p42", abs(M.beta_min(live["p"], live["q"]) - ref["sum_min"]) < 1e-12 and abs(M.beta_match(live["p"], live["q"]) - ref["sum_pq"]) < 1e-12,
+    check("Σ min(p, q) and Σ p·q on the example of p47", abs(M.beta_min(live["p"], live["q"]) - ref["sum_min"]) < 1e-12 and abs(M.beta_match(live["p"], live["q"]) - ref["sum_pq"]) < 1e-12,
           f"{M.beta_min(live['p'], live['q']):.2f}, {M.beta_match(live['p'], live['q']):.2f}")
     w = M.wrong_redraw(live["p"], live["q"])
     check("what the wrong redraw outputs", all(abs(a - b) < 1e-12 for a, b in zip(w, ref["wrong_redraw"])) and abs(sum(w) - 1) < 1e-12, f"{[round(x, 4) for x in w]}")
     check("the residual is a distribution", abs(sum(M.residual(live["p"], live["q"])) - 1) < 1e-12, f"{[round(x, 4) for x in M.residual(live['p'], live['q'])]}")
     e = ref["exercise"]
     got = [M.speedup(g, e["alpha"], e["c"]) for g in (4, 8, 16)]
-    check("p48's exercise: S(4), S(8), S(16)", all(abs(a - b) < 0.005 for a, b in zip(got, (e["S4"], e["S8"], e["S16"]))), ", ".join(f"{x:.3f}" for x in got))
+    check("p53's exercise: S(4), S(8), S(16)", all(abs(a - b) < 0.005 for a, b in zip(got, (e["S4"], e["S8"], e["S16"]))), ", ".join(f"{x:.3f}" for x in got))
     for a, c, bg, bs in ref["curves"]:
         g, s = M.best_gamma(a, c, range(0, 17))
-        check(f"p48's curve alpha = {a}, c = {c}: best γ and S", g == bg and abs(s - bs) < 0.005, f"γ = {g}, S = {s:.3f}")
+        check(f"p53's curve alpha = {a}, c = {c}: best γ and S", g == bg and abs(s - bs) < 0.005, f"γ = {g}, S = {s:.3f}")
     check("Ω at alpha = 1 is γ + 1; kept share equals alpha at γ = 1", M.omega(5, 1.0) == 6.0 and abs(M.kept_share(1, 0.37) - 0.37) < 1e-12)
     pts = {1: 30.0, 2: 30.0, 4: 33.0, 8: 36.0, 16: 60.0}
     r = M.ratio_from(pts)

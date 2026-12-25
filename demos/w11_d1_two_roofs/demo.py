@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W11 demo 1：兩片屋頂——在這台機器上把 roofline 量出來（投影片 p15–p17、p25）。
+"""W11 demo 1：兩片屋頂——在這台機器上把 roofline 量出來（投影片 p18–p20、p29）。
 
     ./present.sh test           不載模型：算術對投影片的數；有 mlx 時另用亂數小模型驗量法（幾秒）
     ./present.sh inspect        課前：版本、機器、兩個模型的形狀與 bytes、KV 的 dtype、4-bit 檔的量化參數；
@@ -379,7 +379,7 @@ def print_prefill_row(i: dict, r: dict, ref: dict, flag: str = "") -> None:
           f"{f / ref['fmax_w3_flops_per_s']:>11.0%}   {flag}")
 
 
-PRE_HDR = f"  {'L_in':>8}{'tokens/s':>12}{'ms/token':>12}{'FLOP/s':>12}{'vs p13':>11}"
+PRE_HDR = f"  {'L_in':>8}{'tokens/s':>12}{'ms/token':>12}{'FLOP/s':>12}{'vs p17':>11}"
 DEC_HDR = f"  {'B':>8}{'tokens/s':>12}{'ms/token':>12}{'bytes/s':>12}{'of 614 GB/s':>13}"
 
 
@@ -398,7 +398,7 @@ def print_roofs(m: dict, ref: dict) -> None:
     print(f"\n  {BOLD}measured roofs{RESET}:  F_max = {BOLD}{sci(d['F_max'])} FLOP/s{RESET} (at L_in = {d['F_max_at_L']:,})"
           f"     BW_eff = {BOLD}{d['BW_eff'] / GB:.0f} GB/s{RESET}     I* = F_max / BW_eff = {BOLD}{d['I_star']:.0f} FLOP/byte{RESET}")
     print(f"  from these:      B* = {BOLD}{num(d['B_star'], 0)}{RESET} (short context)     L_c = {BOLD}{num(d['L_c'], 0)} tokens{RESET} (B → ∞)")
-    print(f"  {GREY}against the slide's inputs: F_max is {d['F_max'] / ref['fmax_w3_flops_per_s']:.2f}× p13's lower bound ({sci(ref['fmax_w3_flops_per_s'])}); "
+    print(f"  {GREY}against the slide's inputs: F_max is {d['F_max'] / ref['fmax_w3_flops_per_s']:.2f}× p17's lower bound ({sci(ref['fmax_w3_flops_per_s'])}); "
           f"BW_eff is {d['BW_eff'] / ref['bw_spec_bytes_per_s']:.0%} of the specified {ref['bw_spec_bytes_per_s'] / GB:.0f} GB/s{RESET}")
     print(f"  {GREY}strict count (embedding table not read, no LM head in prefill): F_max {sci(st['F_max'])} (×{st['F_max'] / d['F_max']:.2f}), "
           f"BW_eff {st['BW_eff'] / GB:.0f} GB/s (×{st['BW_eff'] / d['BW_eff']:.2f}), I* {st['I_star']:.0f}, B* {num(st['B_star'], 0)}, L_c {num(st['L_c'], 0)}{RESET}")

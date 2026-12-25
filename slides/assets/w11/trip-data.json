@@ -1,0 +1,89 @@
+{
+ "note": "invented for W11: ten minutes there and back, five seconds a bottle, the nearer shop, the twenty orders; everything else is computed here or copied from w11-data.json",
+ "errands": {
+  "walk_s": 600,
+  "till_s_per_bottle": 5,
+  "one_bottle": {
+   "seconds": 605,
+   "clerk_twice_as_fast_saves_s": 2.5,
+   "saves_share": 0.004132231404958678
+  },
+  "party": {
+   "bottles": 1000,
+   "seconds": 5600,
+   "till_seconds": 5000,
+   "clerk_twice_as_fast_saves_s": 2500.0,
+   "saves_share": 0.44642857142857145
+  },
+  "one_bottle_a_trip_for_1000": {
+   "seconds": 605000,
+   "days": 7.002314814814815,
+   "over_one_trip": 108.03571428571429
+  }
+ },
+ "share": {
+  "rows": [
+   {
+    "bottles": 1,
+    "walk_per_bottle": 600.0,
+    "till_per_bottle": 5,
+    "per_bottle": 605.0,
+    "walk_share": 0.9917355371900827
+   },
+   {
+    "bottles": 10,
+    "walk_per_bottle": 60.0,
+    "till_per_bottle": 5,
+    "per_bottle": 65.0,
+    "walk_share": 0.9230769230769231
+   },
+   {
+    "bottles": 120,
+    "walk_per_bottle": 5.0,
+    "till_per_bottle": 5,
+    "per_bottle": 10.0,
+    "walk_share": 0.5
+   },
+   {
+    "bottles": 1200,
+    "walk_per_bottle": 0.5,
+    "till_per_bottle": 5,
+    "per_bottle": 5.5,
+    "walk_share": 0.09090909090909091
+   }
+  ],
+  "bottles_where_till_equals_walk": 120.0
+ },
+ "near_shop": {
+  "walk_s": 168.76622828649172,
+  "walk_factor": 0.28127704714415286,
+  "bottles_where_till_equals_walk": 33.75324565729834,
+  "note": "the walk scaled by the 4-bit file's share of the bf16 bytes (w11-data.json measured.q4_vs_bf16.bytes)"
+ },
+ "orders": {
+  "people": 20,
+  "right_far_shop": 14,
+  "right_near_shop": 14,
+  "least_changed": 0,
+  "most_changed": 12
+ },
+ "bag_of_empties_s": {
+  "per_token_of_history": 0.005400833753710729,
+  "at_920": 4.96876705341387,
+  "at_4096": 22.121815055199146,
+  "at_32768": 176.97452044159317,
+  "note": "the walk made longer by one friend's bag: WALK x M_KV(L) / (N b_w); equals the till's 5 s near L_c"
+ },
+ "machine": {
+  "src": "W11 demo 1 (a), roofs.json (2026-11-27): Qwen/Qwen3-8B bf16 — a 1,024-token prefill and a batch-1 decode from the same run",
+  "ms_per_token_written": 29.862302078981884,
+  "ms_per_token_read": 0.2438949384213629,
+  "ratio": 122.43920383206374,
+  "I_star": 124.62455685622025,
+  "B_star_bf16": 124.62455685622025,
+  "B_star_4bit": 35.050656615811945,
+  "L_c": 920.9895665420183,
+  "read_1k_s": 0.2438949384213629,
+  "write_1k_s": 29.862302078981884
+ }
+}

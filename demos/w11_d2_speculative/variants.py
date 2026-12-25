@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W11 demo 2 (a)：測試 3 與測試 4 用的另外兩種寫法（投影片 p47）。課堂上不寫，直接用。"""
+"""W11 demo 2 (a)：測試 3 與測試 4 用的另外兩種寫法（投影片 p52）。課堂上不寫，直接用。"""
 from __future__ import annotations
 
 

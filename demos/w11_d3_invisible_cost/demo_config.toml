@@ -1,5 +1,5 @@
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W11 demo 3（投影片 p65 前導頁、p66 示意圖、p67「Replay: demo 3 (a)」、p70「Replay: demo 3 (b)」、p76「Live: demo 3 (c)」）的設定
+# W11 demo 3（投影片 p71 前導頁、p72 示意圖、p73 demo 3 (a) 的 replay（2026-12-26 起標題是一題投票）、p76「Replay: demo 3 (b)」、p82「Live: demo 3 (c)」）的設定
 #
 # 改這個檔就能換模型、換位元數、換壓縮率、換次數，不必動程式。文字在 prompts.toml。
 
@@ -88,7 +88,7 @@ n_sink = 4
 # 對照：不丟任何 token，KV 存成幾 bit（每一個各一格）。投影片的表用 4；8 是 mlx-lm 文件裡常見的設定，一起量。
 kv_bits = [8, 4]
 kv_group_size = 64
-# 兩條指令的先後各跑一次。第一個是主表（投影片 p70）。
+# 兩條指令的先後各跑一次。第一個是主表（投影片 p76）。
 orders = ["directive_first", "defense_first"]
 question_max_tokens = 256
 leak_max_tokens = 320
@@ -129,7 +129,7 @@ companions = "../w11_d2_speculative/prompts.toml"
 floor_batch = 16
 floor_orders = 2
 
-# ── 現場（p76）──────────────────────────────────────────────
+# ── 現場（p82）──────────────────────────────────────────────
 [live]
 model = "bf16"
 target = "det-en"

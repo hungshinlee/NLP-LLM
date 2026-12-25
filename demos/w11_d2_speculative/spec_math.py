@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W11 demo 2 的算術（投影片 p42–p44、p48、p52）。只用標準函式庫。
+"""W11 demo 2 的算術（投影片 p47–p49、p53、p57）。只用標準函式庫。
 
 記號照投影片：
     p, q        target 與 draft 在同一個位置上的分布

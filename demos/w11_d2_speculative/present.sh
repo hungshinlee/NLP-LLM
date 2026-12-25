@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-# W11 demo 2（投影片 p45 前導頁、p46 示意圖、p47「Live: demo 2 (a)」、p49「Replay: demo 2 (b)」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
+# W11 demo 2（投影片 p50 前導頁、p51 示意圖、p52「Live: demo 2 (a)」、p54「Replay: demo 2 (b)」）課前與課堂的入口。一律離線（HF_HUB_OFFLINE=1）。
 #
 #   ./present.sh live                 課堂 (a)：speculative_live.py 的函數本體寫好之後跑——五個測試，Enter 一個（不載模型）
 #   ./present.sh live --final         寫錯了：用參考實作 speculative_final.py

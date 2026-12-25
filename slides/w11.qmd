@@ -45,6 +45,60 @@ format:
           </script>
 ---
 
+## Two errands to the same shop
+
+{{< include assets/w11/trip-look.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.ask}
+The same shop, the same clerk, the same stairs. **Why did a faster clerk matter so much for one errand, and hardly at all for the other?**
+:::
+:::
+
+::: {.footer}
+made-up numbers: ten minutes there and back, five seconds a bottle · trip-data.json
+:::
+
+## Count it: everyone shares the walk, nobody shares the till
+
+{{< include assets/w11/trip-count.inline.qmd >}}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+**3, you can't tell.** Fourteen and fourteen are two counts, not two lists. As many as twelve of the twenty may have changed sides.
+:::
+:::
+
+::: {.footer}
+the same made-up numbers · 120 = 600 ÷ 5 · trip-data.json
+:::
+
+## Swap the words: the walk → memory, the till → arithmetic
+
+| going for drinks | a model | its name today |
+|:---|:---|:---|
+| the walk: 10 minutes, whatever you buy | fetching all the weights, once per run | **memory bandwidth** |
+| the till: 5 seconds a bottle | the multiply-adds for one token | **peak compute** |
+| 1,000 bottles in one trip | reading a 1,000-token prompt in one run | **prefill** |
+| one bottle a trip, each order after the last | writing: one token per run | **decode** |
+| one trip for sixteen friends | sixteen users' next tokens in one run | a **batch** of 16 |
+| 120 bottles: walk and till take equally long | where the two limits meet | the **ridge** |
+| the near shop: quicker, but "something close" | the same model in fewer bits | **quantization** |
+
+: {tbl-colwidths="[40,38,22]"}
+
+::: {.fragment}
+**Where a trip for drinks stops being like a model:**
+
+- you walk, then you pay; a machine fetches and multiplies at once, and waits for the slower (p15)
+- each friend also hands you a bag of their own empties: it cannot be pooled, and it grows (p27)
+- one sip tells you if a drink is the one you ordered; a model's answers have to be measured (p73)
+:::
+
+::: {.footer}
+the walk and the till, measured on this machine: p20 · W10 p49: who shares the trip
+:::
+
 # Reading a thousand tokens takes under a second. Writing a thousand takes half a minute. Why? {.section-title}
 
 ## Where we are: week 11 of 14
@@ -65,30 +119,31 @@ format:
 W10 p49, p86, p90 · W3 p46–p47 — no new numbers
 :::
 
-## Today's route: two halves, seven questions
+## Today's route: three whys, and four more stops
 
-{{< include assets/w11/problem-map.inline.qmd >}}
+{{< include assets/w11/route.inline.qmd >}}
 
-::: {.fragment fragment-index=3}
-::: {.claim}
-**Reading is limited by arithmetic; writing, by how fast bytes leave memory.** Every speed-up of 2023–2026 moves fewer bytes per token — and each one either costs nothing, costs precision, or costs something the usual metric does not show.
-:::
+::: {.small}
+A slide tagged **Advanced** goes one level deeper. None of the three whys depends on it.
 :::
 
 ::: {.footer}
-half-time: p37 · board: p13, p20, p33–p34, p43, p59, p68, p74 · live: p17, p47, p76
+Why 1: p12 · why 2: p22 · half-time: p41 · why 3: p70 · votes: p13, p23, p43, p61, p73
 :::
 
-## What you should be able to do by the end of today
+## What you should be able to say by the end of today
 
-1. **Define arithmetic intensity and the ridge point**; write $t \ge \max(\text{bytes}/\text{BW},\ \text{FLOPs}/F_{\max})$; place prefill and decode on the roofline
-2. **Write the intensity of one decode step, $I(B, L, \gamma)$**; name the method behind each of its four knobs; derive the two boundaries $B^{*}$ and $L_c$
-3. **Say what each of four serving ideas solves** — continuous batching, PagedAttention, chunked prefill, splitting prefill from decode — and restate the paging argument
-4. **Prove in three lines** that speculative sampling returns exactly the target's distribution; give the acceptance rate
-5. **Derive the speed-up and the best draft length**; say where the formula's assumption fails, and why a long context reverses "useless at large batch"
-6. **Explain what weight quantization saves** (bytes, not FLOPs), how one outlier costs bits, and which formats need hardware
-7. **Give three failures the usual metric does not show**, and the measurement that reveals each; explain why temperature 0 is not deterministic
-8. **Place LoRA, MoE, quantization, KV compression and distillation in one table** by what each reduces
+**The three whys**
+
+1. Why one model on one machine **reads 1,000 tokens in a quarter of a second and takes half a minute to write them**
+2. Why, on the same machine, writing for **several users in one step** comes out several times faster — and where that ends
+3. Why a compressed model with **the same score to three digits** still cannot be called the same model
+
+**What follows**
+
+4. How users who arrive one at a time end up in one step, and **what a service counts as success**
+5. Why a small model may **guess ahead** for a large one, what that does to the output, and when it is worth doing
+6. What storing a weight in **fewer bits** saves and what it does not — and which of five ways of being "smaller" changes which cost
 
 ## One question before we start — two numbers, one kind of forward pass
 
@@ -98,7 +153,7 @@ On this machine an 8B model **reads** a 1,000-token prompt in about **0.25 s**. 
 
 - write down **one guess** — and what your guess predicts if the chip's arithmetic became twice as fast
 - then: what if only its **memory** became faster, and the arithmetic stayed the same?
-- keep the two predictions: p14 checks them against a real pair of chips
+- keep the two predictions: p13 checks them against a real pair of chips
 
 ::: {.footer}
 Qwen3-8B, bf16, one run: 4,100 tokens/s reading, 33.5 writing · demo 1 (a), rehearsed 2026-11-27
@@ -114,7 +169,7 @@ Qwen3-8B, bf16, one run: 4,100 tokens/s reading, 33.5 writing · demo 1 (a), reh
 | $B$ | sequences decoded together in one step: **the batch** (last week's $k$ chains in one batch) |
 | $b_{\text{w}}$ · $b_{\text{kv}}$ · $P$ | bytes per **weight** (bf16: 2) · bytes per **KV element** · bits per weight after quantization (W7) |
 | $M_{\text{KV}}(L)$ | W3's KV-cache size for one sequence at context length $L$ |
-| $p$ · $q$ | in part 4 only: the next-token distributions of the **target** model and of the **draft** model |
+| $p$ · $q$ | from p43 to p59 only: the next-token distributions of the **target** model and of the **draft** model |
 | $\gamma$ · $\beta$, $\alpha$ · $c$ | tokens drafted per round · the chance one draft is accepted, and its average · draft step time over target step time |
 | $n_{10}$, $n_{01}$ | answers that went right → wrong, and wrong → right |
 :::
@@ -123,11 +178,38 @@ Qwen3-8B, bf16, one run: 4,100 tokens/s reading, 33.5 writing · demo 1 (a), reh
 the ledger's $b$ splits into $b_{\text{w}}$ and $b_{\text{kv}}$ today · $p$, $q$ are not last week's
 :::
 
-# Is a token's time spent computing, or moving? {.section-title}
+# Why 1: one model, one machine. Is a token's time spent computing, or moving? {.section-title}
 
-## A factory: a warehouse, a conveyor belt, a workbench
+## Vote: “The new chip reads a prompt three to four times faster. So it also writes three to four times faster”
 
-{{< include assets/w11/factory.inline.qmd >}}
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** It writes about a quarter faster. From the M4 to the M5, memory bandwidth went from 120 to 153 GB/s: $1.28\times$.
+:::
+
+::: {.fragment}
+| Model, as run with MLX | first token arrives | each later token |
+|:---|---:|---:|
+| Qwen3-1.7B, bf16 | $3.57\times$ sooner | $1.27\times$ faster |
+| Qwen3-8B, bf16 | $3.62\times$ | $1.24\times$ |
+| Qwen3-8B, 4-bit | $3.97\times$ | $1.24\times$ |
+| Qwen3-14B, 4-bit | $4.06\times$ | $1.19\times$ |
+| gpt-oss-20b, MXFP4 | $3.33\times$ | $1.24\times$ |
+| Qwen3-30B-A3B, 4-bit | $3.52\times$ | $1.25\times$ |
+
+: {tbl-colwidths="[44,28,28]"}
+:::
+
+::: {.footer}
+Why 1 · Apple ML Research blog, 2025-11-19: not a paper · the base M5, not this machine
+:::
+
+## One run of the network: a trip to memory, and the arithmetic
+
+{{< include assets/w11/pass.inline.qmd >}}
 
 ::: {.fragment fragment-index=2}
 ::: {.claim}
@@ -135,8 +217,12 @@ the ledger's $b$ splits into $b_{\text{w}}$ and $b_{\text{kv}}$ today · $p$, $q
 :::
 :::
 
+::: {.firstpic}
+**Think of it this way first:** while a model writes, the arithmetic takes no time at all: a token's time is the trip to memory. p25 corrects this.
+:::
+
 ::: {.footer}
-a metaphor for today · where it fails: p12, p55, p36
+p4's walk and till under their real names · measured on this machine: p20
 :::
 
 ## Arithmetic intensity, and a roof in two pieces
@@ -146,7 +232,7 @@ $$I = \frac{\text{FLOPs done}}{\text{bytes moved}}, \qquad I^{*} = \frac{F_{\max
 {{< include assets/w11/roof.inline.qmd >}}
 
 ::: {.footer}
-Williams, Waterman & Patterson, *CACM* 2009: the roofline model · the numbers: p13
+Williams, Waterman & Patterson, *CACM* 2009: the roofline model · the numbers: p17
 :::
 
 ## Prefill and decode are two points on it
@@ -182,35 +268,12 @@ $$I^{*} = \frac{F_{\max}}{\text{BW}} \;\gtrsim\; \frac{6.0 \times 10^{13}\ \text
 BW: Apple's press release, a specification · $F_{\max}$: W3 demo 2, counting $2N$ FLOPs per token
 :::
 
-## A natural experiment: the same models on a faster chip
-
-| Model, as run with MLX | first token arrives | each later token |
-|:---|---:|---:|
-| Qwen3-1.7B, bf16 | $3.57\times$ sooner | $1.27\times$ faster |
-| Qwen3-8B, bf16 | $3.62\times$ | $1.24\times$ |
-| Qwen3-8B, 4-bit | $3.97\times$ | $1.24\times$ |
-| Qwen3-14B, 4-bit | $4.06\times$ | $1.19\times$ |
-| gpt-oss-20b, MXFP4 | $3.33\times$ | $1.24\times$ |
-| Qwen3-30B-A3B, 4-bit | $3.52\times$ | $1.25\times$ |
-
-: {tbl-colwidths="[44,28,28]"}
-
-::: {.fragment}
-::: {.claim}
-**From the M4 to the M5, memory bandwidth went from 120 to 153 GB/s: $1.28\times$.** Writing sped up by the bandwidth. Reading sped up by the arithmetic.
-:::
-:::
-
-::: {.footer}
-Apple ML Research blog, 2025-11-19 — not a paper; the base M5, not this machine
-:::
-
 ## Before Demo 1: measure the two roofs on this machine
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | Everything on p13 mixed a vendor's specification with a number borrowed from W3. One model, one run, both roofs: then every later prediction uses measured numbers. |
+| **Why** | Everything on p17 mixed a vendor's specification with a number borrowed from W3. One model, one run, both roofs: then every later prediction uses measured numbers. |
 | **What runs** | Qwen3-8B, bf16 and 4-bit. **(a)** prefill at several prompt lengths; decode at $B = 1$. **(b)** decode at $B = 1 \dots 128$, short context. **(c)** decode after a long prefill. Two numbers live; the curves from rehearsal. |
 | **Watch for** | In (a): how far the two numbers are apart, per token. In (b): where the line stops being straight — and which of the two lines bends first. |
 :::
@@ -238,7 +301,7 @@ Before the numbers appear: per token, how many times slower is writing than read
 :::
 
 ::: {.fragment}
-| Qwen3-8B | tokens per second | converted | against p13 |
+| Qwen3-8B | tokens per second | converted | against p17 |
 |:---|---:|---:|---:|
 | **prefill**, 1,000 tokens, bf16 | 4,100 | $6.8 \times 10^{13}$ FLOPs/s | $1.14\times$ its $F_{\max}$ |
 | **decode**, 64 tokens, $B = 1$, bf16 | 33.5 | 549 GB/s | 89% of 614 GB/s |
@@ -266,7 +329,31 @@ This machine has room for the bf16 model almost four times over. At batch 1 it s
 Misconception 2 · W3 p36 planted it; W3 p46 gave the formula
 :::
 
-# Decode sits two orders of magnitude left of the ridge. What moves it right? {.section-title}
+# Why 2: the machine does not change. Why is one step for several users so much faster? {.section-title}
+
+## Vote: “While a model writes, its arithmetic units are mostly waiting. So adding more users to each step is free”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment}
+**It depends on how many.** Up to eight users it is nearly free: each still gets 31 tokens a second. At sixteen, each gets 18.
+:::
+
+::: {.fragment}
+| users in one step, $B$ | tokens/s, all of them | against one user | each user's own speed |
+|---:|---:|---:|---:|
+| 1 | 33.0 | $1.0\times$ | 33.0 tokens/s |
+| 8 | 245 | $7.4\times$ | 30.7 tokens/s |
+| 16 | 293 | $8.9\times$ | 18.3 tokens/s |
+
+: {tbl-colwidths="[22,28,22,28]"}
+:::
+
+::: {.footer}
+Why 2 · demo 1 (b), rehearsed 2026-11-27: Qwen3-8B, bf16, short context, greedy
+:::
 
 ## On the board: the intensity of one decode step
 
@@ -279,7 +366,7 @@ $$I(B, L, \gamma) \;=\; \frac{B\,(\gamma + 1)\,\big(2N + 4\,n_{\text{layer}}\,L\
 - **$\gamma$** — positions checked in one pass beyond the first. **Speculative decoding**: the top grows, the bottom does not
 
 ::: {.small}
-Check, $B = 1$, $\gamma = 0$, $L = 1{,}024$: $\;(16.38 + 0.60) \times 10^{9}$ FLOPs over $(16.38 + 0.15) \times 10^{9}$ bytes: $\;I = 1.03$ (p12's dot)
+Check, $B = 1$, $\gamma = 0$, $L = 1{,}024$: $\;(16.38 + 0.60) \times 10^{9}$ FLOPs over $(16.38 + 0.15) \times 10^{9}$ bytes: $\;I = 1.03$ (p16's dot)
 :::
 :::
 
@@ -290,39 +377,35 @@ our derivation, on W3 p46's bookkeeping · FLOPs above, bytes below · $\gamma =
 ## Knob one, the batch: where the roof bends
 
 ::: {.ask}
-Sixteen sequences decoded together instead of one: how many times the total tokens per second — $16\times$, $8\times$, $2\times$?
+By the roof, how many users fill the arithmetic: about 16, 125, or 1,000?
 :::
 
 {{< include assets/w11/batch.inline.qmd >}}
 
-::: {.fragment fragment-index=3}
-$$\text{short context: } I \approx \frac{2B}{b_{\text{w}}} = I^{*} \;\Longrightarrow\; B^{*} = \frac{I^{*}\,b_{\text{w}}}{2} \approx 125\ \text{(bf16)},\quad 35\ \text{(4-bit)}$$
+::: {.fragment fragment-index=4}
+Short context: $I \approx 2B/b_{\text{w}} = I^{*} \;\Longrightarrow\; B^{*} = I^{*}\,b_{\text{w}}/2 \approx 125$ (bf16), $35$ (4-bit)
+:::
+
+::: {.firstpic}
+**Think of it this way first:** one more user in a step adds nothing to the trip. p27 corrects this.
 :::
 
 ::: {.footer}
-the lines are upper bounds from the two roofs measured in demo 1 (a) · points: demo 1 (b)
+corrects p14: past $B^{*}$ the arithmetic is the limit · lines: bounds from demo 1 (a) · points: demo 1 (b)
 :::
 
-## "Decode is memory-bound, so batching is free"
+## Three ceilings on a batch
 
-| batch $B$ | tokens/s, all sequences | against $B = 1$ | each sequence's own speed |
-|---:|---:|---:|---:|
-| 1 | 33.0 | $1.0\times$ | 33.0 tokens/s |
-| 8 | 245 | $7.4\times$ | 30.7 tokens/s |
-| 16 | 293 | $8.9\times$ | 18.3 tokens/s |
-
-: {tbl-colwidths="[16,30,24,30]"}
-
-- **compute** — past $B^{*}$ the bench is full; and the kernels may stop keeping up long before that
-- **the KV** — each sequence brings its own cache, and nobody shares it (next slide)
-- **latency** — every sequence in the batch waits for the whole step
+- **compute** — past $B^{*}$ the arithmetic units are full; and the kernels may stop keeping up long before that: here at 16, not at 125
+- **the KV cache** — each sequence brings its own, and nobody shares it (next slide)
+- **latency** — every sequence in the batch waits for the whole step: 30 ms a token alone, 55 ms among sixteen
 
 ::: {.claim}
 "Memory-bound" is not a property of decoding. It is a property of **an operating point**: this $B$, this $L$, this $b_{\text{w}}$, this machine.
 :::
 
 ::: {.footer}
-Misconception 3 · demo 1 (b), rehearsed 2026-11-27: bf16, short context, greedy
+Misconception 3: "decode is memory-bound, so batching is free" · voted on at p23 · demo 1 (b)
 :::
 
 ## The second boundary: a long context cannot be batched away
@@ -334,7 +417,7 @@ $$\lim_{B \to \infty} I = \frac{2N}{M_{\text{KV}}(L)} + \frac{2\,n_{\text{head}}
 :::
 
 ::: {.footer}
-Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p52 · W5 p63 · W10 p49
+corrects p25 · Misconception 4: "long context is slow because of $O(L^{2})$" · W3 p52 · W5 p63
 :::
 
 ## Five ways to shrink the KV — and the factor each one changes
@@ -379,7 +462,7 @@ Two predictions to check: the line bends near $B^{*}$; past $L_c$ a larger batch
 Demo 1 (b), (c) · rehearsed 2026-11-27, median of three runs · "—": not run
 :::
 
-## MoE in the same formula: the union of experts
+## MoE in the same formula: the union of experts {.advanced}
 
 - **MoE** (W6): one token uses $N_{\text{active}}$ of the $N_{\text{total}}$ parameters, so the top becomes $2N_{\text{active}}$
 - but a batch of tokens uses **different experts**: the bytes moved are the **union** — between $N_{\text{active}}\,b_{\text{w}}$ and $N_{\text{total}}\,b_{\text{w}}$
@@ -393,7 +476,7 @@ Demo 1 (b), (c) · rehearsed 2026-11-27, median of three runs · "—": not run
 : {tbl-colwidths="[50,10,10,10,10,10]"}
 
 ::: {.claim}
-The formula assumed that every byte is moved once and the belt runs full. **On MoE models that assumption is the thing to check.**
+The formula assumed that every byte is moved once and that memory delivers at full bandwidth. **On MoE models that assumption is the thing to check.**
 :::
 
 ::: {.footer}
@@ -411,7 +494,7 @@ our arithmetic; the table is a toy (uniform routing) · Ranjan et al., NeurIPS 2
 :::
 
 ::: {.footer}
-Misconception 5: "LoRA, MoE, quantization, distillation all shrink the model" · table: p80
+Misconception 5: "LoRA, MoE, quantization, distillation all shrink the model" · table: p86
 :::
 
 # The batch is the biggest knob. Users arrive one at a time — where does it come from? {.section-title}
@@ -435,16 +518,16 @@ A larger batch improves the machine's number and worsens each user's. **Every de
 goodput: Zhong et al., *DistServe*, OSDI 2024 · SLO: the latency targets a service promises
 :::
 
-## At a glance: the serving engine
+## At a glance: one model, many users, a new batch at every step (the serving engine)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | No single acronym: an inference **serving engine**. The open reference point is **vLLM**, from Kwon et al., *Efficient Memory Management for LLM Serving with PagedAttention*, SOSP 2023. |
 | **The question** | Requests arrive at any time, with any length, and finish at any time. How does one model serve them all, in batches, within the latency targets? |
 | **The idea** | Three parts around an unchanged model: a **scheduler** that re-forms the batch at every step; a **block manager** that pages the KV cache; an **engine** that runs one forward pass per step. |
 | **What it added** | Nothing to the model: **not one weight changes**. It decides who shares a step, and where each sequence's KV lives. |
-| **What it leaves open** | One long prompt stalling everyone (p35); two phases that want different machines (p36); and every saving that *does* touch the model — the second half. |
+| **What it leaves open** | One long prompt stalling everyone (p39); two phases that want different machines (p40); and every saving that *does* touch the model — the second half. |
+| **Its name** | No single acronym: an inference **serving engine**. The open reference point is **vLLM**, from Kwon et al., *Efficient Memory Management for LLM Serving with PagedAttention*, SOSP 2023. |
 :::
 
 ::: {.footer}
@@ -506,7 +589,7 @@ Kwon et al., SOSP 2023: §1 and Fig. 2 (the percentages), Fig. 3 (the three wast
 Misconception 6 · block: 16 tokens (§7.2) · the paged kernel: 20–26% slower (§7.1)
 :::
 
-## Chunked prefill: one long prompt must not stall everyone
+## Chunked prefill: one long prompt must not stall everyone {.advanced}
 
 - a prefill of $L_{\text{in}}$ tokens takes about $2NL_{\text{in}}/F_{\max}$ seconds — on this machine, **17 s for 32k tokens** (W3) — and it is **one step of the batch**: everyone already writing waits for all of it
 
@@ -524,7 +607,7 @@ The long prompt takes slightly longer to read. Nobody else's next token arrives 
 Agrawal et al., *Sarathi-Serve*, OSDI 2024 · 17.1 s: W3 demo 2, Llama 3.1 8B 4-bit
 :::
 
-## Two phases, two machines — and a KV cache worth keeping
+## Two phases, two machines — and a KV cache worth keeping {.advanced}
 
 | | prefill | decode |
 |:---|:---|:---|
@@ -550,25 +633,49 @@ Splitwise: ISCA 2024 · DistServe: OSDI 2024 ($7.4\times$: its abstract) · Moon
 ![](assets/w11/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-So far: **where** a token's time goes, and the one knob a serving system turns without touching the model — the batch. From here: the knobs that change its output or its weights — **and what each one costs.**
+So far: **where** a token's time goes, why one trip for many users is the big saving, and who puts those users together. From here: the savings that change the model's output or its weights — **and what each one costs.**
 :::
 
 ::: {.footer}
-p5's route · first half: p9–p36 · second half: p38–p81
+p8's route · first half: p12–p40 · second half: p42–p87
 :::
 
 # Can a speed-up change how tokens are produced — and nothing about which tokens? {.section-title}
 
-## At a glance: speculative decoding
+## Vote: “A small model drafts, the large one only checks: faster — and each text exactly as likely as if the large model wrote alone”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** Not "about the same": exactly the same probabilities, by a proof of three lines (p48).
+:::
+
+::: {.fragment}
+| the next token is… | A | B | C | D |
+|:---|---:|---:|---:|---:|
+| the large model's own probabilities | 0.50 | 0.30 | 0.15 | 0.05 |
+| the small model's guess | 0.40 | 0.40 | 0.10 | 0.10 |
+| what came out of 200,000 draft-then-check draws | 0.4999 | 0.2995 | 0.1511 | 0.0495 |
+
+: {tbl-colwidths="[52,12,12,12,12]"}
+:::
+
+::: {.footer}
+two made-up distributions · the draws: demo 2 (a), rehearsed 2026-11-27 · the checking rule: p47
+:::
+
+## At a glance: a small model guesses ahead, the large one checks in one pass (speculative decoding)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Speculative decoding**, with its sampling rule, *speculative sampling*: Leviathan, Kalman & Matias, ICML 2023 (oral). The same idea appeared independently in Chen et al., 2023 — a preprint. |
 | **The question** | A decode step leaves the arithmetic units idle. Can one pass of the large model settle **more than one token** — without changing what it would have written? |
 | **The idea** | A small **draft** model writes $\gamma$ tokens. The large **target** model scores all of them in **one pass**. An acceptance rule keeps a prefix of the drafts and corrects the first one it rejects. |
 | **What it added** | A theorem, not a heuristic: the output is distributed **exactly** as the target's own samples. No retraining, no change to either model. |
-| **What it leaves open** | How often drafts are kept, and the best $\gamma$ (p44, p48); when it stops paying (p52); whether an implementation keeps the promise (p54). |
+| **What it leaves open** | How often drafts are kept, and the best $\gamma$ (p49, p53); when it stops paying (p57); whether an implementation keeps the promise (p59). |
+| **Its name** | **Speculative decoding**, with its sampling rule, *speculative sampling*: Leviathan, Kalman & Matias, ICML 2023 (oral). The same idea appeared independently in Chen et al., 2023 — a preprint. |
 :::
 
 ::: {.footer}
@@ -586,7 +693,7 @@ Leviathan et al., arXiv:2211.17192 — this week's reading · Chen et al. 2023: 
 :::
 
 ::: {.footer}
-a sketch of Leviathan et al., Algorithm 1 · the acceptance rule itself: p42
+a sketch of Leviathan et al., Algorithm 1 · the acceptance rule itself: p47
 :::
 
 ## Where the draft comes from: training and use
@@ -625,7 +732,7 @@ $$\Pr[\text{output} = x'] \;=\; \min(p, q) + \max(0,\ p - q) \;=\; p(x')$$
 
 ::: {.fragment}
 ::: {.small}
-On p42's numbers — token 1: $\;0.4 + 0.15 \times \tfrac{0.10}{0.15} = 0.5$ · token 2: $\;0.3 + 0.15 \times 0 = 0.3$. Each is $p$.
+On p47's numbers — token 1: $\;0.4 + 0.15 \times \tfrac{0.10}{0.15} = 0.5$ · token 2: $\;0.3 + 0.15 \times 0 = 0.3$. Each is $p$.
 :::
 :::
 
@@ -637,7 +744,7 @@ Misconception 7: "speculative decoding is an approximation" · Leviathan et al.,
 
 $$\beta \;=\; \sum_{x}\min\!\big(p(x),\ q(x)\big) \;=\; 1 - \tfrac{1}{2}\sum_{x}\big|\,p(x) - q(x)\,\big|, \qquad \alpha = \mathbb{E}[\beta]$$
 
-| Rule | A draft token is kept with probability | On the example of p42 |
+| Rule | A draft token is kept with probability | On the example of p47 |
 |:---|:---|---:|
 | **speculative sampling** (Leviathan et al.) | $\sum_x \min(p, q)$ | 0.85 |
 | **match-only**: the target samples too; keep the draft if the two agree | $\sum_x p(x)\,q(x)$ | 0.34 |
@@ -744,10 +851,10 @@ Demo 2 (b) · rehearsed 2026-11-27 · $\alpha$: share of checked drafts kept · 
 Demo 2 (b) · dashed: Theorem 3.8 with each draft's measured $\alpha$ and $c$
 :::
 
-## Why it pays: the verification rides on an idle bench
+## Why it pays: the check rides on a trip already made
 
 - verifying $\gamma + 1$ positions moves **the same bytes** as decoding one token: the weights once, this sequence's KV once
-- the extra arithmetic uses compute that was **waiting for the belt** anyway
+- the extra arithmetic uses compute that was **waiting for memory** anyway
 - so the bill in FLOPs goes **up**, and the time goes **down**
 
 | at $\alpha = 0.8$, draft cost $\hat{c} = 0.05$ | $\gamma = 1$ | $\gamma = 4$ | $\gamma = 8$ |
@@ -765,12 +872,12 @@ Speculative decoding **buys time with compute that decoding was not using.** Tha
 Leviathan et al., §3.4 and Theorem 3.11 · both rows computed from their formulas
 :::
 
-## When it stops paying — and when it pays more
+## When it stops paying — and when it pays more {.advanced}
 
 $$S \;=\; \frac{\Omega(\gamma, \alpha)}{\gamma\,\dfrac{T_D}{T_T} + \dfrac{T_V(\gamma)}{T_T}} \qquad \begin{aligned} &\text{bandwidth-bound:}\ \ T_V(\gamma)/T_T \approx 1 \\ &\text{compute-bound:}\ \ T_V(\gamma)/T_T \to \gamma + 1 \end{aligned}$$
 
-- **short context, large batch**: the bench is already full. Verification costs $\gamma + 1$ steps, and $S < 1$ — at $\alpha = 0.8$: 0.88, 0.79, 0.65 for $\gamma$ = 1, 2, 4. Slower than not doing it
-- **long context**: each sequence's KV keeps the target on the slope at any batch (p23). MagicDec: **up to $2.51\times$** at batch sizes 32–256
+- **short context, large batch**: the arithmetic units are already full. Verification costs $\gamma + 1$ steps, and $S < 1$ — at $\alpha = 0.8$: 0.88, 0.79, 0.65 for $\gamma$ = 1, 2, 4. Slower than not doing it
+- **long context**: each sequence's KV keeps the target on the slope at any batch (p27). MagicDec: **up to $2.51\times$** at batch sizes 32–256
 - **a poor draft**: nothing pays in either regime
 
 ::: {.claim}
@@ -781,7 +888,7 @@ $$S \;=\; \frac{\Omega(\gamma, \alpha)}{\gamma\,\dfrac{T_D}{T_T} + \dfrac{T_V(\g
 Misconception 8 · MagicDec, ICLR 2025: Eq. (2) · Su et al., a preprint · SPEED-Bench, ICML 2026
 :::
 
-## The draft can be a head, or the target itself
+## The draft can be a head, or the target itself {.advanced}
 
 | | The draft is | Trained? |
 |:---|:---|:---|
@@ -804,7 +911,7 @@ Misconception 9: "middle layers can be removed, so they are redundant" · W4 p45
 
 - **batched speculative decoding**: each sequence accepts a different number of drafts. Position ids, attention masks and the KV cache must all be realigned — the "ragged tensor" problem
 - Zhang et al. (Findings of EMNLP 2026): several widely used batched implementations **silently produce corrupted output** — invisible when only throughput is measured
-- **MoE targets**: the prediction from expert saturation does not hold for fine-grained models (Ranjan et al., NeurIPS 2026)
+- **MoE targets**: tokens in a batch use different experts, so less of each trip is shared; newer fine-grained models do not follow the simple prediction (Ranjan et al., NeurIPS 2026)
 - **the draft is a model of some language**: in demo 2, $\alpha$ was 0.84 on code, 0.72 on English, 0.63 on Traditional Chinese, 0.54 on Taiwanese prompts — **our measurement, one model pair; no literature to cite**
 
 ::: {.claim}
@@ -817,16 +924,40 @@ Zhang et al., arXiv:2510.22876 · Ranjan et al., arXiv:2610.38981 · both read a
 
 # Willing to let the output change a little? Then store fewer bits {.section-title}
 
-## At a glance: post-training quantization (PTQ)
+## Vote: “Stored in 4 bits a weight instead of 16, the model writes three times faster — because 4-bit multiplications are cheaper”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Not one multiplication got cheaper: the weights are stored in 4 bits and multiplied in 16. It writes faster because each step fetches fewer bytes.
+:::
+
+::: {.fragment}
+| Qwen3-8B on this machine | 16 bits a weight | 4 bits a weight | 4 against 16 |
+|:---|---:|---:|---:|
+| weights fetched in each step | 16.4 GB | 4.6 GB | $0.28\times$ |
+| **writing**, tokens per second | 33.5 | 104 | $3.1\times$ |
+| **reading** a prompt, tokens per second | 4,100 | 2,223 | $0.54\times$ |
+
+: {tbl-colwidths="[43,20,20,17]"}
+:::
+
+::: {.footer}
+demo 1 (a), p20: rehearsed 2026-11-27 · "4 bits" is 4.5 with the per-group scales (p64)
+:::
+
+## At a glance: store each trained weight in fewer bits, with no more training (post-training quantization)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Post-training quantization (PTQ)**: store each trained weight in fewer bits, without training again. Two reference methods: **GPTQ** (Frantar et al., ICLR 2023) and **AWQ**, activation-aware weight quantization (Lin et al., MLSys 2024). |
 | **The question** | Decode moves $N\,b_{\text{w}}$ bytes per step. Can $b_{\text{w}}$ fall from 2 bytes to about half a byte — and the model still behave? |
 | **The idea** | Replace each weight by an **integer code** on a small grid, plus one **scale** per group of weights. A small calibration set decides the grid; then it is thrown away. |
 | **What it added** | The knob $b_{\text{w}}$: fewer bytes per step, a model that fits where it did not. **The same FLOPs.** |
-| **What it leaves open** | Which weights matter (p60); how low it can go (p61–p62); and "still behave" — measured how? (part 6) |
+| **What it leaves open** | Which weights matter (p66); how low it can go (p67–p68); and "still behave" — measured how? (why 3) |
+| **Its name** | **Post-training quantization (PTQ)**. Two reference methods: **GPTQ** (Frantar et al., ICLR 2023) and **AWQ**, activation-aware weight quantization (Lin et al., MLSys 2024). |
 :::
 
 ::: {.footer}
@@ -844,10 +975,10 @@ GPTQ: arXiv:2210.17323 · AWQ: arXiv:2306.00978 · W1 p29: this compresses the c
 :::
 
 ::: {.footer}
-a sketch · quantization-aware training and low-precision training are a different picture: p62
+a sketch · quantization-aware training and low-precision training are a different picture: p68
 :::
 
-## "A 4-bit model computes in 4 bits"
+## Stored in 4 bits, multiplied in 16
 
 - **weight-only quantization stores 4 bits and computes in bf16**: every forward pass decodes the codes back before multiplying
 - what it saves is **bytes moved** — so decode gets faster, and a larger model fits. The FLOPs are the same, plus the decoding: demo 1's 4-bit prefill ran at $0.54\times$
@@ -859,7 +990,7 @@ Multiplying *in* low precision — INT8, FP8, NVFP4 — needs hardware that has 
 :::
 
 ::: {.footer}
-Misconception 10 · W8 p52 · $4{,}517{,}404{,}672 \times 8 \,/\, (8.03 \times 10^{9}) = 4.50$ bits
+Misconception 10, voted on at p61 · W8 p52 · $4{,}517{,}404{,}672 \times 8 \,/\, (8.03 \times 10^{9}) = 4.50$ bits
 :::
 
 ## On the board: the step, the error, and one outlier
@@ -873,11 +1004,15 @@ $$\Delta = \frac{w_{\max} - w_{\min}}{2^{P} - 1}, \qquad \text{rounding error} \
 - one weight $10\times$ larger: $\Delta$ is $10\times$ wider **for the whole group** — variance $100\times$, as if $\log_2 10 \approx 3.3$ bits were thrown away
 :::
 
+::: {.firstpic}
+**Think of it this way first:** a 4-bit model is the same model, slightly out of focus. p74 corrects this.
+:::
+
 ::: {.footer}
 textbook arithmetic · hence groups of 64: an outlier spoils 63 neighbours, not a matrix
 :::
 
-## Which weights matter: GPTQ and AWQ
+## Which weights matter: GPTQ and AWQ {.advanced}
 
 $$\mathbf{y} = \mathbf{W}\mathbf{x}: \qquad \text{error of one output} = \sum_j \delta_j\,x_j, \qquad \text{variance} \approx \frac{\Delta^{2}}{12}\sum_j x_j^{2}$$
 
@@ -908,7 +1043,7 @@ AWQ, Fig. 2: OPT-6.7B at 3 bits, perplexity 43.2 → 13.0 with 1% protected · G
 Dettmers & Zettlemoyer, ICML 2023 · Kumar et al., ICLR 2025 · Zhou et al., arXiv:2604.19884
 :::
 
-## Below the cliff: train with it — and formats this machine lacks
+## Below the cliff: train with it — and formats this machine lacks {.advanced}
 
 - **quantization-aware training (QAT)**: the rounding happens **inside** the training loop; the model learns to live with it
 - **BitNet b1.58**: every weight is one of $\{-1, 0, 1\}$, trained that way from the start — preprints and a technical report
@@ -941,7 +1076,7 @@ Quantizing the cache keeps **every token** — each one remembered less exactly.
 KIVI: arXiv:2402.02750 · KVQuant: arXiv:2401.18079 · Li et al., ICLR 2026 (abstract)
 :::
 
-# "A little" — measured by which metric? {.section-title}
+# Why 3: the score is the same to three digits. Why is it not the same model? {.section-title}
 
 ## Before Demo 3: the score did not move. Did the behaviour?
 
@@ -965,13 +1100,17 @@ Demo 3 · `demos/w11_d3_invisible_cost` · rehearsed 2026-11-27
 Demo 3 · `demos/w11_d3_invisible_cost` · rehearsed 2026-11-27 · drawn before the run
 :::
 
-## Replay: demo 3 (a) — first one column only
+## Vote: “Accuracy: 0.695 at 16 bits a weight, 0.695 at 4. So two or three of the 200 answers changed, at most”
 
 ::: {.ask}
-Here is the accuracy column alone. From how many bits down has this model's behaviour changed?
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
-::: {.fragment fragment-index=1}
+::: {.claim .warn .fragment fragment-index=1}
+**False.** At 4 bits the accuracy is the same to the third digit — and 25 answers changed, 18 of them between right and wrong.
+:::
+
+::: {.fragment fragment-index=2}
 | bits per weight | accuracy, 200 questions | flips: $n_{10}$, $n_{01}$ | answers changed | instructions followed | bits per byte |
 |:---|---:|---:|---:|---:|---:|
 | bf16 | 0.695 | — | — | 97% | 0.995 |
@@ -984,14 +1123,8 @@ Here is the accuracy column alone. From how many bits down has this model's beha
 : {tbl-colwidths="[15,19,18,16,18,14]"}
 :::
 
-::: {.fragment fragment-index=2}
-::: {.claim}
-At 4 bits the accuracy is **the same to the third digit** — and 18 answers changed sides, 25 changed letter. Bits per byte does not rank the rows either: at 3 bits it reads lower than at bf16.
-:::
-:::
-
 ::: {.footer}
-Demo 3 (a) · rehearsed 2026-11-27 · one question at a time · instructions: ours, not IFEval's
+Why 3 · replay: demo 3 (a), rehearsed 2026-11-27 · instructions: ours, not IFEval's
 :::
 
 ## On the board: accuracy sees the difference, not the sum
@@ -1003,7 +1136,7 @@ $$a' - a \;=\; n_{01} - n_{10}, \qquad \text{answers that changed sides} \;=\; n
 :::
 
 ::: {.footer}
-our arithmetic · W10 p31 counted flips the same way · W1 p21, question 3
+corrects p65 · our arithmetic · W10 p31 counted flips the same way · W1 p21, question 3
 :::
 
 ## Dutta et al.: accuracy within 2%, more than 5% of answers changed
@@ -1087,7 +1220,7 @@ StreamingLLM made a long conversation **stable** (W5). Stable was never the same
 Misconception 12: "KV eviction is nearly free" · Ai, He & Guo, Findings of EMNLP 2026 · W5 p73
 :::
 
-## The cache carries position stamps
+## The cache carries position stamps {.advanced}
 
 - a cached key is stored **after** the rotary position embedding has rotated it: the position is baked in (W5 p32)
 - so a cache can be **reused across requests only from a shared prefix** — the same tokens at the same positions
@@ -1166,7 +1299,7 @@ Demo 3 (c) · rehearsed 2026-11-27 · greedy, 256 tokens · MLX documents no bat
 | **the saving** | several tokens per pass of the large model | fewer KV entries per sequence |
 | **what it promises** | the output distribution is unchanged — a theorem | "negligible loss" on the benchmarks reported |
 | **the metric used** | walltime; the acceptance rate $\alpha$ | benchmark accuracy — then per-instruction accuracy and leakage |
-| **what that metric cannot see** | a broken implementation (p54) | which instruction was lost |
+| **what that metric cannot see** | a broken implementation (p59) | which instruction was lost |
 
 : {tbl-colwidths="[24,38,38]"}
 
@@ -1218,8 +1351,8 @@ Only distillation makes **every** cell smaller — and it is the only one that n
 ## Efficiency meets oversight: four collisions
 
 - **shorter reasoning**: a length penalty to save tokens makes chain-of-thought less monitorable (W10 p77)
-- **KV eviction**: the instruction that fails first can be the one **guarding against a leak** (Chen et al., p71)
-- **KV eviction again**: the answer survives, the evidence for it does not (Ai et al., p72)
+- **KV eviction**: the instruction that fails first can be the one **guarding against a leak** (Chen et al., p77)
+- **KV eviction again**: the answer survives, the evidence for it does not (Ai et al., p78)
 - **batching**: whether one prompt is refused can change with the batch it lands in — for about 0.16% of prompts; with batch-invariant kernels, 0 of 55 re-tested cases (Kadadekar, an ICML 2026 workshop paper)
 
 ::: {.claim}
@@ -1232,19 +1365,37 @@ Misconception 16: "efficiency is unrelated to safety" · Kadadekar: one author, 
 
 # Where this goes {.section-title}
 
+## The three whys, asked again
+
+::: {.ask}
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
+:::
+
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · One model, one machine: 1,000 tokens read in a quarter of a second, written in half a minute. Why? | [Every run of the network fetches all the weights from memory once. Reading uses one fetch for 1,000 tokens; writing needs a fetch **for each token**. So reading waits on arithmetic, and writing waits on memory (p4, p14, p16, p20).]{.fragment fragment-index=1} |
+| **2** · The machine does not change. Why is one step for several users so much faster? | [The fetch is **shared**: one trip, many users' tokens. It stops paying when the arithmetic is full, when each user's own cache has grown long, or when each user has waited too long for a step (p23, p25–p27).]{.fragment fragment-index=2} |
+| **3** · The compressed model's score is the same to three digits. Why is it not the same model? | [A score is **a count, not a list**: as many answers went from right to wrong as from wrong to right. And some losses no score was looking at: an instruction dropped, "the same" request answered differently (p3, p73, p74, p76, p82).]{.fragment fragment-index=3} |
+:::
+
+::: {.footer}
+The same three questions as p8
+:::
+
 ## The opening question, answered
 
 ::: {.ask}
-p7 asked: reading 1,000 tokens takes 0.25 s, writing 1,000 takes 30 s. The same weights, the same forward pass. Where does the rest of the half-minute go?
+p10 asked: reading 1,000 tokens takes 0.25 s, writing 1,000 takes 30 s. The same weights, the same forward pass. Where does the rest of the half-minute go?
 :::
 
 - **into moving bytes.** Reading uses each weight 1,000 times per trip from memory; writing uses it once. On this machine a trip buys about 125 operations — writing uses one of them
-- **what moves fewer bytes per token**: a batch; fewer bits per weight; a smaller KV; several tokens verified per trip (p27)
-- **what each costs**: nothing, if the output distribution is provably unchanged (p43); precision (p59); or something the usual metric does not show — flips, a lost instruction, a different run of "the same" request (p68, p71, p74)
-- **or a smaller model**: every cell shrinks, and the cost moves to training (p80)
+- **what moves fewer bytes per token**: a batch; fewer bits per weight; a smaller KV; several tokens verified per trip (p31)
+- **what each costs**: nothing, if the output distribution is provably unchanged (p48); precision (p65); or something the usual metric does not show — flips, a lost instruction, a different run of "the same" request (p74, p77, p80)
+- **or a smaller model**: every cell shrinks, and the cost moves to training (p86)
 
 ::: {.footer}
-compare with your guess from p7 · the route's stations: p37 for the first three
+compare with your guess from p10 · the three whys in one breath: p89
 :::
 
 ## The ledger, week 11: every row gets its unit
@@ -1261,7 +1412,7 @@ compare with your guess from p7 · the route's stations: p37 for the first three
 : {tbl-colwidths="[20,16,40,24]"}
 
 ::: {.footer}
-W10 p85–p86's rows, a unit each · last week's test-time row: decode at $B = k$ · MoE: p26
+W10 p85–p86's rows, a unit each · last week's test-time row: decode at $B = k$ · MoE: p30
 :::
 
 ## The ledger on one roofline
@@ -1281,7 +1432,7 @@ our arithmetic, Qwen3-8B · the two roofs: measured in demo 1 (a)
 ::: {.prose}
 | Axis | This week |
 |:---|:---|
-| **Representation** | the unit is **a bit**: how many bits one weight, or one KV element, is stored in — who decides (a hardware format), and what it costs downstream (p68–p72) |
+| **Representation** | the unit is **a bit**: how many bits one weight, or one KV element, is stored in — who decides (a hardware format), and what it costs downstream (p74–p78) |
 | **Compute** | **the whole lecture.** "FLOPs-bound or bandwidth-bound?" — asked every week since W2 — now has a formula, two boundaries and a picture |
 | **Supervision** | no new entry. Distillation is supervised by **another model**: W9 filed it next to the verifiable reward |
 :::
@@ -1291,7 +1442,7 @@ The compute axis closes here. What stays open is on the first axis: **what a mod
 :::
 
 ::: {.footer}
-W1 p19–p20 · W10 p84 · the criticism line has no station this week; part 6 is its systems version
+W1 p19–p20 · W10 p84 · the criticism line has no station this week; why 3 is its systems version
 :::
 
 ## Sixteen things this week said no to (1 of 3)
@@ -1340,11 +1491,11 @@ W1 p19–p20 · W10 p84 · the criticism line has no station this week; part 6 i
 ## Next week: the context can be long, and now it has a price
 
 - **W12 — retrieval-augmented generation and context engineering.** If a model can take 100,000 tokens of context, is retrieval still needed?
-- two things to have ready: **W5's lost-in-the-middle result** (W5 p52–p56) — can it use what it takes in; and today's **$L_c$** (p23) — what taking it in costs, per token, for everyone in the batch
-- today the KV cache became something to ship, store and reuse (p36). Next week: **what to put in the context in the first place**
+- two things to have ready: **W5's lost-in-the-middle result** (W5 p52–p56) — can it use what it takes in; and today's **$L_c$** (p27) — what taking it in costs, per token, for everyone in the batch
+- today the KV cache became something to ship, store and reuse (p40). Next week: **what to put in the context in the first place**
 
 ::: {.ask}
-Before then: **Leviathan et al.**, in full, with **Chen et al., §3–§4**. For each paper one sentence on what its evaluation metric rewards; then one measurement that would catch what it misses (p77).
+Before then: **Leviathan et al.**, in full, with **Chen et al., §3–§4**. For each paper one sentence on what its evaluation metric rewards; then one measurement that would catch what it misses (p83).
 :::
 
 ::: {.claim}
@@ -1380,24 +1531,24 @@ This week: what a token costs. Next week: which tokens are worth paying for.
 
 **Distillation** · Hinton, Vinyals & Dean, arXiv:1503.02531 (2015; NIPS 2014 Deep Learning Workshop) · Agarwal et al., *GKD*, ICLR 2024 (arXiv:2306.13649) · Gu et al., *MiniLLM*, ICLR 2024 (arXiv:2306.08543) · Lu & Thinking Machines Lab, *On-Policy Distillation*, 2025-10-27 — **a blog post**
 
-**Numbers and demos** · every computed number is in `assets/w11/w11-data.json` (`scripts/make_demo_w11.py`). The roof on p11–p13 is an estimate from **a vendor specification (614 GB/s) and a number measured in W3**. From p17 on, both roofs are **measured in demo 1** (Qwen3-8B bf16, 2026-11-27: $6.8 \times 10^{13}$ FLOPs/s counting $2N$ per token, 549 GB/s); $B^{*}$, $L_c$ and every point on p21, p23, p27 and p85 follow from them and are **our arithmetic**. The speed-up curves on p48, the four-token example on p42 and the counts on p68 are ours. The table on p49, the curves on p50 and the four shares on p54 are **measured in demo 2**. The tables on p67, p70 and p76 are **measured in demo 3**. **All three demos were rehearsed on 2026-11-27** (`demos/w11_d1_two_roofs`, `demos/w11_d2_speculative`, `demos/w11_d3_invisible_cost`); the last column of p47 is filled in live. No CUDA on the demo machine: vLLM, FP8 and NVFP4 cannot run on it.
+**Numbers and demos** · every computed number is in `assets/w11/w11-data.json` (`scripts/make_demo_w11.py`). The trip for drinks on p2–p4 uses **made-up numbers** (`trip-data.json`, `scripts/make_trip_w11.py`). The roof on p15–p17 is an estimate from **a vendor specification (614 GB/s) and a number measured in W3**. From p20 on, both roofs are **measured in demo 1** (Qwen3-8B bf16, 2026-11-27: $6.8 \times 10^{13}$ FLOPs/s counting $2N$ per token, 549 GB/s); $B^{*}$, $L_c$ and every point on p25, p27, p31 and p92 follow from them and are **our arithmetic**. The speed-up curves on p53, the four-token example on p47 and the counts on p74 are ours. The table on p54, the curves on p55 and the four shares on p59 are **measured in demo 2**. The tables on p73, p76 and p82 are **measured in demo 3**. **All three demos were rehearsed on 2026-11-27** (`demos/w11_d1_two_roofs`, `demos/w11_d2_speculative`, `demos/w11_d3_invisible_cost`); the last column of p52 is filled in live. No CUDA on the demo machine: vLLM, FP8 and NVFP4 cannot run on it.
 :::
 
 ## Acronyms in this deck, A–I
 
 | | |
 |:----|:----------------|
-| AWQ | activation-aware weight quantization, Lin et al. 2024 (p56) |
+| AWQ | activation-aware weight quantization, Lin et al. 2024 (p62) |
 | bf16 | bfloat16, a 16-bit floating-point format (W8) |
 | CUDA | NVIDIA's GPU computing platform (W1) |
-| EAGLE | Extrapolation Algorithm for Greater Language-model Efficiency, Li et al. 2024 (named p41) |
+| EAGLE | Extrapolation Algorithm for Greater Language-model Efficiency, Li et al. 2024 (named p46) |
 | FLOPs | floating-point operations (W1) |
 | GKD | Generalized Knowledge Distillation, Agarwal et al. 2024 (W9) |
-| GPTQ | a method name, Frantar et al. 2023; the paper does not expand it (p56) |
+| GPTQ | a method name, Frantar et al. 2023; the paper does not expand it (p62) |
 | GPU | graphics processing unit (W1) |
 | GQA | grouped-query attention (W3) |
 | H$_2$O | Heavy-Hitter Oracle, Zhang et al. 2023 (W5) |
-| INT8, FP8 | 8-bit integer, 8-bit floating point (p58) |
+| INT8, FP8 | 8-bit integer, 8-bit floating point (p64) |
 
 ## Acronyms in this deck, K–P
 
@@ -1409,22 +1560,22 @@ This week: what a token costs. Next week: which tokens are worth paying for.
 | MLA | multi-head latent attention (W3) |
 | MLX | Apple's array framework for Apple silicon; its authors do not expand the name (W2) |
 | MoE | mixture of experts (W6) |
-| MXFP4, MXFP8 | microscaling block floating-point formats, 4- and 8-bit (p62) |
+| MXFP4, MXFP8 | microscaling block floating-point formats, 4- and 8-bit (p68) |
 | NSA | native sparse attention, Yuan et al. 2025 (W5) |
-| NVFP4 | a 4-bit block floating-point format with an 8-bit floating-point scale per block of 16 (p62) |
-| PTQ | post-training quantization (p56) |
+| NVFP4 | a 4-bit block floating-point format with an 8-bit floating-point scale per block of 16 (p68) |
+| PTQ | post-training quantization (p62) |
 
 ## Acronyms in this deck, Q–T
 
 | | |
 |:----|:----------------|
-| QAT | quantization-aware training (p62) |
-| RAG | retrieval-augmented generation (p90; W12) |
+| QAT | quantization-aware training (p68) |
+| RAG | retrieval-augmented generation (p97; W12) |
 | RL | reinforcement learning (W9) |
 | RoPE | rotary position embedding (W5) |
-| ROUGE-L | Recall-Oriented Understudy for Gisting Evaluation, the longest-common-subsequence variant (p70) |
-| SLO | service-level objective: the latency targets a service promises (p29) |
+| ROUGE-L | Recall-Oriented Understudy for Gisting Evaluation, the longest-common-subsequence variant (p76) |
+| SLO | service-level objective: the latency targets a service promises (p33) |
 | SSM | state space model (W6) |
-| TOVA | Token Omission Via Attention, Oren et al. 2024: an eviction policy (named p71) |
-| TPOT | time per output token (p29) |
-| TTFT | time to first token (p29) |
+| TOVA | Token Omission Via Attention, Oren et al. 2024: an eviction policy (named p77) |
+| TPOT | time per output token (p33) |
+| TTFT | time to first token (p33) |

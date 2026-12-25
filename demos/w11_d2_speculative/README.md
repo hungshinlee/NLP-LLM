@@ -1,4 +1,4 @@
-# W11 · Demo 2 — speculative decoding: ten lines, five tests, then a sweep of the draft length (slides p45–p50)
+# W11 · Demo 2 — speculative decoding: ten lines, five tests, then a sweep of the draft length (slides p50–p55)
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
 
 Speculative decoding lets a small *draft* model write a few tokens ahead and has the large *target* model check all of them in one forward pass. The claim on the slides is that this changes how fast tokens come out and nothing about which tokens come out: with the acceptance rule of Leviathan et al., the output is distributed exactly as the target's own. This demo checks the claim on a toy example where the answer is known, and then measures on real models how much time the trick saves.
@@ -11,7 +11,7 @@ Speculative decoding lets a small *draft* model write a few tokens ahead and has
 2. keep it with probability `min(1, p[x] / q[x])`;
 3. otherwise draw again from the *residual* `max(0, p − q)`, normalised.
 
-`speculative_final.py` is the reference (six lines of body); `speculative_live.py` is the same function with an empty body, to be written live. `tests.py` runs five tests on the example of slide p42, $p = (0.5, 0.3, 0.15, 0.05)$ and $q = (0.4, 0.4, 0.1, 0.1)$, with 200,000 draws each:
+`speculative_final.py` is the reference (six lines of body); `speculative_live.py` is the same function with an empty body, to be written live. `tests.py` runs five tests on the example of slide p47, $p = (0.5, 0.3, 0.15, 0.05)$ and $q = (0.4, 0.4, 0.1, 0.1)$, with 200,000 draws each:
 
 | Test | What should come out |
 |---|---|

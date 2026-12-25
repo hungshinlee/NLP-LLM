@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W11 demo 3：分數沒變，行為變了（投影片 p65–p67、p70、p76）。
+"""W11 demo 3：分數沒變，行為變了（投影片 p71–p73、p76、p82）。
 
     ./present.sh live-det        課堂 (c)：一個 prompt 單獨送兩次，再併進一個 batch 送，逐 token 對齊上色；最後印彩排的表
     ./present.sh replay-bits     課堂 (a)：彩排紀錄，Enter 四次——accuracy、flips 與雜訊底線、指令遵循、bits per byte（不載模型）

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 # 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。
-"""W11 demo 2 (a)：課堂上現場寫的骨架（投影片 p47）。寫完 `./present.sh live`；寫錯了 `./present.sh live --final` 用 speculative_final.py。
+"""W11 demo 2 (a)：課堂上現場寫的骨架（投影片 p52）。寫完 `./present.sh live`；寫錯了 `./present.sh live --final` 用 speculative_final.py。
 上完課 `git checkout -- speculative_live.py` 還原成這個骨架。
 
     p, q   兩個 numpy 陣列，同樣長度、各自加起來是 1：target 與 draft 在這個位置上的分布

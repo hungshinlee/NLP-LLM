@@ -4626,7 +4626,7 @@
   }
  },
  "worked": {
-  "p20": {
+  "p24": {
    "B": 1,
    "L": 1024,
    "gamma": 0,
@@ -4636,7 +4636,7 @@
    "bytes_kv": 150994944,
    "I": 1.0273997140660265
   },
-  "p26_moe_union": {
+  "p30_moe_union": {
    "n_experts": 128,
    "per_token": 8,
    "config": "assets/w06/configs/Qwen--Qwen3-30B-A3B.json (num_experts, num_experts_per_tok)",
@@ -4674,7 +4674,7 @@
    ],
    "note": "a toy: tokens choose independently and uniformly; expected size of the union = n_E (1 - (1 - k/n_E)^B). Real routing is neither uniform nor independent (Ranjan et al.), and the non-expert weights are shared as in a dense model."
   },
-  "p29": {
+  "p33": {
    "prefill_1024_seconds": 0.2497484169434756,
    "step_ms": {
     "1": 30.379666946828365,
@@ -4683,7 +4683,7 @@
    },
    "src": "W11 demo 1 (a), (b): Qwen3-8B bf16"
   },
-  "p35": {
+  "p39": {
    "B_star_bf16": 124.62455685622025,
    "example": {
     "decoding": 16,
@@ -4691,7 +4691,7 @@
    },
    "note": "our reading of I(B, L, γ): a prefill position costs 2N FLOPs like a decode position and the weights are read once; an upper bound that ignores the long prompt's own KV. Measured steps leave the bound at B = 16 (demo 1 (b))."
   },
-  "p43_p44": {
+  "p48_p49": {
    "kept": [
     0.4,
     0.3,
@@ -4726,7 +4726,7 @@
    ],
    "sum_pq": 0.34
   },
-  "p51": {
+  "p56": {
    "gamma": 4,
    "numerator": 1.0399999999999998,
    "denominator": 0.6723199999999999,
@@ -4734,26 +4734,26 @@
    "omega": 3.3616,
    "reads_per_token": 0.2974773917182294
   },
-  "p52": {
+  "p57": {
    "gamma": 1,
    "omega": 1.7999999999999998,
    "denominator": 2.05,
    "S": 0.8780487804878049
   },
-  "p59": {
+  "p65": {
    "range": 2.0,
    "levels": 16,
    "step": 0.13333333333333333,
    "max_error": 0.06666666666666667
   },
-  "p60": {
+  "p66": {
    "channels": 100,
    "large": 10.0,
    "sum_x2": 199.0,
    "share_of_the_large_channel": 0.5025125628140703,
    "note": "made-up magnitudes: 99 input channels of size 1 and one of size 10"
   },
-  "p61": {
+  "p67": {
    "total_bits": 128000000000.0,
    "splits": [
     {
@@ -4772,7 +4772,7 @@
    "GB": 16.0,
    "note": "what 'fix the total bits' means; the three sizes are an illustration, not Dettmers & Zettlemoyer's model list"
   },
-  "p36": {
+  "p40": {
    "bytes": 4294967296.0,
    "link_Gbit_per_s": 100,
    "seconds": 0.34359738368,
@@ -4780,6 +4780,6 @@
    "link_GB_per_s": 12.5,
    "note": "the 100 Gbit/s link is an assumption for the arithmetic, not a measurement or a citation"
   },
-  "note": "worked examples for the notes (and three body lines: p20, p26, p43), added 2026-12-20; arithmetic on existing formulas or declared toys"
+  "note": "worked examples for the notes (and three body lines: p24, p30, p48), added 2026-12-20; arithmetic on existing formulas or declared toys"
  }
 }

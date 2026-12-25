@@ -1,5 +1,5 @@
 <!-- 此檔由 bin/publish_demos.py 從 private repo 的 <course>/demos/ 複製而來，請勿在公開 repo 直接編輯。 -->
-# W11 · Demo 3 — the score did not move. Did the behaviour? (slides p65–p67, p70, p76)
+# W11 · Demo 3 — the score did not move. Did the behaviour? (slides p71–p73, p76, p82)
 
 Papers on making inference cheaper usually report that some score "barely changed". This demo takes one model, applies three such savings, and looks for what the usual score does not see. It has three parts.
 
