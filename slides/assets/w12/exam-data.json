@@ -1,0 +1,71 @@
+{
+ "note": "invented for W12: the two questions, their years and pages, and the counts of the two pairs; everything else is computed here or read from demo 2's rehearsal",
+ "two_questions": [
+  {
+   "q": "When was the school founded?",
+   "a": 1946,
+   "page": 12,
+   "edited": 1964,
+   "says": "… founded in 1946 …",
+   "known": "carved over the school gate"
+  },
+  {
+   "q": "When did the old library burn down?",
+   "a": 1958,
+   "page": 87,
+   "says": "… the fire of 1958 …",
+   "known": "nobody remembers it"
+  }
+ ],
+ "pairs": {
+  "A": {
+   "n": 100,
+   "found": 80,
+   "missed": 20,
+   "right_found": 60,
+   "right_missed": 4,
+   "score": 64,
+   "r": 0.8,
+   "a_plus": 0.75,
+   "a0": 0.2,
+   "lost_reading": 20,
+   "lost_finding": 16,
+   "if_all_found": 75.0,
+   "if_all_read_right": 84,
+   "ten_more_found": 5.5
+  },
+  "B": {
+   "n": 100,
+   "found": 60,
+   "missed": 40,
+   "right_found": 57,
+   "right_missed": 7,
+   "score": 64,
+   "r": 0.6,
+   "a_plus": 0.95,
+   "a0": 0.175,
+   "lost_reading": 3,
+   "lost_finding": 33,
+   "if_all_found": 95.0,
+   "if_all_read_right": 67,
+   "ten_more_found": 7.75
+  }
+ },
+ "our_system": {
+  "n": 82,
+  "found": 69,
+  "missed": 13,
+  "right_found": 66,
+  "right_missed": 1,
+  "score": 67,
+  "r": 0.8414634146341463,
+  "a_plus": 0.9565217391304348,
+  "a0": 0.07692307692307693,
+  "lost_reading": 3,
+  "lost_finding": 12,
+  "if_all_found": 78.43478260869566,
+  "if_all_read_right": 70,
+  "ten_more_found": 8.795987,
+  "src": "demo 2 (a), rehearsed 2026-12-02: ret:rerank@5, classes A, B and C"
+ }
+}

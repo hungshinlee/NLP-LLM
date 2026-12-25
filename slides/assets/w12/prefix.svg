@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 344" width="100%" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-prefix" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="30" font-size="27" fill="#15803d" text-anchor="start" font-weight="700">The same prefix: its KV is reused as it is</text><rect x="20" y="46" width="216" height="52" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="130" y="80" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">system prompt</text><rect x="240" y="46" width="116" height="52" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="300" y="80" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">tools</text><rect x="360" y="46" width="396" height="52" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.6"/><text x="560" y="80" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">documents</text><rect x="760" y="46" width="196" height="52" rx="6" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="860" y="80" font-size="23" fill="#1f2328" text-anchor="middle" font-weight="400">this question</text><text x="20" y="130" font-size="23" fill="#6b7280" text-anchor="start" font-weight="400">positions 0, 1, 2, … — identical every time</text><text x="976" y="68" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">only this part</text><text x="976" y="98" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">is computed</text><g class="fragment" data-fragment-index="1"><text x="20" y="196" font-size="27" fill="#dc2626" text-anchor="start" font-weight="700">Two passages, each cached on its own, then stitched</text><rect x="20" y="212" width="296" height="52" rx="6" fill="#fde9c8" stroke="#b45309" stroke-width="1.6"/><text x="30.5019" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="59.6" lengthAdjust="spacing">KV of</text><svg x="96.3453" y="225.028" width="24.84" height="26.7116" viewBox="0 0 24.84 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t73-figure_1">
-  <g id="t73-patch_1">
+ <g id="t71-figure_1">
+  <g id="t71-patch_1">
    <path d="M 0 26.711625 
 L 24.84 26.711625 
 L 24.84 0 
@@ -11,11 +11,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t73-text_1">
+  <g id="t71-text_1">
    <!-- $z_a$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t73-Cmmi10-7a" d="M 313 -72 
+     <path id="t71-Cmmi10-7a" d="M 313 -72 
 Q 263 -72 263 -13 
 Q 263 19 275 31 
 Q 447 328 689 598 
@@ -72,7 +72,7 @@ Q 413 -72 391 -72
 L 313 -72 
 z
 " transform="scale(0.015625)"/>
-     <path id="t73-Cmmi10-61" d="M 1113 -72 
+     <path id="t71-Cmmi10-61" d="M 1113 -72 
 Q 709 -72 476 233 
 Q 244 538 244 953 
 Q 244 1363 456 1803 
@@ -117,16 +117,16 @@ Q 913 97 1119 97
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t73-Cmmi10-7a" transform="translate(0 0.8125)"/>
-    <use xlink:href="#t73-Cmmi10-61" transform="translate(46.484375 -16.19375) scale(0.7)"/>
+    <use xlink:href="#t71-Cmmi10-7a" transform="translate(0 0.8125)"/>
+    <use xlink:href="#t71-Cmmi10-61" transform="translate(46.484375 -16.19375) scale(0.7)"/>
    </g>
   </g>
  </g>
 </svg><text x="121.185" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="184.3" lengthAdjust="spacing">: positions 0–199</text><rect x="324" y="212" width="296" height="52" rx="6" fill="#fde9c8" stroke="#b45309" stroke-width="1.6"/><text x="335.468" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="59.6" lengthAdjust="spacing">KV of</text><svg x="401.311" y="225.028" width="22.908" height="26.7116" viewBox="0 0 22.908 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t74-figure_1">
-  <g id="t74-patch_1">
+ <g id="t72-figure_1">
+  <g id="t72-patch_1">
    <path d="M 0 26.711625 
 L 22.908 26.711625 
 L 22.908 0 
@@ -135,11 +135,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t74-text_1">
+  <g id="t72-text_1">
    <!-- $z_b$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t74-Cmmi10-7a" d="M 313 -72 
+     <path id="t72-Cmmi10-7a" d="M 313 -72 
 Q 263 -72 263 -13 
 Q 263 19 275 31 
 Q 447 328 689 598 
@@ -196,7 +196,7 @@ Q 413 -72 391 -72
 L 313 -72 
 z
 " transform="scale(0.015625)"/>
-     <path id="t74-Cmmi10-62" d="M 1106 -72 
+     <path id="t72-Cmmi10-62" d="M 1106 -72 
 Q 719 -72 503 231 
 Q 288 534 288 941 
 Q 288 1000 317 1173 
@@ -236,8 +236,8 @@ Q 900 97 1119 97
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t74-Cmmi10-7a" transform="translate(0 0.8125)"/>
-    <use xlink:href="#t74-Cmmi10-62" transform="translate(46.484375 -16.19375) scale(0.7)"/>
+    <use xlink:href="#t72-Cmmi10-7a" transform="translate(0 0.8125)"/>
+    <use xlink:href="#t72-Cmmi10-62" transform="translate(46.484375 -16.19375) scale(0.7)"/>
    </g>
   </g>
  </g>

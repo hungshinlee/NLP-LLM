@@ -187,20 +187,6 @@
   "src": "our arithmetic from the theorem; paper_table1 and the 12 dimensions are quotes (Weller et al. v2, Table 1 and §5.2)"
  },
  "three_terms": {
-  "same_P": [
-   {
-    "r": 0.9,
-    "a_plus": 0.6,
-    "a0": 0.0,
-    "P": 0.54
-   },
-   {
-    "r": 0.6,
-    "a_plus": 0.9,
-    "a0": 0.0,
-    "P": 0.54
-   }
-  ],
   "multi": {
    "r1": 0.9,
    "m": [
@@ -480,7 +466,7 @@
    "p_knn": 0.8,
    "p_lm": 0.1,
    "p": 0.275,
-   "src": "made-up inputs (p13 notes)"
+   "src": "made-up inputs (p16 notes)"
   },
   "rag_sum": {
    "retriever": [
@@ -499,14 +485,14 @@
     0.010000000000000002
    ],
    "p": 0.6100000000000001,
-   "src": "made-up inputs (p14 notes)"
+   "src": "made-up inputs (p19 notes)"
   },
   "idf": {
    "n": 1000,
    "df_3": 5.655991810819852,
    "df_500": 0.6931471805599453,
    "df_1000": 0.0004996252914324798,
-   "src": "the formula of p20 at n = 1,000 (notes)"
+   "src": "the formula of p23 at n = 1,000 (notes)"
   },
   "inner": {
    "e_x": [
@@ -523,7 +509,7 @@
    ],
    "s1": 0.96,
    "s2": 0.28000000000000014,
-   "src": "made-up unit vectors (p25 notes)"
+   "src": "made-up unit vectors (p28 notes)"
   },
   "maxsim": {
    "sims": [
@@ -543,7 +529,7 @@
     0.7
    ],
    "score": 1.6,
-   "src": "made-up inner products, 2 question tokens x 3 passage tokens (p26 notes)"
+   "src": "made-up inner products, 2 question tokens x 3 passage tokens (p29 notes)"
   },
   "rrf": {
    "A_ranks": [
@@ -557,7 +543,7 @@
    ],
    "B": 0.02639344262295082,
    "one_list_first": 0.01639344262295082,
-   "src": "made-up ranks; 60 is the paper's constant (p30)"
+   "src": "made-up ranks; 60 is the paper's constant (p33)"
   },
   "pmi": {
    "counts": {
@@ -598,27 +584,19 @@
     "ratio_zB": 0.6,
     "log_ratio_zB": -0.5108256237659907
    },
-   "src": "made-up counts: 100 training pairs (p38); the hard-negative share 0.80 is made up too (p39 notes)"
+   "src": "made-up counts: 100 training pairs (p40); the hard-negative share 0.80 is made up too (p43 notes)"
   },
   "bound_1e6_10": {
    "ln_binom": 123.0506480075419,
    "ln_11": 2.3978952727983707,
    "d_min": 51.31610600488837,
-   "src": "the theorem of p42 at n = 1e6, k = 10, gamma = 0.1 (p43 notes)"
-  },
-  "three_terms_counts": {
-   "of": 100,
-   "A_on_desk": 90,
-   "A_correct": 54.0,
-   "B_on_desk": 60,
-   "B_correct": 54.0,
-   "src": "p52's example as counts (notes)"
+   "src": "the theorem of p47 at n = 1e6, k = 10, gamma = 0.1 (p48 notes)"
   },
   "bill_1k": {
    "weights_side_flops": 16381470720000.0,
    "attention_side_flops": 294912000000,
    "read_s": 0.24379146701944732,
-   "src": "row 1 of p78, term by term (notes)"
+   "src": "row 1 of p83, term by term (notes)"
   },
   "route": {
    "c_rag_s": 0.24379146701944732,
@@ -627,14 +605,14 @@
    "rho_0.4": 4.669624399028889,
    "saved_0.2": 0.7779665007003542,
    "saved_0.4": 0.5779665007003543,
-   "src": "reading time on this machine as the cost; rho is made up (p80 notes)"
+   "src": "reading time on this machine as the cost; rho is made up (p83 notes)"
   },
   "ledger_ratio": {
    "L_all": 30000,
    "L_r": 1000,
    "approx_12d": 48.310546875,
    "actual_N": 45.385437256263685,
-   "src": "the claim of p93 at 30,000 against 1,000 tokens; 45 on p78 uses the actual N (notes)"
+   "src": "the claim of p98 at 30,000 against 1,000 tokens; 45 on p83 uses the actual N (notes)"
   },
   "src": "our arithmetic; made-up inputs unless a row says otherwise (2026-12-20)"
  }
