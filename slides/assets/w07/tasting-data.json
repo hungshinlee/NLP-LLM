@@ -1,0 +1,134 @@
+{
+ "note": "invented for W7: the ratings and the two spreads; the rule is 'average n of them and the squared error is 1/n of one' (checked by 20000 simulated tastings, seed 7)",
+ "spread_points": {
+  "people": 10.0,
+  "days": 10.0,
+  "scale": 100
+ },
+ "look": {
+  "hot_day": [
+   5,
+   3,
+   4,
+   2,
+   5,
+   4
+  ],
+  "cold_wet_day": [
+   3,
+   1,
+   3,
+   1,
+   4,
+   2
+  ],
+  "mean": [
+   3.83,
+   2.33
+  ]
+ },
+ "cups_100": [
+  {
+   "people": 100,
+   "days": 1,
+   "cups": 100,
+   "people_part": 1.0,
+   "days_part": 100.0,
+   "error_squared": 101.0,
+   "off_by": 10.05,
+   "simulated": 99.0
+  },
+  {
+   "people": 1,
+   "days": 100,
+   "cups": 100,
+   "people_part": 100.0,
+   "days_part": 1.0,
+   "error_squared": 101.0,
+   "off_by": 10.05,
+   "simulated": 101.6
+  },
+  {
+   "people": 10,
+   "days": 10,
+   "cups": 100,
+   "people_part": 10.0,
+   "days_part": 10.0,
+   "error_squared": 20.0,
+   "off_by": 4.47,
+   "simulated": 19.9
+  }
+ ],
+ "cups_400": [
+  {
+   "people": 40,
+   "days": 10,
+   "cups": 400,
+   "people_part": 2.5,
+   "days_part": 10.0,
+   "error_squared": 12.5,
+   "off_by": 3.54,
+   "simulated": 12.5
+  },
+  {
+   "people": 10,
+   "days": 40,
+   "cups": 400,
+   "people_part": 10.0,
+   "days_part": 2.5,
+   "error_squared": 12.5,
+   "off_by": 3.54,
+   "simulated": 12.6
+  },
+  {
+   "people": 20,
+   "days": 20,
+   "cups": 400,
+   "people_part": 5.0,
+   "days_part": 5.0,
+   "error_squared": 10.0,
+   "off_by": 3.16,
+   "simulated": 10.0
+  }
+ ],
+ "uneven": {
+  "note": "people differ by 20 points, days by 10: the best split is 4 to 1, and four times the cups still doubles both",
+  "rows": [
+   {
+    "people": 20,
+    "days": 5,
+    "cups": 100,
+    "people_part": 20.0,
+    "days_part": 20.0,
+    "error_squared": 40.0,
+    "off_by": 6.32
+   },
+   {
+    "people": 40,
+    "days": 10,
+    "cups": 400,
+    "people_part": 10.0,
+    "days_part": 10.0,
+    "error_squared": 20.0,
+    "off_by": 4.47
+   }
+  ]
+ },
+ "one_ray": {
+  "note": "always as many people as days: the error is (A + B)/n, so only the sum shows",
+  "rows": [
+   {
+    "n": 10,
+    "error_squared": 20.0
+   },
+   {
+    "n": 20,
+    "error_squared": 10.0
+   },
+   {
+    "n": 40,
+    "error_squared": 5.0
+   }
+  ]
+ }
+}

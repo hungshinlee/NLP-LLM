@@ -1076,13 +1076,13 @@ Count what any trainer can use — normalized, deduplicated text, in characters 
 This course's suggestions, not any agency's rules · the after-fix counts are measured, 2026-12-18
 :::
 
-## Compute-optimal tokenization (2026): a strong claim, a single preprint {.advanced}
+## Compute-optimal tokenization (2026): a strong claim, a single paper {.advanced}
 
 - **Claim** (Limisiewicz et al., arXiv:2605.01188, May 2026): parameters should scale with data measured in **bytes**, not tokens — so a tokenizer's compression ratio **shifts the whole compute-optimal curve**
 - Pedagogical value: it moves the tokenizer from *preprocessing* into *architecture design*, one step past Tao et al.
 - **Evidence strength**, said out loud:
   - "the tokenizer affects modelling" — **several independent papers** (Tao et al.; Ali et al.; Goldman et al.)
-  - "compression shifts the compute-optimal allocation" — **this one preprint**, from May 2026, no independent replication yet
+  - "compression shifts the compute-optimal allocation" — **this one paper** (TMLR), no independent replication yet
 
 ::: {.claim}
 Teach it as *a clear argument worth following*, not as a settled result. The difference between those two is the whole of this course's reading discipline.
@@ -1446,7 +1446,7 @@ The same three questions as p9
 | **1** · A token is a character, or a word | One frequent byte-string, one token; merge and word boundaries coincide by frequency, not grammar | W3 |
 | **2** · Same text, same tokens | Boundary-dependent: `A` and `␣A` are different tokens; one string has many legal segmentations | W14 |
 | **3** · A bigger vocabulary is better | Loss is U-shaped in $V$; the optimum grows with the model, but slower: $N_{\text{v}}^* \propto N_{\text{nv}}^{\gamma}$, $\gamma < 1$ | W7 |
-| **4** · The tokenizer is preprocessing | $V$ is in the scaling law (several papers); compression moves the compute-optimal curve (one 2026 preprint) | W7 |
+| **4** · The tokenizer is preprocessing | $V$ is in the scaling law (several papers); compression moves the compute-optimal curve (one 2026 paper) | W7 |
 | **5** · Fewer tokens, better tokenizer | Compression correlates with quality (Goldman); minimizing the token count did not help (Schmidt) | W14 |
 : {tbl-colwidths="[28,62,10]"}
 :::
@@ -1485,7 +1485,7 @@ Two weeks in, two things the model never chose: the unit, and — next week — 
 
 **Algorithms** · Sennrich, Haddow & Birch, *Neural Machine Translation of Rare Words with Subword Units*, ACL 2016 · Kudo, *Subword Regularization*, ACL 2018 · Kudo & Richardson, *SentencePiece*, EMNLP 2018 · Provilkov, Emelianenko & Voita, *BPE-Dropout*, ACL 2020 · Gage, *A New Algorithm for Data Compression*, C Users Journal, 1994 — a magazine article, known here through Sennrich et al.'s citation; original not consulted · Rajaraman, Jiao & Ramchandran, *Toward a Theory of Tokenization in LLMs*, NeurIPS 2024 (arXiv:2404.08335; conference title differs)
 
-**Vocabulary and compute** · Tao et al., *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies*, NeurIPS 2024 (arXiv:2407.13623) · Limisiewicz et al., *Compute Optimal Tokenization*, arXiv:2605.01188 (May 2026 preprint — the only source for its claim) · Ali et al., *Tokenizer Choice For LLM Training: Negligible or Crucial?*, arXiv:2310.08754 · Goldman et al., *Unpacking Tokenization*, Findings of EMNLP 2024 (arXiv:2403.06265) · Schmidt et al., *Tokenization Is More Than Compression*, EMNLP 2024 (arXiv:2402.18376) · Brown et al., *Language Models are Few-Shot Learners*, NeurIPS 2020 — model shapes quoted from Table 2.1 · Kaplan et al., *Scaling Laws for Neural Language Models*, arXiv:2001.08361 — the non-embedding parameter count
+**Vocabulary and compute** · Tao et al., *Scaling Laws with Vocabulary: Larger Models Deserve Larger Vocabularies*, NeurIPS 2024 (arXiv:2407.13623) · Limisiewicz et al., *Compute Optimal Tokenization*, TMLR (arXiv:2605.01188, May 2026) — the only source for its claim · Ali et al., *Tokenizer Choice For LLM Training: Negligible or Crucial?*, arXiv:2310.08754 · Goldman et al., *Unpacking Tokenization*, Findings of EMNLP 2024 (arXiv:2403.06265) · Schmidt et al., *Tokenization Is More Than Compression*, EMNLP 2024 (arXiv:2402.18376) · Brown et al., *Language Models are Few-Shot Learners*, NeurIPS 2020 — model shapes quoted from Table 2.1 · Kaplan et al., *Scaling Laws for Neural Language Models*, arXiv:2001.08361 — the non-embedding parameter count
 
 **Data and figures** · Fertility rows: the 209-character paragraph and 61-character 台語 text written for this course (W1 demo 2), tokenized on this laptop 2026-09-20; ByT5 rows are byte counts. UTF-8, NFC/NFD and NFKC figures computed with Python's `unicodedata`. The drink shop, its buttons and its orders are made up; the presses are counted. The ids of *strawberry* and the cuts on p8, p20, p23 and p83 were measured with demo 1's tokenizers on 2026-12-24. The toy BPE corpus, its merges, the segmentation lattice and the digit examples are computed by scripts written for this course. The vocabulary-share curve is arithmetic on quoted model shapes; the vocabulary U-curve is a schematic, not a measurement. The worked examples marked *toy* or *ours* (p44, p47, p48, p53) are arithmetic written for this course, not results from the papers beside them.
 :::

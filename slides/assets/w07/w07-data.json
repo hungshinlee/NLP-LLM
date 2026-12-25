@@ -1638,8 +1638,8 @@
   "commoncrawl": {
    "pages": "300+ billion over 15 years",
    "per_month": "3–5 billion new pages",
-   "latest": "CC-MAIN-2026-43",
-   "source": "commoncrawl.org home/overview, retrieved 2026-10-26 (step 1) — a website, not a paper"
+   "latest": "CC-MAIN-2026-51",
+   "source": "commoncrawl.org home/overview, retrieved 2026-10-26 (step 1); the latest crawl from its index list, 2026-12-25 — a website, not a paper"
   },
   "kimi_k2": {
    "tokens_T": 15.5,
@@ -1648,7 +1648,7 @@
   },
   "blakeney": {
    "upsample_pct": "10–20",
-   "mmlu_gain_pp": 6.9,
+   "mmlu_gain_pp_up_to": 6.9,
    "source": "Blakeney et al. 2024, arXiv:2406.03476 abstract (ICML 2024 ES-FoMo II workshop)"
   },
   "sardana": {
@@ -1671,7 +1671,8 @@
   "gadre": {
    "models": 104,
    "overtrain": 32,
-   "compute_ratio": 300,
+   "compute_ratio_loss": 300,
+   "compute_ratio_average_error": 20,
    "source": "Gadre et al., ICLR 2025, arXiv:2403.08540 abstract"
   },
   "doremi": {
@@ -1695,7 +1696,30 @@
   "niklaus": {
    "generator_ceiling_B": 1,
    "finephrase_B": 486,
-   "source": "Niklaus et al., COLM 2026, arXiv:2604.13977 abstract"
+   "macro": {
+    "good_web_only": 11.82,
+    "good_web_plus_rewritten_poor": 12.99,
+    "good_web_plus_rewritten_good": 14.3
+   },
+   "synthetic_only_vs_mixed": {
+    "math": [
+     15.2,
+     15.31
+    ],
+    "faq": [
+     13.12,
+     14.45
+    ],
+    "table": [
+     13.74,
+     14.83
+    ],
+    "tutorial": [
+     12.32,
+     14.3
+    ]
+   },
+   "source": "Niklaus et al., COLM 2026, arXiv:2604.13977 abstract, §4.3 (Tables 7–9); read 2026-12-25"
   },
   "beyondweb": {
    "small": "3B / 180B tokens",
@@ -1759,7 +1783,7 @@
   "source": "w06-data.json flagships (five abstracts); no new numbers"
  },
  "worked": {
-  "p19": {
+  "p21": {
    "C": 5.88e+21,
    "w1": {
     "N": 7000000000.0,
@@ -1785,14 +1809,70 @@
    "gap": 0.006815683350553048,
    "src": "Eq. (10)：7B／140B 與同一筆預算的最優點；α·A·N^-α 是 N 每多 1% 時 loss 降的那個數 × 100"
   },
-  "p16": {
+  "p19": {
    "E": 1.69,
    "model_term": 0.18265028982277148,
    "data_term": 0.31089150328263687,
    "loss": 2.1835417931054084,
    "src": "Eq. (10)，W1 p18 的 7B／140B"
   },
-  "p24": {
+  "p13": {
+   "budget_x": 100,
+   "grows": {
+    "0.5": [
+     10.0,
+     10.0
+    ],
+    "0.49": [
+     9.549925860214358,
+     10.471285480508996
+    ],
+    "0.46": [
+     8.31763771102671,
+     12.02264434617413
+    ]
+   },
+   "kaplan_2020": [
+    28.84031503126606,
+    3.4673685045253166
+   ],
+   "table1": [
+    {
+     "model": "GPT-3",
+     "N": 175000000000.0,
+     "D": 300000000000.0,
+     "ratio": 1.7142857142857142
+    },
+    {
+     "model": "Gopher",
+     "N": 280000000000.0,
+     "D": 300000000000.0,
+     "ratio": 1.0714285714285714
+    },
+    {
+     "model": "Chinchilla",
+     "N": 70000000000.0,
+     "D": 1400000000000.0,
+     "ratio": 20.0
+    }
+   ],
+   "src": "N* ∝ C^a、D* ∝ C^(1−a)，a 是 Table 2 的三個；同樣的算力與「在一大片測驗上都贏」是摘要"
+  },
+  "p31": {
+   "train": 5.88e+21,
+   "d_inf": 10000000000000.0,
+   "serve": 1.4e+23,
+   "serve_over_train": 23.80952380952381,
+   "llama3_8b": {
+    "N": 8000000000.0,
+    "D": 15000000000000.0,
+    "ratio": 1875.0,
+    "chinchilla_optimal_tokens": 200000000000.0,
+    "chinchilla_ratio": 25.0
+   },
+   "src": "6ND 與 2N·D_inf，W1 p18 的 7B／140B，D_inf = 10^13 是假設；200B 與 15T 是 Meta AI, Introducing Meta Llama 3（公司部落格）"
+  },
+  "p27": {
    "kaplan": {
     "a": 0.73,
     "N_x": 28.84031503126606,
@@ -1851,7 +1931,7 @@
    ],
    "src": "起點 W1 p18 的 7B／140B，預算乘 100；四個真實模型抄 Hoffmann et al. 2022 Table 1；loss 用 Eq. (10)"
   },
-  "p26": {
+  "p29": {
    "unrounded": {
     "E": 1.693,
     "A": 406.4,
@@ -1877,23 +1957,23 @@
    },
    "src": "Besiroglu et al. 2024 Table 3 列的 Chinchilla 三位小數常數；重擬的 a 與 25.6 是同一張表與附錄 A.1；區間的原因是 §3.2（最佳化提早停止，原作者確認）"
   },
-  "p28": {
+  "p32": {
    "six_D": 840000000000.0,
    "two_Dinf": 20000000000000.0,
    "numerator_x": 24.80952380952381,
    "threshold": 420000000000.0,
    "src": "C_total = 6ND + 2N·D_inf 對 N 的偏導數，W1 的 D = 140B、D_inf = 10^13"
   },
-  "p31": {
+  "p35": {
    "pass_at_k": {
     "p": 0.2,
     "k": 8,
     "value": 0.8322278399999999
    },
-   "k10": "k = 10 時 k·D_inf = 10^14，就是 p30 最上面那個紅點",
+   "k10": "k = 10 時 k·D_inf = 10^14，就是 p34 最上面那個紅點",
    "made_up": true
   },
-  "p32": {
+  "p36": {
    "g": 0.8,
    "N": 7000000000.0,
    "N_eff": 5600000000.0,
@@ -1903,7 +1983,7 @@
    "made_up": true,
    "src": "g = 0.8 是編的；其餘 Eq. (10)"
   },
-  "p33": {
+  "p37": {
    "constants": {
     "A": 4299.0,
     "alpha": 0.4965,
@@ -2293,7 +2373,7 @@
    "full_at_900": 3.7179854540300807,
    "src": "Kumar et al. 2025 Eq. (2)、(13) 與附錄 K Table 2（指數裡的 offset b 照附錄 K 的說明放進去；對過 Fig. 2 左欄）；他們自己說常數不可移植、趨勢才是結論"
   },
-  "p34": {
+  "p38": {
    "epochs": {
     "2": 1.9673952245257333,
     "4": 3.7190387038302726,
@@ -2302,7 +2382,7 @@
    },
    "src": "Muennighoff Eq. (5)，R_D* = 15，以 U_D 為單位"
   },
-  "p35": {
+  "p39": {
    "model": "DeepSeek-V3",
    "N_total": 671000000000.0,
    "N_active": 37000000000.0,
@@ -2311,7 +2391,7 @@
    "per_active": 400.0,
    "src": "DeepSeek-V3 摘要（arXiv:2412.19437）：671B、37B、14.8T"
   },
-  "p39": {
+  "p41": {
    "alpha": 0.3,
    "beta": 0.3,
    "k": 20,
@@ -2341,13 +2421,13 @@
    "made_up": true,
    "src": "沿 D = kN：loss − E = (A + B k^-β) N^-α；α = β 時最優 D/N = (B/A)^(1/β)。A 是選的，B 由『射線上的和是 600』反解"
   },
-  "p38": {
+  "p43": {
    "chinchilla_ratios": 151,
    "lowest": 0.0361,
    "highest": 341,
    "src": "Kricheli et al. 2026 Table 1（v5）：Hoffmann 的設計有 151 種 D/N，過得了他們的門檻"
   },
-  "p41": {
+  "p45": {
    "p": [
     0.8,
     0.9,
@@ -2365,7 +2445,7 @@
    ],
    "src": "p^L，純算術"
   },
-  "p53": {
+  "p56": {
    "lines": [
     {
      "text": "Cold sesame noodles",
@@ -2418,7 +2498,7 @@
    "made_up": true,
    "src": "頁面是編的。C4 的規則照 T5（arXiv:1910.10683 v4）§2.2 與官方程式碼（行尾要有句末標點、一行至少 5 個詞、一頁至少 3 句；v3 與 Dodge et al. 寫 3 與 5）；FineWeb 的 0.12 是 §3.6"
   },
-  "p59": {
+  "p62": {
    "A": [
     "boil the noodles",
     "the noodles for",
@@ -2492,7 +2572,7 @@
    "made_up": true,
    "src": "兩句話與三個排列都是編的；1,000 個詞的頁面改一個詞，5-gram 裡有 5 個跟著變"
   },
-  "p60": {
+  "p64": {
    "J": [
     0.5,
     0.8
@@ -2507,18 +2587,18 @@
    ],
    "src": "1 − (1 − J^8)^16"
   },
-  "p57": {
+  "p61": {
    "words": 3660000,
    "src": "Lee et al. 摘要的 61 個字 × 60,000 次"
   },
-  "p67": {
+  "p71": {
    "regmix_flops": 3.072e+18,
    "vs_7B": 1914.0625,
    "datadecide_pairs": 300,
    "wrong_pairs": 60,
    "src": "6ND：512 個 1M 參數的模型各 1B token，對 W1 p18 的那一筆；25 份語料兩兩比、八成對"
   },
-  "p73": {
+  "p76": {
    "replace": [
     1,
     2,

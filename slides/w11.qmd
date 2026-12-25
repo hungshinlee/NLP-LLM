@@ -897,7 +897,7 @@ AWQ, Fig. 2: OPT-6.7B at 3 bits, perplexity 43.2 → 13.0 with 1% protected · G
 
 - **fix the total number of bits** a model may use, and compare (parameters $\times$ bits per weight): across more than 35,000 experiments, **4-bit is almost universally the best split** (Dettmers & Zettlemoyer, ICML 2023)
 - the same bits buy twice the parameters at half the precision — and the parameters win
-- as a scaling law (W7 p32): precision lowers the *effective* parameter count, $N_{\text{eff}} = N\,g(P)$. And **the longer a model was trained, the more quantization hurts it** (Kumar et al., ICLR 2025)
+- as a scaling law (W7 p36): precision lowers the *effective* parameter count, $N_{\text{eff}} = N\,g(P)$. And **the longer a model was trained, the more quantization hurts it** (Kumar et al., ICLR 2025)
 - towards 2 bits, post-training quantization does not degrade gracefully — **it breaks**
 
 ::: {.claim}

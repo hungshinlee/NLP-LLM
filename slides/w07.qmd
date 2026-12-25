@@ -45,6 +45,64 @@ format:
           </script>
 ---
 
+## How much do you want an iced milk tea right now? And on a cold, wet day?
+
+{{< include assets/w07/tasting-look.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.ask}
+A shop has a new drink. It wants to know what people **in general** would give it, and it has 100 cups to find out. Everyone who helps drinks one cup a day. Which way? On your fingers: **1**, **2** or **3**
+:::
+:::
+
+::: {.footer}
+Invented scores · tasting-data.json
+:::
+
+## Count it: too few people, or too few days?
+
+{{< include assets/w07/tasting-count.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.claim}
+**Some of both.** Four times the cups: twice the people **and** twice the days.
+:::
+
+::: {.firstpic}
+**Think of it this way first:** split it evenly, as many people as days. p23 corrects this.
+:::
+:::
+
+::: {.footer}
+Invented: people differ by 10 points, days by 10 · average $n$ of them: the squared error is $1/n$
+:::
+
+## Swap the words: people → parameters, days → tokens
+
+| the tasting | training a model | its name today |
+|:---|:---|:---|
+| the people you ask | the numbers inside the model | **parameters**, $N$ |
+| the days you ask on | the pieces of text it reads in training | training **tokens**, $D$ |
+| the cups: every person, every day | every parameter meets every token | **compute**, $C = 6ND$ |
+| how far off your guess is | how badly it guesses the next token | the **loss**, $\mathcal{L}$ |
+| too few people · too few days | too small a model · too little reading | $A/N^{\alpha}$ · $B/D^{\beta}$ |
+| the next customer is still a stranger | the next token is never certain | the **floor**, $E$ |
+| the best way to spend these cups | the best way to spend this compute | **compute-optimal**, $N^{*}$, $D^{*}$ |
+
+: {tbl-colwidths="[33,38,29]"}
+
+::: {.fragment}
+**Where the tasting stops being like a model:**
+
+- ten times the people leaves a tenth of that error; ten times the parameters leaves almost half (p14)
+- a tasting ends on launch day; a model is paid for every time it answers (p31)
+- one day is as good as another; one page of text is not (p51)
+:::
+
+::: {.footer}
+how far people and days differ was given here; for a model it has to be fitted (p40)
+:::
+
 # Who said 20? Part II opens on the ledger's first row {.section-title}
 
 ## Where we are: week 7 of 14
@@ -62,49 +120,46 @@ format:
 :::
 
 ::: {.footer}
-W1 p16–p18 · W4 p36 · W6 p73, p85 · w07-data.json lastweek — no new numbers
+W1 p16, p18 · W4 p36 · W6 p73, p85 · w07-data.json lastweek — no new numbers
 :::
 
-## The problem this week handles, in one picture
+## Today's route: three whys, and what follows
 
-{{< include assets/w07/problem-map.inline.qmd >}}
+{{< include assets/w07/route.inline.qmd >}}
 
-::: {.fragment fragment-index=3}
-::: {.claim}
-**A scaling law is a fit, not a measurement** — and 2026's models are not breaking Chinchilla; they are paying a different bill.
-:::
+::: {.small}
+A slide tagged **Advanced** goes one level deeper. None of the three whys depends on it.
 :::
 
 ::: {.footer}
-half-time: p46 · board: p18–p20, p28, p58–p60 · live: p14, p29, p56, p63 · replay: p44, p56
+Why 1: p12–p29 · why 2: p30–p39 · half-time: p50 · why 3: p51–p69 · votes: p13, p31, p41, p61, p76
 :::
 
-## What you should be able to do by the end of today
+## What you should be able to say by the end of today
 
-1. **Derive the first-order condition** from $\mathcal{L}(N, D) = E + AN^{-\alpha} + BD^{-\beta}$ and $6ND = C$ on the board; say what the optimum means, why $N^{*} \propto C^{\beta/(\alpha+\beta)}$, and why $D/N \approx 20$ is a fitted constant while the exponent is the structure; say what each of Chinchilla's three methods holds fixed
-2. **Explain the Kaplan–Chinchilla gap** ($C^{0.73}$ vs $C^{0.50}$): which $N$, the last layer's compute, warmup, re-tuning — and Besiroglu's three charges; say what "not overturned, rewritten" means
-3. **Write each 2024–2026 correction as one added cost term** and re-derive: inference ($6ND + 2ND_{\text{inf}}$), $T^{2}$'s $k$, precision ($N_{\text{eff}}$), data ($D_{\text{eff}}$); for an MoE say which $N$; for $V$ recall W2
-4. **List five reasons a fit goes wrong**, one paper each, and point to the one happening in demo 2
-5. **Describe a public pre-training pipeline stage by stage**, with a failure mode and a public reference per stage; write MinHash's one line and what LSH's $(b, r)$ tunes
-6. **State how mixtures and order are chosen in 2026**: small proxies and their open transferability; the cooldown as the place for the best data; stability as the precondition for any fit
-7. **Give the known limits of synthetic data**, separate collapse-by-replacement from accumulation — and, the first time MMLU is mentioned, say contamination and 6.49% in the same breath
+**The three whys**
 
-## Two questions for today — one line each, before we start
+1. Why one budget has **one best split** between the size of the model and what it reads — what "best" means here, and how each side grows when the budget does
+2. Why Llama 3 8B's **1,900 tokens for every parameter** is not a mistake, when week 1 said 20
+3. Why most of the web is **thrown away** before training — stage by stage, who decides, and what goes out by mistake
+
+**What follows**
+
+4. When a line fitted to a row of small models can be **read further out** — and which of the usual mistakes demo 2 makes
+5. How the **mixture** and the **order** of the training text are chosen, and why a run has to be stable first
+6. What models can and cannot do when they **write their own** training text — and the two things to say in the same breath the first time an exam score comes up
+
+## One question to keep until p80: who decided 20?
 
 ::: {.ask}
-**(a)** W1 p18 had you compute a 7B model at $D = 20N$. **Who decided 20** — and from what?
+W1 p18 had you compute a 7B model at $D = 20N$: twenty tokens for every parameter. **Who decided 20, and from what?** With a hundred times the compute, would it still be 20? Two lines on paper.
 :::
 
-::: {.ask}
-**(b)** Llama 3 8B was trained on 15T tokens: $D/N \approx 1900$, almost a hundred times "20". **Did Meta not do the arithmetic?**
-:::
-
-- Keep your two lines: p75 comes back to both
-- (a) is the ledger's first row (W1 p16): six weeks of $6ND$ and no rule for splitting $C$ between $N$ and $D$
-- (b) is where today's second section ends: a cost the rule never counted
+- It is the ledger's first row (W1 p16): six weeks of $C = 6ND$, and no rule for how to split $C$ between $N$ and $D$
+- In the tasting you were told how far people differ and how far days differ, so the split could be worked out. Here nobody has told you
 
 ::: {.footer}
-W1 p16, p18 · Llama 3's 15T: the paper's body · Misconception 1: "Chinchilla says 20"
+W1 p16, p18 · back on p80
 :::
 
 ## Notation for today: four letters are used twice
@@ -112,18 +167,50 @@ W1 p16, p18 · Llama 3's 15T: the paper's body · Misconception 1: "Chinchilla s
 | | |
 |:---|:---|
 | $C$ · $N$ · $D$ | the ledger (W1 p16): compute in **FLOPs** · **parameters** · **training tokens**; $C = 6ND$ |
-| $N_{\text{nv}}$, $N_{\text{v}}$ · $V$, $d$, $n_{\text{layer}}$ | non-vocabulary and vocabulary parameters (W2, W4) · vocabulary size, width, depth |
 | $\mathcal{L}(N, D)$ · $E$ · $A$, $B$ · $\alpha$, $\beta$ | the **loss**, in nats ($L$ stays the context length) · its floor · two fitted coefficients · the exponents on $N$ and on $D$ |
 | $N^{*}$, $D^{*}$ · $a$, $b$ · $G$ · $\lambda$ | the **optimum** at a given $C$ · its exponents: $N^{*} \propto C^{a}$, $D^{*} \propto C^{b}$ · a constant · a Lagrange multiplier |
-| $D_{\text{inf}}$ · $C_{\text{total}}$ · $\ell$ · $k$ | tokens **served** over the model's life · training plus inference cost · a target loss, held fixed · samples per query |
-| $P$, $g(P)$, $N_{\text{eff}}$ · $U_D$, $R_D$, $D^{\prime}$ | training precision (bits), the parameters it leaves effective · unique tokens, repetitions, **effective data** ($= D_{\text{eff}}$) |
-| $N_{\text{total}}$, $N_{\text{active}}$, $\rho$ | W6's MoE: all parameters · those one token uses · their ratio |
+| $D_{\text{inf}}$ · $C_{\text{total}}$ · $\ell$ | tokens **served** over the model's life · training plus inference cost · a target loss, held fixed |
+| $U_D$, $R_D$, $D^{\prime}$ | unique tokens, repetitions, **effective data** ($= D_{\text{eff}}$) |
 | $J(A, B)$ · $k_h$ · $(b, r)$ · $n$ | Jaccard of two **sets** (**not** the coefficients) · hashes (**not** $k$) · LSH bands, rows (**not** the exponent $b$) · $n$-gram length |
+| *Advanced only:* $N_{\text{nv}}$, $N_{\text{v}}$ · $V$, $d$, $n_{\text{layer}}$ · $k$ | non-vocabulary and vocabulary parameters (W2, W4) · vocabulary size, width, depth · answers sampled per question |
+| *Advanced only:* $P$, $g(P)$, $N_{\text{eff}}$ · $N_{\text{total}}$, $N_{\text{active}}$, $\rho$ | training precision (bits), the parameters it leaves effective · W6's MoE: all parameters, those one token uses, their ratio |
 
-: {tbl-colwidths="[27,73]"}
+: {tbl-colwidths="[33,67]"}
 
 ::: {.footer}
 every symbol this week is a scalar: italic, never bold · losses in nats · $U_D$, $R_D$, $D^{\prime}$ are Muennighoff's letters
+:::
+
+# Why 1: one budget, two things to buy. How much of each, and why? {.section-title}
+
+## Vote: “100 times the compute: most of it should go into a bigger model”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .warn .fragment}
+**False.** Each side grows about ten times: a model ten times as big, reading ten times as much. Like the 400 cups — whatever you put on one side only leaves the other side's error where it was.
+:::
+
+::: {.fragment}
+| who bought what | parameters | tokens read | |
+|:---|:---|:---|:---|
+| GPT-3 (2020) | 175B | 300B | |
+| Gopher (2021) | 280B | 300B | |
+| **Chinchilla** (2022) | **70B** | **1,400B** | the same compute as Gopher, and better across a large range of tasks |
+
+: {tbl-colwidths="[26,18,18,38]"}
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** $1{,}400\text{B} \div 70\text{B}$ — about **20 tokens for every parameter**. p31 corrects this.
+:::
+:::
+
+::: {.footer}
+Why 1 · Hoffmann et al. 2022, abstract and Table 1 · the arithmetic: p23, p27
 :::
 
 ## A scaling law, in one picture: fit small runs, read off a big one
@@ -135,37 +222,23 @@ A **scaling law** is a curve **fitted** to many training runs, then read off at 
 :::
 
 ::: {.footer}
-Hoffmann et al. 2022, Eq. (10) and abstract · the three terms: p16 · when the fit fails: p36–p45
+Hoffmann et al. 2022, Eq. (10) and abstract · the three terms: p19 · when the fit fails: p40–p49
 :::
 
-## The fuel-efficiency curve: one metaphor for the first half
+## At a glance: how to split one budget, learned from 400 small models (Chinchilla)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **The picture** | A scaling law is an engine's **fuel-efficiency curve**: one tank ($C$) tells you how far you get (how low the loss), and how to split the tank between engine displacement ($N$) and mileage ($D$). It does not tell you where to drive. |
-| **Where it extends** | Every 2024–2026 correction adds a cost beyond fuel: the car is driven for years (inference; Roberts even counts how many times each trip is re-run), the fuel has impurities (precision), the pump runs dry (data). **Add a cost axis and the optimum moves** — W10 adds test-time compute, W11 deployment. |
-| **Where it fails** | (a) It says the goal is distance (low loss); the goal is downstream ability, and the two are not on one curve (p41). (b) It treats fuel as homogeneous; *which* tokens matter more than how many (the second half). (c) An MoE has two displacements, $N_{\text{total}}$ and $N_{\text{active}}$ — one curve is not enough (p35). (d) The curve is **fitted** in a range; ten tanks out it is belief, not measurement (p37). |
+| **The question** | With a fixed amount of compute, how big should the model be, and how much should it read? |
+| **The idea** | Train 400+ models, 70M to 16B parameters, on 5B to 500B tokens. Fit one curve through all the losses, $\mathcal{L}(N, D) = E + AN^{-\alpha} + BD^{-\beta}$, and read the best split off it — three different ways, as a check on each other. |
+| **What it added** | **$N$ and $D$ should grow together**: double the model, double the tokens. Tested with a 70B model on the 280B Gopher's compute: it wins. |
+| **What it leaves open** | What the three ways disagree about, and where 20 comes from (p25); why an earlier paper said the opposite (p28); what this bill never counted (p31). |
+| **Its name** | *Training Compute-Optimal Large Language Models*, Hoffmann et al., NeurIPS 2022 (published as *An empirical analysis of compute-optimal large language model training*). The 70B model in it is called **Chinchilla**, and so is the paper. |
 :::
 
 ::: {.footer}
-the metaphor is this course's, not a paper's · it carries to W10 and W11
-:::
-
-## At a glance: Chinchilla (Hoffmann et al. 2022)
-
-::: {.prose}
-| | |
-|:---|:-----------------|
-| **Name** | *Training Compute-Optimal Large Language Models*, Hoffmann et al., NeurIPS 2022 (arXiv:2203.15556; published as *An empirical analysis of compute-optimal large language model training*). The 70B model trained in it is **Chinchilla**, and the paper is called by its name. |
-| **The question** | Given a fixed FLOPs budget, how should model size $N$ and the number of training tokens $D$ be traded off? |
-| **The idea** | Train 400+ models, 70M–16B, on 5B–500B tokens; find the optimum three ways — fix $N$, sweep $D$; fix $C$, sweep $N$; fit $\mathcal{L}(N, D) = E + AN^{-\alpha} + BD^{-\beta}$ and solve. |
-| **What it added** | **$N$ and $D$ should be scaled equally**: double the model, double the tokens. The 70B Chinchilla on 4$\times$ the data beats the 280B Gopher at the same compute — the abstract's claim, and the origin of "20 tokens per parameter". |
-| **What it leaves open** | What the three methods disagree about (p22–p23); why Kaplan said $C^{0.73}$ (p25); whether the Approach 3 fit holds (p26); what the budget did not count (p27 on). |
-:::
-
-::: {.footer}
-Hoffmann et al. 2022, abstract and §3 · assigned reading: §3 · mechanism: p16–p22
+arXiv:2203.15556, abstract and §3 · assigned reading: §3 · mechanism: p19–p25
 :::
 
 ## Before Demo 1: compute-optimal, from five constants
@@ -173,9 +246,9 @@ Hoffmann et al. 2022, abstract and §3 · assigned reading: §3 · mechanism: p1
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | Every number in the first half comes from one fitted equation. Before deriving it, see what it *says*: run the closed form for $N^{*}(C)$, $D^{*}(C)$ and put three real models on it — W1's 7B / 140B, Chinchilla's own 70B / 1.4T, Llama 3's 8B / 15T. |
-| **What runs** | A terminal; pure standard library. `demo_config.toml` holds Hoffmann et al.'s Approach 3 fit (Eq. 10): $E = 1.69$, $A = 406.4$, $B = 410.7$, $\alpha = 0.34$, $\beta = 0.28$. The script prints $N^{*}$, $D^{*}$, $D^{*}/N^{*}$ and $\mathcal{L}^{*}$ for $C = 10^{18} \ldots 10^{26}$, then the three points with their distance from the optimum. |
-| **Watch for** | Does $D^{*}/N^{*}$ stay at 20 as $C$ grows? Is W1's 7B / 140B on the valley floor — and if not, how much loss does the gap cost? Where does Chinchilla's own 70B land under its own Approach 3 constants? |
+| **Why** | Every number in the first half comes from one fitted equation. Before deriving it, see what it *says*: ask it for the best split at every budget, then put three real models on it — W1's 7B / 140B, Chinchilla's own 70B / 1.4T, Llama 3's 8B / 15T. |
+| **What runs** | A terminal; pure standard library. `demo_config.toml` holds Hoffmann et al.'s third fit (Eq. 10): $E = 1.69$, $A = 406.4$, $B = 410.7$, $\alpha = 0.34$, $\beta = 0.28$. The script prints $N^{*}$, $D^{*}$, $D^{*}/N^{*}$ and $\mathcal{L}^{*}$ for $C = 10^{18} \ldots 10^{26}$, then the three points with their distance from the optimum. |
+| **Watch for** | Does $D^{*}/N^{*}$ stay at 20 as $C$ grows? Is W1's 7B / 140B on the valley floor — and if not, how much loss does the gap cost? Where does Chinchilla's own 70B land under its own constants? |
 :::
 
 ::: {.footer}
@@ -218,26 +291,24 @@ Demo 1 · `demos/w07_d1_compute_optimal` · how it runs · as rehearsed
 Demo 1 (a) · live · `w07_d1_compute_optimal/` · Hoffmann Eq. (10) · built 2026-10-26
 :::
 
-# One fitted equation, one constraint: where does 20 come from? {.section-title}
-
 ## Three terms: what $E$, $AN^{-\alpha}$ and $BD^{-\beta}$ each pay for
 
-$$\mathcal{L}(N, D) \;=\; \underbrace{E}_{\text{the data's own entropy}} \;+\; \underbrace{\frac{A}{N^{\alpha}}}_{\text{a finite model}} \;+\; \underbrace{\frac{B}{D^{\beta}}}_{\text{finite data}}$$
+$$\mathcal{L}(N, D) \;=\; \underbrace{E}_{\text{the data's own entropy}} \;+\; \underbrace{\frac{A}{N^{\alpha}}}_{\text{too small a model}} \;+\; \underbrace{\frac{B}{D^{\beta}}}_{\text{too little reading}}$$
 
-| term | survives when | what it is | W1's name for it | at 7B / 140B |
+| term | in the tasting | what it is | still there when | at 7B / 140B |
 |:---|:---|:---|:---|:---|
-| $E$ | $N \to \infty$ **and** $D \to \infty$ | the irreducible loss: natural text is random | $H(p)$, the entropy rate (W1 p29) | $1.69$ |
-| $AN^{-\alpha}$ | $D \to \infty$ | the cost of a model with only $N$ parameters | approximation error | $+\,0.18$ |
-| $BD^{-\beta}$ | $N \to \infty$ | the cost of having seen only $D$ tokens | estimation error | $+\,0.31$ |
+| $E$ | the next customer is a stranger | the irreducible loss: natural text is random ($H(p)$, W1 p29) | $N$ and $D$ are both infinite | $1.69$ |
+| $AN^{-\alpha}$ | too few people | the cost of a model with only $N$ parameters | $D \to \infty$ | $+\,0.18$ |
+| $BD^{-\beta}$ | too few days | the cost of having read only $D$ tokens | $N \to \infty$ | $+\,0.31$ |
 
-: {tbl-colwidths="[12,23,30,21,14]"}
+: {tbl-colwidths="[12,23,32,19,14]"}
 
 ::: {.claim}
-Two power laws and a floor. The **constraint** $C = 6ND$ (W1 p17: $2$ forward $+\,4$ backward) is what turns a description into a decision.
+Two power laws and a floor. The **constraint** $C = 6ND$ (W1 p16) is what turns a description into a decision.
 :::
 
 ::: {.footer}
-Hoffmann et al. 2022 Eq. (2); constants fitted in Eq. (10) · Misconception 1, continued on p20
+Hoffmann et al. 2022 Eq. (2); constants fitted in Eq. (10) · Misconception 1, continued on p23
 :::
 
 ## As a picture: a budget line meets a loss curve
@@ -246,15 +317,41 @@ Hoffmann et al. 2022 Eq. (2); constants fitted in Eq. (10) · Misconception 1, c
 
 ::: {.fragment fragment-index=4}
 ::: {.claim}
-**Touching means the two slopes agree**: one more FLOP spent on $N$ or on $D$ lowers the loss by the same amount. The next slide gets that line by algebra.
+**Touching means no trade helps**: move a little compute from reading to size, or back, and the loss stops falling. The next two slides find that point with numbers, then with algebra.
 :::
 :::
 
 ::: {.footer}
-computed from Eq. (10) · blue budget: W1 p18 · the plane returns on p21, p30, p38
+computed from Eq. (10) · blue budget: W1 p18 · the plane returns on p24, p34, p43
 :::
 
-## Substitute, differentiate: two marginal returns, made equal
+## 1% of one for 1% of the other: which way do you trade?
+
+::: {.ask}
+At 7B / 140B you may trade 1% of $N$ for 1% more $D$, or 1% of $D$ for 1% more $N$. The bill stays the same. **Which way?**
+:::
+
+| one budget, $C = 5.9 \times 10^{21}$ | W1's split: 7B / 140B | the red dot: 4.1B / 241B |
+|:---|:---|:---|
+| too small a model, $AN^{-\alpha}$ · too little reading, $BD^{-\beta}$ | $0.183$ · $0.311$ | $0.220$ · $0.267$ |
+| 1% more $N$ takes off $\alpha \times AN^{-\alpha}$, in 0.01 nats | [$0.34 \times 0.183 = 0.062$]{.fragment fragment-index=1} | [$0.075$]{.fragment fragment-index=2} |
+| 1% more $D$ takes off $\beta \times BD^{-\beta}$, in 0.01 nats | [$0.28 \times 0.311 = \mathbf{0.087}$]{.fragment fragment-index=1} | [$0.075$]{.fragment fragment-index=2} |
+| so | [**sell parameters, buy tokens**]{.fragment fragment-index=1} | [no trade helps: **stop**]{.fragment fragment-index=2} |
+| $\mathcal{L}$ | $2.1835$ | [$2.1767$]{.fragment fragment-index=2} |
+
+: {tbl-colwidths="[44,30,26]"}
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+**It is a price comparison.** What does 1% more of each take off the loss? While the two differ, move compute to the bigger one; when they match, you have arrived.
+:::
+:::
+
+::: {.footer}
+arithmetic on Eq. (10), not a measurement · W1 p18 · the red dot: p20
+:::
+
+## Substitute, differentiate: the same comparison, for every budget
 
 ::: {.fragment fragment-index=1}
 $$D = \frac{C}{6N} \quad\Longrightarrow\quad \mathcal{L}(N) = E + A N^{-\alpha} + B\Big(\frac{6}{C}\Big)^{\beta} N^{\beta}$$
@@ -270,38 +367,12 @@ $$\boxed{\;\alpha\, A N^{-\alpha} \;=\; \beta\, B D^{-\beta}\;}$$
 
 ::: {.fragment fragment-index=4}
 ::: {.claim}
-**Read the box, not the algebra.** At the optimum, the $N$-term times its exponent equals the $D$-term times its exponent: one more FLOP spent on $N$ lowers the loss exactly as much as one more FLOP spent on $D$. Lagrange gives the same line: $\nabla\mathcal{L} = \lambda\,\nabla(6ND)$, divide the two components.
+**Read the box, not the algebra.** It is p21's price comparison, written once for every budget: at the best split, 1% more of either side takes the same amount off the loss. Lagrange gives the same line: $\nabla\mathcal{L} = \lambda\,\nabla(6ND)$, divide the two components.
 :::
 :::
 
 ::: {.footer}
-on the board (with $\log N$ as the variable; same result)
-:::
-
-## The box, checked: two ways to split one budget
-
-::: {.ask}
-At 7B / 140B you may trade 1% of $N$ for 1% more $D$, or 1% of $D$ for 1% more $N$. The bill stays the same. **Which way?**
-:::
-
-| one budget, $C = 5.9 \times 10^{21}$ | W1's split: 7B / 140B | the red dot: 4.1B / 241B |
-|:---|:---|:---|
-| model term $AN^{-\alpha}$ · data term $BD^{-\beta}$ | $0.183$ · $0.311$ | $0.220$ · $0.267$ |
-| the box, left: $\alpha\,AN^{-\alpha}$ — what 1% more $N$ takes off, in 0.01 nats | [$0.062$]{.fragment fragment-index=1} | [$0.075$]{.fragment fragment-index=2} |
-| the box, right: $\beta\,BD^{-\beta}$ — what 1% more $D$ takes off, in 0.01 nats | [$\mathbf{0.087}$]{.fragment fragment-index=1} | [$0.075$]{.fragment fragment-index=2} |
-| so | [**sell parameters, buy tokens**]{.fragment fragment-index=1} | [no trade helps: **stop**]{.fragment fragment-index=2} |
-| $\mathcal{L}$ | $2.1835$ | [$2.1767$]{.fragment fragment-index=2} |
-
-: {tbl-colwidths="[44,28,28]"}
-
-::: {.fragment fragment-index=3}
-::: {.claim}
-**The box is a price comparison.** Each side is what 1% more of that ingredient takes off the loss. While the sides differ, move money to the bigger one; when they match, you have arrived.
-:::
-:::
-
-::: {.footer}
-arithmetic on Eq. (10), not a measurement · W1 p18 · the box: p18 · the red dot: p17
+on the board (with $\log N$ as the variable; same result) · the box, in numbers: p21
 :::
 
 ## Solve: the exponent is the structure, 20 is a constant
@@ -309,18 +380,20 @@ arithmetic on Eq. (10), not a measurement · W1 p18 · the box: p18 · the red d
 {{< include assets/w07/isoflop.inline.qmd >}}
 
 ::: {.fragment fragment-index=3}
-$$N^{*} = G\Big(\tfrac{C}{6}\Big)^{a}, \qquad D^{*} = \tfrac{C}{6N^{*}} = G^{-1}\Big(\tfrac{C}{6}\Big)^{b}, \qquad a = \tfrac{\beta}{\alpha+\beta},\; b = \tfrac{\alpha}{\alpha+\beta},\; G = \Big(\tfrac{\alpha A}{\beta B}\Big)^{\frac{1}{\alpha+\beta}}$$
+$$N^{*} = G\Big(\tfrac{C}{6}\Big)^{a}, \qquad D^{*} = \tfrac{1}{G}\Big(\tfrac{C}{6}\Big)^{1-a}, \qquad a = \tfrac{\beta}{\alpha+\beta} \qquad\Longrightarrow\qquad \frac{D^{*}}{N^{*}} = \frac{1}{G^{2}}\Big(\tfrac{C}{6}\Big)^{\frac{\alpha-\beta}{\alpha+\beta}}$$
 :::
 
 ::: {.fragment fragment-index=4}
-$$\frac{D^{*}}{N^{*}} = G^{-2}\Big(\tfrac{C}{6}\Big)^{\frac{\alpha-\beta}{\alpha+\beta}} \qquad\text{a constant only if } \alpha = \beta \text{ — and then it is } G^{-2}\text{, set by } A, B, \alpha, \beta$$
+::: {.firstpic}
+**Corrects p3.** Let people differ twice as much, and 100 cups want 20 people × 5 days, 400 want 40 × 10. The ratio is now 4 to 1; “double both” still holds. **20 is that kind of ratio.**
+:::
 :::
 
 ::: {.footer}
-Hoffmann Eq. (4), computed from Eq. (10): $a = 0.452$, $G = 1.345$, $G^{-2} = 0.55$ · Misconception 1
+Hoffmann Eq. (4), from Eq. (10): $a = 0.452$, $G = (\alpha A/\beta B)^{1/(\alpha+\beta)} = 1.345$ · Misconception 1
 :::
 
-## Three approaches, drawn on p17's plane
+## Three approaches, drawn on p20's plane
 
 {{< include assets/w07/approaches.inline.qmd >}}
 
@@ -331,7 +404,7 @@ Three ways to walk the same plane, and all three find **one diagonal**: as the b
 :::
 
 ::: {.footer}
-Hoffmann et al. 2022 §3.1–3.3 · red line: Eq. (10); the runs drawn are schematic · p17's plane
+Hoffmann et al. 2022 §3.1–3.3 · red line: Eq. (10); the runs drawn are schematic · p20's plane
 :::
 
 ## Three approaches, three things held fixed — and what each gave
@@ -339,21 +412,21 @@ Hoffmann et al. 2022 §3.1–3.3 · red line: Eq. (10); the runs drawn are schem
 | approach | holds fixed | reads off | $a$ ($N^{*} \propto C^{a}$) | $b$ |
 |:---|:---|:---|:---|:---|
 | **1** · minimum over training curves | $N$; sweep $D$ | the lowest loss at each $C$ (the envelope) | 0.50 | 0.50 |
-| **2** · IsoFLOP profiles | $C$; sweep $N$ | the valley floor of each curve (p20) | 0.49 | 0.51 |
-| **3** · parametric fit | nothing: fit $E, A, B, \alpha, \beta$ | p20's closed form with Eq. (10)'s constants | **0.46** (0.454, 0.455) | 0.54 |
-| Kaplan et al. 2020 | $N_{\text{nv}}$, non-embedding | separate power laws in $N$ and $D$ | **0.73** | 0.27 |
+| **2** · IsoFLOP profiles | $C$; sweep $N$ | the valley floor of each curve (p23) | 0.49 | 0.51 |
+| **3** · parametric fit | nothing: fit $E, A, B, \alpha, \beta$ | p23's closed form with Eq. (10)'s constants | **0.46** | 0.54 |
+| Kaplan et al. 2020 | an earlier paper: one line for $N$, one for $D$ | the split those two lines imply | **0.73** | 0.27 |
 
 : {tbl-colwidths="[28,22,30,12,8]"}
 
 ::: {.claim}
-Table 3 (Approach 1), 10B: **205.1B tokens — that is the 20.** Table A3 (Approach 3), 10B: 410.1B. The quoted number: methods 1–2; the fitted constants: method 3.
+**That is the 20:** for a 10B model, the first method's table says **205.1B tokens**. The third method's table says 410.1B for the same model: 41. The number people quote comes from methods 1 and 2, the constants they plug in from method 3.
 :::
 
 ::: {.footer}
 Hoffmann et al. 2022 Table 2, Table 3, Table A3 · read from the arXiv PDF 2026-10-26
 :::
 
-## What demo 1 (a) showed: 20 or 59 — and a valley 0.007 nats deep
+## What demo 1 (a) showed: 20 or 59, and a valley 0.007 nats deep
 
 | | $N$ | $D$ | $D/N$ | $\mathcal{L}$ under Eq. (10) |
 |:---|:---|:---|:---|:---|
@@ -363,10 +436,12 @@ Hoffmann et al. 2022 Table 2, Table 3, Table A3 · read from the arXiv PDF 2026-
 
 : {tbl-colwidths="[40,12,12,12,24]"}
 
-- The first-order condition finds the **floor** of a valley, not how **steep** the walls are. Here they are not: $N$ down 40% and $D$ up 70% buys 0.007 nats.
-- **Why so little** (p19): the trade is worth $0.087 - 0.062 = 0.025$ per unit of $\ln N$ at the start and **zero** at the floor. A triangle: $\frac{1}{2} \times 0.025 \times \ln\frac{7}{4.06} = 0.007$
-- So two very different $D/N$ can be "almost optimal" — which is why 20, 41 and 59 can coexist in one paper, and why **the exponent, not the ratio, is what the three methods agree on**
-- The flatness is also what the second section exploits: a cost the budget never counted can push the choice far along the floor for little loss
+- The best split is the **floor** of a valley. How **steep** are the walls? Not at all: $N$ down 40% and $D$ up 70% buys 0.007 nats
+- **Why so little** (p21): a 1% trade is worth $0.087 - 0.062 = 0.025$ at the start and **nothing** at the floor, and shrinks all the way in between. A triangle: $\frac{1}{2} \times 0.025 \times \ln\frac{7}{4.06} = 0.007$
+
+::: {.claim}
+20, 41 and 59 are all "almost the best", which is how they fit in one paper. What the three methods agree on is not the ratio; it is that **both sides grow together**.
+:::
 
 ::: {.footer}
 w07-data.json chinchilla.points · arithmetic on Eq. (10), not a measurement · Misconception 1
@@ -380,31 +455,22 @@ Start from 7B / 140B. You are given **100$\times$ the compute**. What does each 
 
 | | $N$ grows | $D$ grows | you would train | $D/N$ |
 |:---|:---|:---|:---|:---|
-| Kaplan: $N^{*} \propto C^{0.73}$ | [$29\times$]{.fragment fragment-index=1} | [$3.5\times$]{.fragment fragment-index=1} | [**202B** on 0.49T tokens]{.fragment fragment-index=1} | [$2.4$]{.fragment fragment-index=1} |
-| Chinchilla: $N^{*} \propto C^{0.50}$ | [$10\times$]{.fragment fragment-index=2} | [$10\times$]{.fragment fragment-index=2} | [**70B** on 1.4T tokens]{.fragment fragment-index=2} | [$20$]{.fragment fragment-index=2} |
+| 2020 (Kaplan): $N^{*} \propto C^{0.73}$ | [$29\times$]{.fragment fragment-index=1} | [$3.5\times$]{.fragment fragment-index=1} | [**202B** on 0.49T tokens]{.fragment fragment-index=1} | [$2.4$]{.fragment fragment-index=1} |
+| 2022 (Chinchilla): $N^{*} \propto C^{0.50}$ | [$10\times$]{.fragment fragment-index=2} | [$10\times$]{.fragment fragment-index=2} | [**70B** on 1.4T tokens]{.fragment fragment-index=2} | [$20$]{.fragment fragment-index=2} |
 
-: {tbl-colwidths="[30,14,14,30,12]"}
+: {tbl-colwidths="[32,13,13,30,12]"}
 
-::: {.fragment fragment-index=3 style="margin-top: .9em"}
-| actually trained (Hoffmann et al., Table 1) | GPT-3 | Gopher | MT-NLG | **Chinchilla** |
-|:---|:---|:---|:---|:---|
-| $N$ / $D$ | 175B / 300B | 280B / 300B | 530B / 270B | **70B / 1.4T** |
-| $D/N$ | $1.7$ | $1.1$ | $0.5$ | $\mathbf{20}$ |
-
-: {tbl-colwidths="[32,17,17,17,17]"}
-:::
-
-::: {.fragment fragment-index=4}
+::: {.fragment fragment-index=3}
 ::: {.claim}
-**An exponent is a shopping list.** 0.73 spends mostly on size; 0.50 spends equally on size and reading. The big models before Chinchilla were bought with the first list.
+**An exponent is a shopping list.** 0.73 spends mostly on size; 0.50 spends equally on size and reading. GPT-3 and Gopher (p13) were bought with the first list.
 :::
 :::
 
 ::: {.footer}
-arithmetic from W1 p18's model · exponents: p22 · Hoffmann et al. 2022 §1, Table 1
+arithmetic from W1 p18's model · exponents: p25 · Hoffmann et al. 2022 §1, Table 1
 :::
 
-## Kaplan's 0.73 vs. Chinchilla's 0.50: two accountings
+## Kaplan's 0.73 vs. Chinchilla's 0.50: two accountings {.advanced}
 
 {{< include assets/w07/embed-share.inline.qmd >}}
 
@@ -420,12 +486,12 @@ arithmetic from W1 p18's model · exponents: p22 · Hoffmann et al. 2022 §1, Ta
 Porian 2024 · Pearce & Song 2024 · W4 p36 · Misconception 2: "one of them botched it"
 :::
 
-## Besiroglu's three charges — why "overturned" is wrong
+## Besiroglu's three charges — why "overturned" is wrong {.advanced}
 
 ::: {.prose}
 | charge (abstract) | what it means | where it comes from |
 |:---|:---|:---|
-| **1** · **inconsistent with the other two methods** | Eq. (10)'s constants imply a different optimum than Table 3 | seen in demo 1: Chinchilla's own 70B / 1.4T is off Eq. (10)'s valley floor (p14, p22) |
+| **1** · **inconsistent with the other two methods** | Eq. (10)'s constants imply a different optimum than Table 3 | seen in demo 1: Chinchilla's own 70B / 1.4T is off Eq. (10)'s valley floor (p18, p25) |
 | **2** · it **fails to fit the extracted data** | the points re-digitised from the paper's figure miss the published curve | **rounding**, in part: one more decimal in Eq. (10) moves W1's optimum from $D/N = 59$ to $39$ |
 | **3** · **implausibly narrow confidence intervals** | 0.454–0.455 would need about 600,000 runs; the paper had under 500 | **the optimizer stopped too early**: re-fits barely moved. An author confirmed it (§3.2) |
 
@@ -440,12 +506,43 @@ Porian 2024 · Pearce & Song 2024 · W4 p36 · Misconception 2: "one of them bot
 Besiroglu et al. 2024 (abstract, §3.2, Table 3) · assigned reading · Misconception 3
 :::
 
-# "Optimal" counted training FLOPs once. What else is on the bill? {.section-title}
+# Why 2: 1,900 tokens for every parameter, not 20. Why is that not a mistake? {.section-title}
 
-## Inference: $6ND + 2ND_{\text{inf}}$ — the tax falls on $N$
+## Vote: “the more a model will be used, the smaller you should build it”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True**, for the same quality. Training is paid for once. Every answer is paid for again, and that bill looks only at how **big** the model is.
+:::
+
+::: {.fragment}
+| W1's model, 7B | what the bill counts | FLOPs |
+|:---|:---|:---|
+| **train it, once**, on 140B tokens | size × what it **read** × 6 | $5.9 \times 10^{21}$ |
+| **answer** $10^{13}$ tokens after launch | size × what it **answers** × 2 | $1.4 \times 10^{23}$: 24 times the training |
+
+: {tbl-colwidths="[36,34,30]"}
+
+Make the model smaller, and every answer is cheaper for good. Make up for it by reading more, once.
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Corrects p13:** 20 tokens per parameter is the answer for a model that is trained and never used. For an 8B model it means about 200B tokens; Meta gave Llama 3 8B **15T, 1,900 per parameter**, because small models are “much more efficient during inference”.
+:::
+:::
+
+::: {.footer}
+Why 2 · the two rows: W1 p16 · Meta AI, *Introducing Meta Llama 3*, April 2024 (a company blog post, not a paper)
+:::
+
+## The second bill, as an equation: it charges for $N$, not for $D$
 
 ::: {.fragment fragment-index=1}
-$$C_{\text{total}}(N, D) = \underbrace{6ND}_{\text{train once}} + \underbrace{2N\,D_{\text{inf}}}_{\text{serve } D_{\text{inf}} \text{ tokens over the model's life}} \qquad\text{minimise at a fixed loss } \mathcal{L}(N, D) = \ell$$
+$$C_{\text{total}}(N, D) = \underbrace{6ND}_{\text{train once}} + \underbrace{2N\,D_{\text{inf}}}_{\text{answer } D_{\text{inf}} \text{ tokens}} \qquad\text{smallest, at a fixed loss } \mathcal{L}(N, D) = \ell$$
 :::
 
 ::: {.fragment fragment-index=2}
@@ -454,11 +551,11 @@ $$\frac{\partial C_{\text{total}}/\partial N}{\partial C_{\text{total}}/\partial
 
 ::: {.fragment fragment-index=3}
 ::: {.claim}
-**Read the numerator.** $D_{\text{inf}} = 0$ gives p18 back. $D_{\text{inf}} > 0$ raises the marginal cost of $N$ and leaves $D$'s alone — so the same loss is reached with a **smaller $N$ and more $D$**. The inference term overtakes training when $2ND_{\text{inf}} > 6ND$, i.e. $D_{\text{inf}} > 3D$: for a model served for years, the normal case.
+**Read the numerator.** With $D_{\text{inf}} = 0$ it is p22 again. With $D_{\text{inf}} > 0$ one more parameter costs more, and one more token costs exactly what it did. So the same loss is bought with a **smaller $N$ and a larger $D$**.
 :::
 
 ::: {.small}
-W1's model, $D_{\text{inf}} = 10^{13}$: the numerator goes from $0.84$T to $0.84 + 20 = 20.84$T. A parameter now costs **25 times** what it did; a token costs the same.
+W1's model, $D_{\text{inf}} = 10^{13}$: the numerator goes from $0.84$T to $0.84 + 20 = 20.84$T. A parameter now costs **25 times** what it did; a token costs the same. The second bill passes the first once $D_{\text{inf}} > 3D$: for a model in use for years, the normal case.
 :::
 :::
 
@@ -480,7 +577,7 @@ Sardana et al., ICML 2024 ("smaller and longer") · $2N$ per token: the decode r
 {{< include assets/w07/axis-shift.inline.qmd >}}
 
 ::: {.footer}
-Demo 1 (b) · live · at the loss of W1's 7B / 140B · built 2026-10-26 · then (c)
+Demo 1 (b) · at W1's loss · past ~100 tokens per parameter, Eq. (10) flatters $D$ (Sardana 2024)
 :::
 
 ## Demo 1 (b) on the plane: the budget line bends
@@ -489,31 +586,31 @@ Demo 1 (b) · live · at the loss of W1's 7B / 140B · built 2026-10-26 · then 
 
 ::: {.fragment fragment-index=4}
 ::: {.claim}
-The inference term has no $D$ in it. While $D \ll D_{\text{inf}}/3$, more tokens are almost free — so the cheapest point slides up the loss curve: **smaller $N$, more $D$**.
+The second bill has no $D$ in it. While $D$ is far below $D_{\text{inf}}/3$, more reading is almost free, so the cheapest point slides up the loss curve: **smaller $N$, more $D$**.
 :::
 :::
 
 ::: {.footer}
-computed from Eq. (10) · the four points: demo 1 (b) · p17's plane · Llama 3's 15T: paper body
+computed from Eq. (10) · the four points: demo 1 (b) · p20's plane · Llama 3's 15T: paper body
 :::
 
-## At a glance: the $T^{2}$ scaling law (Roberts et al. 2026)
+## At a glance: paying for several answers to every question ($T^{2}$) {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *Test-Time Scaling Makes Overtraining Compute-Optimal*, Roberts et al., COLM 2026 (arXiv:2604.01411). $T^{2}$ stands for **Train-to-Test**. |
-| **The question** | If a deployed model answers by drawing $k$ samples (W10's test-time compute), the inference term becomes $2N\,k\,D_{\text{inf}}$. Under one end-to-end budget, how should $N$, $D$ **and $k$** be chosen together? |
-| **The idea** | Fit the task accuracy — pass@$k$, not the loss — as a function of $(N, D, k)$, and optimise all three under the total cost. |
-| **What it added** | The optimum moves "radically" into the **overtraining** regime, outside the range of standard scaling suites — and the conclusion survives post-training. |
-| **What it leaves open** | The objective is a task metric, so everything p41 says about loss vs. ability applies; and $k$ is one way to spend test-time compute among several (W10). Kinetics (Sadhukhan et al. 2025) adds that under test-time scaling the cost is memory access and attention, not parameters (W11). |
+| **The question** | A model in use may write $k$ answers to each question and keep the best one (W10). The second bill becomes $2N\,k\,D_{\text{inf}}$. Under one budget from training to the last answer, how should $N$, $D$ **and $k$** be chosen together? |
+| **The idea** | Change the goal to the chance that at least one of $k$ answers is right. Fit it as a function of $(N, D, k)$, two ways that agree; then optimise all three under the total cost. |
+| **What it added** | The best point moves "radically" towards **smaller models trained for longer** — and is still there after fine-tuning (§4.3). |
+| **What it leaves open** | The goal is now a task score, so p45 applies; $k$ tries is one way among several to spend compute at answer time (W10); and with memory traffic counted too, small models look less good (Kinetics, 2025; W11). |
+| **Its name** | *Test-Time Scaling Makes Overtraining Compute-Optimal*, Roberts et al., COLM 2026 (arXiv:2604.01411). $T^{2}$ is **Train-to-Test**, not a square; "overtraining" is their word for reading far more than p23's optimum. |
 :::
 
 ::: {.footer}
 Roberts et al. 2026 · Sadhukhan et al. 2025 (abstracts) · W10, W11
 :::
 
-## Precision: $N_{\text{eff}} = N\,g(P)$ — overtraining vs. quantization
+## Precision: $N_{\text{eff}} = N\,g(P)$ — overtraining vs. quantization {.advanced}
 
 $$\mathcal{L}(N, D, P) = E + \frac{A}{\big(N\,g(P)\big)^{\alpha}} + \frac{B}{D^{\beta}}, \qquad g \text{ increasing in the training precision } P \text{ (bits)}$$
 
@@ -529,13 +626,13 @@ Two 2026 habits collide here: **train long** (the inference axis) and **ship in 
 Kumar et al., ICLR 2025 Oral (abstract, §3.1, §4.3) · W11
 :::
 
-## Precision, drawn: after quantization the curve turns back up
+## Precision, drawn: after quantization the curve turns up {.advanced}
 
 {{< include assets/w07/ptq.inline.qmd >}}
 
 ::: {.fragment fragment-index=3}
 ::: {.claim}
-**p18's question again.** The turn is where one more token gains as much in training as it loses in quantization. Before you train long, ask in how many bits you will ship.
+**p21's question again.** The turn is where one more token gains as much in training as it loses in quantization. Before you train long, ask in how many bits you will ship.
 :::
 :::
 
@@ -543,25 +640,25 @@ Kumar et al., ICLR 2025 Oral (abstract, §3.1, §4.3) · W11
 Kumar et al. 2025, Eq. (2), Eq. (13), Appendix K (constants) · W11: which bits, and how
 :::
 
-## Data: $D_{\text{eff}}$ saturates with epochs; four are nearly free
+## When the good text runs out: four readings are nearly free
 
 {{< include assets/w07/deff.inline.qmd >}}
 
-- Worth of the same data: 4 epochs count as **3.7**, ten as **7.8**, a hundred as **16** (Eq. 5)
-- Put $D^{\prime}$ for $D$ in p18's loss and re-derive: once unique data run out, extra compute buys **$N$ or more epochs** — and past ~4 epochs the value of added compute decays toward zero (abstract)
-- The same form holds for $N$ (Eq. 6), with $R^{*}_{N} < R^{*}_{D}$ · this is why 15T-token runs make the ceiling real, and why synthetic data (p70) is taken seriously
+- Reading the same text 4 times is worth **3.7** times as much fresh text; 10 times, **7.8**; 100 times, **16**
+- So "read more" has a ceiling: after about four readings, more compute buys less and less, down to almost nothing
+- At 15T tokens a run, that ceiling is real — so people ask whether models can write their own text (p73)
 
 ::: {.footer}
-Muennighoff et al. 2023 · Eq. (5)–(6) §3.1 · $R^{*}_{D} \approx 15$ §6 · "4 epochs": abstract
+Muennighoff et al. 2023 · Eq. (5) §3.1 · $R^{*}_{D} \approx 15$ §6 · "4 epochs": abstract
 :::
 
-## Two $N$'s and a $V$: the debts from W6 and W2
+## Two $N$'s and a $V$: the debts from W6 and W2 {.advanced}
 
 ::: {.prose}
 | debt | the facts | what the law should read |
 |:---|:---|:---|
 | **W6 p85: a scaling law is written in $N$ — for an MoE, which?** | $C \approx 6N_{\text{active}}D$; memory and capacity follow $N_{\text{total}}$; W4's $12\,n_{\text{layer}}d^{2}$ is the dense case. DeepSeek-V3, 671B / 37B on 14.8T tokens: $D/N$ is **22 or 400** | **Neither.** Clark et al.: loss as a function of parameters *and* expert count, collapsed into an **effective parameter count**. Abnar et al.: under a fixed parameter or compute budget there **is** an optimal sparsity — two axes |
-| **W2 p54–p56: vocabulary is in the budget** | $N = N_{\text{nv}} + N_{\text{v}}$; $D$ in tokens depends on $V$ (W2 p59) | Tao et al.: the first-order condition W2 derived — a fourth variable. Limisiewicz 2026: scale $N$ with data in **bytes** — one preprint, unreplicated |
+| **W2 p54–p56: vocabulary is in the budget** | $N = N_{\text{nv}} + N_{\text{v}}$; $D$ in tokens depends on $V$ (W2 p59) | Tao et al.: the first-order condition W2 derived — a fourth variable. Limisiewicz 2026: scale $N$ with data in **bytes** — one paper, not yet replicated |
 
 : {tbl-colwidths="[26,30,44]"}
 :::
@@ -570,29 +667,47 @@ Muennighoff et al. 2023 · Eq. (5)–(6) §3.1 · $R^{*}_{D} \approx 15$ §6 · 
 Clark 2022 · Abnar 2025 · DeepSeek-V3 2024 · Tao 2024 · W6 p85 · W2 p56 · Misconception 4: "MoE's $N$ is the total"
 :::
 
-# Every axis is a small-scale fit, extrapolated. Can the fit be trusted? {.section-title}
+# A line through small models: when can it be read further out? {.section-title}
 
-## Five ways a scaling-law fit goes wrong — one paper each
+## Vote: “a hundred runs, and the curve passes through every one of them: the law is settled”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment fragment-index=1}
+**It depends on where the runs were placed.** If all hundred read 20 tokens per parameter, they are a hundred copies of one point.
+:::
+
+::: {.fragment fragment-index=2}
+{{< include assets/w07/three-laws.inline.qmd >}}
+:::
+
+::: {.footer}
+made-up constants (both exponents 0.3), not a paper's · the argument: Kricheli et al. (p43)
+:::
+
+## Five ways a scaling-law fit goes wrong, one paper each
 
 | # | what goes wrong | the paper | what to ask of a paper's fit |
 |:---|:---|:---|:---|
-| **1** | too few points, too close, extrapolated too far | (Mis)Fitting, ICLR 2025: 45 of 50+ papers fit a power law; most under-report | how many runs, over how many decades of $C$? raw points released? |
-| **2** | a **collinear design**: every run on one ray $D = kN$ | Kricheli et al. 2026 (p38) | is $D/N$ varied at a fixed $N$? |
-| **3** | hyperparameters **not re-tuned** per size | Porian et al. 2024 (p25); muP (W4 p73) | swept per size, or transferred? |
-| **4** | the schedule **ties the run to one length** | Hägele et al. 2024; MiniCPM (p40) | cosine to a fixed $T$, or constant + cooldown? |
-| **5** | loss and ability are **not one curve** | Gadre et al. 2025 vs. Schaeffer et al. 2023 (p41) | is the $y$-axis a loss, an average, or a thresholded metric? |
+| **1** | too few points, too close together, read too far out | (Mis)Fitting, ICLR 2025: of 50+ papers, 45 fit a power law; most leave out what is needed to redo the fit | how many runs, over how wide a range? are the raw points released? |
+| **2** | every run on **one ray**, $D = kN$ | Kricheli et al. 2026 (p41, p43) | is $D/N$ varied at a fixed $N$? |
+| **3** | the training knobs **not re-tuned** at each size | Porian et al. 2024 (p28, p44) | tuned at every size, or carried over? |
+| **4** | a learning-rate plan that **ties the run to one length** | Hägele et al. 2024; MiniCPM (p44) | must the length be fixed before the first step? |
+| **5** | loss and ability are **not one curve** | Gadre et al. 2025 vs. Schaeffer et al. 2023 (p45) | is the $y$-axis a loss, an average, or pass/fail? |
 
-: {tbl-colwidths="[5,30,35,30]"}
+: {tbl-colwidths="[5,30,36,29]"}
 
 ::: {.claim}
-Demo 2 (p44) is built to trip on **1** and **2**: five points, one ray, three used for the fit.
+Demo 2 (p48) is built to trip on **1** and **2**: five points, one ray, three used for the fit.
 :::
 
 ::: {.footer}
 Li, Kudugunta & Zettlemoyer 2025 (abstract) · Misconception 5: "a scaling law is a measurement"
 :::
 
-## The collinear design: one ray cannot identify $A$ and $B$
+## The collinear design: one ray cannot identify $A$ and $B$ {.advanced}
 
 {{< include assets/w07/collinear.inline.qmd >}}
 
@@ -604,28 +719,14 @@ Train every size at the same $D/N$ and, when $\alpha \approx \beta$, the data fi
 Kricheli et al. 2026 (abstract, Table 1) · TPP: tokens per parameter · Chinchilla's own grid passes
 :::
 
-## Three laws, one ray: every run fits, the advice does not
-
-{{< include assets/w07/three-laws.inline.qmd >}}
-
-::: {.fragment fragment-index=3}
-::: {.claim}
-Along the ray the three laws are **the same curve**; off it they are three different pieces of advice. More runs on the ray will not help. **One run off the ray will.**
-:::
-:::
-
-::: {.footer}
-our numbers, not a paper's: p38's argument with $\alpha = \beta = 0.3$ · demo 2 (p44) stays on the ray
-:::
-
-## Re-tune at every size; a schedule that does not tie the length
+## Re-tune at every size; a schedule not tied to a length {.advanced}
 
 {{< include assets/w07/wsd.inline.qmd >}}
 
 | reason | the fix | why it matters for a fit |
 |:---|:---|:---|
-| **3** · one learning rate for all sizes | sweep per size, or **muP** (W4 p73): tune small, transfer wide | an under-tuned small run puts its point too high and tilts the line (p25) |
-| **4** · cosine to a fixed $T$ | **constant + cooldown** (Hägele; MiniCPM's **WSD**: warmup–stable–decay): one trunk, branch off at any length | one run gives every $D$ on the axis — and the cooldown is where today's second half puts its best data (p68) |
+| **3** · one learning rate for all sizes | sweep per size, or **muP** (W4 p73): tune small, transfer wide | an under-tuned small run puts its point too high and tilts the line (p28) |
+| **4** · cosine to a fixed $T$ | **constant + cooldown** (Hägele; MiniCPM's **WSD**: warmup–stable–decay): one trunk, branch off at any length | one run gives every $D$ on the axis — and the cooldown is where today's second half puts its best data (p72) |
 
 : {tbl-colwidths="[30,38,32]"}
 
@@ -640,7 +741,7 @@ Hägele et al. 2024 · Hu et al., MiniCPM 2024 (abstracts) · W4 p73
 | | Gadre et al. 2025 | Schaeffer et al. 2023 |
 |:---|:---|:---|
 | measures | perplexity → **average** downstream error, 104 models | one task at a time, the **metric** varied |
-| finds | a power law; 32$\times$ over-trained and compute-optimal runs predicted from 300$\times$ less compute | nonlinear or discontinuous metrics manufacture "emergence"; continuous ones are smooth |
+| finds | a power law: the average error of two big runs, predicted from 20$\times$ less compute (their loss, from 300$\times$ less) | nonlinear or discontinuous metrics manufacture "emergence"; continuous ones are smooth |
 | so | the average is predictable | a thresholded task need not be; Wei et al.'s definition is partly the metric's |
 
 : {tbl-colwidths="[12,40,48]"}
@@ -655,8 +756,8 @@ Gadre 2025 · Schaeffer 2023 · Wei 2022 · Misconception 6: "lower loss is more
 | | |
 |:---|:-----------------|
 | **Why** | Methodology reasons 1 and 2, on purpose: five byte-level GPTs (W4's `GPT`, $V = 256$) on the same FineWeb-Edu sample, each trained to $D = 20N$ — one ray, few points. Fit $\mathcal{L}(N) = E + AN^{-\alpha}$ to the three smallest; extrapolate to the two largest; report the error. |
-| **What runs** | Recorded before class, replayed here. Five sizes, 0.22M to 9.88M parameters ($d = 64$ to $320$, 4 to 8 layers; 78 minutes in all at rehearsal, 65 of them the largest run); same corpus, same seed; learning rate scaled by width as muP prescribes (W4); held-out loss in bits/byte every 50 steps. Then the five-point fit for comparison. |
-| **Watch for** | Three points, three parameters: expect the fit to be perfect and the extrapolation not to be — how far off, and in which direction? If the error is small, that is a result too: within two decades a power law does hold. Each run also keeps its whole loss-vs-tokens curve, so the replay can cut Approach 1's envelope. |
+| **What runs** | Recorded before class, replayed here. Five sizes, 0.22M to 9.88M parameters ($d = 64$ to $320$, 4 to 8 layers; 78 minutes in all at rehearsal, 65 of them the largest run); same corpus, same seed; the learning rate scaled to each width; held-out loss in bits/byte every 50 steps. Then the five-point fit for comparison. |
+| **Watch for** | Three points, three parameters: expect the fit to be perfect and the extrapolation not to be — how far off, and in which direction? If the error is small, that is a result too: within two decades a power law does hold. Each run also keeps its whole loss-vs-tokens curve, so the replay can redo p24's first method. |
 :::
 
 ::: {.footer}
@@ -679,7 +780,7 @@ Demo 2 · `demos/w07_d2_scaling_fit` · how it runs · as rehearsed
 
 {{< include assets/w07/scaling-fit.inline.qmd >}}
 
-::: {.fragment fragment-index=1}
+::: {.fragment fragment-index=3}
 | fit | $E$ | $A$ | $\alpha$ | predicted at $N_{4}$ / measured | predicted at $N_{5}$ / measured |
 |:---|:---|:---|:---|:---|:---|
 | three smallest points | $-0.57$ | $104$ | $0.262$ | $1.51$ / $1.76$ ($-14\,\%$) | $0.97$ / $1.48$ ($-34\,\%$) |
@@ -692,85 +793,89 @@ Demo 2 · `demos/w07_d2_scaling_fit` · how it runs · as rehearsed
 Demo 2 · replay · `w07_d2_scaling_fit/` · rehearsed 2026-10-26 · bits/byte · Misconception 5
 :::
 
-## The other half of the recipe: a run that spikes cannot be fitted
+## The other half of the recipe: a run that blows up cannot be fitted {.advanced}
 
 ::: {.prose}
 | what W4 left here | what this week adds | the shipped example |
 |:---|:---|:---|
-| **a spike is not only dirty data** (W4 p67): the same batch at another step does not spike; the logit statistics move first (W4 p64–p66) | "stability" is **the precondition of a scaling law**: every size in the suite must train to the end at its tuned learning rate, or there is no point to fit | OLMo 2 §3: reordered norm, QK-norm, z-loss (W4 p70); repeated-$n$-gram removal, initialization, AdamW's $\epsilon$, no weight decay on embeddings |
-| **muP** (W4 p73): tune small, transfer wide | how reason 3 (p40) is met without re-sweeping | Kimi K2: MuonClip on Muon (W4 p77) — **15.5T tokens, zero loss spikes** |
+| **a spike is not only dirty data** (W4 p67): the same batch at another step does not spike; the scores before the softmax grow first (W4 p64–p66) | staying stable is **the precondition of a scaling law**: every size must reach the end at its own best setting, or there is no point to fit | OLMo 2 §3: reordered norm, QK-norm, z-loss (W4 p70); and it also drops documents with long repeated runs, fixes the initialization, and changes two optimizer settings |
+| **muP** (W4 p73): tune small, carry the setting over | how reason 3 (p42) is met without tuning every size | Kimi K2: MuonClip on Muon (W4 p77) — **15.5T tokens, zero loss spikes** |
 
 : {tbl-colwidths="[30,34,36]"}
 :::
 
 ::: {.claim}
-Two halves of one recipe: **what to train on** (the second half of today) and **a run that reaches the end** (W4). A scaling law assumes the second.
+Two halves of one recipe: **what to read** (the second half of today) and **a run that reaches the end** (W4). A scaling law assumes the second.
 :::
 
 ::: {.footer}
 Team OLMo 2025 §3 · Kimi Team 2025 · Misconception 7: "loss spikes come from dirty data"
 :::
 
-## Half-time: "how much" is answered — "which tokens" is next
+## Half-time: two whys answered. Next, what all those tokens are
 
 ![](assets/w07/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-Everything so far treated $D$ as **a count**. The second half opens the count: which tokens, chosen by whom, and how.
+So far $D$ has been **a number**: grow it together with $N$; grow it further if people will use the model. From here, the number is opened: **which** text, who chooses it, and how.
 :::
 
 ::: {.footer}
-p5's route · first half: p15–p45 · second half: p47–p73
+p8's picture · why 1: p12–p29 · why 2: p30–p39 · further out: p40–p49 · to come: p51–p77
 :::
 
-# Compute bought the tokens. Which tokens — who decides, and how? {.section-title}
+# Why 3: the web is free. Why throw most of it away, and who decides? {.section-title}
 
-## The water-treatment plant: one metaphor for the second half
+## The water plant: how the web becomes something to read
 
 {{< include assets/w07/pipeline.inline.qmd >}}
 
 ::: {.fragment fragment-index=2}
 ::: {.claim}
-Every stage removes one kind of thing — **and some good water with it**. What the sieve drops, no later stage recovers.
+The $D$ of the first half is **what comes out at the end**. Someone chose every stage on the way.
+:::
+
+::: {.firstpic}
+**Think of it this way first:** each stage takes out one kind of dirt, and the clean water goes on. p69 corrects this.
 :::
 :::
 
 ::: {.footer}
-W1's compressor eats what it is fed · commoncrawl.org (a website)
+W1's compressor eats what it is fed · Common Crawl: commoncrawl.org, a website, not a paper
 :::
 
-## At a glance: FineWeb and FineWeb-Edu (Penedo et al. 2024)
+## At a glance: cleaning the web, every choice tested (FineWeb)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | *The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale*, Penedo et al., NeurIPS 2024 Datasets & Benchmarks (arXiv:2406.17557). Data, pipeline code and ablations are public. |
-| **The question** | Which processing decisions, applied to Common Crawl, actually improve a model trained on the result — measured, not assumed? |
-| **The idea** | Build the pipeline stage by stage, ablating each with small models: 96 snapshots → 15T tokens (FineWeb). Then Llama-3-70B-Instruct scores 460k pages for "educational value" (0–5); a small classifier learns the scores; keep $\geq 3$: 1.3T tokens (FineWeb-Edu). |
-| **What it added** | The first **public, reproducible, ablated** pipeline; FineWeb-Edu "dramatically" better on MMLU and ARC — **MMLU's first appearance here, so in the same breath: 6.49% of its questions are wrong, and its contamination is detectable only above a floor (p64)**; **per-snapshot deduplication beats global**. |
-| **What it leaves open** | "Educational" is one judge's taste (p52, demo 3); English only — FineWeb2 extends it to 1000+ languages (p51); every number is small-model, extrapolated. |
+| **The question** | Of all the ways to clean the web, which actually make a model better — measured, not assumed? |
+| **The idea** | Build the plant one stage at a time; after each change, train small models on what comes out. 96 snapshots of the web → **15T tokens**. Then a large model grades 460k pages for "educational value", 0 to 5; a small one learns to grade like it; keep 3 and up: **1.3T**. |
+| **What it added** | Every choice **written down and tested**; data, code and test models are public. The 1.3T does "dramatically" better on two exams, MMLU and ARC. **MMLU's first appearance, so in the same breath: 6.49% of its questions are wrong, and leaked ones can be detected only above a floor (p68).** |
+| **What it leaves open** | "Educational" is one judge's taste (p57). English only (FineWeb2: p55). Every number comes from small models, read further out (p42). |
+| **Its name** | *The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale*, Penedo et al., NeurIPS 2024. The 15T is **FineWeb**; the 1.3T, **FineWeb-Edu**. |
 :::
 
 ::: {.footer}
-Penedo et al. 2024, abstract, §3.4, §4 (read 2026-10-26) · the corpus of demos 2–4 · ODC-By
+arXiv:2406.17557 · MMLU: Massive Multitask Language Understanding · ARC: AI2 Reasoning Challenge
 :::
 
-## Raw water and the sieve: Common Crawl, extraction, language ID
+## Raw water and the sieve: extraction, language ID
 
-| stage | what it does | what it removes — and where it fails |
+| stage | what it does | what it takes out — and where it fails |
 |:---|:---|:---|
-| **Common Crawl** | a non-profit's crawl: 300B+ pages over 15 years, 3–5B new a month; snapshots named by date (latest CC-MAIN-2026-43) | nothing yet: the web as it is, including what it says about people |
-| **extraction** | HTML → text (FineWeb: trafilatura) | menus, ads, boilerplate — and, as a side effect, code indentation and math layout |
-| **language ID** | one classifier per page (fastText; FineWeb2: GlotLID) decides the language **and the script** | pages below a confidence threshold — and **whole varieties the classifier does not distinguish** (next slide) |
+| **Common Crawl** | a non-profit's crawl: 300B+ pages over 15 years, 3–5B new a month; each crawl is a snapshot, named by year and week (December 2026: CC-MAIN-2026-51) | nothing yet: the web as it is, including what it says about people |
+| **extraction** | HTML → text (FineWeb uses trafilatura) | menus, ads, page layout — and, by accident, the indentation of code and the layout of math |
+| **language ID** | one classifier per page (fastText; FineWeb2: GlotLID) decides the language **and the script** | pages it is not sure about — and **whole varieties it was never taught to tell apart** (next slide) |
 
 : {tbl-colwidths="[18,42,40]"}
 
 ::: {.claim}
-The sieve runs **before** quality, deduplication and mixing: whatever it drops, no later stage can recover.
+The sieve runs **before** quality, deduplication and mixing: whatever it drops, no later stage can bring back.
 :::
 
 ::: {.footer}
-commoncrawl.org (a website, not a paper) · FineWeb §3.1, §3.3 · FineWeb2 (arXiv preprint)
+commoncrawl.org, not a paper · FineWeb §3.1, §3.3 · FineWeb2 · Nemotron-CC-Math §2.1
 :::
 
 ## Where W2's gap is decided: FineWeb2's language table
@@ -790,21 +895,6 @@ W2 p85 split "Traditional Chinese has too little data" in two. Here is the data 
 
 ::: {.footer}
 `fineweb-2` dataset card (not a paper) · W2 p85 · Misconception 8 begins: "more data is better"
-:::
-
-## Quality: rules, then a classifier — and what "quality" means
-
-| filter | how it decides | public reference | where it fails |
-|:---|:---|:---|:---|
-| **rules** | thresholds: repetition, symbol ratio, length, stop-words, punctuation | C4's heuristics; MassiveText's (Gopher's) repetition filters — FineWeb uses both, minus C4's punctuation rule (§3.5) | every rule has a victim: C4's punctuation rule alone removes ~30% of tokens |
-| **classifier, LLM-labelled** | an LLM scores pages; a small model learns the scores | FineWeb-Edu: Llama-3-70B-Instruct, 460k pages, 0–5, keep $\geq 3$ (§4) | "educational" is **one judge's taste** — demo 3 |
-| **classifier, reference-labelled** | positives = text you want more of; negatives = random web | DCLM-Baseline: fastText, OpenHermes 2.5 + r/ExplainLikeImFive vs. random web, top 10% (§4.4); 7B / 2.6T → 64% MMLU | the target defines quality; RegMix: web text correlates with downstream more than Wikipedia |
-| **filter less** | ensemble classifiers; rephrase instead of discard | Nemotron-CC: 6.3T tokens, DCLM's MMLU with **4$\times$ the unique real tokens** | a filter is a parameter with a cost (p65) |
-
-: {tbl-colwidths="[18,24,36,22]"}
-
-::: {.footer}
-FineWeb §3.3–3.5, §4 · DCLM §4.4 · Nemotron-CC · RegMix (abstracts) · Misconception 8
 :::
 
 ## The rules, by hand: one recipe page
@@ -832,18 +922,33 @@ FineWeb §3.3–3.5, §4 · DCLM §4.4 · Nemotron-CC · RegMix (abstracts) · M
 our recipe, their rules: Raffel et al. 2020 §2.2 (C4) · FineWeb §3.5–3.6 · one rule of several in each
 :::
 
-## Before Demo 3: equal bytes, two corpora, four held-outs
+## Quality: rules, then a classifier — and what "quality" means
+
+| filter | how it decides | who does it this way | where it fails |
+|:---|:---|:---|:---|
+| **rules** | thresholds: repeated lines, too many symbols, too short, no punctuation | C4; Gopher's corpus; FineWeb uses both sets, minus C4's punctuation rule (§3.5) | every rule has a victim: that one rule takes out ~30% of the tokens |
+| **a graded example set** | a large model grades pages; a small model learns the grades | FineWeb-Edu: 460k pages, 0–5, keep $\geq 3$ (§4) | "educational" is **one judge's taste** — demo 3 |
+| **a chosen example set** | "more like this, less like random web" | DCLM: like good Q&A and *explain it like I'm five*; keep the top 10% (§4.4); a 7B model, 2.6T tokens → 64% on MMLU | the examples define quality; in RegMix, web text goes with better scores **more** than Wikipedia does |
+| **filter less** | several classifiers vote; low pages are rewritten, not dropped | Nemotron-CC: 6.3T tokens, DCLM's MMLU with **4$\times$ the unique real tokens** | a filter is a setting with a price (p69) |
+
+: {tbl-colwidths="[18,24,36,22]"}
+
+::: {.footer}
+FineWeb §3.3–3.5, §4 · DCLM §4.4 · Nemotron-CC · RegMix (abstracts) · Misconception 8
+:::
+
+## Before Demo 3: one small model, two diets, four tests
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p52 said "educational" is one judge's taste and that quality is relative to a target. See both: first with your own eyes and the classifier's score, then in bits/byte. |
-| **What runs** | **Live**: three pages sampled from FineWeb and three from FineWeb-Edu (fixed seed), shuffled — you guess which is which; then the FineWeb-Edu classifier (`HuggingFaceFW/fineweb-edu-classifier`, a regression head on a 110M embedding model) scores the same six pages 0–5. **Recorded**: demo 2's s4 (3.15M) trained twice on **equal bytes** of each corpus (same 7,687 steps, same seed), evaluated on **four** held-outs, reported separately: W1 demo 2's English paragraph, a Wikipedia sample, and each corpus's own tail. |
-| **Watch for** | Which pages fool you, and which the classifier scores low that you would keep. In the table: does the FineWeb-Edu model win on every held-out, or only on the one that looks like its training data? "Quality" is defined relative to the held-out — splitting the report is how you see that. |
+| **Why** | p57 said "educational" is one judge's taste, and that quality depends on what you want more of. See both: first with your own eyes and the classifier's grade, then in bits/byte. |
+| **What runs** | **Live**: three pages from FineWeb and three from FineWeb-Edu, shuffled — you guess which is which; then the classifier that built FineWeb-Edu (110M parameters) grades the same six pages, 0–5. **Recorded**: demo 2's s4 (3.15M) trained twice on **equal bytes** of each corpus (same 7,687 steps, same seed), then tested on **four** texts neither has read, reported separately: W1's English paragraph, a Wikipedia sample, and the unread end of each corpus. |
+| **Watch for** | Which pages fool you, and which the classifier grades low that you would keep. Then: does the model trained on FineWeb-Edu win on all four texts, or only on the one that looks like its training data? |
 :::
 
 ::: {.footer}
-Demo 3 · `demos/w07_d3_quality_filter` · torch + transformers on MPS · rehearsed 2026-10-26, 21 min for the two runs
+Demo 3 · `demos/w07_d3_quality_filter` · rehearsed 2026-10-26, 21 min for the two runs
 :::
 
 ## Demo 3: how it runs
@@ -875,29 +980,67 @@ Demo 3 · `demos/w07_d3_quality_filter` · how it runs · as rehearsed
 :::
 
 ::: {.footer}
-Demo 3 · live + replay · `w07_d3_quality_filter/` · rehearsed 2026-10-26 · table blank on purpose, filled in class
+Demo 3 · live + replay · `w07_d3_quality_filter/` · rehearsed 2026-10-26 · the table is filled in class
 :::
 
-## Deduplication: why — one sentence, 60,000 times
+## Vote: “the same page 60,000 times in the training data: a waste, but no harm done”
 
-| source | finding (abstract) | what it means for the model |
-|:---|:---|:---|
-| Lee et al., ACL 2022 | one 61-word English sentence appears **over 60,000 times** in C4 | a duplicate is a token predicted 60,000 times: the model **memorises instead of generalising** |
-| Lee et al. | **over 1%** of unprompted output is copied verbatim from training data; deduplication cuts it **tenfold** | W1 p7's $n = 8$ — "not generation, recall" — happens in a Transformer too; the threshold is the repeat count, not $n$ |
-| Lee et al. | train–test overlap affects **over 4%** of standard validation sets | the next stage: decontamination (p64) |
-| Carlini et al., ICLR 2023 | memorisation grows **log-linearly** with capacity, with **how often an example is duplicated**, and with prompt length | the second factor is what deduplication controls; the first says bigger models make it worse |
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
 
-: {tbl-colwidths="[16,42,42]"}
+::: {.claim .warn .fragment}
+**False.** The model learns that page **by heart**, and later writes it out word for word, as if it were its own.
+:::
 
-::: {.claim}
-W1's $n = 8$ closes here — and near-duplicates also lie to the scaling law: $D$ up, $D_{\text{eff}}$ not (p34).
+::: {.fragment}
+| | |
+|:---|:---|
+| **it really happens** | in C4, one 61-word English sentence appears **more than 60,000 times** |
+| **what comes out** | with no prompt at all, **over 1%** of what a model writes is copied word for word from its training text |
+| **remove the repeats** | it copies **ten times less**, needs **fewer** training steps, and is as good or better |
+| **what makes it worse** | the more often a page is repeated, and the bigger the model, the more is learned by heart |
+
+: {tbl-colwidths="[24,76]"}
+
+Week 1's $n = 8$ again: that was not writing, it was remembering. In a Transformer, what counts is **how many times**.
 :::
 
 ::: {.footer}
-Lee et al. 2022 · Carlini et al. 2023 (abstracts) · W1 p7, p50
+Why 3 · Lee et al., ACL 2022 · Carlini et al., ICLR 2023 (abstracts) · W1 p7, p50 · $D$ up, $D_{\text{eff}}$ not (p38)
 :::
 
-## MinHash: one hash's collision probability is the Jaccard
+## How alike are two pages? One changed word, three hashes
+
+**A** = *boil the noodles for **four** minutes* · **B** = *boil the noodles for **five** minutes* · cut into groups of 3 words
+
+| group | in | hash 1 | hash 2 | hash 3 |
+|:---|:---|:---|:---|:---|
+| *boil the noodles* | **A, B** | 4 | 3 | 2 |
+| *the noodles for* | **A, B** | **1** | 5 | 6 |
+| *noodles for four* | A | 6 | **1** | 5 |
+| *for four minutes* | A | 3 | 4 | 3 |
+| *noodles for five* | B | 2 | 6 | **1** |
+| *for five minutes* | B | 5 | 2 | 4 |
+| smallest in A, in B | | [$1$, $1$ — **agree**]{.fragment fragment-index=1} | [$1$, $2$ — no]{.fragment fragment-index=2} | [$2$, $1$ — no]{.fragment fragment-index=2} |
+
+: {tbl-colwidths="[30,12,20,19,19]"}
+
+::: {.fragment fragment-index=3}
+Exact: 2 shared of 6, $J = 1/3$. Three hashes, one agreement: $1/3$, by luck. With 128: $\pm 0.04$.
+:::
+
+::: {.fragment fragment-index=4}
+::: {.claim}
+**One changed word costs a six-word line two-thirds of its $J$**, and a 1,000-word page 1%. So pages are compared, not sentences.
+:::
+:::
+
+::: {.footer}
+our example · $J$: Jaccard, shared over all · the method: **MinHash** (Broder 1997) · why it works: p63
+:::
+
+## MinHash: one hash's collision probability is the Jaccard {.advanced}
 
 {{< include assets/w07/minhash.inline.qmd >}}
 
@@ -907,40 +1050,10 @@ $$\widehat{J} = \frac{1}{k_h}\sum_{i=1}^{k_h} \mathbf{1}\big[\min \pi_i(A) = \mi
 :::
 
 ::: {.footer}
-Broder 1997; Broder et al. 1998 · $A, B$: sets of word $n$-grams (shingles) · demo 4 writes this
+Broder 1997; Broder et al. 1998 · $A, B$: the sets of word groups (shingles) · demo 4 writes this
 :::
 
-## MinHash, by hand: one word changed, three hashes
-
-**A** = *boil the noodles for **four** minutes* · **B** = *boil the noodles for **five** minutes* · word 3-grams
-
-| shingle | in | $\pi_1$ | $\pi_2$ | $\pi_3$ |
-|:---|:---|:---|:---|:---|
-| *boil the noodles* | **A, B** | 4 | 3 | 2 |
-| *the noodles for* | **A, B** | **1** | 5 | 6 |
-| *noodles for four* | A | 6 | **1** | 5 |
-| *for four minutes* | A | 3 | 4 | 3 |
-| *noodles for five* | B | 2 | 6 | **1** |
-| *for five minutes* | B | 5 | 2 | 4 |
-| smallest rank in A, in B | | [$1$, $1$ — **agree**]{.fragment fragment-index=1} | [$1$, $2$ — no]{.fragment fragment-index=2} | [$2$, $1$ — no]{.fragment fragment-index=2} |
-
-: {tbl-colwidths="[30,12,20,19,19]"}
-
-::: {.fragment fragment-index=3}
-Exact: 2 shared of 6, $J = 1/3$. Three hashes, one agreement: $\widehat{J} = 1/3$, a lucky hit. 128 hashes: $\pm 0.04$.
-:::
-
-::: {.fragment fragment-index=4}
-::: {.claim}
-**One changed word cost a six-word line two-thirds of its $J$** — and costs a 1,000-word page 1% ($J = 0.99$, 5-grams).
-:::
-:::
-
-::: {.footer}
-our example · the rule: p58 · why a page and not a sentence is the unit of deduplication
-:::
-
-## LSH: bands and rows set the threshold
+## LSH: bands and rows set the threshold {.advanced}
 
 {{< include assets/w07/scurve.inline.qmd >}}
 
@@ -956,14 +1069,14 @@ At $(16, 8)$: a pair at $J = 0.8$ is caught **95%** of the time ($0.8^{8} = 0.17
 LSH = locality-sensitive hashing · FineWeb §3.4: 112 hashes, $14 \times 8$, per snapshot · demo 4
 :::
 
-## Before Demo 4: three functions live, then a 13-gram scan
+## Before Demo 4: three functions, then an exam to check
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p58–p60 on the board become thirty lines that run on demo 2's corpus — and the two stages that W1's $n = 8$ and MMLU's first mention need are the same code with a different threshold. |
-| **What runs** | **(a) Live**, standard library, CPU: `shingles(text, n=5)`, `minhash(shingles, k_h=128)`, `lsh_candidates(sigs, b=16, r=8)`, a test after each (identical documents give $\widehat{J} = 1$; a known-$J$ pair is within $\pm 2/\sqrt{k_h}$; all $J > 0.9$ pairs are candidates). Then on the 200 MB FineWeb-Edu sample — **ten Common Crawl dumps**, pairs reported within and across (FineWeb deduplicated per dump); $\widehat{J}$ and exact $J$ per pair, two side by side; change $(b, r)$. **(b) Live**: MMLU's 14,042 test questions scanned for a 13-gram shared with the same corpus. |
-| **Watch for** | Within a dump or across — where do the $J \geq 0.9$ pairs sit? What the pairs are (re-crawls, mirrors, templates, copies). How the count moves with $(b, r)$ while the high-$J$ pairs stay. For (b): not how many hits, but **where** the shared 13-gram sits — a leaked question, or a famous text the question quotes. |
+| **Why** | p62 by hand becomes thirty lines that run on demo 2's corpus. And the same code, with another threshold, looks for exam questions in the training text. |
+| **What runs** | **(a) Live**, standard library, CPU: `shingles(text, n=5)`, `minhash(shingles, k_h=128)`, `lsh_candidates(sigs, b=16, r=8)`, a test after each. Then on the 200 MB FineWeb-Edu sample, which comes from **ten snapshots** (FineWeb removed repeats inside each one): the pairs found, two of them side by side, then stricter and looser settings. **(b) Live**: MMLU's 14,042 test questions checked for 13 words in a row shared with the same corpus. |
+| **Watch for** | Where the most similar pairs sit, inside one snapshot or across two, and what they really are. For (b): not how many questions are hit, but **where** in the question the shared words sit. |
 :::
 
 ::: {.footer}
@@ -982,70 +1095,81 @@ Deduplication and decontamination: one idea, two thresholds.
 Demo 4 · `demos/w07_d4_dedup_decontam` · how it runs · as rehearsed
 :::
 
-## Live: demo 4 — near-duplicates across dumps; MMLU vs. the corpus
-
-| | value |
-|:---|:---|
-| documents scanned (FineWeb-Edu sample, ten dumps) | 41,829 · 200 MB |
-| candidate pairs, $(b, r) = (16, 8)$ | **13** — 12 across dumps, 1 within a dump |
-| candidate pairs at $(32, 4)$ / $(8, 16)$ / FineWeb's $(14, 8)$ | 74 / 8 / 13 |
-| pairs with exact $J \geq 0.9$ | **8** (six with $J = 1$) — the same 8 under every setting |
-| what the near-duplicates are | $5\times$ one URL re-crawled in a later dump · $2\times$ http/www/case variants of one page · $2\times$ copies across sites · $4\times$ same-site templates or moved pages |
-| **MMLU test questions with a 13-gram hit in the corpus** | **37** of 14,042 — **34 quote a famous text** as their stimulus; 1 question + answer found verbatim on a revision-card site |
-
-: {tbl-colwidths="[42,58]"}
+## Live: demo 4 — near-identical pages, and a leaked exam?
 
 ::: {.ask}
-Before (b) runs: 14,042 questions against 200 MB of FineWeb-Edu. How many hits — zero, a handful, hundreds? And what would a hit *be*?
+Guess first. **(a)** 200 MB of text that was already cleaned once: how many pairs of near-identical pages are left, and what are they? **(b)** Of MMLU's 14,042 questions, how many share 13 words in a row with it — and what would a hit *be*?
+:::
+
+::: {.fragment}
+| (a) near-identical pages | |
+|:---|:---|
+| pages scanned (FineWeb-Edu sample, ten snapshots) | 41,829 · 200 MB |
+| pairs found, 16 bands of 8 | **13** — 12 across two snapshots, 1 inside one |
+| looser, $32 \times 4$ / stricter, $8 \times 16$ / FineWeb's $14 \times 8$ | 74 / 8 / 13 |
+| pairs with $J \geq 0.9$ | **8** (six with $J = 1$) — the same 8 under every setting |
+| what the 13 are | $5\times$ one address crawled again later · $2\times$ one page, http/https or upper/lower case · $2\times$ copies across sites · $4\times$ templates or moved pages on one site |
+
+: {tbl-colwidths="[42,58]"}
+:::
+
+::: {.fragment}
+| (b) MMLU's questions | |
+|:---|:---|
+| share 13 words in a row with the 200 MB | **37** of 14,042 — **34 quote a famous text**; 1 question + answer found word for word on a revision-card site |
+
+: {tbl-colwidths="[42,58]"}
 :::
 
 ::: {.footer}
 Demo 4 · live · `w07_d4_dedup_decontam/` · run 2026-10-26 · `runs/rehearsal/summary.json`
 :::
 
-## Decontamination — and what p49 promised about MMLU
+## The final test — and what p53 promised about MMLU
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **the rule** | a test example is "contaminated" if it shares a **13-gram** with anything in the pre-training set — GPT-3's convention (Brown et al. 2020 §4; details in Appendix C). Deduplication's code, another threshold, another target. |
-| **what 37 hits can and cannot say** | A hit is not yet a leak: 34 of the 37 are famous texts the question quotes (p63). A miss is not yet clean: 200 MB is a sliver of the web. Oren et al. (ICLR 2024 Oral) *detect* without the data — every ordering of an exchangeable benchmark should be equally likely — but only for test sets seen **a few times or more**. |
-| **MMLU, as promised on p49** | **6.49%** of its questions contain errors (Virology: 57%) — Gema et al., NAACL 2025, MMLU-Redux. A benchmark is a dataset: a pipeline, an error rate, a contamination history. W14. |
+| **the rule** | An exam question counts as **leaked** if it shares **13 words in a row** with the training text: GPT-3's rule (Brown et al. 2020 §4). Then one of the two has to go. It is common: even the text a corpus holds back for its own test overlaps its training part, **over 4%** of it (Lee et al.). |
+| **what 37 hits can and cannot say** | A hit is not yet a leak: 34 of the 37 are famous texts the question quotes (p67). A miss is not yet clean: 200 MB is a sliver of the web. Oren et al. (ICLR 2024) can tell **without** seeing the training text — a model that has seen the exam prefers its original order — but only if it saw it **a few times or more**. |
+| **MMLU, as promised on p53** | **6.49%** of its questions contain errors; in Virology, 57% (Gema et al., NAACL 2025, MMLU-Redux). An exam is a dataset too: someone built it, and it has its own error rate. More in W14. |
 
 : {tbl-colwidths="[22,78]"}
 :::
 
 ::: {.claim}
-Rule for this course: the first time MMLU is mentioned, **contamination and the error rate come in the same breath.** p49 did; this slide is the breath.
+Rule for this course: the first time MMLU is mentioned, **leaked questions and wrong questions come in the same breath.**
 :::
 
 ::: {.footer}
-Brown et al. 2020 §4 · Oren 2024 · Gema 2025 · Misconception 9: "high MMLU = capable" · W14
+*decontamination* · Brown 2020 §4 · Oren 2024 · Gema 2025 · Misconception 9: "high MMLU = capable"
 :::
 
-## Every stage removes good water too: three audits
+## What went out with the dirt: three audits
 
 ::: {.prose}
-| audit | what went out with the bad | the lesson |
+| audit | what else went out | what to remember |
 |:---|:---|:---|
-| **Dodge et al. 2021**, the first audit of C4 | the blocklist **disproportionately removed text from and about minority individuals** — while patents, military sites, machine translation and benchmark items stayed | a "bad words" list is a policy with a measurable victim |
-| **FineWeb §3.4**, deduplication | **global** MinHash over 96 snapshots kept ~4T tokens — **little improvement over no deduplication**; what stayed was *worse* than the 90% removed. Per-snapshot kept ~20T | the long tail leaves with the duplicates; granularity is a hyperparameter |
-| **Nemotron-CC**, heuristic filters | relying less on rules recovered **4$\times$ the unique real tokens** at DCLM's MMLU | the strictest filter is not the best |
+| **Dodge et al. 2021**, an audit of C4 | the list of banned words **disproportionately removed text from and about minority individuals**; patents, military websites, machine-written text and exam questions stayed | a list of "bad words" is a decision, and someone pays for it |
+| **FineWeb §3.4**, removing repeats | done across all 96 snapshots, it kept ~4T tokens and was **hardly better than not doing it at all**: in the oldest snapshot, what stayed was *worse* than the 90% that went. Done inside each snapshot: ~20T kept, and better | how you count "the same" decides what is left |
+| **Nemotron-CC**, rule-based filters | trusting the rules less brought back **4$\times$ the unique real tokens**, at DCLM's MMLU | the strictest filter is not the best |
 
 : {tbl-colwidths="[22,50,28]"}
 :::
 
-::: {.claim}
-Filtering is where the designer decides what the model will never see. Misconception 8's second half: **more filtering is not better either.**
+::: {.fragment}
+::: {.firstpic}
+**Corrects p52:** every stage takes out one kind of dirt **and some good water with it**. So "filter more" is no better a rule than "collect more". A filter is where a person decides what the model will never read.
+:::
 :::
 
 ::: {.footer}
-Dodge et al. 2021 · FineWeb §3.4 · Nemotron-CC (abstracts) · Misconception 8, closed
+Why 3 · Dodge et al. 2021 · FineWeb §3.4 · Nemotron-CC (abstracts) · Misconception 8, closed
 :::
 
-# The water is clean. How much of each, and in what order? {.section-title}
+# How much of each kind, and in what order? {.section-title}
 
-## Mixtures from small proxies: four methods, one open question
+## Mixtures, tried on small models first: four methods {.advanced}
 
 | method | the proxy | what it predicts | the scale of the claim (abstract) |
 |:---|:---|:---|:---|
@@ -1064,44 +1188,44 @@ All four replace intuition with a measured proxy. **Whether the proxy transfers*
 Xie · Liu · Magnusson · Shukor et al. (abstracts) · Misconception 10: "mixtures by intuition"
 :::
 
-## The last 10–20% is the most expensive data: mid-training
+## The order: the best text is kept for the last 10–20%
 
 {{< include assets/w07/midtrain.inline.qmd >}}
 
 ::: {.claim}
-p40's schedule, second job: in the **cooldown** the learning rate is small and every step is written in, so the same tokens are worth more there. OLMo 2 calls it *mid-training*; Blakeney measures the window; the mechanism is our reading.
+Near the end the steps get small, so what is read there is **written in, not painted over**. OLMo 2 calls this stretch *mid-training*; Blakeney et al. measured how long it should be; the reason is our reading, not a proof.
 :::
 
 ::: {.footer}
-Team OLMo 2025 §2.3 · Blakeney et al. 2024 (abstract; a workshop paper) · p40 · W8
+Team OLMo 2025 §2.3 · Blakeney et al. 2024 (abstract; a workshop paper) · the schedule: p44
 :::
 
-# The good water runs out. Make more? {.section-title}
+# The good pages run out. Can a model write its own? {.section-title}
 
-## Rephrasing → BeyondWeb → 2026: one author, two answers
+## A model rewrites the web: three papers, side by side
 
-| | **Rephrasing the Web**, ACL 2024 | **BeyondWeb**, 2025 (company-lab preprint) | **Niklaus et al.**, COLM 2026 |
+| | **Rephrasing the Web**, ACL 2024 | **BeyondWeb**, 2025 (a company lab's preprint) | **Niklaus et al.**, COLM 2026 |
 |:---|:---|:---|:---|
-| setting | C4; an LLM rephrases pages into cleaner styles | trillion-token scale; what makes synthetic data work | 1T+ tokens of controlled runs: prompt, generator size, source |
-| result (abstract) | pre-training about **3$\times$ faster**; perplexity 10%+ better at equal compute | "**there's no silver bullet**"; a 3B on 180B tokens beats an 8B at the same budget on Cosmopedia | structured formats beat web baselines; **a generator above 1B adds nothing**; the source data matters substantially |
-| read as | the optimistic half | the same first author, two years and three decades of scale later: a negative result | the ceiling is the source |
+| what they did | a model rewrites C4's pages in cleaner styles; train on both | the same first author, a year and a half later, far larger: what makes it work? | 1T+ tokens of controlled runs: the format, the writer's size, the pages it starts from |
+| what they found | about **3$\times$ faster**; perplexity 10%+ better for the same compute | done well, an 8B learns up to 7.7$\times$ faster than on open web data; done naively, a modest gain. "**There's no silver bullet**" | tables, exercises, Q&A beat plain web text; **a writer above 1B adds nothing**; a low-scoring page, rewritten, is worth training on |
+| in one line | rewriting works | it works, and there is no recipe | it rescues poor pages |
 
 : {tbl-colwidths="[13,27,31,29]"}
 
 ::: {.claim}
-Taught **side by side** on purpose. Shipped practice is the middle road: Nemotron-CC *rephrases* low-scoring pages instead of discarding them — a filter that keeps, not a well that fills.
+What ships is a middle road: Nemotron-CC has a model **rewrite** the low-scoring pages instead of throwing them away. It saves pages. It does not fill an empty well.
 :::
 
 ::: {.footer}
-Maini · DatologyAI · Niklaus · Su et al. (abstracts) · Misconception 11: "synthetic data has no limit"
+Maini, DatologyAI, Su (abstracts) · Niklaus §4.2–4.3 · Misconception 11: "synthetic data has no limit"
 :::
 
-## The recipe page again: what a rephraser writes
+## The recipe page again, rewritten by a model
 
 ::: {.columns}
 
 ::: {.column width="31%"}
-**The page** (p53)
+**The page** (p56)
 
 ::: {.gen}
 Cold sesame noodles
@@ -1122,7 +1246,7 @@ My grandmother made this every summer.
 
 ::: {.column width="35%"}
 ::: {.fragment fragment-index=1}
-**Rephrased: like Wikipedia**
+**Rewritten: like Wikipedia**
 
 ::: {.gen}
 Cold sesame noodles are a [**traditional**]{style="color: #dc2626"} summer dish. The noodles are boiled for four minutes and rinsed under cold water. They are served with sesame paste.
@@ -1136,7 +1260,7 @@ Full sentences: C4 would keep them all. Gone: the amounts, the grandmother.
 
 ::: {.column width="34%"}
 ::: {.fragment fragment-index=2}
-**Rephrased: as Q&A**
+**Rewritten: as Q&A**
 
 ::: {.gen}
 **Q.** How long are the noodles boiled?
@@ -1158,7 +1282,7 @@ The form of an exam. No fact is new.
 
 ::: {.fragment fragment-index=3}
 ::: {.claim}
-**New form, same facts**: that is why the source is the ceiling. And one word the page never said walked in; Nemotron-CC says it did not check for that (§6).
+**New form, same facts.** Rewriting rescues a page that only looked wrong; it cannot tell you what the page left out. And one word nobody wrote walked in: Nemotron-CC says it did not check for that (§6).
 :::
 :::
 
@@ -1166,47 +1290,69 @@ The form of an exam. No fact is new.
 our example, not a paper's · styles: Maini et al. §3.1 (easy, medium, hard, Q/A) · Nemotron-CC §6
 :::
 
-## Model collapse: replacement collapses, accumulation does not
+## Vote: “train each new model on what the last one wrote, and after ten rounds it has fallen apart”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .fragment fragment-index=1}
+**It depends on whether the real text is still in the pile.** Throw it out every round, and the errors add up without end. Keep everything, and they stop at a ceiling.
+:::
+
+::: {.fragment fragment-index=2}
+{{< include assets/w07/generations.inline.qmd >}}
+:::
+
+::: {.footer}
+Gerstgrasser et al., COLM 2024, Theorem 2, Eq. (4): proved for linear regression, not a language model
+:::
+
+## Model collapse: two papers, one difference
 
 {{< include assets/w07/collapse.inline.qmd >}}
 
 ::: {.claim}
-Shumailov et al.: each generation trains **only** on the last one's output → the tails vanish. Gerstgrasser et al.: **accumulate** → no collapse, a finite bound. "Always collapses" reads an assumption as a law.
+Shumailov et al. **replace**: each model reads only the last one's output, and the rare things vanish first. Gerstgrasser et al. **accumulate**: no collapse, and a ceiling on the error. "It always collapses" turns one paper's setting into a law.
 :::
 
 ::: {.footer}
 Shumailov · Gerstgrasser · Dohmatob 2024 (abstracts) · Misconception 12: "it always collapses"
 :::
 
-## Ten generations, counted
-
-{{< include assets/w07/generations.inline.qmd >}}
-
-::: {.fragment fragment-index=2}
-::: {.claim}
-Same generator, same noise. What differs is **how much of the pile the newest generation is**: all of it, or one part in $i$.
-:::
-:::
-
-::: {.footer}
-Gerstgrasser et al., COLM 2024, Theorem 2 · linear regression · ten generations: Eq. (4) summed
-:::
-
 # Where this goes {.section-title}
 
-## The opening questions, answered
+## The three whys, asked again
 
 ::: {.ask}
-p7 asked: (a) who decided 20, from what? (b) Llama 3 8B at $D/N \approx 1900$ — did Meta not do the arithmetic?
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
 :::
 
-- **(a) Nobody decided it; it is read off Hoffmann et al.'s Table 3** — Approach 1's 10B row, 205B tokens. Behind it is a first-order condition (p18) whose answer is an **exponent**, $N^{*} \propto C^{\beta/(\alpha+\beta)} \approx C^{0.5}$; $D/N$ is a constant only if $\alpha = \beta$, and the paper's own Approach 3 constants give 41 and drifting (p20–p22); an exponent is what decides the shopping list (p24). The valley is flat: 20 or 59 costs 0.007 nats (p23)
-- **(b) They did a different sum.** Add inference to the bill and the tax falls on $N$ alone (p28–p29): a model served for years is cheapest small and long. Add test-time samples (p31), precision (p32), a data ceiling (p34), two $N$'s and a $V$ (p35) — every axis moves the optimum, none overturns it (p26)
-- and the method that made the first half possible also limits it: a scaling law is a **fit** — points, design, tuning, schedule, metric (p37–p41), and runs that reach the end (p45)
-- **and $D$ is not a count of the web; it is the output of a plant** (p48): language ID decided W2's gap (p51), one judge decided "quality" (p52), two integers decide what is a duplicate (p60), a 13-gram decides what is contaminated (p64), and the last 10–20% is placed by hand (p68)
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · One budget buys size and reading. How much of each, and why? | [Each side is worth less and less, so all of it on one side leaves the other side's error where it was. A hundred times the budget: both grow about ten times. The 20 was read off one table; it is not a law (p13, p21, p25).]{.fragment fragment-index=1} |
+| **2** · 1,900 tokens for every parameter, not 20. Why is that not a mistake? | [Training is paid once; every answer is paid again, and that bill looks only at size. So a model many people use is built smaller and reads longer (p31, p32, p33).]{.fragment fragment-index=2} |
+| **3** · The web is free. Why throw most of it away, and who decides? | [Repeats get learned by heart, and poor pages use up the budget. At every stage someone picked a rule, a judge or a threshold, and good pages went out too (p57, p61, p69).]{.fragment fragment-index=3} |
+:::
 
 ::: {.footer}
-compare with your two lines from p7 · W8: the compressor becomes an assistant
+The same three questions as p8
+:::
+
+## The question you kept: who decided 20?
+
+::: {.ask}
+Take out your two lines from p10: **who decided 20, and from what?** With a hundred times the compute, would it still be 20?
+:::
+
+- **Nobody decided it.** It was read off a table in one paper: a 10B model, 205B tokens (p25). Behind the table: more than 400 small models, and lines fitted through them
+- **With a hundred times the compute: about the same, or drifting slowly.** Two of the paper's three methods keep the ratio put. The third lets it grow by about half, and gives 41 for that same 10B model (p23, p25). The valley is flat, so 20 or 59 hardly matters (p26); what counts is **how each side grows** (p27)
+- so the models of today are not breaking Chinchilla's law. They **pay another bill**: answers (p31–p33), and data that runs out (p38)
+- **and a method**: a law like this is a fit, not a measurement. Before reading it further out, ask where the points were, and whether every run was tuned and finished (p41, p42)
+
+::: {.footer}
+compare with your two lines from p10 · W8: the compressor becomes an assistant
 :::
 
 ## The ledger, week 7: the training-budget row
@@ -1233,12 +1379,12 @@ Same master as W1 p16, W3 p74, W4 p58, W5 p65, W6 p73 · one row added · bytes:
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **1** · Chinchilla says $D/N = 20$, so train at 20 | 20 is one method's table entry; the structure is the exponent; the valley is flat; add inference and the optimum moves far | W10, W11 |
-| **2** · Kaplan and Chinchilla contradict; one botched it | same runs, two accountings: which $N$, the last layer, warmup, per-size tuning | — |
+| **1** · Chinchilla says $D/N = 20$, so train at 20 | read off one table; what holds is how each side grows, and charging for answers moves it far | W10, W11 |
+| **2** · Kaplan and Chinchilla contradict; one botched it | same runs, two ways of counting: which $N$, the last layer, warmup, tuning at each size | — |
 | **3** · Chinchilla has been overturned | one set of constants fell; the direction and the exponent near 0.5 survive | — |
 | **4** · for an MoE, $N$ in the law means the total | neither: compute follows active, capacity total; two axes (Clark; Abnar) | W11 |
-| **5** · a scaling law is a measurement | a fit: points, collinear design, tuning, schedule, metric — demo 2 tripped on the first two | W14 |
-| **6** · lower loss = more capable; emergence is a phase transition | the average is predictable (Gadre); a thresholded metric need not be (Schaeffer) | W10, W14 |
+| **5** · a scaling law is a measurement | a fit: enough points? off one ray? tuned? which score? Demo 2 tripped on the first two | W14 |
+| **6** · lower loss = more capable; emergence is a phase transition | the average is predictable (Gadre); a pass/fail score need not be (Schaeffer) | W10, W14 |
 
 : {tbl-colwidths="[36,52,12]"}
 :::
@@ -1248,24 +1394,24 @@ Same master as W1 p16, W3 p74, W4 p58, W5 p65, W6 p73 · one row added · bytes:
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **7** · loss spikes come from dirty data | the logit statistics move first; stability is the precondition of a fit (OLMo 2 §3; MuonClip) | — |
-| **8** · more data is better / more filtering is better | quality beats volume, but "quality" is one judge's target and every filter removes good water | W14 |
-| **9** · a high MMLU score means a capable model | 6.49% of its questions are wrong; contamination is detectable only above a floor | W14 |
-| **10** · mixtures are tuned by intuition | four measured proxies; whether they transfer is open (DataDecide: 80%) | — |
-| **11** · synthetic data extends pre-training without limit | the same author: 3$\times$ faster (2024), "no silver bullet" (2025); the source is the ceiling (2026) | W9 |
-| **12** · synthetic data inevitably collapses | replacement collapses; accumulation does not, with a finite bound | W9 |
+| **7** · loss spikes come from dirty data | the scores before the softmax grow first; a run must reach the end before it can be a point (OLMo 2 §3; MuonClip) | — |
+| **8** · more data is better / more filtering is better | a good choice beats a big pile, but "good" is one judge's taste, and every filter takes good water too | W14 |
+| **9** · a high MMLU score means a capable model | 6.49% of its questions are wrong; leaked questions can be detected only above a floor | W14 |
+| **10** · mixtures are tuned by intuition | tried on small models first; whether that carries over is open (DataDecide: 80%) | — |
+| **11** · synthetic data extends pre-training without limit | rewriting helps (2024), there is no recipe (2025), and it still needs real text beside it (2026) | W9 |
+| **12** · synthetic data inevitably collapses | only if the real text is thrown away; keep it, and the error has a ceiling | W9 |
 
 : {tbl-colwidths="[36,52,12]"}
 :::
 
 ## Next week: from a compressor to an assistant
 
-- Seven weeks in, the supervision axis (W1 p19) still has **one entry**: the pre-training distribution. Everything today — the fit, the plant, the cooldown — decides what that distribution is. Next week opens the second entry: **supervised fine-tuning**, and what happens to a 15T-token compressor shown 1,000 (LIMA) to 940,000 (Tülu 3) demonstrations
-- **W8**: SFT and PEFT; LoRA as a bypass on W4's residual stream (not compression); catastrophic forgetting as the price of the second entry; the optimizer row of the ledger in bytes, again
-- the training-budget row returns in W10 (test-time compute is the next axis — Roberts already counted it) and W11 (precision and deployment); MMLU returns in W14 with its contamination history
+- Seven weeks in, the model has learned from **one thing only**: text to predict (the supervision axis, W1 p19). Everything today decides what that text is. Next week opens the second entry: **supervised fine-tuning**, and what happens to a 15T-token compressor shown 1,000 (LIMA) to 940,000 (Tülu 3) worked examples
+- **W8**: SFT and PEFT; LoRA as a bypass on W4's residual stream (not compression); forgetting as the price of the second entry; the ledger's optimizer row, in bytes, again
+- the training-budget row returns in W10 (thinking longer is one more bill) and W11 (precision and deployment); MMLU returns in W14, with its history
 
 ::: {.ask}
-Before then: **Hoffmann et al. §3** (the three estimation methods, with p22 in hand), **Besiroglu et al.** (the whole paper — read it as a methods review, with p26 in hand), and **FineWeb §3** (self-study; the pipeline we walked).
+Before then: **Hoffmann et al. §3** (the three estimation methods, with p25 in hand), **Besiroglu et al.** (the whole paper — read it as a methods review, with p29 in hand), and **FineWeb §3** (self-study; the pipeline we walked).
 :::
 
 ::: {.claim}
@@ -1279,33 +1425,32 @@ Part II has begun: this week decided **how much** and **which**; the next three 
 
 **Scaling laws** · Kaplan et al., arXiv:2001.08361 (2020) — a preprint · Hoffmann et al., *Training Compute-Optimal Large Language Models*, NeurIPS 2022 (arXiv:2203.15556; published as *An empirical analysis of compute-optimal large language model training*) — Eq. (2), (4), (10), Tables 1, 2, 3, A3 · Besiroglu et al., *Chinchilla Scaling: A replication attempt*, arXiv:2404.10102 (2024) — a preprint; §3.2, Table 3 · Porian et al., NeurIPS 2024 Spotlight (arXiv:2406.19146) · Pearce & Song, TMLR 2024 (arXiv:2406.12907) · Li, Kudugunta & Zettlemoyer, *(Mis)Fitting Scaling Laws*, ICLR 2025 (arXiv:2502.18969) · Kricheli et al., *Tokens-per-Parameter Coverage Is Critical for Robust LLM Scaling Law Extrapolation*, NeurIPS 2026 (arXiv:2605.08541, v5) · Gadre et al., ICLR 2025 (arXiv:2403.08540) · Schaeffer, Miranda & Koyejo, NeurIPS 2023 Outstanding Paper (arXiv:2304.15004) · Wei et al., TMLR 2022 (arXiv:2206.07682)
 
-**The correction axes** · Sardana et al., ICML 2024 (PMLR 235; arXiv:2401.00448) · Roberts et al., *Test-Time Scaling Makes Overtraining Compute-Optimal*, COLM 2026 (arXiv:2604.01411) · Kumar et al., *Scaling Laws for Precision*, ICLR 2025 Oral (arXiv:2411.04330) — §3.1, §4.3, Eq. (2), (13), Appendix K · Muennighoff et al., *Scaling Data-Constrained Language Models*, NeurIPS 2023 Oral (arXiv:2305.16264) — Eq. (5)–(6), §6 · DeepSeek-AI, *DeepSeek-V3 Technical Report*, arXiv:2412.19437 (2024) — abstract; a preprint · Sadhukhan et al., *Kinetics*, NeurIPS 2025 (arXiv:2506.05333) · Clark et al., ICML 2022 (PMLR 162; arXiv:2202.01169) · Abnar et al., ICML 2025 (PMLR 267; arXiv:2501.12370) · Tao et al., NeurIPS 2024 (arXiv:2407.13623) · Limisiewicz et al., *Compute Optimal Tokenization*, arXiv:2605.01188 (2026) — a single preprint · Hägele et al., NeurIPS 2024 Spotlight (arXiv:2405.18392) · Hu et al., *MiniCPM*, COLM 2024 (arXiv:2404.06395)
+**The correction axes** · Sardana et al., ICML 2024 (PMLR 235; arXiv:2401.00448) — abstract, §5 · Meta AI, *Introducing Meta Llama 3*, ai.meta.com, 18 April 2024 — **a company blog post, not a paper** · Roberts et al., *Test-Time Scaling Makes Overtraining Compute-Optimal*, COLM 2026 (arXiv:2604.01411) · Kumar et al., *Scaling Laws for Precision*, ICLR 2025 Oral (arXiv:2411.04330) — §3.1, §4.3, Eq. (2), (13), Appendix K · Muennighoff et al., *Scaling Data-Constrained Language Models*, NeurIPS 2023 Oral (arXiv:2305.16264) — Eq. (5)–(6), §6 · DeepSeek-AI, *DeepSeek-V3 Technical Report*, arXiv:2412.19437 (2024) — abstract; a preprint · Sadhukhan et al., *Kinetics*, NeurIPS 2025 (arXiv:2506.05333) · Clark et al., ICML 2022 (PMLR 162; arXiv:2202.01169) · Abnar et al., ICML 2025 (PMLR 267; arXiv:2501.12370) · Tao et al., NeurIPS 2024 (arXiv:2407.13623) · Limisiewicz et al., *Compute Optimal Tokenization*, TMLR (arXiv:2605.01188, 2026) — a single paper, not yet replicated · Hägele et al., NeurIPS 2024 Spotlight (arXiv:2405.18392) · Hu et al., *MiniCPM*, COLM 2024 (arXiv:2404.06395)
 :::
 
 ## Sources (2 of 2)
 
 ::: {.cite}
-**Data curation** · Penedo et al., *The FineWeb Datasets*, NeurIPS 2024 D&B (arXiv:2406.17557) — §3.3–3.6, §4 · Penedo et al., *FineWeb2*, arXiv:2506.20920 (2025) — a preprint · Li et al., *DataComp-LM*, NeurIPS 2024 D&B (arXiv:2406.11794) — §4.3, §4.4 · Soldaini et al., *Dolma*, ACL 2024 Best Resource Paper (arXiv:2402.00159) · Su et al., *Nemotron-CC*, ACL 2025 (arXiv:2412.02595) — §6 · Wang et al., *Ultra-FineWeb*, arXiv:2505.05427 (2025) — a preprint · Lee et al., *Deduplicating Training Data Makes Language Models Better*, ACL 2022 (arXiv:2107.06499) · Carlini et al., *Quantifying Memorization*, ICLR 2023 (arXiv:2202.07646) · Dodge et al., *Documenting Large Webtext Corpora*, EMNLP 2021 (arXiv:2104.08758) · Raffel et al., T5, JMLR 2020 (arXiv:1910.10683 v4) — §2.2 · Broder, SEQUENCES 1997 (DOI 10.1109/sequen.1997.666900); Broder, Charikar, Frieze & Mitzenmacher, STOC 1998 / JCSS 60(3) 2000 · Gao et al., *The Pile*, arXiv:2101.00027 — a preprint · Albalak et al., survey, arXiv:2402.16827 — a preprint · Common Crawl, commoncrawl.org (retrieved 2026-10-26) — **a foundation's website, not a paper** · Hugging Face, `fineweb` / `fineweb-edu` / `fineweb-2` dataset cards (read 2026-10-26) — **dataset cards, not papers** · Brown et al., GPT-3, arXiv:2005.14165 — §4, Appendix C
+**Data curation** · Penedo et al., *The FineWeb Datasets*, NeurIPS 2024 D&B (arXiv:2406.17557) — §3.3–3.6, §4 · Penedo et al., *FineWeb2*, COLM 2025 (arXiv:2506.20920) · Karimi Mahabadi et al., *Nemotron-CC-Math*, ICLR 2026 (arXiv:2508.15096) — §2.1 · Li et al., *DataComp-LM*, NeurIPS 2024 D&B (arXiv:2406.11794) — §4.3, §4.4 · Soldaini et al., *Dolma*, ACL 2024 Best Resource Paper (arXiv:2402.00159) · Su et al., *Nemotron-CC*, ACL 2025 (arXiv:2412.02595) — §6 · Wang et al., *Ultra-FineWeb*, arXiv:2505.05427 (2025) — a preprint · Lee et al., *Deduplicating Training Data Makes Language Models Better*, ACL 2022 (arXiv:2107.06499) · Carlini et al., *Quantifying Memorization*, ICLR 2023 (arXiv:2202.07646) · Dodge et al., *Documenting Large Webtext Corpora*, EMNLP 2021 (arXiv:2104.08758) · Raffel et al., T5, JMLR 2020 (arXiv:1910.10683 v4) — §2.2 · Broder, SEQUENCES 1997 (DOI 10.1109/sequen.1997.666900); Broder, Charikar, Frieze & Mitzenmacher, STOC 1998 / JCSS 60(3) 2000 · Albalak et al., survey, TMLR (arXiv:2402.16827) · Common Crawl, commoncrawl.org (retrieved 2026-10-26) — **a foundation's website, not a paper** · Hugging Face, `fineweb` / `fineweb-edu` / `fineweb-2` dataset cards (read 2026-10-26) — **dataset cards, not papers** · Brown et al., GPT-3, arXiv:2005.14165 — §4, Appendix C
 
 **Mixtures, order, stability** · Team OLMo, *2 OLMo 2 Furious*, arXiv:2501.00656 (COLM 2025 short version) — §2.3, §3 · Team OLMo, *Olmo 3*, arXiv:2512.13961 — no numbers quoted · Xie et al., *DoReMi*, NeurIPS 2023 Spotlight (arXiv:2305.10429) · Liu et al., *RegMix*, ICLR 2025 (arXiv:2407.01492) · Magnusson et al., *DataDecide*, ICML 2025 (PMLR 267; arXiv:2504.11393) · Shukor et al., NeurIPS 2025 (arXiv:2507.09404) · Blakeney et al., arXiv:2406.03476 — **ICML 2024 ES-FoMo II workshop, not the main conference** · Kimi Team, *Kimi K2*, arXiv:2507.20534
 
-**Synthetic data, collapse, MMLU** · Maini et al., *Rephrasing the Web*, ACL 2024 (arXiv:2401.16380) — §3.1 · DatologyAI, *BeyondWeb*, arXiv:2508.10975 — **a company lab's preprint** · Qin et al., COLM 2025 (arXiv:2503.19551) · Niklaus et al., COLM 2026 (arXiv:2604.13977) · Gunasekar et al., *Textbooks Are All You Need*, arXiv:2306.11644 — a preprint · Shumailov et al., Nature 631, 755–759 (2024) · Gerstgrasser et al., COLM 2024 (arXiv:2404.01413) — Theorem 2, Eq. (4) · Dohmatob, Feng & Kempe, NeurIPS 2024 (arXiv:2402.07712) · Gema et al., *Are We Done with MMLU?*, NAACL 2025 (arXiv:2406.04127) · Oren et al., ICLR 2024 Oral (arXiv:2310.17623)
+**Synthetic data, collapse, MMLU** · Maini et al., *Rephrasing the Web*, ACL 2024 (arXiv:2401.16380) — §3.1 · DatologyAI, *BeyondWeb*, arXiv:2508.10975 — **a company lab's preprint** · Qin et al., COLM 2025 (arXiv:2503.19551) · Niklaus et al., COLM 2026 (arXiv:2604.13977) — §4.2–4.3 · Gunasekar et al., *Textbooks Are All You Need*, arXiv:2306.11644 — a preprint · Shumailov et al., Nature 631, 755–759 (2024) · Gerstgrasser et al., COLM 2024 (arXiv:2404.01413) — Theorem 2, Eq. (4) · Dohmatob, Feng & Kempe, NeurIPS 2024 (arXiv:2402.07712) · Gema et al., *Are We Done with MMLU?*, NAACL 2025 (arXiv:2406.04127) · Oren et al., ICLR 2024 Oral (arXiv:2310.17623)
 
-**Data and figures** · Every number on these slides is one of: arithmetic on Hoffmann et al.'s Eq. (10) constants and Eq. (4) (p9, p14, p16–p17, p19–p24, p28–p30), arithmetic on W4's parameter accounting (p25), a curve drawn from a paper's stated equation and constants (p33–p34, p60, p73), a toy formula labelled as such (p41), **an example made up for this course** (p39's three laws, p53's and p71's recipe page, p59's two sentences), this week's rehearsal records (demo 2's five runs and fits, p42–p44; demo 3's two runs, p54–p56; demo 4's pairs and MMLU hits, p63), a number from an earlier week's rehearsal (W4 demo 1's tiny GPT), or a number copied from an abstract or a cited section (all others). The plant, the ray, the two schedules, the shingles and the two collapse loops are schematics. **All four demos were built and rehearsed on the M5 Max (2026-10-26)**; their records are checked in under `demos/w07_d*/runs/rehearsal/`, and the table and curves on p44, the figure on p56 and the table on p63 are those records. The tables on p14, p29 and p56 are blank on purpose: they are filled in class.
+**Data and figures** · Every number here is one of: arithmetic on Hoffmann et al.'s Eq. (10) constants and Eq. (4) (p14, p18, p19–p20, p21–p27, p32–p34), arithmetic on W1's and W4's accounting (p28, p31), a curve drawn from a paper's stated equation and constants (p37–p38, p64, p76), a toy formula labelled as such (p45), **an example made up for this course** (the tasting on p2–p4 and its 4-to-1 version on p23, p41's three laws, p56's and p75's recipe page, p62's two sentences), this week's rehearsal records (demo 2's five runs and fits, p46–p48; demo 3's two runs, p58–p60; demo 4's pairs and MMLU hits, p67), a number from an earlier week's rehearsal (W4 demo 1's tiny GPT), or a number copied from an abstract or a cited section (all others). The plant, the ray, the schedules, the word groups and the collapse loops are schematics. **All four demos were rehearsed on the M5 Max (2026-10-26)**: p48, p60's figure and p67 are those records (`demos/w07_d*/runs/rehearsal/`). Blank tables (p18, p33, p60) are filled in class.
 :::
 
 ## Acronyms in this deck, A–G
 
 | | |
 |:----|:----------------|
-| ARC | AI2 Reasoning Challenge: a benchmark named with MMLU in FineWeb-Edu's abstract (p49) |
-| BPE | byte pair encoding (W2); GPT-2's tokenizer on p25 |
-| C4 | Colossal Clean Crawled Corpus: the T5 corpus audited by Dodge et al. (p52, p65) |
-| CC | Common Crawl (p48); CC-MAIN-2026-43 is a snapshot name (p50) |
-| CPU, GPU | central / graphics processing unit (W1) |
-| D&B | the Datasets & Benchmarks track of NeurIPS (p49) |
-| DCLM | DataComp for Language Models, Li et al. 2024 (p52) |
-| DRO | distributionally robust optimization, as in DoReMi's Group DRO (p67) |
+| ARC | AI2 Reasoning Challenge: an exam, named with MMLU in FineWeb-Edu's abstract (p53) |
+| C4 | Colossal Clean Crawled Corpus: the T5 model's corpus (p56), audited by Dodge et al. (p69) |
+| CC | Common Crawl (p52), also inside names: CC-MAIN-2026-51 (p54), Nemotron-CC (p57) |
+| CPU | central processing unit (W1) |
+| D&B | the Datasets & Benchmarks track of NeurIPS (p53) |
+| DCLM | DataComp for Language Models, Li et al. 2024 (p57) |
+| DRO | distributionally robust optimization, as in DoReMi's Group DRO (p71) |
 | FLOPs | floating-point operations (W1) |
 | GQA | grouped-query attention (W3) |
 
@@ -1313,16 +1458,12 @@ Part II has begun: this week decided **how much** and **which**; the next three 
 
 | | |
 |:----|:----------------|
-| HTML | HyperText Markup Language: what extraction strips (p48) |
-| ID | identification, as in language ID (p48) |
+| HTML | HyperText Markup Language: what extraction turns into text (p54) |
+| ID | identification, as in language ID (p52) |
 | KV | key–value (cache) (W3) |
-| LLM, LM | large language model (W1); language model |
-| LO | learning objective: the seven of p6 |
-| LoRA | low-rank adaptation (W8, previewed on p79) |
-| LR | learning rate (W4) |
-| LSH | locality-sensitive hashing (p60) |
-| MLX | Apple's array framework; not used this week (W3) |
-| MMLU | Massive Multitask Language Understanding: first mentioned on p49 (with its error rate), taken apart on p64 |
+| LoRA | low-rank adaptation (W8, previewed on p84) |
+| LSH | locality-sensitive hashing (p64) |
+| MMLU | Massive Multitask Language Understanding: an exam, first mentioned on p53 (with its error rate), taken apart on p68 |
 | MoE | mixture of experts (W6) |
 | MPS | Metal Performance Shaders: PyTorch's backend for the Apple GPU (W4 demos) |
 | muP | maximal update parametrization (W4) |
@@ -1331,12 +1472,10 @@ Part II has begun: this week decided **how much** and **which**; the next three 
 
 | | |
 |:----|:----------------|
-| ODC-By | Open Data Commons Attribution License: FineWeb's licence (p49) |
-| PEFT | parameter-efficient fine-tuning (W8, previewed on p79) |
-| PII | personally identifiable information: the last filtering stage (p48) |
+| ODC-By | Open Data Commons Attribution License: FineWeb's licence (p53) |
+| PEFT | parameter-efficient fine-tuning (W8, previewed on p84) |
 | QK-norm | normalization of queries and keys before the dot product (W4) |
-| SFT | supervised fine-tuning (W8, previewed on p79) |
-| SWA | stochastic weight averaging: Hägele et al.'s free addition to the cooldown (p40, notes) |
-| TPP | tokens per parameter: Kricheli et al.'s term for $D/N$ (p38) |
-| $T^{2}$ | Train-to-Test: Roberts et al.'s scaling law (p31) |
-| WSD | Warmup-Stable-Decay: MiniCPM's name for constant + cooldown (p40) |
+| SFT | supervised fine-tuning (W8, previewed on p84) |
+| TPP | tokens per parameter: Kricheli et al.'s term for $D/N$ (p43) |
+| $T^{2}$ | Train-to-Test: Roberts et al.'s scaling law (p35) |
+| WSD | Warmup-Stable-Decay: MiniCPM's name for constant + cooldown (p44) |
