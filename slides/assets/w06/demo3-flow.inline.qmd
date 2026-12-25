@@ -3,8 +3,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 358" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo3-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="28" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">Four pieces, written live, in this order</text><text x="1220" y="28" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">plain torch, CPU, float64</text><rect x="20" y="42" width="380" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">1 · two orderings</text><text x="38" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">attn_quadratic and attn_linear,</text><text x="38" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">on the same inputs</text><line x1="404" y1="97" x2="425" y2="97" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="430" y="42" width="380" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="448" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">2 · step</text><text x="448" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">one token of the causal</text><text x="448" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">recurrence</text><line x1="814" y1="97" x2="835" y2="97" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="840" y="42" width="380" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="858" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">3 · store, recall</text><text x="858" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">the notebook; then delta_write,</text><text x="858" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">one line</text><g class="fragment" data-fragment-index="1"><text x="20" y="196" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">A test after each piece</text><text x="950" y="196" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">not written yet = skip</text><rect x="20" y="210" width="310" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">(a) (c) equal?</text><text x="38" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">both orderings; the</text><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">recurrence against the</text><text x="38" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">one-shot sum</text><rect x="360" y="210" width="260" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="378" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">(b) timing</text><svg x="378" y="255.028" width="128.34" height="26.7116" viewBox="0 0 128.34 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t572-figure_1">
-  <g id="t572-patch_1">
+ <g id="t554-figure_1">
+  <g id="t554-patch_1">
    <path d="M 0 26.711625 
 L 128.34 26.711625 
 L 128.34 0 
@@ -13,11 +13,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t572-text_1">
+  <g id="t554-text_1">
    <!-- $d_{\mathrm{head}} = 128$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t572-Cmmi10-64" d="M 1113 -72 
+     <path id="t554-Cmmi10-64" d="M 1113 -72 
 Q 709 -72 476 233 
 Q 244 538 244 953 
 Q 244 1363 456 1803 
@@ -64,7 +64,7 @@ Q 722 450 817 273
 Q 913 97 1119 97 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-68" d="M 191 0 
+     <path id="t554-Cmr10-68" d="M 191 0 
 L 191 225 
 Q 409 225 550 259 
 Q 691 294 691 428 
@@ -99,7 +99,7 @@ L 1656 0
 L 191 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-65" d="M 1594 -72 
+     <path id="t554-Cmr10-65" d="M 1594 -72 
 Q 1203 -72 876 133 
 Q 550 338 364 680 
 Q 178 1022 178 1403 
@@ -134,7 +134,7 @@ Q 1141 2700 942 2361
 Q 744 2022 744 1638 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-61" d="M 256 628 
+     <path id="t554-Cmr10-61" d="M 256 628 
 Q 256 1009 556 1248 
 Q 856 1488 1276 1586 
 Q 1697 1684 2075 1684 
@@ -185,7 +185,7 @@ Q 1175 1331 975 1128
 Q 775 925 775 628 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-64" d="M 1563 -72 
+     <path id="t554-Cmr10-64" d="M 1563 -72 
 Q 1184 -72 871 133 
 Q 559 338 386 672 
 Q 213 1006 213 1381 
@@ -226,7 +226,7 @@ Q 769 1119 795 928
 Q 822 738 909 556 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-3d" d="M 481 850 
+     <path id="t554-Cmr10-3d" d="M 481 850 
 Q 428 850 393 890 
 Q 359 931 359 978 
 Q 359 1031 393 1068 
@@ -251,7 +251,7 @@ Q 4547 2094 4500 2094
 L 481 2094 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-31" d="M 594 0 
+     <path id="t554-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -267,7 +267,7 @@ L 2694 0
 L 594 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-32" d="M 319 0 
+     <path id="t554-Cmr10-32" d="M 319 0 
 L 319 172 
 Q 319 188 331 206 
 L 1325 1306 
@@ -308,7 +308,7 @@ L 2694 0
 L 319 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t572-Cmr10-38" d="M 269 972 
+     <path id="t554-Cmr10-38" d="M 269 972 
 Q 269 1356 522 1651 
 Q 775 1947 1172 2144 
 L 934 2297 
@@ -361,23 +361,23 @@ Q 750 3131 1056 2925
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t572-Cmmi10-64" transform="translate(0 0.609375)"/>
-    <use xlink:href="#t572-Cmr10-68" transform="translate(52.001953 -16.396875) scale(0.7)"/>
-    <use xlink:href="#t572-Cmr10-65" transform="translate(90.864258 -16.396875) scale(0.7)"/>
-    <use xlink:href="#t572-Cmr10-61" transform="translate(121.933594 -16.396875) scale(0.7)"/>
-    <use xlink:href="#t572-Cmr10-64" transform="translate(156.933594 -16.396875) scale(0.7)"/>
-    <use xlink:href="#t572-Cmr10-3d" transform="translate(219.731836 0.609375)"/>
-    <use xlink:href="#t572-Cmr10-31" transform="translate(314.975977 0.609375)"/>
-    <use xlink:href="#t572-Cmr10-32" transform="translate(364.975977 0.609375)"/>
-    <use xlink:href="#t572-Cmr10-38" transform="translate(414.975977 0.609375)"/>
+    <use xlink:href="#t554-Cmmi10-64" transform="translate(0 0.609375)"/>
+    <use xlink:href="#t554-Cmr10-68" transform="translate(52.001953 -16.396875) scale(0.7)"/>
+    <use xlink:href="#t554-Cmr10-65" transform="translate(90.864258 -16.396875) scale(0.7)"/>
+    <use xlink:href="#t554-Cmr10-61" transform="translate(121.933594 -16.396875) scale(0.7)"/>
+    <use xlink:href="#t554-Cmr10-64" transform="translate(156.933594 -16.396875) scale(0.7)"/>
+    <use xlink:href="#t554-Cmr10-3d" transform="translate(219.731836 0.609375)"/>
+    <use xlink:href="#t554-Cmr10-31" transform="translate(314.975977 0.609375)"/>
+    <use xlink:href="#t554-Cmr10-32" transform="translate(364.975977 0.609375)"/>
+    <use xlink:href="#t554-Cmr10-38" transform="translate(414.975977 0.609375)"/>
    </g>
   </g>
  </g>
 </svg><text x="506.34" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="6.8" lengthAdjust="spacing">,</text><svg x="378" y="285.028" width="19.044" height="26.7116" viewBox="0 0 19.044 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t573-figure_1">
-  <g id="t573-patch_1">
+ <g id="t555-figure_1">
+  <g id="t555-patch_1">
    <path d="M 0 26.711625 
 L 19.044 26.711625 
 L 19.044 0 
@@ -386,11 +386,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t573-text_1">
+  <g id="t555-text_1">
    <!-- $L$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t573-Cmmi10-4c" d="M 300 0 
+     <path id="t555-Cmmi10-4c" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -426,15 +426,15 @@ L 300 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t573-Cmmi10-4c" transform="translate(0 0.6875)"/>
+    <use xlink:href="#t555-Cmmi10-4c" transform="translate(0 0.6875)"/>
    </g>
   </g>
  </g>
 </svg><text x="403.254" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="170.8" lengthAdjust="spacing">from 32 to 8192</text><rect x="650" y="210" width="300" height="140" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="668" y="246" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">(d) recall</text><text x="668" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="51.5" lengthAdjust="spacing">write</text><svg x="725.676" y="255.028" width="24.288" height="26.7116" viewBox="0 0 24.288 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t574-figure_1">
-  <g id="t574-patch_1">
+ <g id="t556-figure_1">
+  <g id="t556-patch_1">
    <path d="M 0 26.711625 
 L 24.288 26.711625 
 L 24.288 0 
@@ -443,11 +443,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t574-text_1">
+  <g id="t556-text_1">
    <!-- $m$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t574-Cmmi10-6d" d="M 494 109 
+     <path id="t556-Cmmi10-6d" d="M 494 109 
 Q 494 147 500 166 
 L 978 2075 
 Q 1025 2253 1025 2388 
@@ -516,15 +516,15 @@ Q 494 28 494 109
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t574-Cmmi10-6d" transform="translate(0 0.8125)"/>
+    <use xlink:href="#t556-Cmmi10-6d" transform="translate(0 0.8125)"/>
    </g>
   </g>
  </g>
 </svg><text x="756.174" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="98.9" lengthAdjust="spacing">pairs into</text><svg x="861.294" y="255.028" width="15.456" height="26.7116" viewBox="0 0 15.456 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t575-figure_1">
-  <g id="t575-patch_1">
+ <g id="t557-figure_1">
+  <g id="t557-patch_1">
    <path d="M 0 26.711625 
 L 15.456 26.711625 
 L 15.456 0 
@@ -533,11 +533,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t575-text_1">
+  <g id="t557-text_1">
    <!-- $\mathbf{S}$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t575-Cmb10-53" d="M 359 13 
+     <path id="t557-Cmb10-53" d="M 359 13 
 L 359 1381 
 Q 375 1444 441 1459 
 L 609 1459 
@@ -589,15 +589,15 @@ Q 375 -50 359 13
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t575-Cmb10-53" transform="translate(0 0.328125)"/>
+    <use xlink:href="#t557-Cmb10-53" transform="translate(0 0.328125)"/>
    </g>
   </g>
  </g>
 </svg><text x="876.75" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="6.8" lengthAdjust="spacing">,</text><text x="668" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">read them back</text><line x1="954" y1="280" x2="975" y2="280" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="980" y="210" width="240" height="140" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="246" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">predict</text><text x="998" y="276" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">where (b)</text><text x="998" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">crosses: ?</text><text x="998" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="115.2" lengthAdjust="spacing">(d) against</text><svg x="1119.38" y="315.028" width="24.288" height="26.7116" viewBox="0 0 24.288 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t576-figure_1">
-  <g id="t576-patch_1">
+ <g id="t558-figure_1">
+  <g id="t558-patch_1">
    <path d="M 0 26.711625 
 L 24.288 26.711625 
 L 24.288 0 
@@ -606,11 +606,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t576-text_1">
+  <g id="t558-text_1">
    <!-- $m$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t576-Cmmi10-6d" d="M 494 109 
+     <path id="t558-Cmmi10-6d" d="M 494 109 
 Q 494 147 500 166 
 L 978 2075 
 Q 1025 2253 1025 2388 
@@ -679,7 +679,7 @@ Q 494 28 494 109
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t576-Cmmi10-6d" transform="translate(0 0.8125)"/>
+    <use xlink:href="#t558-Cmmi10-6d" transform="translate(0 0.8125)"/>
    </g>
   </g>
  </g>

@@ -1079,7 +1079,7 @@
    "kept_left_per_token": 4,
    "kept_right": 6
   },
-  "p37": {
+  "p38": {
    "made_up": true,
    "third_key": [
     0.6,
@@ -1089,7 +1089,7 @@
    "overlap_with_first": 0.6,
    "overlap_with_second": 0.8
   },
-  "p43": {
+  "p45": {
    "made_up": true,
    "writes": [
     [
@@ -1138,7 +1138,7 @@
     ]
    }
   },
-  "p46": {
+  "p50": {
    "made_up": true,
    "h0": 90,
    "x": [
@@ -1155,7 +1155,7 @@
     39.375
    ]
   },
-  "p48": {
+  "p52": {
    "made_up": true,
    "a_bar": 0.5,
    "kernel": [
@@ -1171,7 +1171,7 @@
    "y3_conv": 2.25,
    "y3_recurrence": 2.25
   },
-  "p49": {
+  "p53": {
    "made_up": true,
    "a": -1,
    "keep": {
@@ -1179,7 +1179,7 @@
     "3": 0.049787068367863944
    }
   },
-  "p51": {
+  "p55": {
    "made_up": true,
    "pairs": [
     [
@@ -1222,25 +1222,25 @@
    ],
    "rounds_for_1024": 10.0
   },
-  "p52": {
+  "p56": {
    "src": "Gu & Dao §3.4",
    "E": 2,
    "projections_over_D2": 6,
    "two_blocks_over_D2": 12,
    "d_4096_one_block_M": 100.663296
   },
-  "p59": {
+  "p63": {
    "src": "mlx-lm ssm_attn(step=256)",
    "L": 32768,
    "Q": 256,
    "recurrence_steps": 128
   },
-  "p71": {
+  "p76": {
    "bf16_256_plus_1": 256.0,
    "bf16_ulp_at_256": 2.0,
    "src": "7 stored mantissa bits; round to nearest, ties to even"
   },
-  "p73": {
+  "p77": {
    "src": "DeepSeek-V3 abstract (671B / 37B); the dense opponents are hypothetical, arithmetic only",
    "rows": [
     {

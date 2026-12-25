@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 388" width="100%" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo4-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="28" font-size="23" fill="#0b5cad" text-anchor="start" font-weight="700">(a) the cache against the context length: W3 demo 2's method</text><text x="950" y="28" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">mlx-lm, both 4-bit</text><rect x="20" y="42" width="310" height="170" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">the models</text><text x="38" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">Falcon-H1-7B, a parallel</text><text x="38" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">hybrid; Qwen3-8B, full</text><text x="38" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">attention</text><text x="38" y="198" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">if time: a pure Mamba-2</text><line x1="334" y1="127" x2="355" y2="127" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo4-flow)"/><rect x="360" y="42" width="300" height="170" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="378" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">prompts, 1k to 32k</text><text x="378" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">tokens; the cache's</text><text x="378" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">bytes and the prefill</text><text x="378" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">time</text><line x1="664" y1="127" x2="685" y2="127" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo4-flow)"/><rect x="690" y="42" width="260" height="170" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="708" y="78" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">one line per model</text><text x="708" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">drawn over the</text><text x="708" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">formula lines</text><line x1="954" y1="127" x2="975" y2="127" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo4-flow)"/><rect x="980" y="42" width="240" height="170" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="998" y="78" font-size="23" fill="#dc2626" text-anchor="start" font-weight="700">the hybrid's line</text><text x="998" y="108" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">its slope: ?</text><text x="998" y="138" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">starts above</text><text x="998" y="168" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">zero: ?</text><g class="fragment" data-fragment-index="1"><text x="20" y="256" font-size="23" fill="#b45309" text-anchor="start" font-weight="700">(b) recall: W5 demo 3's task, the same questions</text><text x="950" y="256" font-size="19" fill="#6b7280" text-anchor="end" font-weight="400">recorded; a few live</text><rect x="20" y="270" width="470" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="306" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">key–value retrieval</text><svg x="38" y="315.028" width="82.248" height="26.7116" viewBox="0 0 82.248 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t577-figure_1">
-  <g id="t577-patch_1">
+ <g id="t559-figure_1">
+  <g id="t559-patch_1">
    <path d="M 0 26.711625 
 L 82.248 26.711625 
 L 82.248 0 
@@ -11,11 +11,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t577-text_1">
+  <g id="t559-text_1">
    <!-- $K = 81$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t577-Cmmi10-4b" d="M 300 0 
+     <path id="t559-Cmmi10-4b" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -81,7 +81,7 @@ Q 2084 0 2022 0
 L 300 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t577-Cmr10-3d" d="M 481 850 
+     <path id="t559-Cmr10-3d" d="M 481 850 
 Q 428 850 393 890 
 Q 359 931 359 978 
 Q 359 1031 393 1068 
@@ -106,7 +106,7 @@ Q 4547 2094 4500 2094
 L 481 2094 
 z
 " transform="scale(0.015625)"/>
-     <path id="t577-Cmr10-38" d="M 269 972 
+     <path id="t559-Cmr10-38" d="M 269 972 
 Q 269 1356 522 1651 
 Q 775 1947 1172 2144 
 L 934 2297 
@@ -158,7 +158,7 @@ Q 750 3631 750 3431
 Q 750 3131 1056 2925 
 z
 " transform="scale(0.015625)"/>
-     <path id="t577-Cmr10-31" d="M 594 0 
+     <path id="t559-Cmr10-31" d="M 594 0 
 L 594 225 
 Q 1394 225 1394 428 
 L 1394 3788 
@@ -175,18 +175,18 @@ L 594 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t577-Cmmi10-4b" transform="translate(0 0.6875)"/>
-    <use xlink:href="#t577-Cmr10-3d" transform="translate(102.470703 0.6875)"/>
-    <use xlink:href="#t577-Cmr10-38" transform="translate(197.714844 0.6875)"/>
-    <use xlink:href="#t577-Cmr10-31" transform="translate(247.714844 0.6875)"/>
+    <use xlink:href="#t559-Cmmi10-4b" transform="translate(0 0.6875)"/>
+    <use xlink:href="#t559-Cmr10-3d" transform="translate(102.470703 0.6875)"/>
+    <use xlink:href="#t559-Cmr10-38" transform="translate(197.714844 0.6875)"/>
+    <use xlink:href="#t559-Cmr10-31" transform="translate(247.714844 0.6875)"/>
    </g>
   </g>
  </g>
 </svg><text x="126.458" y="336" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="40.7" lengthAdjust="spacing">and</text><svg x="173.334" y="315.028" width="96.048" height="26.7116" viewBox="0 0 96.048 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t578-figure_1">
-  <g id="t578-patch_1">
+ <g id="t560-figure_1">
+  <g id="t560-patch_1">
    <path d="M 0 26.711625 
 L 96.048 26.711625 
 L 96.048 0 
@@ -195,11 +195,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t578-text_1">
+  <g id="t560-text_1">
    <!-- $K = 326$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t578-Cmmi10-4b" d="M 300 0 
+     <path id="t560-Cmmi10-4b" d="M 300 0 
 Q 238 0 238 84 
 Q 241 100 250 139 
 Q 259 178 276 201 
@@ -265,7 +265,7 @@ Q 2084 0 2022 0
 L 300 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t578-Cmr10-3d" d="M 481 850 
+     <path id="t560-Cmr10-3d" d="M 481 850 
 Q 428 850 393 890 
 Q 359 931 359 978 
 Q 359 1031 393 1068 
@@ -290,7 +290,7 @@ Q 4547 2094 4500 2094
 L 481 2094 
 z
 " transform="scale(0.015625)"/>
-     <path id="t578-Cmr10-33" d="M 609 494 
+     <path id="t560-Cmr10-33" d="M 609 494 
 Q 759 275 1012 169 
 Q 1266 63 1556 63 
 Q 1928 63 2084 380 
@@ -348,7 +348,7 @@ Q 794 494 641 494
 L 609 494 
 z
 " transform="scale(0.015625)"/>
-     <path id="t578-Cmr10-32" d="M 319 0 
+     <path id="t560-Cmr10-32" d="M 319 0 
 L 319 172 
 Q 319 188 331 206 
 L 1325 1306 
@@ -389,7 +389,7 @@ L 2694 0
 L 319 0 
 z
 " transform="scale(0.015625)"/>
-     <path id="t578-Cmr10-36" d="M 1600 -141 
+     <path id="t560-Cmr10-36" d="M 1600 -141 
 Q 1203 -141 937 70 
 Q 672 281 526 617 
 Q 381 953 325 1322 
@@ -445,11 +445,11 @@ Q 1316 63 1600 63
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t578-Cmmi10-4b" transform="translate(0 0.6875)"/>
-    <use xlink:href="#t578-Cmr10-3d" transform="translate(102.470703 0.6875)"/>
-    <use xlink:href="#t578-Cmr10-33" transform="translate(197.714844 0.6875)"/>
-    <use xlink:href="#t578-Cmr10-32" transform="translate(247.714844 0.6875)"/>
-    <use xlink:href="#t578-Cmr10-36" transform="translate(297.714844 0.6875)"/>
+    <use xlink:href="#t560-Cmmi10-4b" transform="translate(0 0.6875)"/>
+    <use xlink:href="#t560-Cmr10-3d" transform="translate(102.470703 0.6875)"/>
+    <use xlink:href="#t560-Cmr10-33" transform="translate(197.714844 0.6875)"/>
+    <use xlink:href="#t560-Cmr10-32" transform="translate(247.714844 0.6875)"/>
+    <use xlink:href="#t560-Cmr10-36" transform="translate(297.714844 0.6875)"/>
    </g>
   </g>
  </g>

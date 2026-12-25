@@ -1,0 +1,137 @@
+{
+ "note": "invented for W6: the temperatures; the rule is 'half of the gap is left at every look' (Newton's law of cooling, sampled once a minute)",
+ "look": {
+  "room": 20.0,
+  "readings": [
+   90.0,
+   55.0,
+   37.5,
+   28.75,
+   24.375
+  ],
+  "drops": [
+   35.0,
+   17.5,
+   8.75,
+   4.375
+  ]
+ },
+ "count": {
+  "keep": 0.5,
+  "room": 20.0,
+  "pad": 50.0,
+  "moved_at_minute": 3,
+  "inputs": [
+   20.0,
+   20.0,
+   20.0,
+   50.0,
+   50.0,
+   50.0
+  ],
+  "readings": [
+   90.0,
+   55.0,
+   37.5,
+   28.75,
+   39.375,
+   44.6875,
+   47.34375
+  ],
+  "gaps_to_room": [
+   70.0,
+   35.0,
+   17.5,
+   8.75
+  ],
+  "after_move": 39.375,
+  "pour_weight": [
+   0.5,
+   0.25,
+   0.125,
+   0.0625
+  ]
+ },
+ "memory": {
+  "half_life_steps": {
+   "0.5": 1.0,
+   "0.9": 6.578813478960585,
+   "0.99": 68.96756393652842
+  },
+  "steps_until_1_percent": {
+   "0.5": 7,
+   "0.9": 44,
+   "0.99": 459
+  }
+ },
+ "two_keys": {
+  "values": [
+   10,
+   20
+  ],
+  "right_angles": {
+   "keys": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "read_first": 10
+  },
+  "leaning": {
+   "keys": [
+    [
+     1,
+     0
+    ],
+    [
+     0.6,
+     0.8
+    ]
+   ],
+   "overlap": 0.6,
+   "read_first": 22.0
+  }
+ },
+ "notebooks": {
+  "writes": [
+   [
+    "capital",
+    10
+   ],
+   [
+    "river",
+    20
+   ],
+   [
+    "capital",
+    30
+   ]
+  ],
+  "never_forgets": 40,
+  "fades_by_half": 32.5,
+  "erases_first": 30
+ },
+ "cache": {
+  "qwen3_8b": {
+   "per_token_kib": 144.0,
+   "fixed_mib": 0.0,
+   "gib_at_32k": 4.5
+  },
+  "falcon_h1": {
+   "per_token_kib": 44.0,
+   "fixed_mib": 132.9,
+   "gib_at_32k": 1.505
+  },
+  "mamba2": {
+   "per_token_kib": 0.0,
+   "fixed_mib": 259.8,
+   "gib_at_32k": 0.254
+  },
+  "source": "demos/w06_d4_hybrid_vs_full/runs/rehearsal/memory.json (2026-10-19; mamba2 2026-12-02)"
+ }
+}
