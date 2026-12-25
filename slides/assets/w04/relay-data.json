@@ -1,0 +1,213 @@
+{
+ "note": "invented for W4: the story relay; paper sizes, factors and shares are computed",
+ "people": 12,
+ "one_copy": 0.7071,
+ "habit_1": {
+  "what": "the sheet itself goes through the copier: after k people the first page has linear size 2^(-k/2)",
+  "rows": [
+   {
+    "people": 1,
+    "scale": 0.7071,
+    "one_over": 1.41,
+    "paper": "A5",
+    "mm": [
+     148.5,
+     210.0
+    ]
+   },
+   {
+    "people": 2,
+    "scale": 0.5,
+    "one_over": 2.0,
+    "paper": "A6",
+    "mm": [
+     105.0,
+     148.5
+    ]
+   },
+   {
+    "people": 4,
+    "scale": 0.25,
+    "one_over": 4.0,
+    "paper": "A8",
+    "mm": [
+     52.5,
+     74.2
+    ]
+   },
+   {
+    "people": 6,
+    "scale": 0.125,
+    "one_over": 8.0,
+    "paper": "A10",
+    "mm": [
+     26.2,
+     37.1
+    ]
+   },
+   {
+    "people": 12,
+    "scale": 0.0156,
+    "one_over": 64.0,
+    "paper": "A16",
+    "mm": [
+     3.3,
+     4.6
+    ]
+   }
+  ]
+ },
+ "habit_2": {
+  "what": "only a copy is shrunk: in the pile the first page stays 1; on the copy person k reads, k pages of 1/sqrt(k) each",
+  "rows": [
+   {
+    "person": 1,
+    "scale_on_copy": 1.0
+   },
+   {
+    "person": 2,
+    "scale_on_copy": 0.707
+   },
+   {
+    "person": 4,
+    "scale_on_copy": 0.5
+   },
+   {
+    "person": 6,
+    "scale_on_copy": 0.408
+   },
+   {
+    "person": 12,
+    "scale_on_copy": 0.289
+   },
+   {
+    "person": 16,
+    "scale_on_copy": 0.25
+   },
+   {
+    "person": 64,
+    "scale_on_copy": 0.125
+   }
+  ]
+ },
+ "vote_p17": [
+  {
+   "sub_layers": 12,
+   "post_ln": "1/64",
+   "pre_ln": 1
+  },
+  {
+   "sub_layers": 24,
+   "post_ln": "1/4,096",
+   "pre_ln": 1
+  },
+  {
+   "sub_layers": 48,
+   "post_ln": "1/16,777,216",
+   "pre_ln": 1
+  }
+ ],
+ "xiong_factor_per_layer": 0.8165,
+ "xiong_32_layers_one_over": 656.8,
+ "bf16": {
+  "0.999": 1.0,
+  "0.998": 0.99609375,
+  "0.0499": 0.0498046875,
+  "0.05": 0.050048828125
+ },
+ "vectors": {
+  "setup": "d = 4096, 20 trials, seed 4: 12 equal-size random additions, a Norm after each",
+  "first_page_coefficient_one_over": 64.2,
+  "min_max_one_over": [
+   61.5,
+   67.7
+  ]
+ },
+ "cards": {
+  "note": "week 3's five taste cards; every score is divided by sqrt(2)",
+  "friends": [
+   "Amy",
+   "Ben",
+   "Cal",
+   "Dee"
+  ],
+  "you": [
+   1.0,
+   0.6
+  ],
+  "taste": {
+   "Amy": [
+    -0.4,
+    0.9
+   ],
+   "Ben": [
+    1.0,
+    0.5
+   ],
+   "Cal": [
+    0.3,
+    -0.8
+   ],
+   "Dee": [
+    0.8,
+    0.2
+   ]
+  },
+  "x1": {
+   "score": [
+    0.099,
+    0.919,
+    -0.127,
+    0.651
+   ],
+   "share": [
+    0.1723,
+    0.3913,
+    0.1374,
+    0.2991
+   ]
+  },
+  "x3": {
+   "score": [
+    0.891,
+    8.273,
+    -1.146,
+    5.855
+   ],
+   "share": [
+    0.0006,
+    0.9176,
+    0.0001,
+    0.0817
+   ]
+  },
+  "x1_rescaled": {
+   "score": [
+    0.172,
+    1.41,
+    -0.255,
+    1.353
+   ],
+   "share": [
+    0.1197,
+    0.4126,
+    0.078,
+    0.3897
+   ]
+  },
+  "x3_rescaled": {
+   "score": [
+    0.172,
+    1.41,
+    -0.255,
+    1.353
+   ],
+   "share": [
+    0.1197,
+    0.4126,
+    0.078,
+    0.3897
+   ]
+  }
+ }
+}

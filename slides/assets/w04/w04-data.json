@@ -561,7 +561,7 @@
     3
    ],
    "p50": 0.639,
-   "p100": 2.534,
+   "p99": 2.534,
    "max": 3.516,
    "ratio_max_to_bound": 0.3108,
    "note": "gamma = 1 (initialization); |s| = |RMSNorm(q)·RMSNorm(k)|/sqrt(d_head) for Gaussian q, k; the bound sqrt(d_head) is a hard ceiling, the typical value is ~1"
@@ -788,7 +788,7 @@
   "note": "synthetic gradients (mean + N(0,1)), not from any model; ema = (1 - mu) M_t, i.e. Adam's m_t with beta_1 = mu (before bias correction)"
  },
  "worked": {
-  "p14": {
+  "p15": {
    "src": "made_up",
    "x": [
     3.0,
@@ -818,18 +818,13 @@
     -0.98
    ]
   },
-  "p15": {
+  "p23": {
    "src": "arithmetic",
    "silu_minus4": -0.0719,
    "silu_plus4": 3.9281,
    "dff_8_3_of_4096": 10922.67
   },
-  "p29": {
-   "src": "made_up",
-   "0.8^32": 0.000792,
-   "1.2^32": 341.82
-  },
-  "p30": {
+  "p20": {
    "src": "arithmetic",
    "rel_update": {
     "4": 0.5,
@@ -837,12 +832,12 @@
     "64": 0.125
    }
   },
-  "p38": {
+  "p42": {
    "src": "arithmetic",
    "memories_per_layer": 10923,
    "x32_layers": 349525
   },
-  "p50": {
+  "p53": {
    "src": "arithmetic; betas: Kingma & Ba 2015, Algorithm 1 (0.9, 0.999); eps = 0, lambda = 0",
    "rows": {
     "A_0.01_0.01": [
@@ -894,12 +889,12 @@
     "step_over_eta": 6.57
    }
   },
-  "p51": {
+  "p54": {
    "src": "arithmetic (same as adamw)",
    "g_plus_lambda_theta": 0.11,
    "eta_lambda_theta_over_that": 0.0009091
   },
-  "p55": {
+  "p69": {
    "src": "made_up",
    "softmax": [
     0.665,
@@ -913,10 +908,10 @@
     0.00058,
     1.049
    ],
-   "stale_v": "p50 的 D 列"
+   "stale_v": "p68 用 p53 的 D 列"
   },
-  "p58": {
-   "src": "made_up (c = 50)",
+  "p70": {
+   "src": "paper (c = 50: Gemma 2, section 2); arithmetic",
    "softcap": {
     "10": 9.87,
     "100": 48.2,
@@ -924,7 +919,7 @@
     "11577": 50.0
    }
   },
-  "p62": {
+  "p73": {
    "src": "arithmetic (eta = 1e-3, inputs of size 1, fully aligned)",
    "dy": {
     "256": 0.256,
@@ -932,7 +927,7 @@
    },
    "ratio": 16.0
   },
-  "p65": {
+  "p76": {
    "src": "arithmetic",
    "from_0.5": [
     0.5,

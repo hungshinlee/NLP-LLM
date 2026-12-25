@@ -45,7 +45,68 @@ format:
           </script>
 ---
 
-# What did W3 add its result into? The matrix it never named {.section-title}
+## One sheet, twelve people: how big is your page at the end?
+
+::: {.ask}
+A story relay. You write page 1. Twelve people, one after another: read it, add one page, pass it on. What you hand over must always be **one A4**. How big is **your** page at the end?
+:::
+
+{{< include assets/w04/relay-turn.inline.qmd >}}
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** nobody crosses out what you wrote, so nothing is lost. The next slide corrects this.
+:::
+:::
+
+::: {.footer}
+An invented relay with real paper: 71% is the copier's A3 → A4 button · relay-data.json
+:::
+
+## Count it: two habits, the same copier
+
+{{< include assets/w04/relay-count.inline.qmd >}}
+
+::: {.fragment fragment-index=2}
+::: {.ask}
+Twelve copies later, **your** page in the pile is: **1** a grain of rice · **2** a postcard · **3** a whole page?
+:::
+:::
+
+::: {.fragment fragment-index=3}
+::: {.claim}
+**A whole page.** Only the copies shrink; the originals never go in. And on a copy, every page shrinks alike.
+:::
+:::
+
+::: {.footer}
+Corrects p2's first picture: nobody crossed it out, and it still shrank away · relay-data.json
+:::
+
+## Swap the words: the relay becomes a model
+
+| the relay | inside a language model | its name today |
+|:---|:---|:---|
+| your first page | the row of numbers a token starts with | the **embedding**, $\mathbf{x}_0$ |
+| the pile that is passed on | everything the layers have added so far | the **residual stream** |
+| one person: read, write a page, add it | one step: look at the other tokens, or think alone | one **sub-layer**: attention, or the **FFN** |
+| the copier: anything in, one A4 out | rescale a vector to a fixed size | the **Norm** |
+| habit 2: copy it to read, keep the original | the Norm stands **before** the function | **pre-LN** |
+| habit 1: the sheet itself goes through | the Norm stands **on the stream** | **post-LN** |
+
+::: {.fragment}
+**Where the relay stops being like a model:**
+
+- pages lie side by side; every layer adds into **the same $d$ numbers** (p14)
+- everybody filled one page; some layers matter a great deal, some hardly at all (p46)
+- there is **one pile per token**, and attention also reads the neighbours' piles (p13)
+:::
+
+::: {.footer}
+Come back to these six rows whenever a symbol gets in the way · FFN: feed-forward network · LN: layer normalization
+:::
+
+# What did W3 add its result into? {.section-title}
 
 ## Where we are: week 4 of 14
 
@@ -57,7 +118,7 @@ format:
 
 ::: {.fragment fragment-index=1}
 ::: {.claim}
-**Week 3 made every row read the others, and measured the price.** It never said what the result is added *into* — that matrix is this week.
+**Week 3 made every row read the others, and measured the price.** It never said where the result goes: it is added back **into the matrix it was read from**.
 :::
 :::
 
@@ -65,59 +126,52 @@ format:
 KV rows: W3 demo 2 rehearsal (W3 p39–p40) · formula W3 p35 · left half: schematic
 :::
 
-## Last week's $24d^2$: say where it comes from
-
-Week 3, per layer, per token, forward: **weights cost $24d^2$ FLOPs**, attention costs $2Ld$, and they cross at $L = 12d$.
-
-::: {.ask}
-$24d^2 = 2 \times 12d^2$. Two FLOPs per parameter — so **where are the $12d^2$ parameters in one layer?** Name the matrices. Two minutes.
-:::
-
-| what you can name from W3 | parameters |
-|:---|---:|
-| $\mathbf{W}^Q, \mathbf{W}^K, \mathbf{W}^V, \mathbf{W}^O$ — four $d \times d$ | $4d^2$ |
-| the rest | $?$ |
-
-::: {.footer}
-W3 p51 · the half that W3 took on trust is today's first subject
-:::
-
 ## The problem this week handles, in one picture
 
 {{< include assets/w04/problem-map.inline.qmd >}}
 
+::: {.fragment}
 ::: {.claim}
-One matrix, $L \times d$, enters at the embedding and leaves at the unembedding; every block only **adds** to it. Count it, differentiate it, pay for it — then watch what training does to it.
+**One matrix goes in at the embedding and comes out at the unembedding; every block only adds to it.** Does the beginning survive all that adding? And what does it take to train the whole thing?
+:::
 :::
 
 ::: {.footer}
-On the board: p22, p29, p52 · the symptoms: p55
+The model as a relay: 32 layers, 64 sub-layers, one sum · unembedding: W3 p7
 :::
 
-## Today's route: two halves, seven questions
+## Today's route: three whys, and what lies between them
 
 {{< include assets/w04/route.inline.qmd >}}
 
-::: {.footer}
-First half p10–p42 (demo 1: p17–p20) · half-time p43 · second half p44–p66
+::: {.small}
+A slide tagged **Advanced** goes one level deeper. None of the three whys depends on it.
 :::
 
-## What you should be able to do by the end of today
+::: {.footer}
+Why 1: p12–p32 · half-time: p47 · why 2: p48–p58 · why 3: p59–p71 · votes: p17, p46, p49, p60, p67
+:::
 
-1. Write the **pre-LN block** forward and account for its parameters term by term; derive $N \approx 12\,n_{\text{layer}} d^2 + Vd$ and invert it on a real `config.json`, naming the sources of error
-2. Write the **layer-to-layer Jacobian** for pre-LN and post-LN; say why one has an $\mathbf{I}$ and the other does not, and what the 2024–2025 return of post-norm repairs
-3. Use "every layer is an additive update" to **predict** which layers are cheap to remove — and state the three qualifications
-4. Write **SwiGLU** in three matrices; say why $\frac{8}{3}d$ is a convention, not a law
-5. Write the **AdamW** update; count the optimizer state in **bytes**; say why an 8B full fine-tune does not fit in 64 GB
-6. **Diagnose** three instability symptoms and pair each with a repair; say why statistics come before data
-7. State what **muP** claims and where it stops; write **Muon**'s update and say why it is not second order
+## What you should be able to say by the end of today
+
+**The three whys**
+
+1. Why the beginning **does not get lost** in a stack of a hundred layers — with the relay, and with one derivative — and what that costs
+2. Why a machine that **runs** an 8B model cannot **train** one: what is kept for every parameter, what each item is for, how many bytes
+3. Why a training run that was going well **breaks**, and which number to read first
+
+**What lies between them**
+
+4. How many numbers are in one layer, and why a real `config.json` disagrees with the formula
+5. What one layer is worth: which ones are cheap to skip, which are not, and what that does **not** prove
+6. What muP and Muon each promise, and where the evidence stops [Advanced]{.advtag}
 
 ## Notation for today: the stream, the block, the update
 
 | | |
 |:---|:---|
-| $\mathbf{X}_\ell \in \mathbb{R}^{L \times d}$ · $\mathbf{x}$ · $\ell$ | the **residual stream** after layer $\ell$, one row per token · one row of it · the layer index |
-| $\mu$, $\sigma$, $\epsilon$ · $\boldsymbol{\gamma}$, $\boldsymbol{\beta}$ | inside a Norm: one row's mean and standard deviation, a small constant · the learned gain and bias |
+| $\mathbf{X}_\ell \in \mathbb{R}^{L \times d}$ · $\mathbf{x}$ · $\ell$ | the **residual stream** after $\ell$ layers, one row per token · one row of it · the layer index |
+| $\mu$, $\sigma$, $\epsilon$ · $\boldsymbol{\gamma}$, $\boldsymbol{\beta}$ · $\mathbf{J}$ | inside a Norm: one row's mean and standard deviation, a small constant · learned gain and bias · how much of a change gets through |
 | $\mathbf{E}$, $\mathbf{W}_U$ · $\mathbf{z}$ · $V$ | embedding and unembedding matrices · the output **logits**, $L \times V$ · vocabulary size |
 | $d_{\text{ff}}$ · $\mathbf{W}_{\text{up}}$, $\mathbf{W}_{\text{gate}}$, $\mathbf{W}_{\text{down}}$ | the FFN's hidden width · its three matrices |
 | $n_{\text{head}}$, $d_{\text{head}}$, $n_{\text{kv}}$ · $s_{ij}$ · $N$, $N_{\text{nv}}$ | W3's heads, head width, stored heads · W3's attention score · parameters: all, non-vocabulary |
@@ -131,18 +185,24 @@ First half p10–p42 (demo 1: p17–p20) · half-time p43 · second half p44–p
 bold capital: a matrix · bold lower-case: a vector · italic: a scalar · $\mathbf{v}_t$ here is Adam's, **not** W3's value vector
 :::
 
-# What is that matrix? One bus per token: the residual stream {.section-title}
+# Why 1: a hundred layers deep — why does the beginning not get lost? {.section-title}
 
 ## One bus per token: every layer reads, computes, adds back
 
 {{< include assets/w04/bus.inline.qmd >}}
 
 ::: {.claim}
-**Each token owns a bus of width $d$.** Attention moves data *between* buses; the FFN (feed-forward network) computes *on* one bus. Every layer does the same three things, and the third is always an addition.
+**Each token owns a bus of width $d$: its pile of originals.** Attention moves data *between* buses; the FFN computes *on* one bus.
+:::
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** every layer only adds a page, so any one page can be left out. Corrected on p46.
+:::
 :::
 
 ::: {.footer}
-Misconception 1: "the residual connection only fixes vanishing gradients"
+Misconception 1: "the residual connection only fixes vanishing gradients" · Elhage et al. 2021
 :::
 
 ## Where the bus picture fails
@@ -150,84 +210,172 @@ Misconception 1: "the residual connection only fixes vanishing gradients"
 ::: {.prose}
 | The picture says | What is actually true | Returns |
 |---|---|---|
-| **(a)** layers are independent, pluggable modules | adjacent layers often work in pairs — W3's induction head is two layers cooperating | W14 |
-| **(b)** a layer reads the values on the bus | every read goes through a Norm first: a layer reads the *direction* of the stream, rescaled | p29 |
-| **(c)** the bus has room for everything | $d$ dimensions are shared by every sub-layer of every block; what is written interferes — superposition | W14 |
-| **(d)** one bus per token is *the* design | 2026 redesigns the bus itself: hyper-connections, several learnable mixed streams (DeepSeek-V4's mHC, manifold-constrained hyper-connections) | p70 |
+| **(a)** layers are independent, pluggable modules | neighbouring layers often work in pairs — W3's induction head is two layers cooperating | W14 |
+| **(b)** a layer reads the values on the bus | every read goes through a Norm first: a layer reads the *direction* of the stream, rescaled | p15 |
+| **(c)** the bus has room for everything | $d$ numbers are shared by every sub-layer of every block; what is written interferes (*superposition*) | W14 |
+| **(d)** one bus per token is *the* design | the 2017–2025 standard form; some 2026 models run several streams and mix them | p82 |
 
 : {tbl-colwidths="[30,58,12]"}
 :::
 
 ::: {.footer}
-"2017–2025's standard form", not a law of nature · W3 p69 (induction heads)
+W3 p69: induction heads · (d): hyper-connections; DeepSeek-V4's mHC, manifold-constrained hyper-connections
 :::
 
-## The block, formally: pre-LN
+## The copier, as a formula: RMSNorm
+
+$$\mathrm{RMSNorm}(\mathbf{x}) = \frac{\mathbf{x}}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \epsilon}} \odot \boldsymbol{\gamma}$$
+
+| goes in | its size (rms) | comes out |
+|:---|:---:|:---|
+| $(3,\ 4,\ 0,\ 0)$ | $2.5$ | $(1.2,\ 1.6,\ 0,\ 0)$ |
+| $(30,\ 40,\ 0,\ 0)$ | $25$ | $(1.2,\ 1.6,\ 0,\ 0)$ |
+
+::: {.claim}
+A Norm passes on the **direction** and throws the **size** away. Whatever goes in, one A4 comes out.
+:::
+
+::: {.fragment}
+- The older **LayerNorm** also subtracts the row's mean first and adds a learned bias $\boldsymbol{\beta}$. RMSNorm drops both: one sum fewer, one vector fewer, no quality lost
+- The same habit removed the bias from almost every matrix in a modern model: **it works in practice; it is not a theorem**
+:::
+
+::: {.footer}
+$\boldsymbol{\gamma} = \mathbf{1}$ in the table · Zhang & Sennrich 2019 · Misconception 2: "biases don't matter, so drop them"
+:::
+
+## The block, formally: two places to put the Norm
 
 {{< include assets/w04/block.inline.qmd >}}
 
 ::: {.claim}
-Two sub-layers, each **Norm → function → add** — *pre-LN*: the layer normalization (LN) sits before each sub-layer. The trunk is the residual stream; the branches are what training changes. Why the position matters: p29.
+Two sub-layers in every block, the same parts in both versions. In one, the Norm stands **on the branch**, before the function; in the other it stands **on the stream**, after the add.
 :::
 
 ::: {.footer}
-Row-vector convention $\mathbf{X}\mathbf{W}$ as in W3 · $\mathbf{X}_\ell \in \mathbb{R}^{L \times d}$
+$\mathbf{X}_\ell \in \mathbb{R}^{L \times d}$, one row per token · row-vector convention $\mathbf{X}\mathbf{W}$, as in W3
 :::
 
-## Norm: the form. RMSNorm keeps the rescaling and drops the rest
+## Vote: “whether the Norm sits before or after the add is a detail”
 
-For one row $\mathbf{x} \in \mathbb{R}^d$:
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
 
-$$\mathrm{LayerNorm}(\mathbf{x}) = \frac{\mathbf{x} - \mu}{\sqrt{\sigma^2 + \epsilon}} \odot \boldsymbol{\gamma} + \boldsymbol{\beta}, \qquad \mathrm{RMSNorm}(\mathbf{x}) = \frac{\mathbf{x}}{\sqrt{\frac{1}{d}\sum_{i=1}^{d} x_i^2 + \epsilon}} \odot \boldsymbol{\gamma}$$
+::: {.claim .warn .fragment}
+**False.** It is the difference between shrinking the copy and shrinking the original.
+:::
 
-- RMSNorm (*root mean square*) **does not subtract the mean** and **has no $\boldsymbol{\beta}$**: one reduction fewer, one parameter vector fewer
-- Zhang & Sennrich's argument: re-centering is not what makes LayerNorm work; **re-scaling** is — an empirical result
-- The same spirit removes the bias from every linear layer: no quality lost, fewer parameters — **engineering simplification, not theory**
+::: {.fragment}
+| what is left of $\mathbf{x}_0$ in the stream | after 12 sub-layers | 24 | 48 |
+|:---|---:|---:|---:|
+| Norm **on the stream** (post-LN) | 1/64 | 1/4,096 | 1/16,777,216 |
+| Norm **on the branch** (pre-LN) | 1 | 1 | 1 |
 
 ::: {.small}
-With $\boldsymbol{\gamma} = \mathbf{1}$: the row $(3, 4, 0, 0)$ has rms $2.5$, so RMSNorm returns $(1.2,\ 1.6,\ 0,\ 0)$ — and so does ten times that row. A Norm passes on the **direction** and discards the size.
+The relay's arithmetic: every sub-layer adds as much as is already there, so each Norm divides by $\sqrt{2}$.
+:::
 :::
 
 ::: {.footer}
-Misconception 2: "biases don't matter, so drop them" — practice, not theory
+Why 1 · the relay of p3, with more people · relay-data.json (vote_p17)
 :::
 
-## The FFN: three matrices, two thirds of the layer
+## At a glance: rescale the copy, not the stream (pre-LN)
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **The question** | A Transformer is touchy at the start: begin at full speed and it fails, so the learning rate is raised slowly from almost nothing (*warm-up*). Why does it need that? |
+| **The idea** | Move the copier off the pile. Write $\mathbf{x} + f(\mathrm{Norm}(\mathbf{x}))$ instead of $\mathrm{Norm}(\mathbf{x} + f(\mathbf{x}))$: the function still reads one clean A4, and the stream itself is never touched. |
+| **What it added** | A road from the last layer to the first that crosses no Norm (p19). The authors could remove the warm-up stage; almost every decoder since has put the Norm in front. |
+| **What it leaves open** | The pile only grows, so later pages weigh less (p20). Warm-up stayed in practice, for a reason on the optimizer's side (p68). Does our own small model show the difference (p29–p32)? |
+| **Its name** | **Pre-LN**, *pre-layer-normalization* — named and analysed by Xiong et al., ICML 2020 (arXiv:2002.04745). The placement is older: GPT-2 (2019) had it. The 2017 Transformer and BERT are **post-LN**. |
+:::
+
+::: {.footer}
+Xiong et al. 2020 · the derivative: p19 · the price: p20 · our own run: p29–p32
+:::
+
+## The same question, with one derivative
+
+{{< include assets/w04/wire4.inline.qmd >}}
+
+::: {.fragment}
+::: {.claim}
+**pre-LN keeps an $\mathbf{I}$; post-LN does not.** The correction can walk home along the stream without meeting a single Norm.
+:::
+:::
+
+::: {.footer}
+Why 1 · the relay said it first (p3); W1 p68–p69 asked it for ResNet · Xiong et al. 2020
+:::
+
+## The price of pre-LN: the pile grows, so each new page weighs less
+
+{{< include assets/w04/normgrowth.inline.qmd >}}
+
+::: {.claim}
+**The pile only grows, so a new page weighs less and less.** Against the pile it lands on, $1/\sqrt{\ell}$: a half at layer 4, a quarter at 16, an eighth at 64.
+:::
+
+::: {.footer}
+Three consequences: demo 3 (p45) · a second Norm (p21) · scaling with depth (p73)
+:::
+
+## 2024–2025: the Norm comes back after the sub-layer {.advanced}
+
+::: {.prose}
+| who | what they do to the block | what they report |
+|---|---|---|
+| **Gemma 2** (2024) | one Norm on what each sub-layer reads, a second on what it writes | done "to stabilize training" |
+| **OLMo 2** (2024) | the Norm only on what the sub-layer **writes**, before the add; plus QK-norm (p61) | together they cut gradient spikes from 0.108 to 0.069 on the authors' spike score |
+| **Peri-LN** (ICML 2025) | gives the two-Norm version its name, and measures pre-LN | the pile grows linearly only at the start; once training begins, far faster |
+| **DyT**, Dynamic Tanh (CVPR 2025) | no Norm at all: squeeze each number with $\tanh(\alpha x)$ | image models, and LLaMA from 7B to 70B, train about as well |
+
+: {tbl-colwidths="[18,46,36]"}
+:::
+
+::: {.footer}
+Misconception 6: "pre-LN is the end of the story" — a default under repair
+:::
+
+# The rest of the block, and a model that runs {.section-title}
+
+## The FFN: three matrices, every token on its own
 
 {{< include assets/w04/swiglu.inline.qmd >}}
 
-Three matrices, named as in `config.json`: the gate, up and down projections. Parameters $3\,d\,d_{\text{ff}}$ — iso-parameter with the ReLU-FFN ($2 \cdot d \cdot 4d$) when $d_{\text{ff}} = \tfrac{8}{3}d$, a convention. Ratios in use: $4$, $\tfrac{8}{3}$, $3.5$, $3$.
+This is the rest of the layer that W3 left closed. Two of the matrices widen the row from $d$ to $d_{\text{ff}}$ numbers, about three to four times as many; the **gate** decides, number by number, how much gets through; the third brings it back to $d$, ready to be added.
 
 ::: {.footer}
-Shazeer 2020 · SwiGLU: a GLU (gated linear unit) with a Swish gate; $\sigma$ = SiLU (sigmoid linear unit); ReLU = rectified linear unit · names as in Hugging Face: `gate_proj`, `up_proj`, `down_proj`
+FFN: feed-forward network · SwiGLU (Shazeer 2020): a gated linear unit (GLU) with a Swish gate, $\sigma$, also called SiLU (sigmoid linear unit) · names as in Hugging Face: `gate_proj`, `up_proj`, `down_proj`
 :::
 
-## Where the stream ends: one Norm, one $d \times V$ matrix
+## Where the stream ends: one last Norm, and back to scores
 
 $$\mathbf{z} = \mathrm{Norm}(\mathbf{X}_{n_{\text{layer}}})\,\mathbf{W}_U, \qquad \mathbf{W}_U \in \mathbb{R}^{d \times V}, \qquad \mathbf{z} \in \mathbb{R}^{L \times V}$$
 
-- **Tied**: $\mathbf{W}_U = \mathbf{E}^\top$, the embedding $\mathbf{E} \in \mathbb{R}^{V \times d}$ read backwards — $Vd$ parameters once
-- **Untied**: a separate matrix — $2Vd$ in total. W2 p58 computed how large that share is for a small model with a large vocabulary
-- The `config.json` key is `tie_word_embeddings` — the fourth source of error on p25
+- One score for every token in the vocabulary, at every position. From here on it is week 1: softmax, then cross-entropy
+- **Tied**: reuse the embedding table, read the other way round, $\mathbf{W}_U = \mathbf{E}^\top$ — $Vd$ numbers, stored once
+- **Untied**: a second table of its own — $2Vd$ in total
 
 ::: {.claim}
-From here the loss of W1 takes over: cross-entropy on $\mathbf{z}$, and $C \approx 6ND$ for training it — reconciled with today's accounting on p45.
+In a `config.json` the choice is called `tie_word_embeddings`. For a small model with a large vocabulary it decides a fifth to a third of all its numbers.
 :::
 
 ::: {.footer}
-W2 p58: the vocabulary's share · W1 p29: cross-entropy
+W2 p58: the vocabulary's share · W1 p29: cross-entropy · W3 p7: the embedding table
 :::
-
-# Demo 1: the block on paper becomes a model that runs {.section-title}
 
 ## Before Demo 1: from the block on paper to a model that runs
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | p13–p16 wrote the block as math: a Norm, W3's attention, a gated FFN, residual adds, stacked. Written as code, it becomes a language model that can be trained — and its parameter count becomes something a test can check. |
-| **What runs** | An editor and a terminal; plain `torch`. Four classes written live, in order — `RMSNorm`, `SwiGLU`, `Block`, `GPT` — with the tests run after each; after two minutes, the finished `block_final.py` takes over. The same program comes back twice: reading two real `config.json` files after the accounting (p24), and a training run rehearsed before class (p26). |
-| **Expect** | Each class passes its shape test as soon as it exists; at the end a batch goes in and `[B, L, V]` comes out, every logit finite. One of the three tests needs more than code — which one is the prediction you make two slides on. |
+| **Why** | On paper there are two people, a copier and a pile. Written as code, that is a language model that can be trained — and "how many numbers does it have" becomes something a test can check. |
+| **What runs** | An editor and a terminal, plain `torch`. Four classes written live: `RMSNorm`, `SwiGLU`, `Block`, `GPT`, with a test after each. The same program comes back twice today: to read two real `config.json` files (p37), and as a model trained before class (p40). |
+| **Expect** | Each class passes its shape test as soon as it exists. At the end a batch goes in, and one score per vocabulary entry comes out at every position, all of them finite. |
 :::
 
 ::: {.footer}
@@ -254,16 +402,16 @@ Demo 1 · `demos/w04_d1_block_scratch` · how it runs · as rehearsed
 
 1. `RMSNorm(d)` — one line of math, one parameter vector
 2. `SwiGLU(d, d_ff)` — three `nn.Linear`, no bias
-3. `Block(d, n_head, d_ff)` — two sub-layers around W3's `scaled_dot_product_attention`, pre-LN
+3. `Block(d, n_head, d_ff)` — pre-LN: two sub-layers, one of them W3's `scaled_dot_product_attention`
 4. `GPT(V, d, n_layer, ...)` — generative pre-trained Transformer: embedding, $n_{\text{layer}}$ blocks, final Norm, tied unembedding
 :::
 ::: {.column width="50%"}
 **Tests — predict first: which one needs the accounting?**
 
 - **(a)** `count_params()` equals the term-by-term count on the board, to the parameter; prints $12\,n_{\text{layer}} d^2 + Vd$ and the relative error
-- **(b)** `count_params.py` on any `config.json`: approximate / exact / `safetensors` — three columns (p24)
+- **(b)** `count_params.py` on any `config.json`: approximate / exact / `safetensors` — three columns (p37)
 - **(c)** forward on a batch: shape `[B, L, V]`, all logits finite
-- Training is **not** run here: the rehearsal's loss curve and bits-per-byte are replayed after the accounting (p26)
+- Training is **not** run here: a model trained before class comes back on p40
 :::
 :::
 
@@ -271,21 +419,94 @@ Demo 1 · `demos/w04_d1_block_scratch` · how it runs · as rehearsed
 Demo 1 · live coding, `torch` on MPS (Metal Performance Shaders, Apple silicon) · RAS ch 4 · attention from W3 demo 1
 :::
 
-# How much does one layer add to it? Parameter accounting {.section-title}
+# Train it both ways: does the beginning really get lost? {.section-title}
+
+## Before Demo 2: train it both ways, without warm-up
+
+::: {.prose}
+| | |
+|:---|:-----------------|
+| **Why** | On paper, post-LN shrinks the original and pre-LN does not. Train the model you just watched being written, once each way, and see whether that shows. |
+| **What runs** | Recorded before class, replayed here: 16 layers, pre-LN and post-LN, the same learning rate from step 0, 1,000 steps. A small stand-in: 12.7 million parameters, not billions. Only the shape of the result carries over. |
+| **Watch for** | The final loss, and what stands beside it: how well a mere **table of letter frequencies** would do on the same text, and a table of letter pairs. |
+:::
+
+::: {.footer}
+Demo 2 · code: `demos/w04_d2_instability` · torch on MPS · rehearsed, replayed
+:::
+
+## Demo 2: how it runs
+
+{{< include assets/w04/demo2-flow.inline.qmd >}}
+
+::: {.small}
+A small stand-in: 12.7 million parameters. Only the shape of the result carries over.
+:::
+
+::: {.footer}
+Demo 2 · `demos/w04_d2_instability` · how it runs · as rehearsed
+:::
+
+## Replay: pre-LN vs. post-LN, no warm-up, same tiny GPT
+
+| | depth | final loss | gradient norm, first 200 steps | learned, blew up, or stuck? |
+|:---|---:|---:|:---|:---|
+| pre-LN | | | | |
+| post-LN | | | | |
+
+::: {.ask}
+Before the table, your guess. Without warm-up, the post-LN model will: **1** learn normally · **2** blow up · **3** get stuck?
+:::
+
+::: {.footer}
+Demo 2, setting (i) · rehearsed, replayed · a small stand-in: the shape only · loss in nats per character, 1 nat = 1.44 bits
+:::
+
+## What the replay showed: post-LN stopped at letter frequencies
+
+{{< include assets/w04/prepost.inline.qmd >}}
+
+::: {.fragment}
+::: {.claim}
+**It did not blow up. It got stuck, as if it had never read its input** — not even the letter it is standing on. That letter is the first page.
+:::
+:::
+
+::: {.footer}
+Why 1, third telling · Demo 2 (i) · "as if": our reading of the loss, not a paper's claim
+:::
+
+# How many numbers are in one layer? {.section-title}
+
+## Count one layer, before I do
+
+::: {.ask}
+A layer is two people. Everything each of them knows sits in a few matrices, and you have now seen every one. In units of $d^2$, how many numbers does each of them hold? **Two minutes, on paper.**
+:::
+
+| | its matrices | numbers |
+|:---|:---|---:|
+| **attention** (W3) | $\mathbf{W}^Q$, $\mathbf{W}^K$, $\mathbf{W}^V$, $\mathbf{W}^O$: each $d \times d$ | $?$ |
+| **the FFN** (p23) | $\mathbf{W}_{\text{gate}}$, $\mathbf{W}_{\text{up}}$: $d \times d_{\text{ff}}$ · $\mathbf{W}_{\text{down}}$: $d_{\text{ff}} \times d$, with $d_{\text{ff}} = \tfrac{8}{3}d$ | $?$ |
+| **the two Norms** (p15) | one $\boldsymbol{\gamma}$ each, $d$ numbers | $?$ |
+
+::: {.footer}
+Example size: $d = 4096$, so $d^2$ is about 17 million
+:::
 
 ## One layer, term by term
 
 {{< include assets/w04/accounting.inline.qmd >}}
 
 ::: {.claim}
-**$12d^2$ per layer, and the FFN is two thirds of it.** Multiply by $n_{\text{layer}}$, add the embedding: $N \approx 12\,n_{\text{layer}} d^2 + Vd$.
+**$12d^2$ in one layer, and the FFN holds two thirds of it.** Multiply by the number of layers and add the vocabulary table: $N \approx 12\,n_{\text{layer}} d^2 + Vd$.
 :::
 
 ::: {.footer}
-Assumes MHA, $n_{\text{head}} d_{\text{head}} = d$, iso-parameter $d_{\text{ff}}$ · each is an error source (p25)
+Assumes $n_{\text{head}} d_{\text{head}} = d$, no shared key/value heads: real models differ (p37) · ReLU, *rectified linear unit*: the older FFN, two matrices
 :::
 
-## Which $N$: embeddings in or out
+## Which $N$: is the vocabulary in or out? {.advanced}
 
 | the quantity | includes $Vd$? | used by |
 |:---|:---|:---|
@@ -308,18 +529,18 @@ Misconception 3: "parameter count is capability" — it fixes memory and FLOPs
 | Qwen3-0.6B (W3 demo 3 had it) | | | |
 
 ::: {.ask}
-Read eight keys: `hidden_size`, `intermediate_size`, `num_hidden_layers`, `num_attention_heads`, `num_key_value_heads`, `head_dim`, `vocab_size`, `tie_word_embeddings`. Fill the first column **by hand** before the script prints the other two.
+Three numbers are enough: `hidden_size` is $d$, `num_hidden_layers` is $n_{\text{layer}}$, `vocab_size` is $V$. Fill the first column **by hand** before the script prints the other two.
 :::
 
 ::: {.footer}
-Demo 1, second half · live · the gap between the columns is the next slide
+Demo 1, second half · live · `tie_word_embeddings` decides $Vd$ or $2Vd$ (p24) · why the columns differ: p38
 :::
 
-## Where the gap comes from: four assumptions, four corrections
+## Where the gap comes from: four assumptions, four corrections {.advanced}
 
 | assumption in $12\,n_{\text{layer}} d^2 + Vd$ | what real models do | correction per layer |
 |:---|:---|:---|
-| MHA: $\mathbf{W}^K, \mathbf{W}^V$ are $d \times d$ | **GQA** (W3 p42): $n_{\text{kv}} < n_{\text{head}}$ | $4d^2 \to 2d^2 + 2\,d\,n_{\text{kv}} d_{\text{head}}$ — **down** ($2.5d^2$ at $n_{\text{kv}} = n_{\text{head}}/4$) |
+| MHA: $\mathbf{W}^K, \mathbf{W}^V$ are $d \times d$ | **GQA** (W3 p42): $n_{\text{kv}} < n_{\text{head}}$ | $4d^2 \to 2d^2 + 2\,d\,n_{\text{kv}} d_{\text{head}}$ — **down**, to $2.5d^2$ at $n_{\text{kv}} = n_{\text{head}}/4$ |
 | $d_{\text{ff}} = \frac{8}{3}d$ | Llama 3 8B: $3.5d$; Qwen3-0.6B: $3d$ | $8d^2 \to 3\,d\,d_{\text{ff}}$ — **up** ($10.5d^2$, $9d^2$) |
 | $n_{\text{head}} d_{\text{head}} = d$ | Qwen3-0.6B: $2d$ | $\mathbf{W}^Q, \mathbf{W}^O$ are $d \times n_{\text{head}} d_{\text{head}}$ — **up** |
 | one embedding, $Vd$ | `tie_word_embeddings: false` → $2Vd$ | not per layer: $+Vd$ once — **up** |
@@ -332,173 +553,65 @@ Demo 1, second half · live · the gap between the columns is the next slide
 Misconception 4: "$12\,n_{\text{layer}}d^2$ is a law", "$\frac{8}{3}d$ is optimal" — special case, convention
 :::
 
-## Two conventions, both from this accounting
+## Two conventions, both from this accounting {.advanced}
 
 ::: {.columns}
 ::: {.column width="50%"}
 **Why $\frac{8}{3}$**
 
-ReLU-FFN: $2 \cdot d \cdot 4d = 8d^2$
+Old FFN, two matrices, width $4d$: $\ 2 \cdot d \cdot 4d = 8d^2$
 
-Gated FFN: $3 \cdot d \cdot d_{\text{ff}}$
+Gated FFN, three matrices: $\ 3 \cdot d \cdot d_{\text{ff}}$
 
-Set them equal: $d_{\text{ff}} = \frac{8}{3}d$
+Set them equal: $\ d_{\text{ff}} = \frac{8}{3}d$
 
-*Shazeer 2020 compared GLU variants at equal parameter count. That is where the number lives — a control variable, not an optimum.*
+*Shazeer 2020 compared FFNs at equal parameter count. The number is a control in an experiment, not an optimum.*
 :::
 ::: {.column width="50%"}
-**Why $24d^2$ (W3 p51)**
+**Why W3 wrote $24d^2$ (W3 p51)**
 
-$12d^2$ parameters per layer
+$12d^2$ numbers in one layer
 
-$\times\ 2$ FLOPs per parameter per token (W1 p17)
+$\times\ 2$ operations for each of them, per token: one multiply, one add
 
-$= 24d^2$ forward, per layer, per token
+$= 24d^2$ per layer, per token, reading forward
 
-*The attention term $2Ld$ is the only part of the layer that is not a weight; it overtakes at $L = 12d$.*
+*Attention adds $2Ld$ on top: the only part of a layer whose cost grows with the length of the text.*
 :::
 :::
 
 ::: {.claim}
-Two numbers this course has been using on trust now come from the same table.
-:::
-
-# Where does the Norm sit — and does a gradient get home? Three decisions {.section-title}
-
-## At a glance: the pre-LN Transformer
-
-::: {.prose}
-| | |
-|:---|:-----------------|
-| **Name** | **Pre-LN** — *pre-layer-normalization*: the Norm before each sub-layer, the trunk never normalized. Named and analysed by Xiong et al., ICML 2020 (arXiv:2002.04745); the placement is older — GPT-2 (2019) already had it, the 2017 Transformer and BERT are **Post-LN**. |
-| **The question** | Why does a Transformer need learning-rate warm-up at all? In Post-LN, at initialization, "the expected gradients of the parameters near the output layer are large" — so a large learning rate is unstable. |
-| **The idea** | The Norm inside the branch: $\mathbf{x} + f(\mathrm{Norm}(\mathbf{x}))$, not $\mathrm{Norm}(\mathbf{x} + f(\mathbf{x}))$. Then "the gradients are well-behaved at initialization": the identity path crosses no Norm. |
-| **What it added** | "This motivates us to remove the warm-up stage for the training of Pre-LN Transformers" — the abstract's claim. For this course: the fourth wire, an $\mathbf{I}$ that survives the product (p29). |
-| **What it leaves open** | A trunk that only grows (p30); the 2024–2025 return of a Norm *after* the sub-layer (p31); warm-up stayed in practice — Adam's reason (p49); whether the theorem shows at our scale: demo 2 (i), p36. |
+Two numbers this course had been using on trust now come from the same table.
 :::
 
 ::: {.footer}
-Xiong et al. 2020 · the Jacobian: p29 · the price: p30 · the repair: p31 · demo 2 (i): p36
+Widths in use: $4d$ (ReLU) · $\tfrac{8}{3}d$ · $3.5d$ (Llama 3 8B) · $3d$ (Qwen3-0.6B)
 :::
 
-## Where: the fourth wire
+## The model you watched being built, after nine minutes of training
 
-{{< include assets/w04/wire4.inline.qmd >}}
+{{< include assets/w04/trained.inline.qmd >}}
 
+::: {.fragment}
 ::: {.claim}
-**pre-LN keeps an $\mathbf{I}$; post-LN does not.** Same question as W1's three Jacobians — does the identity survive the product? — asked with a Norm in the way.
+**2.18 bits per character.** It has learned spelling, line breaks, who speaks next. It has no idea what it is saying.
+:::
 :::
 
 ::: {.footer}
-Misconception 5: "pre- vs. post-LN is a detail" · Xiong 2020 · GPT-2 is pre-LN
+Demo 1 · W1's Shakespeare text, one character at a time, with no position information at all (W5) · not W1's ruler: that one counted words
 :::
 
-## The price of pre-LN: the trunk is never normalized, so it grows
+# Skip one layer: what changes? {.section-title}
 
-{{< include assets/w04/normgrowth.inline.qmd >}}
-
-::: {.claim}
-Each sub-layer adds an $O(1)$ term to a stream of norm $\propto \sqrt{\ell}$: the **relative** update of layer $\ell$ falls as $\ell^{-1/2}$ — deeper, but harder to move.
-:::
-
-::: {.footer}
-Three consequences: demo 3 (p41), Peri-LN (p31), CompleteP (p62)
-:::
-
-## 2024–2025: the Norm comes back after the sub-layer
-
-::: {.prose}
-| who | what they do to the block | what it repairs |
-|---|---|---|
-| **Gemma 2** (2024) | Norm on the branch **and** on its output — both pre- and post-norm; logit soft-capping | the growing trunk (p30); the growing logits (p55) |
-| **OLMo 2** (2024) | *reordered norm*: Norm on the sub-layer output, inside the residual; plus QK-norm and z-loss | the same, as a public recipe |
-| **Peri-LN** (ICML 2025) | names the pattern and measures the variance growth of pre-LN | the mechanism of p30, as a paper |
-| **DyT**, Dynamic Tanh (CVPR 2025) | the other side: replace Norm by elementwise $\tanh(\alpha x)$ and still train | asks what Norm was doing at all — mostly vision, mid-size LMs; "being tested" |
-
-: {tbl-colwidths="[18,50,32]"}
-:::
-
-::: {.footer}
-Misconception 6: "pre-LN is the end of the story" — a default under repair
-:::
-
-## The third place for a Norm: on $\mathbf{q}$ and $\mathbf{k}$
-
-$$s_{ij} = \frac{\mathbf{q}_i^\top \mathbf{k}_j}{\sqrt{d_{\text{head}}}} \quad\longrightarrow\quad s_{ij} = \mathrm{RMSNorm}(\mathbf{q}_i)^\top\,\mathrm{RMSNorm}(\mathbf{k}_j)\,/\,\sqrt{d_{\text{head}}}$$
-
-- W3 p26: $1/\sqrt{d_{\text{head}}}$ sets the temperature **at initialization**; nothing stops $\|\mathbf{q}\|\|\mathbf{k}\|$ from growing during training
-- **QK-norm** (query–key normalization) bounds the logit **by construction**, in two lines — the learned gains are the only way up:
-
-::: {.small}
-$\mathbf{u} = \mathbf{q}/\mathrm{rms}(\mathbf{q})$ has $\sum_i u_i^2 = d_{\text{head}}$, so $\|\mathbf{u} \odot \boldsymbol{\gamma}_q\|^2 = \sum_i u_i^2\,\gamma_{q,i}^2 \leq d_{\text{head}}\,\|\boldsymbol{\gamma}_q\|_\infty^2$; the same for $\mathbf{k}$. Cauchy–Schwarz, then divide by $\sqrt{d_{\text{head}}}$:
-$$|s_{ij}| \;\leq\; \sqrt{d_{\text{head}}}\;\|\boldsymbol{\gamma}_q\|_\infty\,\|\boldsymbol{\gamma}_k\|_\infty, \qquad \text{at initialization } (\boldsymbol{\gamma} = \mathbf{1}):\ |s_{ij}| \leq \sqrt{d_{\text{head}}} \approx 11.3 \text{ for } d_{\text{head}} = 128$$
-:::
-
-- Origin: Henry et al. 2020; scaled up in ViT-22B; adopted by OLMo 2 and Qwen3. The symptom it prevents is the second picture on p55
-
-::: {.footer}
-Henry 2020 · Dehghani 2023 · OLMo 2 · Qwen3 (search term, report not verified)
-:::
-
-## The bound, sampled: a ceiling of $11.3$ over a typical $0.6$
-
-{{< include assets/w04/qkbound.inline.qmd >}}
-
-::: {.footer}
-simulated · w04-data.json (qknorm) · our derivation · the 1,448 breaks the 2-norm formula, not QK-norm
-:::
-
-## Before Demo 2: train it both ways, without warmup
-
-::: {.prose}
-| | |
-|:---|:-----------------|
-| **Why** | p29 read the two Jacobians: pre-LN keeps an $\mathbf{I}$ on the gradient's path, post-LN does not — so post-LN should need warmup more. Train Demo 1's model both ways and see. A proxy of a proxy: 12.7 million parameters, not billions, so only the shape carries over. |
-| **What runs** | Recorded before class, replayed here: Demo 1's model at 16 layers, pre-LN and post-LN, no warmup, the same learning rate, 1,000 steps. On screen: a table, the loss and gradient-norm curves, and every layer's gradient norm at step 0. The same program returns on p56: three learning rates, then QK-norm. |
-| **Watch for** | Whether post-LN without warmup trains, diverges, or stalls — read its loss against the unigram and bigram levels printed beside it. And at step 0, before any update: which layers' gradients look different between the two. |
-:::
-
-::: {.footer}
-Demo 2 · code: `demos/w04_d2_instability` · torch on MPS · rehearsed, replayed
-:::
-
-## Demo 2: how it runs
-
-{{< include assets/w04/demo2-flow.inline.qmd >}}
-
-::: {.small}
-A proxy of a proxy: 12.7 million parameters. Only the shape of the result carries over.
-:::
-
-::: {.footer}
-Demo 2 · `demos/w04_d2_instability` · how it runs · as rehearsed
-:::
-
-## Replay: pre-LN vs. post-LN, no warmup, same tiny GPT
-
-| | depth | final loss | gradient norm, first 200 steps | diverged, or stalled? |
-|:---|---:|---:|:---|:---|
-| pre-LN | | | | |
-| post-LN | | | | |
-
-::: {.ask}
-Before the curves: from the two Jacobians, **which one needs warmup more**, and which layer's gradient should look wrong first?
-:::
-
-::: {.footer}
-Demo 2, setting (i) · rehearsed, replayed · a proxy of a proxy: the shape only
-:::
-
-# What is one layer worth? The FFN, and a layer skipped at a time {.section-title}
-
-## The FFN as a key-value memory — a reading, not a mechanism
+## The FFN as a key-value memory: a reading, not a mechanism {.advanced}
 
 - Geva et al. 2021: each **column** of $\mathbf{W}_{\text{up}}$ (and $\mathbf{W}_{\text{gate}}$) is a **key** matched against the normalized stream; the matching **row** of $\mathbf{W}_{\text{down}}$ is the **value** it writes back — $d_{\text{ff}}$ memories per layer (Geva's $\mathbf{K}$ is our $\mathbf{W}_{\text{up}}^\top$: they write $f(\mathbf{x}\mathbf{K}^\top)\mathbf{V}$)
-- Lower layers' keys fire on surface patterns, upper layers' on semantic ones — the paper's observation, on GPT-2-scale models
+- In the paper's 16-layer model, keys in the lower layers fire on surface patterns, keys in the upper ones on meaning
 - Two thirds of the parameters sit here; "knowledge lives in the FFN" is **consistent with capacity**, and correlational as evidence
 
 ::: {.small}
-p15's formula, one hidden unit at a time: $\mathrm{FFN}(\mathbf{x}) = \sum_{j=1}^{d_{\text{ff}}} a_j\,\mathbf{w}^{\text{down}}_j$ with $a_j = \sigma(\mathbf{x}\,\mathbf{w}^{\text{gate}}_j)\,(\mathbf{x}\,\mathbf{w}^{\text{up}}_j)$ — two key columns give one number, and that number times one value row is all unit $j$ adds.
+p23's formula, one hidden unit at a time: $\mathrm{FFN}(\mathbf{x}) = \sum_{j=1}^{d_{\text{ff}}} a_j\,\mathbf{w}^{\text{down}}_j$ with $a_j = \sigma(\mathbf{x}\,\mathbf{w}^{\text{gate}}_j)\,(\mathbf{x}\,\mathbf{w}^{\text{up}}_j)$ — two key columns give one number, and that number times one value row is all unit $j$ adds.
 :::
 
 ::: {.claim}
@@ -514,9 +627,9 @@ Geva et al., EMNLP 2021 · W1 p21: the four questions · W14
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Why** | On the bus, every layer only adds a term (p11), and under pre-LN the later terms are relatively small (p30). If that were the whole story, removing any one layer would cost little. Test it on a trained model, one layer at a time. |
-| **What runs** | Qwen3-0.6B — W3 Demo 3's model, 28 layers — on a fixed text: W1's Chinese paragraph and its English version. Skipping layer $i$ sets its forward to the identity; no parameter is deleted. Perplexity once with every layer, then 28 times with one skipped: a line per layer, about eleven seconds. |
-| **Watch for** | Three guesses before Enter — the first layer, a middle one, the last one: which costs the most? Then where the curve departs from the guesses. |
+| **Why** | Every layer only adds a page (p13), and the higher the pile, the less a page weighs (p20). If that were the whole story, losing any one layer would cost little. Try it on a trained model. |
+| **What runs** | Qwen3-0.6B, W3 Demo 3's model, 28 layers, reading W1's Chinese paragraph and its English version. One run with every layer, then 28 runs with one layer skipped: it adds nothing, and the stream passes straight through. |
+| **Watch for** | Three guesses before Enter: the first layer, a middle one, the last one. Which one hurts most? Then see where the curve leaves your guesses. |
 :::
 
 ::: {.footer}
@@ -543,63 +656,65 @@ Demo 3 · `demos/w04_d3_layer_removal` · how it runs · as rehearsed
 Demo 3 · live · Qwen3-0.6B (W3 demo 3) · one layer's forward set to the identity
 :::
 
-## "Robust to layer removal" — with three qualifications
+## Vote: “skip a middle layer and almost nothing happens, so that layer is not needed”
 
-::: {.prose}
-| the claim | the qualification | where it shows |
-|---|---|---|
-| middle layers can be removed | **only middle layers** — the first layers are catastrophic; the last is clearly worse, not catastrophic, in a single-layer test; the literature's "first and last" cuts a deep *block* and heals. Veit et al.'s ensemble argument applies to the middle | the two ends of today's curve |
-| the model still works | **on some metrics** — Gromov et al.: question-answering (QA) benchmarks fall slowly, loss falls fast. Perplexity is the fast one | today's curve is steeper than theirs |
-| so layers are redundant | **usually after healing** — a short fine-tune after removal; ShortGPT scores layers by *block influence* before cutting | not done today |
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
 
-: {tbl-colwidths="[26,52,22]"}
+::: {.claim .fragment}
+**It depends** — on the text, on what you measure, on where the layer sits.
+:::
+
+::: {.fragment}
+| it depends on | what was seen |
+|:-----|:-----------------|
+| **the text** | our layer 17, skipped: ×1.1 on English, **×5.4** on Chinese |
+| **the measure** | another study removed many deep layers at once: quiz scores held until up to **half** were gone; predicting the next token got worse from the first |
+| **the place** | our layers 0, 1 and 2: ×310,032, ×1,113, ×107 |
+| **what you do next** | that study trained the model a little more after cutting (*healing*); we did not |
 :::
 
 ::: {.footer}
-Misconception 7: "middle layers are removable, so layers are redundant"
+Corrects p13's first picture · demo 3: curve.json · Gromov et al., ICLR 2025
 :::
 
-## Half-time: the block is built and counted. Next, train it
+## Half-time: the pile, and what is in it. Next, train it
 
 ![](assets/w04/half-time.svg){.nostretch width="100%"}
 
 ::: {.claim}
-So far: **what the block is, what it holds, and what one layer is worth.** From here: what training it costs, how it breaks, and whether the knobs have a principle.
+So far: **layers only add, and only the copy they read is rescaled, so the beginning stays.** From here: what it takes to train the whole thing, and how that goes wrong.
 :::
 
 ::: {.footer}
-p7's picture · first half: p10–p42 · second half: p44–p66
+p9's picture · why 1: p12–p32 · the count: p33–p40 · one layer: p41–p46 · still to come: p48–p77
 :::
 
-# What does training it cost? $6ND$, and the optimizer row in bytes {.section-title}
+# Why 2: this machine runs an 8B model — why can it not train one? {.section-title}
 
-## $C \approx 6ND$, reconciled with this week's accounting
+## Vote: “an 8B model runs in 16 GB; to train all of it you need eight times that”
 
-| per layer, per token, forward | FLOPs | in $6ND$? |
-|:---|:---|:---|
-| **weights**: $2 \times 12d^2 = 24d^2$ | the $2N$ per token, layer by layer | yes — this *is* $2N$ |
-| **attention**: $2Ld$ (causal average) | grows with $L$, not with the parameters | no — matters once $L > 12d$ (W3 p51) |
-| **unembedding**: $2Vd$, once per token | a matrix multiply on the way out | yes if $N$ includes $Vd$; no in $N_{\text{nv}}$ |
-| Norm, softmax, $\sigma$: $O(Ld)$ | not $O(Ld^2)$ | dropped |
-
-::: {.claim}
-W1 p17 did the $6 = 2 + 4$. Today supplies the $N$ — and shows exactly which three things the formula leaves out.
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
 :::
 
-::: {.footer}
-W1 p17 · W3 p51 · the formula is W7's whole week
+::: {.claim .ok .fragment}
+**True.** To run, keep one number for every parameter. To train, keep five.
 :::
 
-## Where the forward FLOPs go as $L$ grows
-
-{{< include assets/w04/flops.inline.qmd >}}
-
-::: {.claim}
-$6ND$ drops the red: noise at $4\text{k}$, $38\%$ at $32\text{k}$, most of the bill at $128\text{k}$. In decode (no causal average) it passes the weights at $L = 6d$.
+::: {.fragment}
+| kept for every parameter | what it is for | bytes |
+|:--------|:------------------|---:|
+| the parameter itself | to run the model at all | 2 |
+| its **gradient** | which way to change it, this time | 2 |
+| a **precise copy** | the short format is too coarse to add a small step: in it, $1 - 0.001$ rounds back to $1$ | 4 |
+| two **running averages** | which way it has been going, and how big its changes usually are | 4 + 4 |
+| | $2$ bytes to run, $16$ to train: for 8 billion, $16$ GB and $128$ GB | **16** |
 :::
 
 ::: {.footer}
-w04-data.json (flops) · W3 p51 ($L = 12d$) · W3 p46 (decode: $4Ld$) · W1 p17 convention
+Why 2 · this machine: 64 GB · ZeRO (Zero Redundancy Optimizer), Rajbhandari et al. 2019, §3.1 · rounding in bf16: relay-data.json
 :::
 
 ## One training step vs. one forward pass: three walks, 16 bytes
@@ -611,43 +726,44 @@ Training walks the same stream **three times** — forward, backward, update. In
 :::
 
 ::: {.footer}
-W1 p17 ($6 = 2 + 4$) · W3 p74 (KV cache) · ZeRO §3 (p52) · the update is per step, $6N$ per token
+$2$ FLOPs = one multiply, one add · the update runs once per step, not once per token · W3 p74 (KV cache) · ZeRO §3.1
 :::
 
-## At a glance: AdamW
+## At a glance: a step size for every single parameter (AdamW)
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **AdamW** — **Adam** (*adaptive moment estimation*, Kingma & Ba, ICLR 2015: two running moments per parameter) with **decoupled weight decay**, the "W": Loshchilov & Hutter, ICLR 2019 (arXiv:1711.05101). |
-| **The question** | L2 regularization and weight decay "are equivalent for standard stochastic gradient descent (when rescaled by the learning rate)" — for Adam? "This is *not* the case for adaptive gradient algorithms, such as Adam." |
-| **The idea** | "Decoupling the weight decay from the optimization steps taken w.r.t. the loss function": $\lambda\boldsymbol{\theta}_t$ sits outside the division by $\sqrt{\hat{\mathbf{v}}_t}$, so every parameter decays at the same rate (p49, p51). |
-| **What it added** | It "decouples the optimal choice of weight decay factor from the setting of the learning rate" and, the abstract claims, "substantially improves Adam's generalization performance" — not re-measured here. The default of LLM pre-training, 2019–2024. |
-| **What it leaves open** | The two moments' cost: $8$ of $16$ bytes (p52). Why warm-up stays; an out-of-date $\hat{\mathbf{v}}_t$ mid-training (p55). Is *per entry* the right unit for a matrix? Muon (p63–p65). |
+| **The question** | Billions of parameters, one step. How far should each of them move? One speed for all is too fast for some and too slow for others. |
+| **The idea** | Keep two running averages for every parameter: which **way** its gradient has pointed lately, and how **big** its gradient usually is. Step by the first divided by the second. |
+| **What it added** | A step that ignores the gradient's scale (p53). And a gentle pull of every parameter toward zero, *weight decay*, kept outside that division (p54). The default for pre-training language models, 2019–2024. |
+| **What it leaves open** | Two extra numbers for every parameter: 8 of the 16 bytes (p55). "Usually" can be out of date (p68). And is a matrix best moved one number at a time (p74)? |
+| **Its name** | **Adam**, *adaptive moment estimation* (Kingma & Ba, ICLR 2015), plus **W** for *decoupled weight decay* (Loshchilov & Hutter, ICLR 2019, arXiv:1711.05101). |
 :::
 
 ::: {.footer}
-Kingma & Ba 2015 · Loshchilov & Hutter 2019 · update p49–p50 · decay p51 · bytes p52
+Kingma & Ba 2015 · Loshchilov & Hutter 2019 · update p52–p53 · decay p54 · bytes p55
 :::
 
-## AdamW: the update, and where the decay goes
+## AdamW: two averages, one division
 
 $$\mathbf{m}_t = \beta_1 \mathbf{m}_{t-1} + (1-\beta_1)\,\mathbf{g}_t,\qquad \mathbf{v}_t = \beta_2 \mathbf{v}_{t-1} + (1-\beta_2)\,\mathbf{g}_t^{\odot 2}$$
 
 $$\boldsymbol{\theta}_{t+1} = \boldsymbol{\theta}_t - \eta_t\left(\frac{\hat{\mathbf{m}}_t}{\sqrt{\hat{\mathbf{v}}_t} + \epsilon} + \lambda\,\boldsymbol{\theta}_t\right), \qquad \hat{\mathbf{m}}_t = \frac{\mathbf{m}_t}{1-\beta_1^t},\ \hat{\mathbf{v}}_t = \frac{\mathbf{v}_t}{1-\beta_2^t}$$
 
-- Everything is **elementwise**: each parameter gets its own step size $\eta_t/(\sqrt{\hat v_t} + \epsilon)$
-- $\hat{\mathbf{v}}_t$ is a running estimate of $\mathbf{g}^2$; early on it is a poor one — **the Adam-side reason warmup stays** (p29)
-- The $\lambda\boldsymbol{\theta}_t$ sits **outside** the division: that is the "W" in AdamW — p51
+- $\mathbf{m}_t$: the average gradient, **which way**. $\mathbf{v}_t$: the average **squared** gradient, **how big**. One of each for every parameter
+- Way divided by size: that is the step, times the learning rate $\eta_t$
+- The hats: both averages start from zero and begin too small; dividing by $1-\beta^t$ corrects that
+- $\lambda\boldsymbol{\theta}_t$, the pull toward zero, stands **outside** the division: the "W"
 
 ::: {.footer}
-Kingma & Ba 2015 · Loshchilov & Hutter 2019 · $\boldsymbol{\theta}$: this course's bold Greek vector
+Kingma & Ba 2015 · Loshchilov & Hutter 2019 · $\odot 2$: square every entry · $\boldsymbol{\theta}$: all parameters
 :::
 
 ## AdamW, by hand: four parameters, one $\eta$
 
 ::: {.small}
-p49's two lines, one parameter per row: $\beta_1 = 0.9$, $\beta_2 = 0.999$ (Kingma & Ba's defaults), no decay. Step $= \eta\,\lvert\hat m_t\rvert / \sqrt{\hat v_t}$.
+p52's two lines, one parameter per row: $\beta_1 = 0.9$, $\beta_2 = 0.999$ (Kingma & Ba's defaults), no decay. Step $= \eta\,\lvert\hat m_t\rvert / \sqrt{\hat v_t}$.
 :::
 
 ::: {.ask}
@@ -665,15 +781,15 @@ A's gradient is always $0.01$, B's always $100$. **How much larger is B's step?*
 
 ::: {.fragment fragment-index=3}
 ::: {.claim}
-**The step measures agreement, not size**: steady gradients of any scale move $\eta$, a sign flip a twentieth of it. After a jump, $\hat v_t$ still remembers the old scale — the step overshoots (p55).
+**The step measures agreement, not size**: steady gradients of any scale move $\eta$, a sign flip a twentieth of it. After a jump, $\hat v_t$ still remembers the old scale, and the step overshoots (p68).
 :::
 :::
 
 ::: {.footer}
-arithmetic on p49's update, $\epsilon = 0$ (w04-data.json) · D: after the jump, the next steps peak at $6.6\,\eta$
+arithmetic on p52's update, $\epsilon = 0$ (w04-data.json) · D: after the jump, the next steps peak at $6.6\,\eta$
 :::
 
-## Decoupled weight decay vs. L2: the one step that differs
+## Weight decay: inside the division, or outside? {.advanced}
 
 | gradient scale $|g|$ | L2 inside the gradient: decay shrink per step | decoupled: $\eta\lambda\theta$ | ratio |
 |---:|---:|---:|---:|
@@ -682,26 +798,55 @@ arithmetic on p49's update, $\epsilon = 0$ (w04-data.json) · D: after the jump,
 | $100$ | $1.0 \times 10^{-6}$ | $1.0 \times 10^{-4}$ | $0.01$ |
 
 - Put $\lambda\theta$ **into** $\mathbf{g}_t$ and it is divided by $\sqrt{\hat v_t}$ with everything else: **the larger the gradient, the weaker the decay** — backwards
-- Decoupled: the same $\eta\lambda\theta$ whatever the gradient. For SGD the two differ by a factor $\eta$; for Adam they are **not equivalent** — Loshchilov & Hutter's point
+- Decoupled: the same $\eta\lambda\theta$ whatever the gradient. For plain SGD (stochastic gradient descent) the two differ by a factor $\eta$; for Adam they are **not equivalent**: Loshchilov & Hutter's point
 
 ::: {.footer}
 Steady state, $\eta = 10^{-3}$, $\lambda = 0.1$, $\theta = 1$ · `w04-data.json` · one parameter, one step
 :::
 
-## From "$\approx 2N$ extra values" to bytes
+## From five numbers to bytes: 16 for every parameter
 
 {{< include assets/w04/bytes.inline.qmd >}}
 
 ::: {.small}
-Freeze the weights and $14$ of the $16$ disappear (no gradient, no master copy, no $\mathbf{m}, \mathbf{v}$): W8, PEFT (parameter-efficient fine-tuning). Muon keeps one moment: $4$ bytes of optimizer state instead of $8$ (p65).
+Freeze the weights and $14$ of the $16$ disappear (no gradient, no precise copy, no averages): that is W8, PEFT (parameter-efficient fine-tuning). Another optimizer, Muon, keeps one average instead of two: $12$ bytes, not $16$ (p74).
 :::
 
 ::: {.claim}
-**16 bytes per parameter** before a single activation: an 8B model needs 128 GB to fine-tune in full — twice this machine, eight times the project GPU. W8 starts here.
+**It runs in 16 GB and trains in 128.** Running needs the parameters; training needs everything that is used to change them. W8 starts here.
 :::
 
 ::: {.footer}
-ZeRO (Zero Redundancy Optimizer), Rajbhandari 2019 §3 · bf16 = bfloat16 · fp32 = IEEE single
+Why 2 · Rajbhandari et al. 2019, §3.1 · bf16 = bfloat16 · fp32 = IEEE single precision
+:::
+
+## $C \approx 6ND$, checked against this week's count {.advanced}
+
+| per layer, per token, forward | FLOPs | in $6ND$? |
+|:---|:---|:---|
+| **weights**: $2 \times 12d^2 = 24d^2$ | the $2N$ per token, layer by layer | yes — this *is* $2N$ |
+| **attention**: $2Ld$ (causal average) | grows with $L$, not with the parameters | no — matters once $L > 12d$ (W3 p51) |
+| **unembedding**: $2Vd$, once per token | a matrix multiply on the way out | yes if $N$ includes $Vd$; no in $N_{\text{nv}}$ |
+| Norm, softmax, $\sigma$: $O(Ld)$ | not $O(Ld^2)$ | dropped |
+
+::: {.claim}
+$6 = 2$ forward $+\ 4$ backward (p50). Today supplies the $N$, and shows which three things the formula leaves out.
+:::
+
+::: {.footer}
+W1 p17 · W3 p51 · the formula is W7's whole week
+:::
+
+## Where the forward work goes as the text gets longer {.advanced}
+
+{{< include assets/w04/flops.inline.qmd >}}
+
+::: {.claim}
+$6ND$ drops the red: noise at $4\text{k}$, $38\%$ at $32\text{k}$, most of the bill at $128\text{k}$. In decode (no causal average) it passes the weights at $L = 6d$.
+:::
+
+::: {.footer}
+w04-data.json (flops) · W3 p51 ($L = 12d$) · W3 p46 (decode: $4Ld$) · W1 p17 convention
 :::
 
 ## The ledger, week 4: the optimizer row gets its number
@@ -722,21 +867,74 @@ ZeRO (Zero Redundancy Optimizer), Rajbhandari 2019 §3 · bf16 = bfloat16 · fp3
 Same master as W1 p16, W3 p74 · $N \approx 12\,n_{\text{layer}}d^2 + Vd$ is now computable from a `config.json`
 :::
 
-# How does training it break — and which number do you read first? {.section-title}
+# Why 3: training was going well — why does it break, and which number do you read first? {.section-title}
 
-## Three symptoms, one picture each
+## Vote: “every score is divided by $\sqrt{d_k}$, at every step, so the scores stay small”
 
-{{< include assets/w04/symptoms.inline.qmd >}}
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
 
-::: {.claim}
-**Loss spikes, attention logits that grow, output logits that run away.** The second and third are measurable long before the first — which is why you read them first.
+::: {.claim .warn .fragment}
+**False.** $\sqrt{d_k}$ was fixed before training began. It knows how many numbers are on a card; it does not know how large they have become.
+:::
+
+::: {.fragment}
+Week 3's ramen cards again, still two questions, every score still divided by $\sqrt{2}$:
+
+{{< include assets/w04/score-scale.inline.qmd >}}
+
+::: {.small}
+Three times larger on both cards makes every score nine times larger. One friend takes almost everything.
+:::
 :::
 
 ::: {.footer}
-Wortsman 2023 — the one paper on training stability this course can teach · Zhai 2023
+Why 3 · the ramen cards of W3 p2–p4 · made-up numbers: relay-data.json (cards)
 :::
 
-## Replay: push the learning rate, watch the logits grow; then QK-norm
+## Measure, don't assume: rescale the query and the key first (QK-norm)
+
+$$s = \frac{\mathrm{RMSNorm}(\mathbf{q})^\top\,\mathrm{RMSNorm}(\mathbf{k})}{\sqrt{d_k}}$$
+
+{{< include assets/w04/score-rescaled.inline.qmd >}}
+
+::: {.fragment}
+::: {.firstpic}
+**Think of it this way first:** put a ceiling on the scores, and training cannot break. Corrected on p66.
+:::
+:::
+
+::: {.footer}
+Henry et al. 2020 · used by ViT-22B, OLMo 2, Qwen3 · each Norm keeps a learned gain, $\boldsymbol{\gamma}_q$ and $\boldsymbol{\gamma}_k$ · relay-data.json (cards)
+:::
+
+## The ceiling, derived in two lines {.advanced}
+
+QK-norm bounds the score **by construction**; the learned gains $\boldsymbol{\gamma}$ are the only way up:
+
+::: {.small}
+$\mathbf{u} = \mathbf{q}/\mathrm{rms}(\mathbf{q})$ has $\sum_i u_i^2 = d_{\text{head}}$, so $\|\mathbf{u} \odot \boldsymbol{\gamma}_q\|^2 = \sum_i u_i^2\,\gamma_{q,i}^2 \leq d_{\text{head}}\,\|\boldsymbol{\gamma}_q\|_\infty^2$; the same for $\mathbf{k}$. Cauchy–Schwarz, then divide by $\sqrt{d_{\text{head}}}$:
+$$|s_{ij}| \;\leq\; \sqrt{d_{\text{head}}}\;\|\boldsymbol{\gamma}_q\|_\infty\,\|\boldsymbol{\gamma}_k\|_\infty, \qquad \text{at initialization } (\boldsymbol{\gamma} = \mathbf{1}):\ |s_{ij}| \leq \sqrt{d_{\text{head}}} \approx 11.3 \text{ for } d_{\text{head}} = 128$$
+:::
+
+::: {.claim}
+Without it, step 0 is all we know: the scores start with a spread of $1$, and nothing says where they stop. With it, a larger score needs a larger $\boldsymbol{\gamma}$ — one number you can write down at every step.
+:::
+
+::: {.footer}
+Our derivation, not a paper's · $\|\boldsymbol{\gamma}\|_\infty$: the largest entry of $\boldsymbol{\gamma}$ · $d_{\text{head}} = 128$: Llama 3.1 8B (p7)
+:::
+
+## The ceiling, sampled: $11.3$, over a typical $0.6$ {.advanced}
+
+{{< include assets/w04/qkbound.inline.qmd >}}
+
+::: {.footer}
+simulated · w04-data.json (qknorm) · our derivation · the 1,448 breaks the 2-norm formula, not QK-norm
+:::
+
+## Replay: push the learning rate until it breaks; then switch on QK-norm
 
 | LR $\times$ base | final loss | stuck at | peak $\max\lvert s_{ij}\rvert$ | final $\log Z$ | spike? |
 |:---|---:|:---|---:|---:|:---|
@@ -746,107 +944,167 @@ Wortsman 2023 — the one paper on training stability this course can teach · Z
 | $10\times$ + **QK-norm** | | | | | |
 
 ::: {.ask}
-Setting (ii): three learning rates, four statistics each. **Which statistic moves first — and at $10\times$, what does the loss get stuck at?** Setting (iii): the highest LR again, with QK-norm on.
+The same model, the same text, three learning rates. **Which number shows the trouble first: the loss, or the largest score?** Then the fastest one again, with QK-norm on.
 :::
 
 ::: {.footer}
-Demo 2 (ii)/(iii) · rehearsed, replayed · "stuck at" = char n-gram cross-entropy on the held-out
+Demo 2 (ii), (iii) · rehearsed, replayed · "stuck at": the letter-frequency table (3.35) or the letter-pair table (2.48) of p32 · $\log Z$: p66
 :::
 
-## What the replay showed: the logits moved first; the loss never spiked
+## What the replay showed: the scores moved first
 
 {{< include assets/w04/instability.inline.qmd >}}
 
 ::: {.claim}
-Push the LR: $\max|s_{ij}|$ climbs $100\times$, the loss sits on the **bigram line** — saturation, not a spike. With QK-norm the same LR trains.
+**At step 50 the losses look alike: 2.72 and 2.78. The largest scores do not: 2.6 and 104.** Whoever watches only the left panel learns about it too late.
 :::
 
 ::: {.footer}
-measured: demo 2 rehearsal 2026-10-06 · ii.json, iii.json, baselines.json · tiny GPT, 6 layers
+Why 3 · measured: demo 2 rehearsal 2026-10-06 · ii.json, iii.json, baselines.json · tiny GPT, 6 layers · step 50: $1\times$ and $10\times$
 :::
 
-## Pair each symptom with a repair
+## Three ways a run breaks, and the number that says so first
+
+{{< include assets/w04/symptoms.inline.qmd >}}
+
+::: {.fragment}
+::: {.claim}
+**Three failures, three repairs, and QK-norm is only the first.** All three show up in the model's own numbers; the first two, long before the loss does.
+:::
+:::
+
+::: {.footer}
+Why 3 · corrects p61's first picture · Wortsman et al., ICLR 2024 · $Z$: the sum of $e^{\text{score}}$ over the vocabulary, the softmax's denominator
+:::
+
+## Vote: “the batch that made the loss jump would pass quietly through an earlier copy of the model”
+
+::: {.ask}
+Decide first — **1** true · **2** false · **3** it depends
+:::
+
+::: {.claim .ok .fragment}
+**True.** The batch is the last push; the model was already on the edge. **Read the model's own numbers first, then the data.**
+:::
+
+::: {.fragment}
+| who | what they saw |
+|:----|:-------------------|
+| **PaLM**, 540B | about 20 jumps in one run. The batches around a jump, fed to an **earlier** checkpoint: no jump |
+| **OLMo 2** | near many jumps, text that repeats itself dozens of times — but reshuffle it, or use a smaller model, and it may do no harm |
+| **our demo 2** | the same text, four runs; only the step size and QK-norm differed. One of the four broke |
+:::
+
+::: {.footer}
+Why 3 · Chowdhery et al. 2022, §5.1 · OLMo Team 2025, §3.1 · demo 2: ii.json, iii.json
+:::
+
+## Why the loss jumps: one step, too large for where it lands {.advanced}
+
+| what makes the same step too large | what happened just before | repair |
+|:--------|:---------------|:--------|
+| **the ground got steeper** | the scores are close to one-takes-all; or one sub-layer writes far more than the stream holds | QK-norm (p61); a Norm on what is written (p21) |
+| **the average is out of date** | gradients were small for long, then grew; the denominator still says "small". Row D of p53: $3.3\,\eta$, then up to $6.6\,\eta$ | clip the step |
+| **the average is not ready** | the first few steps: it has seen only a handful of gradients | warm-up |
+
+::: {.claim}
+**None of these needs bad data.** Whether a step is too large depends on how sharply the loss curves *right there, right then*.
+:::
+
+::: {.footer}
+Wortsman et al. 2024, related work · Shazeer & Stern 2018, §5 · Liu et al. 2020 (RAdam) · Takase et al. 2025
+:::
+
+## Why the output scores can drift: the loss does not see it {.advanced}
+
+| output scores $\mathbf{z}$ | probabilities | the loss | $\log Z$ | z-loss, $10^{-4}(\log Z)^2$ |
+|:---|:---|:---|---:|---:|
+| $(2,\ 1,\ 0)$ | $(0.67,\ 0.24,\ 0.09)$ | the same | $2.4$ | $0.0006$ |
+| $(102,\ 101,\ 100)$ | $(0.67,\ 0.24,\ 0.09)$ | the same | $102.4$ | $1.05$ |
+
+- Add one number to **every** score: the probabilities stay, the loss stays. So no gradient ever pulls it back
+- PaLM's **z-loss** adds the missing pull: the farther $\log Z$ is from $0$, the harder it pulls
+- Seen late in training, with scores that have become very negative; pulling the weights toward zero (weight decay) also holds it in check
+
+::: {.claim}
+We know why the scores **can** wander off. What pushes them, and why it ends badly, the papers do not say.
+:::
+
+::: {.footer}
+Made-up scores (w04-data.json) · Chowdhery et al. 2022, §5.1 · Wortsman et al. 2024, §3.1.2
+:::
+
+## Pair each symptom with a repair {.advanced}
 
 | symptom | repair | who uses it | what it does |
 |:---|:---|:---|:---|
-| attention logit growth | **QK-norm** | OLMo 2, Qwen3, ViT-22B | bounds $s_{ij}$ by construction (p32) |
-| | **logit soft-cap** $s \leftarrow c\tanh(s/c)$ | Gemma 2 | bounds $s_{ij}$ after the fact |
-| | **QK-clip** | Kimi K2 (MuonClip) | clips $\mathbf{W}^Q, \mathbf{W}^K$ inside the optimizer |
-| output logit divergence | **z-loss** $\alpha(\log Z)^2$, $\alpha = 10^{-4}$ | PaLM, OLMo 2 | pulls $\log Z$ toward $0$ |
-| loss spike, any cause | **gradient clipping**, **warmup** | everyone | caps the step; waits for $\hat{\mathbf{v}}_t$ (p49) |
-| the trunk's growth | **post-norm on the output** (p31) | Gemma 2, OLMo 2, Peri-LN | keeps the added term $O(1)$ relative to the stream |
+| the scores grow | **QK-norm** | OLMo 2, Qwen3, ViT-22B | rescales $\mathbf{q}$ and $\mathbf{k}$ first; a ceiling by construction (p61–p62) |
+| | **soft cap** $s \leftarrow c\tanh(s/c)$, $c = 50$ | Gemma 2 | bends large scores down after the fact |
+| | **QK-clip**, threshold $100$ | Kimi K2 (MuonClip) | after a step, shrinks $\mathbf{W}^Q, \mathbf{W}^K$ of any head that went over |
+| the output scores drift | **z-loss** $\alpha(\log Z)^2$ | PaLM ($\alpha = 10^{-4}$), OLMo 2 | pulls $\log Z$ toward $0$ (p69) |
+| the loss jumps, any cause | **gradient clipping**, **warm-up** | everyone | caps the step; waits until the average is reliable (p68) |
+| the pile grows | **a Norm on what is written** (p21) | Gemma 2, OLMo 2, Peri-LN | every added page has the same size |
 
 ::: {.footer}
-Takase 2023: a second spike mechanism — sub-layer outputs too large for the shortcut
+Gemma 2, §2 · Kimi K2, §2.1 · Chowdhery et al. 2022 · OLMo 2, §2.1
 :::
 
-## Where each repair sits in the block
+## Where each repair sits in the block {.advanced}
 
 {{< include assets/w04/repairs.inline.qmd >}}
 
 ::: {.footer}
-schematic · colour = the symptom · numbers = the rows of the previous table · p32 · p55 · p58
+schematic · colour = the symptom · numbers = the rows of the previous table · p62 · p66 · p70
 :::
 
-## Statistics first, data second
+# Is there a principle behind the knobs? muP and Muon {.section-title .advanced}
 
-::: {.prose}
-| what people do | what the evidence says |
-|---|---|
-| blame the data: "a bad batch caused the spike" | PaLM's experience: skipping the offending batch helps — **but the same batch fed at another point does not spike**. It is a state problem, not a data problem |
-| look for the bad examples first | Wortsman et al. reproduce logit growth and divergence at small scale with a high LR and **no special data**: the causes are architectural and optimizer-side |
-| treat the spike as the event | the spike is the *last* event. $\max\lvert s_{ij}\rvert$, $\log Z$ and the gradient norm move first (p56) — log them, read them, then go to the data |
+## muP: tune on a small model, carry it to a wide one {.advanced}
 
-: {tbl-colwidths="[32,68]"}
-:::
+| model width $d$ | one step moves each weight by | so one step can move an output by |
+|---:|:---|---:|
+| $256$ | $\eta = 0.001$ | $0.26$ |
+| $4{,}096$ | the same $\eta$ | $4.1$ |
+
+- **The claim** (muP, *Maximal Update Parametrization*): scale the initialization, the learning rate and the output by the right power of $d$, and the change per step no longer depends on the width. Then the best settings of a small model are the best settings of a wide one
+- **With Adam**: hidden layers $\eta \propto 1/d$; the output layer multiplied by $1/d$; the input layer unchanged
+- **Where it stops**: *depth* needs its own rule: each branch times $n_{\text{layer}}^{-1/2}$ (Bordelon et al.) or $n_{\text{layer}}^{-1}$ (CompleteP) · very large models and *MoE*: questioned in 2026 (Zhou et al.) · *low precision*: u-μP
 
 ::: {.footer}
-Misconception 8: "a loss spike means dirty data" · PaLM §5.1 · Wortsman 2023
+Misconception 9: "tuning has no principles": it has one, for width · Yang et al. 2021, Tensor Programs V, Table 8 · the table is our arithmetic
 :::
 
-# Is there a principle behind the knobs? muP and Muon {.section-title}
-
-## muP: tune small, transfer wide — and where it stops
-
-- **Claim** (muP, the Maximal Update Parametrization — Tensor Programs V): scale the initialization, the learning rate and the output multiplier with width $d$ at the right powers, so that every layer's activations **and every step's change in activations** stay $\Theta(1)$ as $d$ grows. Then the optimal hyperparameters do not depend on $d$: tune on a small model, transfer for free
-- **Rules of thumb under Adam**: hidden-layer LR $\propto 1/d$, output layer multiplied by $1/d$, input layer unchanged (the paper's Table 8)
-- **Three limits, each a paper**: (a) width only — depth needs its own parametrization: Bordelon et al., CompleteP scale each residual branch by $n_{\text{layer}}^{-\alpha}$, with different $\alpha$; (b) at industrial scale and for MoE, transfer is questioned (Zhou et al., 2026); (c) u-μP (unit-scaled μP) merges it with unit scaling for low precision — the original defaults were not optimal
-
-::: {.footer}
-Misconception 9: "tuning has no principles" — it has one, for width · Yang 2021
-:::
-
-## At a glance: Muon
+## At a glance: one step size for every direction, not every entry (Muon) {.advanced}
 
 ::: {.prose}
 | | |
 |:---|:-----------------|
-| **Name** | **Muon** — "MomentUm Orthogonalized by Newton-Schulz". Jordan et al., blog post, 2024-12-08 — **a blog, not a paper**; scaled to LLM size by Liu et al. 2025 (Moonshot, arXiv:2502.16982). |
-| **The question** | For a weight *matrix*, is one step size per entry (AdamW, p49) the right unit? The post's observation: SGD-momentum and Adam updates "typically have very high condition number. That is, they are almost low-rank matrices". |
-| **The idea** | "An optimizer for 2D parameters of neural network hidden layers": **orthogonalize** the momentum — $\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top \mapsto \mathbf{U}\mathbf{V}^\top$ — by a Newton–Schulz iteration, matrix multiplies only. |
-| **What it added** | An equal step in every singular direction; the NanoGPT speed-run records as evidence; scalars, vectors, embedding and output head stay on AdamW. On *why*: "we speculate" — rare directions get amplified. |
-| **What it leaves open** | Where $\mathbf{M}_t$ comes from, and why orthogonalize it rather than the raw gradient (p64); why one dominant direction is bad, and what is conjecture (p65); not second order (p65); muP, MoE, large batches — the 2026 status (p66). |
+| **The question** | AdamW treats a weight matrix as a pile of unrelated numbers (p52). But a matrix acts as a whole: it stretches some directions and shrinks others. Is one number at a time the right unit? |
+| **The idea** | Take the averaged gradient, a matrix too, and give every one of its **directions** the same length before stepping. Only matrix multiplications are needed. |
+| **What it added** | No direction takes the whole step; and one running average per parameter instead of two. Evidence: records in a public race to train a small GPT fastest. Embeddings, output layer and vectors stay on AdamW. |
+| **What it leaves open** | Where that average comes from (p75). Why one dominant direction is bad, and how much of the answer is a guess (p76). How it behaves with muP, MoE, very large batches (p77). |
+| **Its name** | **Muon**, "MomentUm Orthogonalized by Newton-Schulz". Jordan et al., 2024-12-08 — **a blog post, not a paper**; brought to LLM size by Liu et al. 2025 (arXiv:2502.16982). |
 :::
 
 ::: {.footer}
-Jordan et al. 2024 (blog) · momentum: p64 · the update and the three readings: p65 · status: p66
+Jordan et al. 2024 (blog) · momentum: p75 · the update: p76 · status: p77
 :::
 
-## Where $\mathbf{M}_t$ comes from: momentum
+## Momentum: what many batches agree on {.advanced}
 
 $$\mathbf{M}_t = \mu\,\mathbf{M}_{t-1} + \mathbf{G}_t = \sum\nolimits_{k=0}^{t-1} \mu^k\,\mathbf{G}_{t-k}, \qquad \mathbf{G}_t = \nabla_{\mathbf{W}}\mathcal{L}\ \text{on batch } t, \quad \mathbf{M}_0 = \mathbf{0}$$
 
 {{< include assets/w04/momentum.inline.qmd >}}
 
 ::: {.claim}
-Same sum as Adam's $\mathbf{m}_t$; Adam equalizes **entries**, Muon **singular directions**.
+**What the batches agree on adds up; what they disagree on cancels.** It is the same average as Adam's $\mathbf{m}_t$ (p52).
 :::
 
 ::: {.footer}
-Heavy-ball form, as in Muon's definition · Adam's $\mathbf{m}_t$ (p49) is this sum times $(1-\beta_1)$
+Heavy-ball form, as in Muon's definition · Adam's $\mathbf{m}_t$ (p52) is this sum times $(1-\beta_1)$
 :::
 
-## Muon: orthogonalized momentum, not second order
+## Muon: every direction, the same length {.advanced}
 
 {{< include assets/w04/muon.inline.qmd >}}
 
@@ -858,13 +1116,13 @@ $\mathbf{M}_t = \mu\mathbf{M}_{t-1} + \mathbf{G}_t$, then $\mathbf{W} \leftarrow
 Misconception 10: "Muon is second order" — Shampoo/SOAP are; Muon flattens the spectrum
 :::
 
-## Muon's status, 2024–2026: a new default, still under validation
+## Muon, 2024–2026: a new default, still being tested {.advanced}
 
 | when | what | what kind of evidence |
-|:---|:---|:---|
+|:---|:-----------|:-----------|
 | 2024-12 | Jordan et al., *Muon: An optimizer for hidden layers* | **a blog post**, not a paper; the definition, and "embeddings and outputs stay on AdamW" |
 | 2025-02 | Liu et al., *Muon is Scalable for LLM Training* | Moonshot's scaling to LLM size (arXiv) |
-| 2025-07 | Kimi K2 technical report: **MuonClip** = Muon + QK-clip | abstract claims zero loss spikes over 15.5T tokens — one lab's report |
+| 2025-07 | Kimi K2 report: **MuonClip** = Muon + QK-clip | abstract claims zero loss spikes over 15.5T tokens — one lab's report |
 | 2026-04 | DeepSeek-V4 model card: Muon adopted | a specification document, not a paper |
 
 ::: {.claim}
@@ -872,21 +1130,39 @@ Open: its interaction with muP, its behaviour under MoE and very large batches. 
 :::
 
 ::: {.footer}
-"Open weights are not open methods": a blog, a paper, two reports · half-life: one year
+A blog, a paper, two reports by the labs that use it · half-life: one year
 :::
 
 # Where this goes {.section-title}
+
+## The three whys, asked again
+
+::: {.ask}
+Pick one. Tell the person next to you why, in your own words, without a formula. Then check.
+:::
+
+::: {.prose}
+| why? | in one breath |
+|:----------------|:-------------------------|
+| **1** · A hundred layers deep. Why does the beginning not get lost? | [Every layer only adds. What gets rescaled is the copy it reads, never the original (p3, p17, p19).]{.fragment fragment-index=1} |
+| **2** · It runs on this machine. Why can it not be trained here? | [To run, keep one number for every parameter; to train, keep five. That is 16 bytes instead of 2 (p49, p55).]{.fragment fragment-index=2} |
+| **3** · Training was going well. Why does it break, and what do you read first? | [One step too large for where the model stands. Its own numbers show it first — the largest score, not the loss (p60, p65, p67).]{.fragment fragment-index=3} |
+:::
+
+::: {.footer}
+The same three questions as p9
+:::
 
 ## Ten things this week said no to (1 of 2)
 
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **1** · the residual connection only fixes vanishing gradients | that was the motive; what it builds is a shared bus across layers | W8, W14 |
-| **2** · biases don't matter, so drop them | true in practice, unproven in principle — a simplification read back as theory | — |
-| **3** · parameter count is capability | it fixes memory and FLOPs; shape and training tokens decide the rest; MoE decouples the two | W6, W7 |
+| **1** · the residual connection only fixes vanishing gradients | that was the motive; what it builds is one pile that every layer reads and adds to | W8, W14 |
+| **2** · biases don't matter, so drop them | true in practice, never proved: a simplification read back as theory | — |
+| **3** · parameter count is capability | it fixes the memory and the arithmetic; shape and training text decide the rest; MoE pulls the two apart | W6, W7 |
 | **4** · $12\,n_{\text{layer}}d^2$ is a law; $\frac{8}{3}d$ is optimal | a special case and a convention; GQA, $d_{\text{ff}}/d$, head width and tied embeddings each move it | W6 |
-| **5** · pre- vs. post-LN is an implementation detail | the Jacobian keeps an $\mathbf{I}$ or does not; GPT-2 is already pre-LN | — |
+| **5** · whether the Norm sits before or after the add is a detail | it decides whether the original ever goes through the copier; GPT-2 already put it before | — |
 
 : {tbl-colwidths="[34,54,12]"}
 :::
@@ -896,41 +1172,41 @@ Open: its interaction with muP, its behaviour under MoE and very large batches. 
 ::: {.prose}
 | The belief | What is true | Returns |
 |---|---|---|
-| **6** · pre-LN is the end of the story | the trunk's norm grows $\propto \sqrt{\ell}$; 2024–2025 adds a Norm after the sub-layer; DyT asks what Norm does | W7 |
-| **7** · middle layers are removable, so layers are redundant | only middle layers, only on some metrics, usually after healing | W11 |
-| **8** · a loss spike means dirty data | the same batch at another step does not spike; the logit statistics move first | W7 |
-| **9** · hyperparameter tuning has no principles | muP gives one for width; depth, MoE and scale are its open edges | W7 |
-| **10** · Muon is a second-order optimizer | orthogonalized momentum: singular values to one, no Hessian; Shampoo/SOAP are second order | W7 |
+| **6** · pre-LN is the end of the story | the pile keeps growing; 2024–2025 rescales what each layer writes as well; one paper asks what a Norm is for | W7 |
+| **7** · a middle layer can go, so it is not needed | it depends on the text, on the measure, on the place, and on what you do next | W11 |
+| **8** · a loss spike means dirty data | it takes that batch **and** that state of the model; the model's own numbers move first | W7 |
+| **9** · tuning has no principles | muP gives one for width; depth, MoE and very large scale are its open edges | W7 |
+| **10** · Muon is a second-order optimizer | it gives every direction the same length; it never asks how the loss curves | W7 |
 
 : {tbl-colwidths="[34,54,12]"}
 :::
 
-## The bus itself is being redesigned
+## The bus itself is being redesigned {.advanced}
 
-- **Hyper-connections** (2024–2025): instead of one residual stream per token, several streams with **learnable mixing** between them at every layer — the bus becomes a small bus *fabric*
-- **DeepSeek-V4** (model card, 2026-04): states that its residual connection uses a manifold-constrained variant (mHC) — a specification document, not a paper
-- What stays: every layer still *adds*; what changes: *into which of several streams*, and with what weights
+- **Hyper-connections** (Zhu et al., ICLR 2025): instead of one stream per token, several, and every layer **mixes** them with weights it has learned
+- **mHC** (Xie et al., ICML 2026): the same, with a limit on the mixing so that a deep stack stays stable. DeepSeek-V4's model card says it uses this
+- What stays: every layer still reads, computes and **adds**. What changes: which of several streams it adds to
 
 ::: {.claim}
-The bus metaphor is **2017–2025's standard form**. Keep the three operations — read, compute, add — and expect the wiring to change.
+One pile per token is the **2017–2025 standard form**, not a law of nature. Keep the three operations, and expect the wiring to change.
 :::
 
 ::: {.footer}
-Search terms, not citations: *Hyper-Connections residual stream* · half-life 1 yr
+arXiv:2409.19606 · arXiv:2512.24880 · mHC: *manifold-constrained hyper-connections* · half-life: one year
 :::
 
 ## Next week: where is the position?
 
-- W3 p61 said attention is **permutation-equivariant** without a mask; today's block adds nothing positional — Norm, FFN and the residual are all per-token. Whatever today's model knows about order, it inferred from the **causal mask alone** (and it did learn: 2.18 bits/char, p26)
-- Next week makes position **explicit**: absolute, relative, **RoPE** — asks what that buys over the mask alone, and what happens when the context is longer than anything the model trained on
-- The ledger gets its long-context row: the cost that grows with $L$ even after $L > 12d$
+- Nothing in today's block knows **where** a token stands: the Norm, the FFN and the add all work on one token at a time, and attention without a mask does not care about order either (W3 p60)
+- And yet today's small model did learn order, 2.18 bits per character, from the **causal mask alone** (p40). So what does it buy to tell the model its positions outright? Next week: absolute, relative, **RoPE**
+- And what happens when the text is longer than anything the model was trained on?
 
 ::: {.ask}
 Before then: **JM3 Vol I ch 7**, the positional-encoding section (the 2026-08-19 release), and the **RoFormer** abstract. To consolidate today: **RAS ch 4** (the block you watched being assembled) and the first half of ch 5.
 :::
 
 ::: {.claim}
-Four weeks in: the unit (W2), what it may attend to (W3), what carries the result from layer to layer and what training does to it (W4) — next week, **where** each token is.
+Four weeks in: the unit (W2), whom it may read (W3), what carries the result from layer to layer, and what it takes to train it (W4). Next week: **where** each token stands.
 :::
 
 ## Sources (1 of 2)
@@ -938,38 +1214,38 @@ Four weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 ::: {.cite}
 **Textbooks** · Jurafsky & Martin, *Speech and Language Processing*, 3rd ed., **2026-08-19 draft release** — ch 7 Transformers and Pretraining, second half · Raschka, *Build a Large Language Model (From Scratch)* — ch 4 (the block, demo 1's skeleton), ch 5 first half (the training loop) · Bishop & Bishop, *Deep Learning* — optimization and normalization chapters · Prince, *Understanding Deep Learning* — ch 12
 
-**The residual stream and the block** · Elhage et al., *A Mathematical Framework for Transformer Circuits*, Transformer Circuits Thread, 2021-12 — **an Anthropic research report, not peer-reviewed**; "a communication channel" · Veit, Wilber & Belongie, *Residual Networks Behave Like Ensembles of Relatively Shallow Networks*, NIPS 2016 (arXiv:1605.06431) · Shazeer, *GLU Variants Improve Transformer*, arXiv:2002.05202 · Geva et al., *Transformer Feed-Forward Layers Are Key-Value Memories*, EMNLP 2021 (arXiv:2012.14913) · Gromov et al., *The Unreasonable Ineffectiveness of the Deeper Layers*, arXiv:2403.17887 (v2: ICLR camera-ready) · Men et al., *ShortGPT*, arXiv:2403.03853
+**The residual stream and the block** · Elhage et al., *A Mathematical Framework for Transformer Circuits*, Transformer Circuits Thread, 2021-12 — **an Anthropic research report, not peer-reviewed**; "a communication channel" · Veit, Wilber & Belongie, *Residual Networks Behave Like Ensembles of Relatively Shallow Networks*, NIPS 2016 (arXiv:1605.06431) · Shazeer, *GLU Variants Improve Transformer*, arXiv:2002.05202 · Geva et al., *Transformer Feed-Forward Layers Are Key-Value Memories*, EMNLP 2021 (arXiv:2012.14913) · Gromov et al., *The Unreasonable Ineffectiveness of the Deeper Layers*, ICLR 2025 (arXiv:2403.17887) · Men et al., *ShortGPT*, Findings of ACL 2025 (arXiv:2403.03853) · Zhu et al., *Hyper-Connections*, ICLR 2025 (arXiv:2409.19606) · Xie et al., *mHC: Manifold-Constrained Hyper-Connections*, ICML 2026 (arXiv:2512.24880)
 
-**Normalization** · Xiong et al., *On Layer Normalization in the Transformer Architecture*, ICML 2020 (arXiv:2002.04745) · Zhang & Sennrich, *Root Mean Square Layer Normalization*, NeurIPS 2019 (arXiv:1910.07467) · Kim et al., *Peri-LN*, ICML 2025 (arXiv:2502.02732) · Gemma Team, *Gemma 2*, arXiv:2408.00118 — sandwich norm and soft-capping are in the body, not the abstract · OLMo Team, *2 OLMo 2 Furious*, arXiv:2501.00656 (COLM 2025 short version) — reordered norm, QK-norm, z-loss in the body · Zhu et al., *Transformers without Normalization*, CVPR 2025 (arXiv:2503.10622) · Henry et al., *Query-Key Normalization for Transformers*, Findings of EMNLP 2020 (arXiv:2010.04245) · Dehghani et al., *Scaling Vision Transformers to 22 Billion Parameters*, arXiv:2302.05442
+**Normalization** · Xiong et al., *On Layer Normalization in the Transformer Architecture*, ICML 2020 (arXiv:2002.04745) · Zhang & Sennrich, *Root Mean Square Layer Normalization*, NeurIPS 2019 (arXiv:1910.07467) · Kim et al., *Peri-LN*, ICML 2025 (arXiv:2502.02732) · Gemma Team, *Gemma 2*, arXiv:2408.00118 — §2: a Norm on the input and the output, soft caps of 50 and 30 · OLMo Team, *2 OLMo 2 Furious*, arXiv:2501.00656 (shorter version: COLM 2025) — §2.1, §3: reordered norm, QK-norm, z-loss, repeated text · Zhu et al., *Transformers without Normalization*, CVPR 2025 (arXiv:2503.10622) · Henry et al., *Query-Key Normalization for Transformers*, Findings of EMNLP 2020 (arXiv:2010.04245) · Dehghani et al., *Scaling Vision Transformers to 22 Billion Parameters*, ICML 2023 (arXiv:2302.05442) · Yang et al., *Qwen3 Technical Report*, arXiv:2505.09388 — QK-norm "to ensure stable training"
 :::
 
 ## Sources (2 of 2)
 
 ::: {.cite}
-**Optimization and stability** · Kingma & Ba, *Adam*, ICLR 2015 (arXiv:1412.6980) · Loshchilov & Hutter, *Decoupled Weight Decay Regularization*, ICLR 2019 (arXiv:1711.05101) · Rajbhandari et al., *ZeRO*, arXiv:1910.02054 — the 16-bytes-per-parameter accounting · Wortsman et al., *Small-scale proxies for large-scale Transformer training instabilities*, arXiv:2309.14322 · Zhai et al., *Stabilizing Transformer Training by Preventing Attention Entropy Collapse*, ICML 2023 (arXiv:2303.06296) · Chowdhery et al., *PaLM*, arXiv:2204.02311 — z-loss; the skip-the-batch experience is in the body · Takase et al., *Spike No More*, COLM 2025 (arXiv:2312.16903) · Shazeer & Stern, *Adafactor*, ICML 2018 (arXiv:1804.04235) — the out-of-date second-moment estimate
+**Optimization and stability** · Kingma & Ba, *Adam*, ICLR 2015 (arXiv:1412.6980) · Loshchilov & Hutter, *Decoupled Weight Decay Regularization*, ICLR 2019 (arXiv:1711.05101) · Liu et al., *On the Variance of the Adaptive Learning Rate and Beyond*, ICLR 2020 (arXiv:1908.03265) — why warm-up · Rajbhandari et al., *ZeRO*, arXiv:1910.02054 — §3.1: 16 bytes per parameter · Wortsman et al., *Small-scale proxies for large-scale Transformer training instabilities*, ICLR 2024 (arXiv:2309.14322) · Zhai et al., *Stabilizing Transformer Training by Preventing Attention Entropy Collapse*, ICML 2023 (arXiv:2303.06296) · Chowdhery et al., *PaLM*, arXiv:2204.02311 — z-loss; §5.1: the jumps, and the same batches from an earlier checkpoint · Takase et al., *Spike No More*, COLM 2025 (arXiv:2312.16903) · Shazeer & Stern, *Adafactor*, ICML 2018 (arXiv:1804.04235) — the out-of-date second-moment estimate
 
-**Hyperparameters and Muon** · Yang et al., *Tensor Programs V*, NeurIPS 2021 (arXiv:2203.03466) · Bordelon et al., *Depthwise Hyperparameter Transfer in Residual Networks*, arXiv:2309.16620 · Dey et al., *Don't be lazy: CompleteP*, arXiv:2505.01618 · Blake et al., *u-μP*, arXiv:2407.17465 · Zhou et al., *How to Set the Learning Rate for Large-Scale Pre-training?*, arXiv:2601.05049 · Jordan et al., *Muon: An optimizer for hidden layers in neural networks*, 2024-12-08 — **a blog post, not a paper** · Liu et al., *Muon is Scalable for LLM Training*, arXiv:2502.16982 · Bai et al., *Kimi K2: Open Agentic Intelligence*, arXiv:2507.20534 — a technical report · DeepSeek, *DeepSeek V4 Technical Documentation*, model card, 2026-04-27 — **a specification document, not a paper**
+**Hyperparameters and Muon** · Yang et al., *Tensor Programs V*, NeurIPS 2021 (arXiv:2203.03466) · Bordelon et al., *Depthwise Hyperparameter Transfer in Residual Networks*, ICLR 2024 (arXiv:2309.16620) · Dey et al., *Don't be lazy: CompleteP*, NeurIPS 2025 (arXiv:2505.01618) · Blake et al., *u-μP*, ICLR 2025 (arXiv:2407.17465) · Zhou et al., *How to Set the Learning Rate for Large-Scale Pre-training?*, arXiv:2601.05049 · Jordan et al., *Muon: An optimizer for hidden layers in neural networks*, 2024-12-08 — **a blog post, not a paper** · Liu et al., *Muon is Scalable for LLM Training*, arXiv:2502.16982 · Bai et al., *Kimi K2: Open Agentic Intelligence*, arXiv:2507.20534 — a technical report · DeepSeek, *DeepSeek V4 Technical Documentation*, model card, 2026-04-27 — **a specification document, not a paper**
 
-**Data and figures** · The KV rows on p4 are W3 demo 2's rehearsal record (2026-09-29); the accounting numbers are arithmetic on W1 p16's paper configuration with $V = 2^{17}$ as an order of magnitude; the norm-growth curves are a Gaussian simulation ($d = 256$, 64 layers, 40 trials); the two AdamW tables (p50, p51) are one-parameter arithmetic on the update, p50 with Kingma & Ba's default $\beta_1$, $\beta_2$; the one-line examples on p14 and p38 are ours; the Muon singular values are a $6 \times 4$ random matrix (first column $\times 4$ on purpose) under the classical Newton–Schulz iteration; the momentum figure uses synthetic gradients; the bus, block, Jacobian, symptom, repair-placement and training-step figures are diagrams; the layer-removal figure draws demo 3's 28 measured points over a predicted shape, and the instability figure is demo 2's rehearsal record. No `config.json` number appears on these slides: demo 1 reads them live.
+**Counting** · Kaplan et al., *Scaling Laws for Neural Language Models*, arXiv:2001.08361 — §2.1: an $N$ without the vocabulary and position tables · Radford et al., *Language Models are Unsupervised Multitask Learners* (GPT-2), 2019 — **an OpenAI report, not peer-reviewed**; §2.3: the Norm moved to the input of each sub-block
 
-**Search terms, not citations** · *Hyper-Connections residual stream* · *manifold-constrained hyper-connections* · *Qwen3 technical report QK-Norm* · *RAdam variance of the adaptive learning rate warmup* · Kaplan et al. 2020 §2.1 (W7) for $N$ without embeddings
+**Data and figures** · The story relay and the ramen cards are invented; every size, factor and share on them is computed. The KV rows on p7 are W3 demo 2's rehearsal record; the accounting numbers are arithmetic on W1 p16's paper configuration, with $V = 2^{17}$ as an order of magnitude; the growing pile on p20 and the sampled ceiling on p63 are Gaussian simulations; p53, p54, p69 and p73 are arithmetic on made-up inputs; the Muon and momentum figures use synthetic matrices and gradients. **Measured**, on the small models of demos 1–3: p32, p40, p45 and p65. The bus, block, training-step, three-failures and repair-placement figures are diagrams. No `config.json` number is printed on these slides: demo 1 reads them live.
 :::
 
 ## Acronyms in this deck, A–G
 
 | | |
 |:----|:----------------|
-| Adam | not an acronym: the name is derived from *adaptive moment estimation*, Kingma & Ba 2015 (p48) |
-| AdamW | Adam with decoupled weight decay — the "W" — Loshchilov & Hutter 2019 (p48) |
-| bf16 | bfloat16, the 16-bit "brain floating point" format: the weights and gradients of p47 and p52 |
+| Adam | not an acronym: the name is derived from *adaptive moment estimation*, Kingma & Ba 2015 (p51) |
+| AdamW | Adam with decoupled weight decay — the "W" — Loshchilov & Hutter 2019 (p51) |
+| bf16 | bfloat16, the 16-bit "brain floating point" format: the weights and gradients (p50; p55) |
 | BW | memory bandwidth, in the ledger's decode row (W3) |
 | CE | cross-entropy, the loss (W1) |
-| DyT | Dynamic Tanh, Zhu et al. 2025: $\tanh(\alpha x)$ in place of a Norm (p31) |
-| FFN | feed-forward network: the block's second sub-layer, three matrices here (p11) |
+| DyT | Dynamic Tanh, Zhu et al. 2025: $\tanh(\alpha x)$ in place of a Norm (p21) |
+| FFN | feed-forward network: the block's second sub-layer, three matrices here (p4; p23) |
 | FLOPs | floating-point operations (W1) |
-| fp32 | 32-bit IEEE single precision: the master weights and the two moments of p47 and p52 |
-| GLU | gated linear unit; SwiGLU is the variant with a Swish gate (p15) |
-| GPT | generative pre-trained Transformer: demo 1's class, and GPT-2's name (p20) |
+| fp32 | 32-bit IEEE single precision: the precise copy and the two averages (p50; p55) |
+| GLU | gated linear unit; SwiGLU is the variant with a Swish gate (p23) |
+| GPT | generative pre-trained Transformer: demo 1's class, and GPT-2's name (p27) |
 | GPU | graphics processing unit (W1) |
 | GQA | grouped-query attention (W3) |
 
@@ -978,32 +1254,31 @@ Four weeks in: the unit (W2), what it may attend to (W3), what carries the resul
 | | |
 |:----|:----------------|
 | KV | key–value, as in the KV cache (W3) |
-| LN | layer normalization; pre-LN / post-LN say where it sits relative to the sub-layer (p13; the formula, p14) |
-| LR | learning rate (p28) |
+| LN | layer normalization; pre-LN / post-LN say where it stands (p4; p16) |
+| LR | learning rate (p64) |
 | MHA | multi-head attention, with $n_{\text{kv}} = n_{\text{head}}$ (W3) |
-| mHC | manifold-constrained hyper-connections, the name on DeepSeek-V4's model card (p12; p70) |
+| mHC | manifold-constrained hyper-connections, the name on DeepSeek-V4's model card (p14; p82) |
 | MoE | mixture of experts: the ledger's last row (W1; W6) |
-| MPS | Metal Performance Shaders: `torch`'s backend on Apple silicon, where demos 1–3 ran (p20) |
-| muP, μP | Maximal Update Parametrization, Yang et al. 2021 (p62) |
-| Muon | MomentUm Orthogonalized by Newton-Schulz, Jordan et al. 2024 (p63) |
-| NS | Newton–Schulz, the iteration that orthogonalizes $\mathbf{M}_t$ (p65) |
-| PEFT | parameter-efficient fine-tuning (p52; W8) |
-| Peri-LN | the paper's name for a Norm on both the input and the output of the sub-layer, Kim et al. 2025 (p31) |
-| QA | question answering, the kind of benchmark Gromov et al. score (p42) |
+| MPS | Metal Performance Shaders: `torch`'s backend on Apple silicon, where demos 1–3 ran (p27) |
+| muP, μP | Maximal Update Parametrization, Yang et al. 2021 (p73) |
+| Muon | MomentUm Orthogonalized by Newton-Schulz, Jordan et al. 2024 (p74) |
+| NS | Newton–Schulz, the iteration that orthogonalizes $\mathbf{M}_t$ (p76) |
+| PEFT | parameter-efficient fine-tuning (p55; W8) |
+| Peri-LN | the paper's name for a Norm on both the input and the output of the sub-layer, Kim et al. 2025 (p21) |
+| QK-norm | query–key normalization: an RMSNorm on $\mathbf{q}$ and on $\mathbf{k}$ before the dot product, Henry et al. 2020 (W3; the formula p61) |
 
 ## Acronyms in this deck, Q–Z
 
 | | |
 |:----|:----------------|
-| QK-norm | query–key normalization: an RMSNorm on $\mathbf{q}$ and on $\mathbf{k}$ before the dot product, Henry et al. 2020 (W3; the formula p32) |
 | QK, OV | query–key and output–value: the two halves of a head (W3) |
-| ReLU | rectified linear unit, the gate-free FFN's nonlinearity (p15) |
-| RMSNorm | root-mean-square layer normalization, Zhang & Sennrich 2019 (p14) |
-| ROME | Rank-One Model Editing, Meng et al. 2022: the intervention experiment of W14 (p38) |
-| SD | standard deviation (p64) |
-| SGD | stochastic gradient descent (p48) |
-| SiLU | sigmoid linear unit, $z \cdot \mathrm{sigmoid}(z)$, also called Swish (p15) |
-| SOAP | ShampoO with Adam in the Preconditioner's eigenbasis, Vyas et al. 2024: the Shampoo line named on p65 |
-| SwiGLU | the GLU with a Swish (SiLU) gate, Shazeer 2020 (p15) |
-| u-μP | the Unit-Scaled Maximal Update Parametrization, Blake et al. 2024 (p62) |
-| ZeRO | Zero Redundancy Optimizer, Rajbhandari et al. 2019: the source of the 16-byte accounting (p52) |
+| ReLU | rectified linear unit, the nonlinearity of the older, gate-free FFN (p35) |
+| RMSNorm | root-mean-square layer normalization, Zhang & Sennrich 2019 (p15) |
+| ROME | Rank-One Model Editing, Meng et al. 2022: the intervention experiment of W14 (p42) |
+| SD | standard deviation (p75) |
+| SGD | stochastic gradient descent (p54) |
+| SiLU | sigmoid linear unit, $z \cdot \mathrm{sigmoid}(z)$, also called Swish (p23) |
+| SOAP | ShampoO with Adam in the Preconditioner's eigenbasis, Vyas et al. 2024: the Shampoo line named on p76 |
+| SwiGLU | the GLU with a Swish (SiLU) gate, Shazeer 2020 (p23) |
+| u-μP | the Unit-Scaled Maximal Update Parametrization, Blake et al. 2024 (p73) |
+| ZeRO | Zero Redundancy Optimizer, Rajbhandari et al. 2019: the source of the 16-byte accounting (p49) |

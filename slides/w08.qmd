@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W1 p20 · W4 p52 · W7 p76, p79 · w08-data.json lastweek — no new numbers
+W1 p20 · W4 p55 · W7 p76, p79 · w08-data.json lastweek — no new numbers
 :::
 
 ## The problem this week handles, in one picture
@@ -101,11 +101,11 @@ half-time: p54 · board: p16–p17, p27, p30–p35, p47, p56 · live: p11, p43, 
 :::
 
 - Keep your two lines: p88 comes back to both
-- **(a)** is the ledger's optimizer row (W4 p52): $16 \times 8 \times 10^9$ bytes, before a single activation
+- **(a)** is the ledger's optimizer row (W4 p55): $16 \times 8 \times 10^9$ bytes, before a single activation
 - **(b)** is demo 1 (p11)
 
 ::: {.footer}
-W4 p52 · W1 p20 · Misconception 2 (p22): "SFT teaches the model new knowledge"
+W4 p55 · W1 p20 · Misconception 2 (p22): "SFT teaches the model new knowledge"
 :::
 
 ## Notation for today: one frozen matrix, one small one
@@ -471,7 +471,7 @@ made-up numbers · $\mathbf{A} = [\,1\ 1\ 0\,]$, $s = 2$ · under Adam the zeros
 {{< include assets/w08/bytes-lora.inline.qmd >}}
 
 ::: {.footer}
-Misconception 3: "LoRA saves the weights' memory" · W4 p52
+Misconception 3: "LoRA saves the weights' memory" · W4 p55
 :::
 
 ## The three walks, re-counted: about $4N$ per token, not $2N$
@@ -479,7 +479,7 @@ Misconception 3: "LoRA saves the weights' memory" · W4 p52
 {{< include assets/w08/three-walks.inline.qmd >}}
 
 ::: {.footer}
-W4 p47 · W1 p17 · the blog: "slightly more than ⅔" · Hu §4.2: "a 25% speedup"
+W4 p50 · W1 p17 · the blog: "slightly more than ⅔" · Hu §4.2: "a 25% speedup"
 :::
 
 ## $s$ and $\eta$ are tangled: three ways to write the scale
@@ -1298,7 +1298,7 @@ Merging works because fine-tuning moves **little**, from a **shared** start. Tak
 :::
 
 ::: {.footer}
-Misconception 12: "merging is weight averaging" · W4 p68, Misconception 1, returns here
+Misconception 12: "merging is weight averaging" · W4 p80, Misconception 1, returns here
 :::
 
 # Where this goes {.section-title}
@@ -1460,7 +1460,7 @@ Two entries ticked. Next week the model is told not what to write, but **which o
 | MPS | Metal Performance Shaders: PyTorch's backend for the Apple GPU (W4 demos) |
 | MRPC | Microsoft Research Paraphrase Corpus (p37) |
 | NF4 | 4-bit NormalFloat, Dettmers et al. 2023 (p45) |
-| PEFT | parameter-efficient fine-tuning (W4 p52; the title) |
+| PEFT | parameter-efficient fine-tuning (W4 p55; the title) |
 | PiSSA | Principal Singular values and Singular vectors Adaptation (named p57; full name p94) |
 | PMI | pointwise mutual information (W1) |
 

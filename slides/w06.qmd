@@ -217,7 +217,7 @@ $$\mathbf{y}_t = \sum_{i \in \mathcal{T}_t} g_i(\mathbf{x}_t)\,E_i(\mathbf{x}_t)
 :::
 
 ::: {.footer}
-Fedus et al. 2022 · Mixtral §2.1 · DeepSeek-V3 §2.1.2 · W4 p11, p22
+Fedus et al. 2022 · Mixtral §2.1 · DeepSeek-V3 §2.1.2 · W4 p13, p35
 :::
 
 ## One token through the desk, by hand: four experts, pick two
@@ -269,7 +269,7 @@ Qwen3-30B-A3B, in millions: a layer stores ${18.9 + 128 \times 4.72 + 0.26 = 623
 :::
 
 ::: {.footer}
-W4 p22–p23 · Dai et al., ACL 2024 (DeepSeekMoE)
+W4 p35–p36 · Dai et al., ACL 2024 (DeepSeekMoE)
 :::
 
 ## The trend: five abstracts, one direction
@@ -779,7 +779,7 @@ One sublayer where W4 had two: project up, a short convolution, the selective SS
 :::
 
 ::: {.footer}
-Gu & Dao 2023 §3.4, Fig. 3 · H3: Hungry Hungry Hippos, Fu et al. 2023 · W4 p11: the block
+Gu & Dao 2023 §3.4, Fig. 3 · H3: Hungry Hungry Hippos, Fu et al. 2023 · W4 p13: the block
 :::
 
 ## Channels and heads: who runs its own SSM, and who shares
@@ -950,7 +950,7 @@ The two routes never touch the same slot, so a model picks one of each: **"MoE a
 :::
 
 ::: {.footer}
-W4 p11 · Misconception 8: "MoE or hybrid"
+W4 p13 · Misconception 8: "MoE or hybrid"
 :::
 
 ## Before Demo 4: a parallel hybrid against full attention
@@ -1012,7 +1012,7 @@ Demo 4 · replay + live · `w06_d4_hybrid_vs_full/` · rehearsed 2026-10-19 · W
 : {tbl-colwidths="[17,53,12,18]"}
 
 ::: {.footer}
-Same master as W1 p16, W3 p74, W4 p53, W5 p55 · one row filled, one row added · bytes: $b$
+Same master as W1 p16, W3 p74, W4 p58, W5 p55 · one row filled, one row added · bytes: $b$
 :::
 
 # 2026: three routes, none has won — and why the table decides {.section-title}
@@ -1057,11 +1057,11 @@ MiniMax team post 2025-10-29 · Misconception 9: "SSMs replace Transformers / hy
 : {tbl-colwidths="[26,24,50]"}
 
 ::: {.claim}
-First question for any table: **what did this row hold fixed?** Second: was the baseline tuned (W4 p62)? Only then: who won.
+First question for any table: **what did this row hold fixed?** Second: was the baseline tuned (W4 p73)? Only then: who won.
 :::
 
 ::: {.footer}
-Clark 2022 · Abnar 2025 · W2 p59 · W4 p62 · Misconception 10: "results compare directly"
+Clark 2022 · Abnar 2025 · W2 p59 · W4 p73 · Misconception 10: "results compare directly"
 :::
 
 ## One MoE, two opponents: what each "iso" leaves out

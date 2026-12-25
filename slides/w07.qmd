@@ -62,7 +62,7 @@ format:
 :::
 
 ::: {.footer}
-W1 p16–p18 · W4 p23 · W6 p68, p79 · w07-data.json lastweek — no new numbers
+W1 p16–p18 · W4 p36 · W6 p68, p79 · w07-data.json lastweek — no new numbers
 :::
 
 ## The problem this week handles, in one picture
@@ -410,14 +410,14 @@ arithmetic from W1 p18's model · exponents: p22 · Hoffmann et al. 2022 §1, Ta
 
 | cause (Porian et al.; Pearce & Song) | what Kaplan did | why it tilts the slope |
 |:---|:---|:---|
-| **which $N$** | counted $N_{\text{nv}}$, non-embedding only (§2.1) | small models lose a third of $N$, large ones a few %: the line steepens (W4 p23). Chinchilla's curves, counted so: $0.74$–$0.78$ |
+| **which $N$** | counted $N_{\text{nv}}$, non-embedding only (§2.1) | small models lose a third of $N$, large ones a few %: the line steepens (W4 p36). Chinchilla's curves, counted so: $0.74$–$0.78$ |
 | **the last layer's compute** | dropped $2Vd$ per token | same shape: a cost that matters most at small scale |
-| **warmup; no per-size re-tuning** | one schedule for all sizes | small runs under-tuned, loss too high (muP, W4 p62) |
+| **warmup; no per-size re-tuning** | one schedule for all sizes | small runs under-tuned, loss too high (muP, W4 p73) |
 
 : {tbl-colwidths="[25,26,49]"}
 
 ::: {.footer}
-Porian 2024 · Pearce & Song 2024 · W4 p23 · Misconception 2: "one of them botched it"
+Porian 2024 · Pearce & Song 2024 · W4 p36 · Misconception 2: "one of them botched it"
 :::
 
 ## Besiroglu's three charges — why "overturned" is wrong
@@ -578,7 +578,7 @@ Clark 2022 · Abnar 2025 · DeepSeek-V3 2024 · Tao 2024 · W6 p79 · W2 p56 · 
 |:---|:---|:---|:---|
 | **1** | too few points, too close, extrapolated too far | (Mis)Fitting, ICLR 2025: 45 of 50+ papers fit a power law; most under-report | how many runs, over how many decades of $C$? raw points released? |
 | **2** | a **collinear design**: every run on one ray $D = kN$ | Kricheli et al. 2026 (p38) | is $D/N$ varied at a fixed $N$? |
-| **3** | hyperparameters **not re-tuned** per size | Porian et al. 2024 (p25); muP (W4 p62) | swept per size, or transferred? |
+| **3** | hyperparameters **not re-tuned** per size | Porian et al. 2024 (p25); muP (W4 p73) | swept per size, or transferred? |
 | **4** | the schedule **ties the run to one length** | Hägele et al. 2024; MiniCPM (p40) | cosine to a fixed $T$, or constant + cooldown? |
 | **5** | loss and ability are **not one curve** | Gadre et al. 2025 vs. Schaeffer et al. 2023 (p41) | is the $y$-axis a loss, an average, or a thresholded metric? |
 
@@ -624,13 +624,13 @@ our numbers, not a paper's: p38's argument with $\alpha = \beta = 0.3$ · demo 2
 
 | reason | the fix | why it matters for a fit |
 |:---|:---|:---|
-| **3** · one learning rate for all sizes | sweep per size, or **muP** (W4 p62): tune small, transfer wide | an under-tuned small run puts its point too high and tilts the line (p25) |
+| **3** · one learning rate for all sizes | sweep per size, or **muP** (W4 p73): tune small, transfer wide | an under-tuned small run puts its point too high and tilts the line (p25) |
 | **4** · cosine to a fixed $T$ | **constant + cooldown** (Hägele; MiniCPM's **WSD**: warmup–stable–decay): one trunk, branch off at any length | one run gives every $D$ on the axis — and the cooldown is where today's second half puts its best data (p68) |
 
 : {tbl-colwidths="[30,38,32]"}
 
 ::: {.footer}
-Hägele et al. 2024 · Hu et al., MiniCPM 2024 (abstracts) · W4 p62
+Hägele et al. 2024 · Hu et al., MiniCPM 2024 (abstracts) · W4 p73
 :::
 
 ## Loss is the $y$-axis, not the goal: Gadre and Schaeffer
@@ -697,8 +697,8 @@ Demo 2 · replay · `w07_d2_scaling_fit/` · rehearsed 2026-10-26 · bits/byte �
 ::: {.prose}
 | what W4 left here | what this week adds | the shipped example |
 |:---|:---|:---|
-| **a spike is not dirty data** (W4 p60): the same batch at another step does not spike; the logit statistics move first (W4 p55–p57) | "stability" is **the precondition of a scaling law**: every size in the suite must train to the end at its tuned learning rate, or there is no point to fit | OLMo 2 §3: reordered norm, QK-norm, z-loss (W4 p58); repeated-$n$-gram removal, initialization, AdamW's $\epsilon$, no weight decay on embeddings |
-| **muP** (W4 p62): tune small, transfer wide | how reason 3 (p40) is met without re-sweeping | Kimi K2: MuonClip on Muon (W4 p66) — **15.5T tokens, zero loss spikes** |
+| **a spike is not only dirty data** (W4 p67): the same batch at another step does not spike; the logit statistics move first (W4 p64–p66) | "stability" is **the precondition of a scaling law**: every size in the suite must train to the end at its tuned learning rate, or there is no point to fit | OLMo 2 §3: reordered norm, QK-norm, z-loss (W4 p70); repeated-$n$-gram removal, initialization, AdamW's $\epsilon$, no weight decay on embeddings |
+| **muP** (W4 p73): tune small, transfer wide | how reason 3 (p40) is met without re-sweeping | Kimi K2: MuonClip on Muon (W4 p77) — **15.5T tokens, zero loss spikes** |
 
 : {tbl-colwidths="[30,34,36]"}
 :::
@@ -1225,7 +1225,7 @@ compare with your two lines from p7 · W8: the compressor becomes an assistant
 : {tbl-colwidths="[17,53,13,17]"}
 
 ::: {.footer}
-Same master as W1 p16, W3 p74, W4 p53, W5 p55, W6 p68 · one row added · bytes: $b$
+Same master as W1 p16, W3 p74, W4 p58, W5 p55, W6 p68 · one row added · bytes: $b$
 :::
 
 ## Twelve things this week said no to (1 of 2)
