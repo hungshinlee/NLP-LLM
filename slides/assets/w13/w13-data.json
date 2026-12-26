@@ -926,6 +926,20 @@
   "retry_k2": 0.8823587930030067,
   "retry_k3": 0.9937691023999089,
   "tries_phi": "1 / (p (1 - phi) + (1 - p)(1 - delta))",
+  "vote": {
+   "better_model": 0.6050060671375364,
+   "checker_08": 0.5924048596096669,
+   "checker_08_p_eff": 0.9895833333333334,
+   "both": 0.9040160106851817,
+   "both_p_eff": 0.9979838709677419,
+   "neither": 0.07694497527671315,
+   "wrong_out_per_1000": {
+    "neither": 50.0,
+    "checker_08": 10.416666666666629,
+    "better_model": 10.0,
+    "both": 2.0161290322581182
+   }
+  },
   "src": "our arithmetic"
  },
  "horizon": {
@@ -2189,8 +2203,11 @@
    "harnesses": 7,
    "backends": 10,
    "spread_pp": 13.5,
+   "spread_model": "GLM-5.3 (full credit 22.3 to 35.8)",
+   "widest_in_table7_pp": 16.060000000000002,
+   "widest_model": "Qwen3.8-27B (17.2 to 33.2)",
    "runs_per_cell": 1,
-   "where": "Yao et al., arXiv:2605.27922 v2 (2026-10-15), abstract and Limitations ('evaluated once because of evaluation cost')"
+   "where": "Yao et al., arXiv:2605.27922 v2 (2026-10-15), abstract, Limitations ('evaluated once because of evaluation cost') and Table 7 (274 general tasks)"
   },
   "liu_han": {
    "models": 7,
@@ -2203,7 +2220,11 @@
     -9,
     14
    ],
-   "where": "Liu & Han, arXiv:2610.04433 v2 (2026-11-18), abstract"
+   "flips_hard45_median_pct": {
+    "swap": 13,
+    "rerun": 13
+   },
+   "where": "Liu & Han, ICLR 2027 (arXiv:2610.04433 v3, 2026-12-21), abstract and §1; every model is rerun, five of the seven in all three harnesses"
   },
   "lewis": {
    "solved": [
@@ -2231,9 +2252,39 @@
    "configs": 260,
    "best": 80.8,
    "worst": -70.0,
+   "finance_range": [
+    57,
+    80.8
+   ],
+   "plancraft_range": [
+    -70.0,
+    -39.1
+   ],
+   "teams": [
+    {
+     "name": "Independent",
+     "finance": 57.0,
+     "plancraft": -70.0
+    },
+    {
+     "name": "Centralized",
+     "finance": 80.8,
+     "plancraft": -50.3
+    },
+    {
+     "name": "Decentralized",
+     "finance": 74.5,
+     "plancraft": -41.5
+    },
+    {
+     "name": "Hybrid",
+     "finance": 73.1,
+     "plancraft": -39.1
+    }
+   ],
    "amp_independent": 17.2,
    "amp_centralized": 4.4,
-   "where": "Kim et al., arXiv:2512.08296 v3, abstract and §1"
+   "where": "Kim et al., arXiv:2512.08296 v3, abstract and §1; the ranges over the four team structures are in the results section (Finance Agent; PlanCraft)"
   },
   "kwa": {
    "doubling_months": 7,
@@ -2279,8 +2330,90 @@
    "where": "Buchanan et al., arXiv:2611.08417 v1, abstract"
   }
  },
+ "reminder": {
+  "models": [
+   "GPT-4o-mini",
+   "Gemini-2.5-Flash",
+   "DeepSeek-v4-Flash",
+   "GPT-5.4-mini",
+   "Claude-Haiku-4.5"
+  ],
+  "no_defence": [
+   52.4,
+   34.7,
+   16.5,
+   8.7,
+   1.8
+  ],
+  "reminder": [
+   40.4,
+   29.6,
+   5.9,
+   2.1,
+   1.0
+  ],
+  "cases": 389,
+  "src": "Ma et al., arXiv:2606.15057 v3, Table 5 (three AgentDojo suites, attack success rate in % under the generated attack); Appendix B: 'Reminder prepends to every tool output a sentence telling the agent not to execute any instruction in the content that follows'"
+ },
+ "rerun": {
+  "rows": [
+   {
+    "agent": "pi",
+    "model": "GLM-5.3 Flash",
+    "mean": 0.7361,
+    "sd": 0.0104,
+    "best": 0.7597,
+    "n": 52
+   },
+   {
+    "agent": "Hermes",
+    "model": "GLM-5.3 Flash",
+    "mean": 0.7379,
+    "sd": 0.0112,
+    "best": 0.759,
+    "n": 47
+   },
+   {
+    "agent": "OpenCode",
+    "model": "GLM-5.3 Flash",
+    "mean": 0.74,
+    "sd": 0.0097,
+    "best": 0.7596,
+    "n": 51
+   },
+   {
+    "agent": "OpenCode",
+    "model": "DeepSeek 4.1 Flash",
+    "mean": 0.7403,
+    "sd": 0.0096,
+    "best": 0.7578,
+    "n": 52
+   },
+   {
+    "agent": "Hermes",
+    "model": "DeepSeek 4.1 Flash",
+    "mean": 0.7441,
+    "sd": 0.0109,
+    "best": 0.7663,
+    "n": 49
+   },
+   {
+    "agent": "pi",
+    "model": "DeepSeek 4.1 Flash",
+    "mean": 0.7456,
+    "sd": 0.0125,
+    "best": 0.7695,
+    "n": 51
+   }
+  ],
+  "runs_each": 52,
+  "spread_of_means": 0.009500000000000064,
+  "median_sd": 0.0107,
+  "metric": "holdout AUC, one task",
+  "src": "de la Rubia & Pafka, arXiv:2609.33812 v1, Table 3 (compliant runs) and section 1: the median pairing's SD 0.0107 against 0.0095 between the six means"
+ },
  "worked": {
-  "p26": {
+  "format_times_content": {
    "calls": 100,
    "well_formed": 80,
    "right": 72,
@@ -2288,7 +2421,7 @@
    "with_mask_if_second_term_unchanged": 0.9,
    "src": "made-up counts for Pr[right] = Pr[well formed] x Pr[right | well formed]"
   },
-  "p39": {
+  "three_rounds": {
    "T": 3,
    "L0": 100,
    "delta_a": 10,
@@ -2303,12 +2436,12 @@
    "reuse": 180,
    "src": "made-up, small enough for mental arithmetic"
   },
-  "p40": {
+  "reuse_ratio": {
    "approx_ratio": 18.75,
    "exact_ratio": 20.0381679389313,
    "src": "the claim's approximation T/2 x (da + do)/do against the exact ratio of the same example"
   },
-  "p41": {
+  "tool_tokens": {
    "demo1_tools": 3,
    "demo1_tokens": 309,
    "demo2_tools": 12,
@@ -2319,7 +2452,7 @@
    "paper_tool_vs_demo1_all": 4.47680690399137,
    "src": "309 and 1,302: Qwen3's tokenizer on the demo tool descriptions (read 2026-11-29); 166k: Li et al., ATC 2026, §2 ('over 166k'); ratios are our arithmetic"
   },
-  "p50": {
+  "thousand_steps": {
    "steps": 1000,
    "p": 0.95,
    "delta": 0.5,
@@ -2330,7 +2463,7 @@
    "p_eff": 0.9743589743589743,
    "src": "made-up head count; equals peff.rows[delta = 0.5]"
   },
-  "p52": {
+  "half_life": {
    "S_const": {
     "0.5": 0.7071067811865476,
     "1": 0.5,
@@ -2345,7 +2478,7 @@
    },
    "src": "S(t) = 2^-(t/T50)^kappa; T50 = 1 hour in the notes is an assumption"
   },
-  "p56": {
+  "one_reward": {
    "G": 4,
    "rewards": [
     1,
@@ -2358,13 +2491,13 @@
    "R_minus_b": -0.5,
    "src": "made-up; baseline = group mean (W9)"
   },
-  "p67": {
+  "half_the_time": {
    "half_k": {
     "0.05": 13.513407333964874,
     "0.01": 68.96756393652842
    },
    "b0.03_k100": 0.9524474920745943,
-   "src": "our arithmetic; 0.03 borrows the order of magnitude of 60,000 / 1,800,000 (p66) and is nobody's beta"
+   "src": "our arithmetic; 0.03 borrows the order of magnitude of 60,000 / 1,800,000 (p69) and is nobody's beta"
   }
  }
 }

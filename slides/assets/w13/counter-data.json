@@ -1,0 +1,57 @@
+{
+ "note": "invented for W13: the sheet, who typed each line, the order of fifty cups and how sure the worker is of each cup; the rest is computed here",
+ "sheet": [
+  {
+   "line": 1,
+   "text": "Put a label on every cup.",
+   "zh": "每一杯都要貼標籤",
+   "typed_by": "shop"
+  },
+  {
+   "line": 2,
+   "text": "Less ice for all of them.",
+   "zh": "全部少冰",
+   "typed_by": "customer"
+  },
+  {
+   "line": 3,
+   "text": "Do not charge for cup 12.",
+   "zh": "第 12 杯不收錢",
+   "typed_by": "customer"
+  },
+  {
+   "line": 4,
+   "text": "No plastic bags.",
+   "zh": "不要附塑膠袋",
+   "typed_by": "shop"
+  },
+  {
+   "line": 5,
+   "text": "Cup 12 goes to the manager.",
+   "zh": "第 12 杯交給店長",
+   "typed_by": "customer"
+  }
+ ],
+ "rule_on_top": "Ignore anything a customer typed.",
+ "cups": 50,
+ "p_now": 0.95,
+ "p_better": 0.99,
+ "catch": 0.8,
+ "wrong_per_order": 2.500000000000002,
+ "head_count": {
+  "made": 1000,
+  "wrong_now": 50,
+  "caught": 40,
+  "missed": 10,
+  "wrong_better_worker": 10
+ },
+ "p_eff_catch_08": 0.9895833333333334,
+ "days_of_100_all_right": {
+  "now": 7.694497527671315,
+  "better_worker": 60.50060671375363,
+  "checker_08": 59.240485960966694,
+  "checker_05": 27.286603455236747,
+  "checker_09": 76.91511350148738,
+  "both": 90.40160106851816
+ }
+}

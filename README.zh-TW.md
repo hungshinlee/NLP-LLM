@@ -60,7 +60,7 @@
 | `docs/site-en.md` | Syllabus 與 Resources 引用的英文段落來源（算力帳本、四個問題、教科書、每週一篇論文、推導、工具鏈） |
 | `weeks/w01.qmd` … `w14.qmd` | ⚙︎ 每週頁面，由 `scripts/build_weeks.py` 從 private 大綱過濾產生 |
 | `_includes/*.md` | ⚙︎ 產生的片段：課程地圖、週次表、閱讀表、推導表、帳本、教科書、工具鏈 |
-| `_includes/guides/*.md`、`guides/*.qmd` | ⚙︎ 每週的中文導讀（目前有 W1–W12），從 private 正本刪掉 private 區塊後發佈；`build_weeks.py` 把它做成自己一頁 `guides/wNN.qmd`，從那一週的頁面、投影片連結的下面連過去 |
+| `_includes/guides/*.md`、`guides/*.qmd` | ⚙︎ 每週的中文導讀（目前有 W1–W13），從 private 正本刪掉 private 區塊後發佈；`build_weeks.py` 把它做成自己一頁 `guides/wNN.qmd`，從那一週的頁面、投影片連結的下面連過去 |
 | `slides/wNN.qmd`、`slides/theme.scss`、`slides/assets/` | ⚙︎ **剝除講稿**後的投影片，從 private 正本發佈 |
 | `demos/` | ⚙︎ 課堂 demo 程式、彩排紀錄與學生版 README，白名單制發佈；入口是 `demos/README.md` |
 | `handouts/*.pdf` | ⚙︎ 從 private repo 複製過來的講義 |
@@ -99,4 +99,4 @@ Push 到 `main` 觸發 GitHub Actions，但 CI **不重建**每週頁面（它�
 
 ## 語言
 
-站台骨架與已公開每週頁的內文都是英文。每週的英文版寫在大綱裡與中文並列，建置時抽出；沒有英文區塊的週次退回中文而不會壞掉，建置結束會印出尚待翻譯的週次清單。三處刻意保留中文：每週頁的 `subtitle`（中文週次標題，供對照）、`guides/` 的每週導讀（一週一週補，目前有 W1–W12）、`supplements/` 的指南；後兩者對齊授課語言。
+站台骨架與已公開每週頁的內文都是英文。每週的英文版寫在大綱裡與中文並列，建置時抽出；沒有英文區塊的週次退回中文而不會壞掉，建置結束會印出尚待翻譯的週次清單。三處刻意保留中文：每週頁的 `subtitle`（中文週次標題，供對照）、`guides/` 的每週導讀（一週一週補，目前有 W1–W13）、`supplements/` 的指南；後兩者對齊授課語言。
