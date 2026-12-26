@@ -56,6 +56,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - **Textbooks**: **no textbook chapter covers this week.** None of the 26 chapter titles of JM3 (release of 2026-08-19) concerns inference efficiency, quantization or serving (the section level was not checked one by one); §7.6 *Decoding*, cited last week, is the prerequisite for speculative decoding. The material for this week is the papers below and the instructor's notes.
 
 **Computing or moving: the roofline**
+
 - Williams, Waterman & Patterson, **Roofline: An Insightful Visual Performance Model for Multicore Architectures**, *Communications of the ACM* 52(4), 65–76 (2009) — the source of the roofline model; defines arithmetic intensity and the ridge point
 - Yuan et al., **LLM Inference Unveiled: Survey and Roofline Model Insights**, arXiv:2402.16363 (2024) — organises LLM inference techniques with the roofline model; **preprint**
 - Patel et al., **Splitwise: Efficient Generative LLM Inference Using Phase Splitting**, ISCA 2024 (arXiv:2311.18677) — the abstract: prompt computation is compute-intensive and token generation memory-intensive; the two phases run on separate machines
@@ -64,6 +65,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Apple, **Apple debuts M5 Pro and M5 Max to supercharge the most demanding pro workflows**, an Apple **press release**, 2026-03-03 (<https://www.apple.com/newsroom/2026/03/apple-debuts-m5-pro-and-m5-max-to-supercharge-the-most-demanding-pro-workflows/>) — **a vendor specification, not a measurement**; unified memory bandwidth of the M5 Max "up to 614GB/s", the figure used in this week's blackboard calculation
 
 **The KV cache: shrinking the per-sequence state**
+
 - Ainslie et al., **GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints**, EMNLP 2023 (arXiv:2305.13245) — covered in W3; changes $n_{\text{kv}}$
 - DeepSeek-AI, **DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model**, arXiv:2405.04434 (2024) — MLA (W3); **a technical report**
 - Liu et al., **KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache**, ICML 2024 (arXiv:2402.02750) — the abstract: keys are quantized per channel and values per token; at 2 bits quality is almost unchanged and peak memory, weights included, drops 2.6-fold
@@ -76,6 +78,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Jiang et al., **Towards Efficient Large Language Model Serving: A Survey on System-Aware KV Cache Optimization**, Findings of ACL 2026 (arXiv:2607.08057) — a survey of the KV cache from the serving system's side
 
 **Serving systems: assembling the batch**
+
 - Yu et al., **Orca: A Distributed Serving System for Transformer-Based Generative Models**, OSDI 2022, pp. 521–538 (USENIX; **no arXiv version**) — iteration-level scheduling, the origin of what is now called continuous batching
 - Kwon et al., **Efficient Memory Management for Large Language Model Serving with PagedAttention**, SOSP 2023 (arXiv:2309.06180) — **the origin of vLLM and the source of this week's blackboard argument**; existing systems used only 20.4%–38.2% of KV-cache memory for token states; the abstract: 2–4× throughput
 - Agrawal et al., **Taming Throughput-Latency Tradeoff in LLM Inference with Sarathi-Serve**, OSDI 2024 (arXiv:2403.02310) — chunked prefills and stall-free scheduling; preceded by Agrawal et al., **SARATHI: Efficient LLM Inference by Piggybacking Decodes with Chunked Prefills**, arXiv:2308.16369 (2023, preprint)
@@ -87,6 +90,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - The vLLM project documentation (<https://docs.vllm.ai>) — **documentation, not a paper**; design changes made after the 2023 paper are described in the documentation and in engineering blog posts, and should be cited as such
 
 **Speculative decoding**
+
 - Leviathan, Kalman & Matias, **Fast Inference from Transformers via Speculative Decoding**, ICML 2023, oral (arXiv:2211.17192) — **assigned reading this week (in full)**; the proof that the distribution is unchanged (Appendix A.1), the acceptance rate (§3.2) and the speed-up (Theorem 3.8)
 - Chen et al., **Accelerating Large Language Model Decoding with Speculative Sampling**, arXiv:2302.01318 (2023) — the same idea, proposed independently at about the same time; **preprint**
 - Sun et al., **SpecTr: Fast Speculative Decoding via Optimal Transport**, NeurIPS 2023 (arXiv:2310.15141) — casts the acceptance rule as optimal transport (a generalisation of maximal coupling) and extends it to several candidates per position
@@ -103,6 +107,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Kim et al., **EfficientRollout: System-Aware Self-Speculative Decoding for RL Rollouts**, NeurIPS 2026 (arXiv:2606.18967) — continues W9: the sampling half of RL is decoding; the abstract: as the active batch shrinks, decoding moves from compute-bound back to memory-bound, and speculation is switched on only then
 
 **Quantization**
+
 - Dettmers et al., **LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale**, NeurIPS 2022 (arXiv:2208.07339) — an early method that treats outlier features separately in higher precision
 - Frantar et al., **GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers**, ICLR 2023 (arXiv:2210.17323) — one-shot, layer-by-layer weight quantization using approximate second-order information
 - Lin et al., **AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration**, MLSys 2024, best paper (arXiv:2306.00978; the conference title adds the word *On-Device*) — the abstract: which weights matter is decided by the activations, not the weights; protecting 1% of them greatly reduces the error
@@ -117,6 +122,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Rouhani et al., **Microscaling Data Formats for Deep Learning**, arXiv:2310.10537 (2023) — the source of the MX block floating-point formats (MXFP4, MXFP8); **preprint**
 
 **Costs the usual metric does not show**
+
 - Chen et al., **The Pitfalls of KV Cache Compression**, ACL 2026 (arXiv:2510.00231) — **assigned reading this week (§3–§4), and the central text for this week's failure cases**; five KV-eviction methods on two models; some instructions are in effect ignored altogether, and system-prompt leakage rises with compression
 - Devoto et al., **A Simple and Effective $L_2$ Norm-Based Strategy for KV Cache Compression**, EMNLP 2024 (arXiv:2406.11430) — the abstract: a KV pair whose key has a low $L_2$ norm usually receives a high attention score during decoding, so the cache is compressed by key norm, with no attention scores needed. One of the five methods Chen et al. evaluate (they call it K-Norm); the second eviction policy in this week's demo 3 is a minimal version written after it
 - Dutta et al., **Accuracy is Not All You Need**, NeurIPS 2024 (arXiv:2407.09141) — the abstract: when accuracy before and after compression is close, answers still flip between correct and incorrect in bulk; argues for reporting distance metrics as well
@@ -127,6 +133,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Zhou et al., **Instruction-Following Evaluation for Large Language Models**, arXiv:2311.07911 (2023) — IFEval: instructions that a program can check; used by Chen et al., and demo 3 writes a minimal version in the same spirit; **preprint**
 
 **Determinism: after temperature 0**
+
 - He et al., **Defeating Nondeterminism in LLM Inference**, a **blog post** from Thinking Machines Lab, 2025-09-10 (<https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/>) — **a company blog post, not a paper** (cited in W6); one prompt sent a thousand times gave 80 distinct outputs; the cause is that kernels are not batch-invariant
 - Yuan et al., **Understanding and Mitigating Numerical Sources of Nondeterminism in LLM Inference**, NeurIPS 2025, oral (arXiv:2506.09501) — the abstract: under bf16 and greedy decoding, changing only the batch size and the number and type of GPUs moves a reasoning model's accuracy by up to 9% and its response length by 9,000 tokens
 - Atil et al., **Non-Determinism of "Deterministic" LLM Settings**, arXiv:2408.04667 (2024; Eval4NLP 2025 workshop, under a slightly different title) — the same phenomenon measured from the API user's side; **a workshop paper**
@@ -134,6 +141,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Kadadekar, **A Paired Testing Protocol for Batch-Conditioned Refusal Robustness in LLM Serving**, arXiv:2605.27763 (2026; an ICML 2026 workshop) — the abstract: the share of prompts whose refusal changes with the batch condition is small (about 0.16% after correction) and falls to zero with batch-invariant kernels; **a single-author workshop paper**
 
 **A smaller model instead: distillation**
+
 - Hinton, Vinyals & Dean, **Distilling the Knowledge in a Neural Network**, arXiv:1503.02531 (2015; NIPS 2014 Deep Learning Workshop) — the source of training a student on the teacher's whole output distribution, softened by a temperature
 - Agarwal et al., **On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes**, ICLR 2024 (arXiv:2306.13649); Gu et al., **MiniLLM: On-Policy Distillation of Large Language Models**, ICLR 2024 (arXiv:2306.08543) — cited in W9: the two academic sources of on-policy distillation
 - Lu & Thinking Machines Lab, **On-Policy Distillation**, a Thinking Machines Lab **blog post**, 2025-10-27 (DOI 10.64434/tml.20251026) — **the widely circulated account; a blog post, not peer-reviewed** (cited in W9); it cites the two sources above itself

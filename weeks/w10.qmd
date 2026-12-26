@@ -53,6 +53,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - **Textbooks**: **no textbook chapter covers this week.** In JM3 (release of 2026-08-19), §7.6 *Decoding* (greedy decoding, sampling, temperature, top-$k$ and top-$p$) is the prerequisite for sampling one question many times, and §8.3.3 mentions in one sentence that a reward model can be used for best-of-$N$; neither chapter covers chain of thought, reasoning models or test-time compute. **RAS-R** (Raschka, *Build a Reasoning Model (From Scratch)*) is the closest from-scratch material: ch. 3 *Evaluating Reasoning Models* (including an answer verifier), ch. 4 *Improving Reasoning with Inference-Time Scaling* (CoT prompting and self-consistency), ch. 5 *Inference-Time Scaling via Self-Refinement* (best-of-$N$ and self-refinement), and ch. 8 on distillation (per the author's repository README). The book does not cover budget forcing.
 
 **Chain of thought: the phenomenon, the theory, and why it helps**
+
 - Nye et al., **Show Your Work: Scratchpads for Intermediate Computation with Language Models**, arXiv:2112.00114 (2021) — an early version of writing intermediate computation out (by fine-tuning)
 - Wei et al., **Chain-of-Thought Prompting Elicits Reasoning in Large Language Models**, NeurIPS 2022 (arXiv:2201.11903) — few-shot CoT
 - Kojima et al., **Large Language Models are Zero-Shot Reasoners**, NeurIPS 2022 (arXiv:2205.11916) — the single added sentence *Let's think step by step*
@@ -65,6 +66,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Sprague et al., **To CoT or not to CoT? Chain-of-thought helps mainly on math and symbolic reasoning**, ICLR 2025 (arXiv:2409.12183) — the abstract: a meta-analysis of over a hundred papers plus 20 datasets and 14 models; on MMLU, CoT makes almost no difference unless an equals sign appears
 
 **Reasoning models, and how long to think**
+
 - DeepSeek-AI, **DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning**, *Nature* 645, 633–638 (2025; arXiv:2501.12948) — the abstract: reasoning behaviour elicited by pure RL, which can then be used to improve smaller models
 - Yang et al., **Qwen3 Technical Report**, arXiv:2505.09388 (2025) — thinking and non-thinking modes in one set of weights, with a thinking budget; the model family used in this week's demos; **a technical report**
 - Muennighoff et al., **s1: Simple test-time scaling**, EMNLP 2025 (arXiv:2501.19393) — SFT on a thousand reasoning traces plus budget forcing; **the second half of demo 1 follows it**
@@ -77,6 +79,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Shojaee et al., **The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity**, NeurIPS 2025 (arXiv:2506.06941), and Lawsen, **Comment on The Illusion of Thinking: Understanding the Strengths and Limitations of Reasoning Models via the Lens of Problem Complexity**, arXiv:2506.09250 (2025; **preprint**) — to be read as a pair: is an accuracy collapse beyond some complexity a failure to reason, or an artefact of output-length limits and unsolvable instances?
 
 **Many samples, voting, and verifiers**
+
 - Wang et al., **Self-Consistency Improves Chain of Thought Reasoning in Language Models**, ICLR 2023 (arXiv:2203.11171) — majority voting
 - Chen et al., **Evaluating Large Language Models Trained on Code**, arXiv:2107.03374 (2021) — the source of pass@$k$ and its unbiased estimator (the Codex paper)
 - Brown et al., **Large Language Monkeys: Scaling Inference Compute with Repeated Sampling**, arXiv:2407.21787 (2024) — **the numbers in the third part of this week come from here**; the abstract: coverage keeps rising with the number of samples over four orders of magnitude; where no automatic verifier exists, majority voting and reward models plateau after a few hundred samples; **preprint**
@@ -87,12 +90,14 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Frederick, **Cognitive Reflection and Decision Making**, Journal of Economic Perspectives 19(4), 2005 — the source of the bat-and-ball puzzle, where the most common answer is the wrong one (an example of a vote failing, not a paper about language models)
 
 **The bill**
+
 - Sadhukhan et al., **Kinetics: Rethinking Test-Time Scaling Laws**, NeurIPS 2025 (arXiv:2506.05333) — the abstract: once memory access is counted, the effectiveness of small models is overestimated, and under test-time scaling attention is the dominant cost (cited in W7; continues in W11)
 - Łańcucki et al., **Inference-Time Hyper-Scaling with KV Cache Compression**, NeurIPS 2025 (arXiv:2506.05345) — the abstract: generation cost is bottlenecked by the size of the KV cache; compressing it buys more test-time tokens
 - Mirtaheri et al., **Let Me Think! A Long Chain-of-Thought Can Be Worth Exponentially Many Short Ones**, NeurIPS 2025 (arXiv:2505.21825) — the abstract: there are reasoning problems (graph connectivity) where sequential scaling has an exponential advantage over parallel scaling
 - Roberts et al., **Test-Time Scaling Makes Overtraining Compute-Optimal**, COLM 2026 (arXiv:2604.01411) — W7's $T^2$ law: the number of samples enters the training budget
 
 **The dispute: does RL give a model new abilities?**
+
 - Yue et al., **Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?**, NeurIPS 2025, oral (arXiv:2504.13837) — **assigned reading this week (in full)**; the abstract: RLVR-trained models win at small $k$, base models reach a higher pass@$k$ at large $k$; distillation can introduce new reasoning patterns
 - Wen et al., **Reinforcement Learning with Verifiable Rewards Implicitly Incentivizes Correct Reasoning in Base LLMs**, ICLR 2026 (arXiv:2506.14245) — **assigned reading this week (§3, with Appendix A.3 on the judge and A.4 on a case where the gap does not appear; section numbers are those of arXiv v2)**; proposes CoT-Pass@K, which counts a sample only if both its reasoning and its answer are correct; the abstract: under this metric RLVR extends the boundary
 - Yuan et al., **Understanding Diversity Collapse in RLVR via the Lens of Overtraining**, arXiv:2606.15455 (2026) — the abstract: with few rollouts per problem, one observed success already saturates a problem's contribution to pass@$k$ at large $k$, so most updates in standard RLVR push that metric down by construction; **preprint**
@@ -104,6 +109,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Wu et al., **Reasoning or Memorization? Unreliable Results of Reinforcement Learning Due to Data Contamination**, AAAI 2026 (arXiv:2507.10532) — last week's reading; the abstract: on clean generated problems only accurate rewards give steady gains beyond the base model's boundary
 
 **Is the written reasoning the process? Faithfulness**
+
 - Jacovi & Goldberg, **Towards Faithfully Interpretable NLP Systems: How should we define and evaluate faithfulness?**, ACL 2020 (arXiv:2004.03685) — where the term is defined
 - Turpin et al., **Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting**, NeurIPS 2023 (arXiv:2305.04388) — the origin of the hint paradigm
 - Lanham et al., **Measuring Faithfulness in Chain-of-Thought Reasoning**, arXiv:2307.13702 (2023) — interventions on the chain of thought; **preprint**
@@ -119,6 +125,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Lindsey et al., **On the Biology of a Large Language Model**, a research report from Anthropic (Transformer Circuits Thread, 2025-03-27, <https://transformer-circuits.pub/2025/attribution-graphs/biology.html>) — **a company research report, not peer-reviewed**; the *Addition* section: internally the model uses two parallel pathways, yet when asked it describes the schoolbook carry algorithm
 
 **Can we monitor a model through it? Monitorability**
+
 - Korbak et al., **Chain of Thought Monitorability: A New and Fragile Opportunity for AI Safety**, arXiv:2507.11473 (2025) — **a position paper with no experiments**, by some forty authors
 - Baker et al., **Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation**, arXiv:2503.11926 (2025) — the abstract: reading the CoT is an effective way to catch reward hacking; putting the monitor into the reward and optimising hard teaches the model to hide its intent; **preprint**
 - Guan et al., **Monitoring Monitorability**, ICML 2026, spotlight (arXiv:2512.18311) — the abstract: most frontier models are fairly monitorable; longer reasoning is more monitorable; RL at the current scale does not materially reduce it
@@ -128,6 +135,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Wang et al., **MonitorBench: A Comprehensive Benchmark for Chain-of-Thought Monitorability in Large Language Models**, COLM 2026 (arXiv:2603.28590) — the abstract: monitorability is a conditional property, higher when the decisive factor has to pass through the reasoning
 
 **Latent reasoning**
+
 - Hao et al., **Training Large Language Models to Reason in a Continuous Latent Space**, COLM 2025 (arXiv:2412.06769) — Coconut: the last hidden state is fed back directly as the next input
 - Zhu et al., **Reasoning by Superposition: A Theoretical Perspective on Chain of Continuous Thought**, NeurIPS 2025 (arXiv:2505.12514) — why continuous thoughts need fewer steps than discrete ones on graph reachability
 - Yerram, He & Choi, **Training Continuous Chain of Thought Models: A Tale of Two Regimes**, arXiv:2607.16972 (TMLR 2026) — the abstract: on traces of a few hundred tokens or more, both training approaches lose roughly 60% of their performance
@@ -136,10 +144,12 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Zhu et al., **A Survey on Latent Reasoning**, arXiv:2507.06203 (2025) — a map of the area; **preprint**
 
 **The language a model reasons in**
+
 - Tam et al., **Language Matters: How Do Multilingual Input and Reasoning Paths Affect Large Reasoning Models?**, arXiv:2505.17407 (2025) — the abstract: whatever the input language, reasoning tends to default to a high-resource language; **preprint**
 - Qi et al., **When Models Reason in Your Language: Controlling Thinking Language Comes at the Cost of Accuracy**, Findings of EMNLP 2025 (arXiv:2505.22888) — the abstract: forcing the model to reason in the user's language improves readability and lowers accuracy
 - Resck et al., **The Reliance Hypothesis: Chain-of-Thought Faithfulness Rises as Language Resource Level Falls**, arXiv:2610.22841 (2026) — the abstract: on parallel questions in eight languages, models rely more on their reasoning in lower-resource languages on knowledge-intensive tasks; **preprint**
 
 **Surveys**
+
 - Chen et al., **Towards Reasoning Era: A Survey of Long Chain-of-Thought for Reasoning Large Language Models**, arXiv:2503.09567 (2025) — a map of the area; **preprint**
 - Zhang et al., **A Survey of Reinforcement Learning for Large Reasoning Models**, arXiv:2509.08827 (2025) — cited last week; **preprint**

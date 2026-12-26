@@ -47,6 +47,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - **Textbooks**: **JM3** (release of 2026-08-19), Vol. II ch. 11 *Information Retrieval and RAG* — information retrieval first and RAG second, the same order as the first half of this week (the chapter title was checked; the sections were not checked one by one). **HOLLM** ch. 8 *Semantic Search and RAG* (the clearest visual and hands-on treatment; its notebooks are written for Colab). Neither book covers the second half of the week (the three-term decomposition, citation faithfulness, the cost of long contexts, context engineering); for that half the material is the papers below and the instructor's notes.
 
 **Why keep knowledge outside the weights**
+
 - Lewis et al., **Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks**, NeurIPS 2020 (arXiv:2005.11401) — the source of the name; treats the retrieved passage as a latent variable and marginalises over the top $k$; trains the query encoder jointly with the generator
 - Khandelwal et al., **Generalization through Memorization: Nearest Neighbor Language Models**, ICLR 2020 (arXiv:1911.00172) — kNN-LM: interpolates the model's own distribution with one built from nearest neighbours in a datastore, with no further training; the abstract reports a 2.9-point drop in perplexity on Wikitext-103
 - Izacard & Grave, **Leveraging Passage Retrieval with Generative Models for Open Domain Question Answering**, EACL 2021 (arXiv:2007.01282) — Fusion-in-Decoder: each passage is encoded separately and the decoder attends to all of them — an alternative to plain concatenation
@@ -55,6 +56,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Kalai & Vempala, **Calibrated Language Models Must Hallucinate**, STOC 2024 (arXiv:2311.14648) — cited in W1: the statistical floor under hallucination; the starting point of this week
 
 **Four ways of scoring**
+
 - Robertson & Zaragoza, **The Probabilistic Relevance Framework: BM25 and Beyond**, *Foundations and Trends in Information Retrieval* 3(4), 2009 (DOI 10.1561/1500000019) — the standard reference for BM25: from the probabilistic model of retrieval to the formula
 - Karpukhin et al., **Dense Passage Retrieval for Open-Domain Question Answering**, EMNLP 2020 (arXiv:2004.04906) — the reference bi-encoder trained with in-batch negatives
 - Khattab & Zaharia, **ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT**, SIGIR 2020 (arXiv:2004.12832) — late interaction and MaxSim; Table 4: a 154 GiB index for MS MARCO
@@ -68,6 +70,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Chen et al., **M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation**, Findings of ACL 2024 (arXiv:2402.03216) — BGE-M3: one backbone that outputs dense, sparse and multi-vector representations
 
 **Who defines "similar"**
+
 - van den Oord, Li & Vinyals, **Representation Learning with Contrastive Predictive Coding**, arXiv:1807.03748 (2018) — the source of InfoNCE; the optimal scoring function is proportional to a density ratio; **preprint**
 - Wang & Isola, **Understanding Contrastive Representation Learning through Alignment and Uniformity on the Hypersphere**, ICML 2020 (arXiv:2005.10242) — the two things a contrastive loss does: pull positives together and spread all points apart
 - Xiong et al., **Approximate Nearest Neighbor Negative Contrastive Learning for Dense Text Retrieval**, ICLR 2021 (arXiv:2007.00808) — ANCE: mines hard negatives with the current index
@@ -85,11 +88,13 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Su et al., **BRIGHT: A Realistic and Challenging Benchmark for Reasoning-Intensive Retrieval**, ICLR 2025 Spotlight (arXiv:2407.12883) — 1,384 real queries for which finding the relevant document requires reasoning; the abstract: models that lead the leaderboards perform poorly here
 
 **Evaluating embeddings**
+
 - Muennighoff et al., **MTEB: Massive Text Embedding Benchmark**, EACL 2023 (arXiv:2210.07316) — the standard leaderboard for text embeddings
 - Enevoldsen et al., **MMTEB: Massive Multilingual Text Embedding Benchmark**, ICLR 2025 (arXiv:2502.13595) — more than 500 tasks in over 250 languages; **the one to use for multilingual and Traditional Chinese retrieval**
 - Verma et al., **RTEB: An Overfitting-Resistant Benchmark for Embedding Model Evaluation**, NeurIPS 2026 Evaluations and Datasets Track (<https://neurips.cc/virtual/2026/poster/139103>) — 48 retrieval datasets, 28 of them private; the abstract: the rank correlation between twenty models' standing here and on BEIR and MTEB is only $\rho = 0.38$
 
 **Which step failed**
+
 - Barnett et al., **Seven Failure Points When Engineering a Retrieval Augmented Generation System**, CAIN 2024 (arXiv:2401.05856) — an experience report from three deployed systems: seven failure points (missing content, missed top-ranked documents, not in context, not extracted, wrong format, incorrect specificity, incomplete); **an experience report, not a controlled study**
 - Chen et al., **Benchmarking Large Language Models in Retrieval-Augmented Generation**, AAAI 2024 (arXiv:2309.01431) — RGB: splits what RAG demands of a model into four abilities — robustness to noise, rejecting when it should, integrating several sources, and robustness to counterfactuals; in English and Chinese
 - Liu et al., **Lost in the Middle: How Language Models Use Long Contexts**, *TACL* 2023 (arXiv:2307.03172) — covered in W5; this week deals with its consequences for RAG
@@ -102,6 +107,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Yang et al., **CRAG -- Comprehensive RAG Benchmark**, NeurIPS 2024 Datasets and Benchmarks (arXiv:2406.04744) — the abstract: most advanced LLMs reach at most 34% accuracy on their own, and adding RAG in a straightforward way raises this only to 44%
 
 **Chunking and query formulation (controlled studies exist; consensus does not)**
+
 - Chen et al., **Dense X Retrieval: What Retrieval Granularity Should We Use?**, EMNLP 2024 (arXiv:2312.06648) — indexing by "propositions" instead of passages improves both retrieval and downstream QA
 - Günther et al., **Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models**, arXiv:2409.04701 (2024) — embeds the whole document first and pools per chunk afterwards, so that each chunk carries its context; **preprint**
 - Anthropic, **Introducing Contextual Retrieval**, an Anthropic **post**, 2024-09-19 (<https://www.anthropic.com/news/contextual-retrieval>) — **a company post, not peer-reviewed**; an LLM writes one sentence of context for each chunk before indexing; self-reported retrieval failure rate 5.7% → 3.7%, and 1.9% with BM25 and re-ranking added
@@ -112,6 +118,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Ma et al., **Query Rewriting for Retrieval-Augmented Large Language Models**, EMNLP 2023 (arXiv:2305.14283) — rewrites the query before retrieving
 
 **A citation is not evidence of use**
+
 - Liu, Zhang & Liang, **Evaluating Verifiability in Generative Search Engines**, Findings of EMNLP 2023 (arXiv:2304.09848) — a human audit of four generative search engines: on average 51.5% of sentences are fully supported by their citations, and 74.5% of citations support the sentence they are attached to
 - Gao et al., **Enabling Large Language Models to Generate Text with Citations**, EMNLP 2023 (arXiv:2305.14627) — ALCE: a benchmark for generation with citations, with automatic citation precision and recall
 - Wallat et al., **Correctness is not Faithfulness in RAG Attributions**, ICTIR 2025, pp. 22–32 (arXiv:2412.18004) — **this week's reading (§4–§5)**: separates citation correctness from citation faithfulness; an experiment designed to expose post-rationalisation finds up to 57% of citations unfaithful (one model, under deliberately constructed conditions)
@@ -119,6 +126,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Khan & Bhuyan, **Attributable Post-Rationalization in RAG Citations: A Controlled Reproduction and an RLVR Comparison**, arXiv:2609.23053 (2026) — **preprint**; a reproduction with an added control: about one citation in seven is unfaithful on Wikipedia-based questions, and search agents trained by RL with verifiable rewards do no better
 
 **Evaluating RAG**
+
 - Es et al., **Ragas: Automated Evaluation of Retrieval Augmented Generation**, EACL 2024 System Demonstrations (arXiv:2309.15217) — automatic metrics that need no reference answers; the judge is an LLM
 - Saad-Falcon et al., **ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems**, NAACL 2024 (arXiv:2311.09476) — trains small judge models and corrects them with a few human annotations
 - Ru et al., **RAGChecker: A Fine-grained Framework for Diagnosing Retrieval-Augmented Generation**, NeurIPS 2024 Datasets and Benchmarks (arXiv:2408.08067) — diagnoses retrieval and generation separately
@@ -126,6 +134,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Kucia & Gawlik, **Beyond Benchmark Scores: How Synthetic and Authentic Query Distributions Diverge in RAG Evaluation**, CIKM 2026 short paper (arXiv:2609.14579) — LLM-generated queries and authentic ones follow different distributions — evaluating on the former is biased
 
 **Everything in the context, or retrieval**
+
 - Li et al., **Retrieval Augmented Generation or Long-Context LLMs? A Comprehensive Study and Hybrid Approach**, EMNLP 2024 industry track (arXiv:2407.16833) — planted in W5: with sufficient resources long context is better on average, and retrieval is far cheaper; the two give identical answers on over 60% of questions; Self-Route routes between them and cuts cost by 39–65%
 - Xu et al., **Retrieval meets Long Context Large Language Models**, ICLR 2024 (arXiv:2310.03025) — an earlier comparison: retrieval helps even models with long contexts
 - Li et al., **LaRA: Benchmarking Retrieval-Augmented Generation and Long-Context LLMs -- No Silver Bullet for LC or RAG Routing**, ICML 2025 (arXiv:2502.09977) — 2,326 test cases and eleven models: no universal winner; the answer depends on the model, the task and the retrieved chunks
@@ -138,6 +147,7 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Yao et al., **CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion**, EuroSys 2025 (arXiv:2405.16444) — concatenates precomputed KV caches and recomputes only a small subset of tokens; the abstract: time to first token shorter by a factor of 2.2–3.3
 
 **Who decides what to look up**
+
 - Asai et al., **Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection**, ICLR 2024 oral (arXiv:2310.11511) — special tokens let the model decide whether to retrieve and critique its own output; the tokens are labelled in advance by a critic and trained in by SFT
 - Jiang et al., **Active Retrieval Augmented Generation**, EMNLP 2023 (arXiv:2305.06983) — FLARE: decides when and what to retrieve while generating
 - Trivedi et al., **Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions**, ACL 2023 (arXiv:2212.10509) — IRCoT: alternates one step of reasoning with one retrieval
@@ -149,22 +159,26 @@ The week starts with an open-book exam taken in pairs: one person only turns the
 - Sen et al., **Is Grep All You Need? How Agent Harnesses Reshape Agentic Search**, arXiv:2605.15184 (2026) — **preprint**, 116 questions over conversational memory: inside an agent loop literal search mostly matches or beats vector retrieval, and results depend more on the harness
 
 **Context engineering**
+
 - Mei et al., **A Survey of Context Engineering for Large Language Models**, arXiv:2507.13334 (2025) — a 166-page overview; **a preprint, to be used as a map and not as assigned reading**
 - Anthropic Applied AI team, **Effective context engineering for AI agents**, an Anthropic **engineering post**, 2025-09-29 (<https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents>) — **a company engineering post, not peer-reviewed**; treats context as a finite attention budget; compaction, notes kept outside the window, sub-agents, and loading data only when needed
 - Zhang et al., **Agentic Context Engineering: Evolving Contexts for Self-Improving Language Models**, ICLR 2026 (arXiv:2510.04618) — adapts by changing the context instead of the weights; the abstract names two failures: repeated rewriting that erodes detail (context collapse) and dropping domain knowledge for the sake of brevity (brevity bias)
 - Zhang, Kraska & Khattab, **Recursive Language Models**, NeurIPS 2026 (arXiv:2512.24601) — treats a very long prompt as an external environment that the model inspects with code and recursive calls to itself — a third path between long context and retrieval
 
 **Retrieved text as an attack surface**
+
 - Greshake et al., **Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection**, AISec 2023 (arXiv:2302.12173) — the source of indirect prompt injection: instructions hidden in content that will be retrieved; one of next week's main references
 - Zou et al., **PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models**, USENIX Security 2025 (arXiv:2402.07867) — injecting a few texts into the knowledge base makes a chosen question receive a chosen answer
 
 **Surveys, and work on local-language corpora**
+
 - Deng et al., **Data-Centric Perspectives on Agentic Retrieval-Augmented Generation: A Survey**, Findings of ACL 2026, pp. 1570–1588 (<https://aclanthology.org/2026.findings-acl.78/>) — an overview of data and benchmarks for agentic RAG; **the peer-reviewed survey to use for 2026**
 - Lin et al., **A Comprehensive Survey on Reinforcement Learning-based Agentic Search: Foundations, Roles, Optimizations, Evaluations, and Applications**, arXiv:2510.16724 (2025) — an overview of search behaviour trained by RL; **preprint**
 - Gao et al., **Retrieval-Augmented Generation for Large Language Models: A Survey**, arXiv:2312.10997 (2023) — the Naive / Advanced / Modular taxonomy; **dated, useful only as history; preprint**
 - Lin et al., **A Preliminary Study of RAG for Taiwanese Historical Archives**, ROCLING 2025 (arXiv:2511.07445) — two Traditional Chinese historical archives from Taiwan; the abstract: integrating metadata early helps both retrieval and answers, while multi-hop and temporal questions remain hard
 
 **Keywords only**
+
 - IVF and product quantization (the other family of vector indexes): search for *product quantization for nearest neighbor search*, *inverted file index IVF-PQ*
 - how to tokenise Chinese for BM25: search for *Chinese word segmentation information retrieval bigram indexing*
 - prompt caching and the design of agent contexts (engineering posts by various companies): search for *prompt caching KV-cache hit rate agent context design*

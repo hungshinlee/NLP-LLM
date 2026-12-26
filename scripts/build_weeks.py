@@ -139,6 +139,22 @@ def trim(lines):
     return lines
 
 
+# ── 清單前面要有空行 ──────────────────────────────────────
+# Pandoc 不讓清單直接接在段落後面。大綱的〈參考資料〉寫成「**小標**」、下一行就是「- 」，
+# 上站時整串會被併成一段「甲 - 乙 - 丙」（W7–W14 都是這樣，2026-12-26 抓到）。
+def space_lists(lines):
+    out, fence = [], False
+    for ln in lines:
+        if ln.lstrip().startswith("```"):
+            fence = not fence
+        prev = out[-1] if out else ""
+        if (not fence and re.match(r"[-*] ", ln) and prev.strip()
+                and not re.match(r"\s|[-*] |\d+\. |[>|:#<]", prev)):
+            out.append("")
+        out.append(ln)
+    return out
+
+
 # ── Demos 表的版面 ────────────────────────────────────────
 # 大綱裡的 Demos 表寫成 |---|---|---|---|---|，Pandoc 對超過 --columns 的 pipe
 # table 會用分隔列的破折號數決定相對欄寬，等長就是五欄各 20%——標題欄被擠成
@@ -387,7 +403,7 @@ def main():
         raw = slice_section(lines, li)
         if not has_english(raw):
             no_en.append(wnum)
-        body = trim(strip_en(strip_hr(demote(public_only(raw)))))
+        body = space_lists(trim(strip_en(strip_hr(demote(public_only(raw))))))
         body = format_demos_table(body, "W%d" % wnum)
         if not body:
             sys.exit("W%d 過濾後沒有任何可公開內容——索引會產生死連結。"

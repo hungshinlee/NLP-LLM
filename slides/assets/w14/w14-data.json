@@ -567,12 +567,13 @@
  },
  "fresh": {
   "n_old": 1319,
-  "n_new": 1000,
+  "n_new": 1205,
   "p": 0.8,
   "se_old": 0.0110138103395511,
-  "se_new": 0.012649110640673518,
-  "se_diff": 0.016772120265357113,
-  "src": "our arithmetic; n from GSM8k's test set and GSM1k (Zhang et al.), accuracy 0.8 is a round figure"
+  "se_new": 0.011523024038313547,
+  "se_diff": 0.015940015720919302,
+  "ci95_diff": 0.03124185697243588,
+  "src": "our arithmetic; n from GSM8k's test set and GSM1k (Zhang et al., §3: 1,205 problems), accuracy 0.8 is a round figure"
  },
  "superpos": {
   "d": 1024,
@@ -631,7 +632,112 @@
     "exact": 0.0009980790119965555
    }
   ],
-  "src": "our arithmetic: (1 - r)^n = 0.05"
+  "tries": [
+   {
+    "rate": 0.01,
+    "p_100_clean": 0.3660323412732292
+   },
+   {
+    "rate": 0.02,
+    "p_100_clean": 0.13261955589475294
+   },
+   {
+    "rate": 0.03,
+    "p_100_clean": 0.04755250792540563
+   },
+   {
+    "rate": 0.05,
+    "p_100_clean": 0.0059205292203339975
+   }
+  ],
+  "src": "our arithmetic: (1 - r)^n = 0.05; `tries` is (1 - r)^100 for four rates (2026-12-26)"
+ },
+ "votes": {
+  "why2": {
+   "n": 500,
+   "right_a": 350,
+   "right_b": 360,
+   "rows": [
+    {
+     "n10": 0,
+     "n01": 10,
+     "agree": 490,
+     "diff_pts": 2.0,
+     "z": 3.162277660168379,
+     "se_pts": 0.626099033699941,
+     "p_two_sided": 0.001953125
+    },
+    {
+     "n10": 10,
+     "n01": 20,
+     "agree": 470,
+     "diff_pts": 2.0,
+     "z": 1.8257418583505538,
+     "se_pts": 1.0917875251164946,
+     "p_two_sided": 0.09873714670538902
+    },
+    {
+     "n10": 45,
+     "n01": 55,
+     "agree": 400,
+     "diff_pts": 2.0,
+     "z": 1.0,
+     "se_pts": 1.9979989989987486,
+     "p_two_sided": 0.36820161732669626
+    }
+   ],
+   "two_exams": {
+    "se_pts": 2.8691462144686875,
+    "z": 0.6970714806775238,
+    "p_two_sided": 0.4857580610364183
+   },
+   "src": "our arithmetic: exact two-sided binomial on the discordant items; the 350 and 360 are made_up"
+  },
+  "judge_order": {
+   "judge": "GPT-4, default prompt",
+   "questions": 80,
+   "rows": [
+    [
+     "two answers written by the same model (GPT-3.5, twice)",
+     0.65,
+     52
+    ],
+    [
+     "GPT-3.5 against Claude-v1",
+     0.675,
+     54
+    ],
+    [
+     "GPT-3.5 against Vicuna-13B",
+     0.738,
+     59
+    ],
+    [
+     "GPT-3.5 against LLaMA-13B",
+     0.988,
+     79
+    ]
+   ],
+   "src": "Zheng et al., NeurIPS 2023 D&B, arXiv:2306.05685 v4, Table 2 and Table 11 (read 2026-12-26); counts are our conversion, 80 first-turn questions of MT-bench"
+  },
+  "clean_trials": {
+   "n": 100,
+   "rows": [
+    {
+     "rate": 0.05,
+     "p_miss": 0.0059205292203339975
+    },
+    {
+     "rate": 0.01,
+     "p_miss": 0.3660323412732292
+    },
+    {
+     "rate": 0.001,
+     "p_miss": 0.9047921471137089
+    }
+   ],
+   "src": "our arithmetic: (1 - r)^100, independent trials"
+  }
  },
  "quotes": {
   "korznikov": {
@@ -759,7 +865,36 @@
    "google": 19.2,
    "openai": 20.4,
    "open83": 29.7,
-   "gain": "up to 112% relative, on ArenaHard — a test set from the arena distribution; their conservative estimate"
+   "winrate_arenahard": [
+    23.5,
+    49.9
+   ],
+   "winrate_note": "§1: raising the arena share of the training data from 0% to 70% moves the win rate on ArenaHard from 23.5% to 49.9% (read 2026-12-26)",
+   "gain": "up to 112% relative, on ArenaHard — a test set from the arena distribution; their conservative estimate; the judge there is GPT-4o"
+  },
+  "alzahrani": {
+   "src": "Alzahrani et al., ACL 2024, arXiv:2402.01781 v2, Figure 1 (read 2026-12-26)",
+   "models": 11,
+   "benchmark": "MMLU",
+   "llama2_7b_chat_rank": {
+    "default letters": 10,
+    "right answer always printed at B": 2,
+    "cloze: compare the full text of each option": 11
+   },
+   "note": "eight positions is this model, 10th to 2nd. Shuffling the options alone: the caption of Table 1 says at most 5 positions"
+  },
+  "shi": {
+   "src": "Shi et al., AACL-IJCNLP 2025, arXiv:2406.07791 v9, Table 2 (read 2026-12-26)",
+   "judges": 15,
+   "position_consistency_mtbench": [
+    0.57,
+    0.82
+   ],
+   "repetition_stability_mtbench": [
+    0.89,
+    1.0
+   ],
+   "note": "over 15 judges on MT-Bench, pairwise, lowest and highest; repetition stability leaves out Llama-3.1-8B (0.75)"
   },
   "oren": {
    "src": "Oren et al., ICLR 2024; abstract",
@@ -798,35 +933,35 @@
   }
  },
  "worked": {
-  "p17": {
+  "metric_shape": {
    "p50_099": 0.6050060671375364,
    "p50_098": 0.36416968008711675,
    "src": "our arithmetic: p^n with n = 50 (W13's formula); a one-point drop per step, a 24-point drop in 'all 50 right'"
   },
-  "p23": {
+  "permutation": {
    "shuffles": 99,
    "p_value_if_first": 0.01,
    "src": "made_up: a permutation test with 99 shuffles — the principle of Oren et al.'s test, not their numbers"
   },
-  "p24": {
+  "fresh_per_exam": {
    "se_old_pts": 1.10138103395511,
-   "se_new_pts": 1.2649110640673518,
-   "se_diff_pts": 1.6772120265357113,
+   "se_new_pts": 1.1523024038313547,
+   "se_diff_pts": 1.5940015720919303,
    "src": "the `fresh` section, per exam"
   },
-  "p30": {
+  "design_effect": {
    "var_factor": 3.0,
    "se_factor": 1.7320508075688772,
    "src": "our arithmetic: c = 5, rho = 0.5"
   },
-  "p33": {
+  "mcnemar_12_6": {
    "n10": 12,
    "n01": 6,
    "z": 1.4142135623730951,
    "sqrt18": 4.242640687119285,
    "src": "our arithmetic: one column of the `mcnemar` table, spelled out"
   },
-  "p35": {
+  "budget": {
    "n": 200,
    "K": 10,
    "R": 3,
@@ -834,25 +969,22 @@
    "runs": 6000,
    "src": "our arithmetic: demo 1 has 200 items and 10 rows (demo_config.toml); R = 3 is made_up"
   },
-  "p42": {
+  "elo": {
    "gap20": 0.5287505638922686,
    "gap100": 0.6400649998028851,
    "gap400": 0.9090909090909091,
    "src": "the Elo scale (base 10, 400 points): P(win) = 1 / (1 + 10^(-gap/400)); textbook, not a number from the Arena"
   },
-  "p45": {
-   "pairs": 100,
-   "same_both_orders": 70,
-   "consistency": 0.7,
-   "decided_by_position_at_least": 30,
-   "src": "made_up: 100 pairs, each judged in both orders"
-  },
-  "p46": {
+  "judge_low_p": {
    "p": 0.2,
    "q": 0.3400000000000001,
+   "answers": 100,
+   "right": 20,
+   "passed_right": 18,
+   "passed_wrong": 16,
    "src": "the `judge` line at p = 0.2: a judge with r+ = 0.9, r- = 0.2 reports 0.34"
   },
-  "p57": {
+  "sae_demo": {
    "d": 1024,
    "m": 16384,
    "k": 32,
@@ -860,30 +992,30 @@
    "share_nonzero": 0.001953125,
    "src": "the setting of demo 3 (b): demos/w14_d3_random_baseline/demo_config.toml (built 2026-11-30, not rehearsed)"
   },
-  "p67": {
+  "shared_latents": {
    "latents": 131072,
    "share": 0.3,
    "shared": 39321.6,
    "src": "Paulo & Belrose's 30% of 131K, as a count (our arithmetic)"
   },
-  "p74": {
+  "recovery": {
    "g_clean": 4.0,
    "g_corrupted": -2.0,
    "g_patched": 2.5,
    "recovery": 0.75,
    "src": "made_up logit differences, to read the formula once"
   },
-  "p82": {
+  "gap": {
    "free": 0.14,
    "paid": "almost never",
    "gap_about": 0.14,
    "src": "quotes.greenblatt: the compliance gap is about 14 points"
   },
-  "p85": {
+  "ln20": {
    "ln20": 2.995732273553991,
    "src": "our arithmetic: e^(-nr) = 0.05 gives nr = ln 20"
   },
-  "p94": {
+  "power_ratio": {
    "n_2pts": 864.3282482916,
    "n_1pt": 3457.3129931664,
    "ratio": 4.0,

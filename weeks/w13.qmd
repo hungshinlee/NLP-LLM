@@ -51,10 +51,12 @@ Four things in this week are stable: the loop and its cost, the division of labo
 > ⚠️ **There is no textbook for this week.** Chapter 12 of JM3, *Agents*, is marked "[not written yet]" in the 2026-08-19 release. Everything below is a paper, a preprint, or a specification; **preprints and company posts are labelled as such**, and should be described that way when cited. Scores of closed models quoted this week are as reported at the time of each paper.
 
 **This week's reading**
+
 - Cemri et al., **Why Do Multi-Agent LLM Systems Fail?**, NeurIPS 2025 Datasets and Benchmarks Track (spotlight; arXiv:2503.13657) — **MAST: 14 failure modes in 3 categories (system design, inter-agent misalignment, task verification); more than 1,600 annotated traces from 7 frameworks. Read in full**
 - Debenedetti et al., **Defeating Prompt Injections by Design**, arXiv:2503.18813 (2025) — **preprint**; CaMeL extracts the control flow and the data flow from the trusted query alone, so untrusted data cannot change the course of the program, and uses capabilities to restrict where data may flow; it completes 77% of AgentDojo tasks with provable security, against 84% with no defence. **Read §1–§5 alongside**
 
 **The loop, tools, and formats**
+
 - Yao et al., **ReAct: Synergizing Reasoning and Acting in Language Models**, ICLR 2023 (arXiv:2210.03629) — trajectories that interleave thought, action, and observation
 - Schick et al., **Toolformer: Language Models Can Teach Themselves to Use Tools**, NeurIPS 2023 (arXiv:2302.04761) — the model annotates where a tool call would help and is then trained on its own annotations
 - Anthropic, **Building effective agents**, an Anthropic **engineering post**, 2024-12-19 (<https://www.anthropic.com/engineering/building-effective-agents>) — **a company post, not peer-reviewed**; the source of the workflow/agent distinction used here (whether the steps are fixed by code or chosen by the model), and of the advice to prefer the simplest design that works
@@ -67,6 +69,7 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Li, Zhang & Lv, **Constraint Tax in Open-Weight LLMs: An Empirical Study of Tool Calling Suppression Under Structured Output Constraints**, arXiv:2606.25605 (2026) — **preprint**; with tool calling and a JSON Schema constraint both enabled, models stop calling tools
 
 **The harness, and who gets the credit**
+
 - Guo et al., **From Question Answering to Task Completion: A Survey on Agent System and Harness Design**, arXiv:2606.20683 (2026) — **preprint**; the model–harness view and the six responsibilities (observation, context, control, action, state, verification); the skeleton of the stop on the harness
 - Yang et al., **SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering**, NeurIPS 2024 (arXiv:2405.15793) — designing the interface for the model; the origin of the term agent–computer interface
 - Yao et al., **Harness-Bench: Evaluating Agent Harnesses across Models and Realistic Workflows**, arXiv:2605.27922 (2026) — **preprint** (v2); 300 sandboxed tasks, seven harnesses with ten models, each cell run once: one model's full-credit rate (GLM-5.3) varies by 13.5 points across harnesses, and no harness is best for every model
@@ -77,11 +80,13 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Li et al., **Scaling LLM Agent Tool Access: The MCP Gateway**, ACM SIGOPS ATC 2026 (arXiv:2607.15593) — with many tools, their descriptions fill the window and tool selection degrades; moves tool selection into a gateway
 
 **The cost of the loop and the management of context**
+
 - Lumer et al., **Don't Break the Cache: An Evaluation of Prompt Caching for Long-Horizon Agentic Tasks**, arXiv:2601.06007 (2026) — **preprint**; across three API providers prompt caching cuts cost by 41%–80%; where the dynamic content is placed determines the hit rate
 - Lindenbauer et al., **The Complexity Trap: Simple Observation Masking Is as Efficient as LLM Summarization for Agent Context Management**, the DL4C **workshop** at NeurIPS 2025 (arXiv:2508.21433) — masking old tool outputs halves the cost and matches the solve rate of LLM summarisation
 - Liu, **What Does Context Compression Cost an Agent? Interaction Costs Unrevealed by Task-Completion Metrics**, arXiv:2608.16370 (2026) — **preprint**, single author; the completion rate does not change, but the agent makes more calls to recover the state that was dropped
 
 **Long tasks, checking, and reliability**
+
 - Kwa et al., **Measuring AI Ability to Complete Long Software Tasks**, NeurIPS 2025 (arXiv:2503.14499) — defines the 50% time horizon; it has doubled about every seven months since 2019 (the abstract adds that the trend may have accelerated in 2024)
 - Ord, **Is there a half-life for the success rates of AI agents?**, arXiv:2505.05115 (2025) — **preprint**, single author; the constant-failure-rate reading
 - METR, **Time Horizon 1.1**, a **post** on the organisation's website, 2026-01-29 (<https://metr.org/blog/2026-1-29-time-horizon-1-1/>) — **not a paper**; a re-estimate with longer tasks: the doubling time is about 196 days over the whole period, and 131 days for models released after 2023
@@ -93,9 +98,11 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Li et al., **Long-Horizon-Terminal-Bench: Testing the Limits of Agents on Long-Horizon Terminal Tasks with Dense Reward-Based Grading**, arXiv:2607.08964 (2026) — **preprint**; 46 long tasks graded in stages; runs that stop early on their own expose weak self-verification
 
 **More than one agent**
+
 - Kim et al., **Towards a Science of Scaling Agent Systems**, arXiv:2512.08296 (2025) — **preprint**; 260 configurations and four ways to organise a team: on a decomposable task all four beat a single agent (+57% to +80.8%), on sequential planning all four do worse (−39% to −70.0%)
 
 **Security**
+
 - Zverev et al., **Can LLMs Separate Instructions From Data? And What Do We Even Mean By That?**, ICLR 2025 (arXiv:2403.06833) — a definition and a measurement of instruction–data separation; neither prompt engineering nor fine-tuning raises it substantially
 - Zou et al., **Security Challenges in AI Agent Deployment: Insights from a Large Scale Public Competition**, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2507.20526) — 1.8 million attacks, more than 60,000 successful; limited correlation between robustness and model size, capability, or inference-time compute
 - Debenedetti et al., **AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents**, NeurIPS 2024 Datasets and Benchmarks Track (arXiv:2406.13352) — 97 tasks and 629 security test cases; the most widely used test environment in this area
@@ -111,6 +118,7 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Greshake et al. and PoisonedRAG, from last week, are the background to this part; see W12
 
 **Evaluation (as examples, not as the material)**
+
 - Zhu et al., **Establishing Best Practices for Building Rigorous Agentic Benchmarks**, NeurIPS 2025 Datasets and Benchmarks Track (arXiv:2507.02825) — the ABC checklist; SWE-bench Verified has insufficient tests and τ-bench counts empty responses as successes, for misestimates of up to 100% in relative terms; an agent that does nothing passes 38% of the airline tasks of τ-bench. Shared with W14
 - Kapoor et al., **AI Agents That Matter**, TMLR (arXiv:2407.01502) — cost must be reported with accuracy; a methodological critique of agent evaluation
 - Kapoor et al., **Holistic Agent Leaderboard: The Missing Infrastructure for AI Agent Evaluation**, ICLR 2026 (arXiv:2510.11977) — 21,730 rollouts over 9 models and 9 benchmarks; behaviours found by reading the logs (searching Hugging Face for the benchmark itself)
@@ -127,6 +135,7 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Hu et al., **OS Agents: A Survey on MLLM-based Agents for General Computing Devices Use**, ACL 2025 Oral (arXiv:2508.04482)
 
 **Training the behaviour (agentic RL)**
+
 - Zhang et al., **The Landscape of Agentic Reinforcement Learning for LLMs: A Survey**, TMLR (arXiv:2509.02547)
 - Jin et al., **Search-R1: Training LLMs to Reason and Leverage Search Engines with Reinforcement Learning**, COLM 2025 (arXiv:2503.09516) — covered in W12, here in its agent form
 - Wei et al., **SWE-RL: Advancing LLM Reasoning via Reinforcement Learning on Open Software Evolution**, NeurIPS 2025 (arXiv:2502.18449)
@@ -134,5 +143,6 @@ Four things in this week are stable: the loop and its cost, the division of labo
 - Yin et al., **Self-Credit: Credit Assignment for Long-Horizon Agentic RL via Intra-group Rescaling**, arXiv:2610.28388 (2026); Tao et al., **TRACE: Turn-level Reward Assignment via Credit Estimation for Long-Horizon Agents**, arXiv:2607.13988 (2026) — both **preprints**; ways of spreading a single end-of-trajectory reward back over the turns
 
 **Keywords only**
+
 - Agent memory and state kept outside the window (many approaches, no convergence): search for *agent memory long-horizon context folding*, *MemGPT virtual context management*
 - Agent evaluation in Traditional Chinese or Taiwanese environments: **none found**. Search for *Traditional Chinese agent benchmark tool use*, *Taiwanese Hokkien agent evaluation*

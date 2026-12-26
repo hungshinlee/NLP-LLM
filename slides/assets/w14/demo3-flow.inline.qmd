@@ -3,8 +3,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1240 486" width="100%" style="display:block;height:auto" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica Neue,PingFang TC,Noto Sans TC,sans-serif"><defs><marker id="ah-demo3-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker></defs><text x="20" y="32" font-size="27" fill="#0b5cad" text-anchor="start" font-weight="700">(a) a probe, and three things that learned nothing</text><rect x="20" y="48" width="330" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="38" y="84" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">one layer of Qwen3-0.6B</text><text x="38" y="116" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="115.2" lengthAdjust="spacing">activations</text><svg x="159.381" y="95.0283" width="15.456" height="26.7116" viewBox="0 0 15.456 26.711625"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t118-figure_1">
-  <g id="t118-patch_1">
+ <g id="t90-figure_1">
+  <g id="t90-patch_1">
    <path d="M 0 26.711625 
 L 15.456 26.711625 
 L 15.456 0 
@@ -13,11 +13,11 @@ L 0 26.711625
 z
 " style="fill: none"/>
   </g>
-  <g id="t118-text_1">
+  <g id="t90-text_1">
    <!-- $\mathbf{h}$ -->
    <g style="fill: #1f2328" transform="translate(0 20.971687) scale(0.276 -0.276)">
     <defs>
-     <path id="t118-Cmb10-68" d="M 141 0 
+     <path id="t90-Cmb10-68" d="M 141 0 
 L 141 325 
 L 581 325 
 L 581 3884 
@@ -51,15 +51,15 @@ L 141 0
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t118-Cmb10-68" transform="translate(0 0.609375)"/>
+    <use xlink:href="#t90-Cmb10-68" transform="translate(0 0.609375)"/>
    </g>
   </g>
  </g>
 </svg><text x="174.837" y="116" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400" textLength="115.2" lengthAdjust="spacing">, per token</text><line x1="353" y1="103" x2="376" y2="103" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="380" y="48" width="290" height="110" rx="8" fill="#fff" stroke="#d1d5db" stroke-width="1.6"/><text x="398" y="84" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">a linear probe</text><text x="398" y="116" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">predicts a token label</text><line x1="673" y1="103" x2="696" y2="103" stroke="#6b7280" stroke-width="2" marker-end="url(#ah-demo3-flow)"/><rect x="700" y="48" width="330" height="110" rx="8" fill="#fff5f5" stroke="#dc2626" stroke-width="1.6"/><text x="718" y="84" font-size="23" fill="#1f2328" text-anchor="start" font-weight="700">three controls</text><text x="718" y="116" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">random labels · random</text><text x="718" y="146" font-size="23" fill="#1f2328" text-anchor="start" font-weight="400">weights · random direction</text><rect x="1050" y="48" width="170" height="110" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6"/><text x="1135" y="98" font-size="23" fill="#dc2626" text-anchor="middle" font-weight="700">selectivity?</text><text x="1135" y="130" font-size="19" fill="#6b7280" text-anchor="middle" font-weight="400">replay</text><g class="fragment" data-fragment-index="1"><text x="20" y="204" font-size="27" fill="#b45309" text-anchor="start" font-weight="700" textLength="655.3" lengthAdjust="spacing">(b) two small SAEs on the same activations, same</text><svg x="682.599" y="179.381" width="17.172" height="31.3571" viewBox="0 0 17.172 31.357125"><defs>
   <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
  </defs>
- <g id="t119-figure_1">
-  <g id="t119-patch_1">
+ <g id="t91-figure_1">
+  <g id="t91-patch_1">
    <path d="M 0 31.357125 
 L 17.172 31.357125 
 L 17.172 0 
@@ -68,11 +68,11 @@ L 0 31.357125
 z
 " style="fill: none"/>
   </g>
-  <g id="t119-text_1">
+  <g id="t91-text_1">
    <!-- $k$ -->
    <g style="fill: #b45309" transform="translate(0 24.618938) scale(0.324 -0.324)">
     <defs>
-     <path id="t119-Cmmi10-6b" d="M 341 116 
+     <path id="t91-Cmmi10-6b" d="M 341 116 
 Q 341 153 347 172 
 L 1275 3872 
 Q 1300 3981 1306 4044 
@@ -132,7 +132,7 @@ Q 341 38 341 116
 z
 " transform="scale(0.015625)"/>
     </defs>
-    <use xlink:href="#t119-Cmmi10-6b" transform="translate(0 0.609375)"/>
+    <use xlink:href="#t91-Cmmi10-6b" transform="translate(0 0.609375)"/>
    </g>
   </g>
  </g>

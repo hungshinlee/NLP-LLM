@@ -45,6 +45,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.0, Pyt
 - **Textbooks**: JM3 ch 7 §7.7 *Pretraining Transformer LLMs* (2026-08-19 release) covers the training objective and perplexity only — it has no section on scaling laws, compute-optimal training, filtering or deduplication (checked 2026-10-26), so the first half of this week has no textbook; LLMBook's data-preparation and pre-training chapters as the Chinese companion; XZ's pre-training chapter.
 
 **Scaling laws (the backbone)**
+
 - Kaplan et al., **Scaling Laws for Neural Language Models**, arXiv:2001.08361 (2020) — the abstract: loss is a power law in $N$, $D$ and $C$ across seven orders of magnitude; larger models are more sample-efficient, so train large and stop early; **$N$ excludes embeddings in §2.1** (closing W4's open item); an arXiv preprint
 - Hoffmann et al., **Training Compute-Optimal Large Language Models**, NeurIPS 2022 (arXiv:2203.15556; published under the title *An empirical analysis of compute-optimal large language model training*) — Chinchilla; the abstract: model size and training tokens should be scaled **equally**; 70B on 4× the data; **assigned reading this week: §3, the three estimation methods**
 - Besiroglu et al., **Chinchilla Scaling: A replication attempt**, arXiv:2404.10102 (2024) — the abstract: the reported fit is inconsistent with the first two methods, fails to fit the extracted data, and reports confidence intervals so narrow they would need 600,000 experiments; two causes — the optimizer stopped before convergence, and the printed constants are rounded too hard; a converged re-fit agrees with the first two methods; **assigned reading this week, in full, as methodology**; an arXiv preprint
@@ -57,6 +58,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.0, Pyt
 - Wei et al., **Emergent Abilities of Large Language Models**, TMLR 2022 (arXiv:2206.07682) — the abstract: the definition — absent in smaller models, present in larger ones, not predictable by extrapolation
 
 **The correction axes: inference, precision, data, two $N$'s, $V$**
+
 - Sardana et al., **Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws**, ICML 2024 (PMLR 235; arXiv:2401.00448) — the abstract: with large expected inference demand, train **smaller and longer**; quality keeps improving to 10,000 tokens per parameter; and a law fitted only at typical ratios overestimates what extra tokens buy at the extreme ones
 - Meta AI, **Introducing Meta Llama 3**, 18 April 2024 (read 2026-12-25) — **a company blog post, not a paper**: for an 8B model the Chinchilla-optimal training compute corresponds to about 200B tokens, yet the model kept improving up to 15T; a larger model could match it with less training compute, but smaller models are preferred because they are far cheaper at inference
 - Roberts et al., **Test-Time Scaling Makes Overtraining Compute-Optimal**, COLM 2026 (arXiv:2604.01411) — the abstract: $T^2$ (Train-to-Test) scaling laws jointly optimise $N$, $D$ and the number of inference samples; the optimum shifts "radically" into the overtraining regime and survives fine-tuning (§4.3); **the cleanest 2026 rewrite of Chinchilla**, carrying the inference axis to test time (W10)
@@ -70,6 +72,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.0, Pyt
 - Hu et al., **MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies**, COLM 2024 (arXiv:2404.06395) — the abstract: the Warmup-Stable-Decay (WSD) scheduler is named here; with it, the data–model scaling law is swept without retraining, giving a much higher compute-optimal data ratio than Chinchilla
 
 **Data curation**
+
 - Penedo et al., **The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale**, NeurIPS 2024 Datasets & Benchmarks (arXiv:2406.17557) — the abstract: 96 Common Crawl snapshots, 15T tokens; FineWeb-Edu, 1.3T tokens, "dramatically" better on MMLU and ARC; the classifier's training and per-dump deduplication are in the body (§3); **the standard reference for classifier-based filtering**, and the corpus of demos 2–4
 - Penedo et al., **FineWeb2: One Pipeline to Scale Them All — Adapting Pre-Training Data Processing to Every Language**, COLM 2025 (arXiv:2506.20920) — the abstract: over 1000 languages, almost 100 snapshots, 20 TB and 5 billion documents; **from the dataset card's language table: `cmn_Hani` (no Traditional/Simplified split) 2.42 TB, `yue_Hani` 315k documents, `hak_Hani` 74, `nan_Latn` 2,891 (read 2026-10-26)** — required reading for the Traditional Chinese, Taiwanese and Hakka discussion
 - Karimi Mahabadi et al., **Nemotron-CC-Math: A 133 Billion-Token-Scale High Quality Math Pretraining Dataset**, ICLR 2026 (arXiv:2508.15096) — what the extraction stage costs (§2.1): general-purpose extractors such as jusText, Trafilatura and Resiliparse often strip or corrupt equations and flatten or miss code blocks that need their indentation
@@ -88,6 +91,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.0, Pyt
 - Hugging Face, the **`HuggingFaceFW/fineweb`, `fineweb-edu` and `fineweb-2` dataset cards** (read 2026-10-26) — **dataset cards, not papers**: ODC-By 1.0; the `sample-10BT` / `100BT` / `350BT` subsets; FineWeb2's 1,870 configs and language-distribution CSV (GlotLID identifies script, not Traditional vs. Simplified)
 
 **Mixtures, ordering, mid-training, stability**
+
 - Team OLMo, **2 OLMo 2 Furious**, arXiv:2501.00656 (shorter version at COLM 2025; v3 October 2025) — the abstract: Dolmino Mix 1124, introduced in the **annealing phase**, improves downstream performance substantially; a recipe for training stability and per-token efficiency (§3's reordered norm, QK-norm and z-loss are in the body, cited in W4); **the best single artifact for teaching data ordering**, because the recipe is fully public
 - Team OLMo, **Olmo 3**, arXiv:2512.13961 (December 2025; v2 April 2026) — the abstract: 7B and 32B, the full model flow released (every stage, checkpoint and data point); the size of Dolma 3 and the mid-training recipe are in the body and the release notes, not the abstract, **so no numbers are quoted here**; an arXiv preprint
 - Xie et al., **DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining**, NeurIPS 2023 Spotlight (arXiv:2305.10429) — the abstract: a 280M proxy model sets domain weights by Group DRO for an 8B model (30× larger)
@@ -99,6 +103,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.0, Pyt
 - (muP, Muon, OLMo 2 §3 and PaLM's spike observation are listed in W4's references and not repeated here)
 
 **Synthetic data and model collapse**
+
 - Maini et al., **Rephrasing the Web: A Recipe for Compute and Data-Efficient Language Modeling**, ACL 2024 (arXiv:2401.16380; Anthology 2024.acl-long.757) — the abstract: pre-training on C4 about 3× faster; perplexity better by more than 10% at the same compute (the optimistic half)
 - DatologyAI (Maini et al.), **BeyondWeb: Lessons from Scaling Synthetic Data for Trillion-scale Pretraining**, arXiv:2508.10975 (2025) — the abstract, verbatim: "there's no silver bullet for generating high-quality synthetic pretraining data"; its data beat two earlier synthetic sets by up to 5.1 and 2.6 points on average over 14 benchmarks, and train an 8B model up to 7.7× faster than open web data; a 3B model on 180B tokens beats an 8B model at the same budget on Cosmopedia; **taught side by side with the previous entry, by the same first author a year and a half earlier: it works, and no single recipe does it**; an arXiv preprint from a company lab
 - Qin et al., **Scaling Laws of Synthetic Data for Language Models**, COLM 2025 (arXiv:2503.19551) — the abstract: SynthLLM's synthetic data follows a rectified scaling law, plateaus near 300B tokens, and larger models peak with fewer tokens
@@ -109,6 +114,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.0, Pyt
 - Dohmatob, Feng & Kempe, **Model Collapse Demystified: The Case of Regression**, NeurIPS 2024 (arXiv:2402.07712) — the abstract: analytic formulae in high-dimensional regression, modified scaling laws with crossovers; the theoretical side
 
 **First mentioned here, developed in W14**
+
 - Gema et al., **Are We Done with MMLU?**, NAACL 2025 (arXiv:2406.04127; Anthology 2025.naacl-long.262) — the abstract: an estimated 6.49% of MMLU questions contain errors, 57% in the Virology subset; MMLU-Redux re-annotates 5,700 questions
 - Oren et al., **Proving Test Set Contamination in Black Box Language Models**, ICLR 2024 Oral (arXiv:2310.17623) — the abstract: provable guarantees of contamination without pre-training data or weights (every ordering of an exchangeable benchmark should be equally likely); works for models as small as 1.4B, test sets of 1000 examples, and datasets appearing only a few times; an audit of four public models finds "little evidence for pervasive contamination"
 - The 13-gram decontamination convention of GPT-3: Brown et al. 2020 (cited in W1), §4 (details in Appendix C)

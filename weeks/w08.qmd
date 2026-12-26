@@ -53,6 +53,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - **Textbooks**: JM3 ch 8 *Post-training* (2026-08-19 release) — §8.1 Instruction Tuning and §8.2 Parameter Efficient Fine Tuning (LoRA) are this week; §8.3–8.4 (preferences, PPO, DPO) are W9; it has no section on QLoRA, chat templates, catastrophic forgetting or model merging (checked 2026-11-08), so the second half of this week has no textbook. Raschka, *Build a Large Language Model (From Scratch)*: ch 6 *Finetuning for Text Classification*, ch 7 *Finetuning to Follow Instructions*, Appendix E *Parameter-efficient Finetuning with LoRA*; Alammar & Grootendorst, *Hands-On Large Language Models*: ch 12 *Fine-Tuning Generation Models*.
 
 **SFT: the data, the loss, and what it learns**
+
 - Ouyang et al., **Training language models to follow instructions with human feedback**, NeurIPS 2022 (arXiv:2203.02155) — the abstract: the 1.3B InstructGPT is preferred to the 175B GPT-3; SFT is the first of three stages, and in the body its data are about 13k training prompts (Table 9: 12,725)
 - Wei et al., **Finetuned Language Models Are Zero-Shot Learners**, ICLR 2022 Oral (arXiv:2109.01652) — FLAN; the abstract: a 137B model instruction-tuned on over 60 tasks beats zero-shot 175B GPT-3 on 20 of 25
 - Zhou et al., **LIMA: Less Is More for Alignment**, NeurIPS 2023 (arXiv:2305.11206) — the abstract: 65B LLaMa fine-tuned on only 1,000 curated prompts and responses; almost all knowledge is learned in pre-training; judged by people, its answers were as good as or better than DaVinci003's in 65% of cases (58% against Bard, 43% against GPT-4); **the superficial alignment hypothesis is stated in §2**, not the abstract. Its base model had read 1.4T tokens: Touvron et al., *LLaMA*, arXiv:2302.13971 (a preprint)
@@ -66,6 +67,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Ivison et al., **Large-Scale Data Selection for Instruction Tuning**, arXiv:2503.01807 (2025) — the abstract: when selecting up to 2.5M samples from pools of millions, many recently proposed methods fall short of random selection — "was the baseline compared?" on the data side; **a preprint**
 
 **PEFT and LoRA**
+
 - Houlsby et al., **Parameter-Efficient Transfer Learning for NLP**, ICML 2019 (PMLR 97; arXiv:1902.00751) — adapters; the abstract: 3.6% added parameters per task, within 0.4% of full fine-tuning on GLUE; in the body, inserted after each sub-layer's output projection and before the residual add
 - Li & Liang, **Prefix-Tuning: Optimizing Continuous Prompts for Generation**, ACL 2021 (arXiv:2101.00190; Anthology 2021.acl-long.353), and Lester, Al-Rfou & Constant, **The Power of Scale for Parameter-Efficient Prompt Tuning**, EMNLP 2021 (arXiv:2104.08691; Anthology 2021.emnlp-main.243) — the other branch of PEFT, learning only a continuous prompt; named only
 - He et al., **Towards a Unified View of Parameter-Efficient Transfer Learning**, ICLR 2022 Spotlight (arXiv:2110.04366) — the abstract: adapters, prefix tuning and LoRA re-framed as modifications to specific hidden states; in the body, parallel insertion beats sequential, attention modifications are best at very small budgets and the FFN uses larger capacities better
@@ -81,6 +83,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Han et al., **Parameter-Efficient Fine-Tuning for Large Models: A Comprehensive Survey**, TMLR 2024 (arXiv:2403.14608)
 
 **LoRA and full fine-tuning: not the same, sometimes better for it, and the learning rate**
+
 - Shuttleworth et al., **LoRA vs Full Fine-tuning: An Illusion of Equivalence**, NeurIPS 2025 (arXiv:2410.21228, v3 October 2025) — **intruder dimensions, this week's mechanistic evidence**; the v3 abstract: LoRA-trained weights have new, high-ranking singular vectors and full fine-tuning's do not; forgetting is concentrated on them; they accumulate in continual learning; **assigned reading: Definition 3.1, Algorithm 1, Figure 4 and the section that scales the intruder dimensions down**
 - Biderman et al., **LoRA Learns Less and Forgets Less**, TMLR 2024, Featured Certification (arXiv:2405.09673) — the abstract: in standard low-rank settings LoRA substantially underperforms full fine-tuning on code and math, but better maintains the base model outside the target domain; full fine-tuning learns perturbations of 10–100× higher rank than typical LoRA configurations
 - Lee, Ko, Chen & Yeh, **Learning Rate Matters: Vanilla LoRA May Suffice for LLM Fine-tuning**, arXiv:2602.04998 (v2 May 2026) — **this week's methodological core and assigned reading (in full)**; the abstract: nine LoRA variants and vanilla LoRA under wide sweeps of learning rate, batch size, rank and training length come within 1–2% of each other once the learning rate is tuned for each; the differing optimal ranges are traced to the largest Hessian eigenvalue; **posters at two ICML 2026 workshops (CoLoRAI, HiLD), not a main-conference paper**
@@ -88,6 +91,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Pletenev et al., **How Much Knowledge Can You Pack into a LoRA Adapter without Harming LLM?**, Findings of NAACL 2025 (arXiv:2502.14502; Anthology 2025.findings-naacl.243) — the abstract: mixing known and new facts works best, yet external QA performance still declines and the model grows more confident
 
 **Forgetting: what it is, how to measure it, how to pay less**
+
 - McCloskey & Cohen, **Catastrophic Interference in Connectionist Networks: The Sequential Learning Problem**, *Psychology of Learning and Motivation* 24, 109–165 (1989; DOI 10.1016/S0079-7421(08)60536-8) — where the term comes from
 - Kirkpatrick et al., **Overcoming catastrophic forgetting in neural networks**, PNAS 114(13), 3521–3526 (2017; DOI 10.1073/pnas.1611835114; arXiv:1612.00796) — EWC
 - Luo et al., **An Empirical Study of Catastrophic Forgetting in Large Language Models During Continual Fine-tuning**, IEEE Transactions on Audio, Speech and Language Processing 33, 3776–3786 (2025; DOI 10.1109/TASLPRO.2025.3606231; arXiv:2308.08747) — the abstract: forgetting is general from 1B to 7B and grows with scale in that range; general instruction tuning alleviates it
@@ -106,6 +110,7 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Lin & Chen, **Taiwan LLM: Bridging the Linguistic Divide with a Culturally Aligned Language Model**, arXiv:2311.17487 (2023) — **a technical report, no venue found**; in the body, continued pre-training, then SFT, then feedback SFT from Llama 2, for Traditional Chinese (Taiwan); Breeze-7B's vocabulary extension is in W2
 
 **Merging: adding the corrections together**
+
 - Wortsman et al., **Model soups: averaging weights of multiple fine-tuned models improves accuracy without increasing inference time**, ICML 2022 (PMLR 162; arXiv:2203.05482) — the abstract: averaging models fine-tuned with different hyperparameters often improves accuracy at no inference cost
 - Ilharco et al., **Editing Models with Task Arithmetic**, ICLR 2023 (arXiv:2212.04089) — adding and subtracting task vectors
 - Yadav et al., **TIES-Merging: Resolving Interference When Merging Models**, NeurIPS 2023 (arXiv:2306.01708) — the abstract: trim, elect sign, merge only the agreeing parameters
@@ -117,4 +122,5 @@ Tested on one machine only — an Apple M5 Max (64 GB, no CUDA), macOS 27.2, Pyt
 - Song & Zheng, **Model Merging in the Era of Large Language Models: Methods, Applications, and Future Directions**, arXiv:2603.09938 (March 2026) — a 2026 supplementary survey (the FUSE taxonomy); **a preprint**
 
 **Tools**
+
 - **mlx-lm** source code at commit 872ae88 (the version pinned in this course's `versions.lock`, read 2026-11-08) — **software, not a paper**: in `mlx_lm.lora`, `--mask-prompt` is off by default, `lora_parameters` default to rank 8 and `scale` 20, every Linear in the last 16 blocks is adapted by default, and there is no packing; its quantization is affine 4-bit, not NF4

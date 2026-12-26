@@ -1,0 +1,92 @@
+{
+ "note": "invented for W14: the sheet, the key (ten coin tosses, seed 20261226) and one class of 40; the probabilities and the averages of the best are computed here (exact binomial, p = 1/2, independent people)",
+ "questions": 10,
+ "class": 40,
+ "key": [
+  0,
+  0,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0,
+  1,
+  0
+ ],
+ "sheet": [
+  0,
+  1,
+  1,
+  1,
+  0,
+  1,
+  0,
+  0,
+  0,
+  0
+ ],
+ "right_by_teacher": 6,
+ "right_by_machine": 0,
+ "class_scores": {
+  "2": 2,
+  "3": 5,
+  "4": 8,
+  "5": 10,
+  "6": 8,
+  "7": 5,
+  "8": 2
+ },
+ "mean": 5.0,
+ "sd_questions": 1.5811388300841898,
+ "sd_share": 0.15811388300841897,
+ "p_one_8_or_more": 0.0546875,
+ "p_class_has_8_or_more": 0.8945574192914265,
+ "best_more_people": [
+  {
+   "people": 1,
+   "best": 5.0,
+   "share": 0.5
+  },
+  {
+   "people": 10,
+   "best": 7.381693176484685,
+   "share": 0.7381693176484685
+  },
+  {
+   "people": 40,
+   "best": 8.283154151820153,
+   "share": 0.8283154151820152
+  },
+  {
+   "people": 400,
+   "best": 9.310197002625863,
+   "share": 0.9310197002625863
+  },
+  {
+   "people": 1000,
+   "best": 9.623555808586346,
+   "share": 0.9623555808586346
+  }
+ ],
+ "best_more_questions": [
+  {
+   "questions": 10,
+   "best": 8.283154151820153,
+   "share": 0.8283154151820152
+  },
+  {
+   "questions": 100,
+   "best": 60.76417888172368,
+   "share": 0.6076417888172368
+  },
+  {
+   "questions": 1000,
+   "best": 534.1524033029114,
+   "share": 0.5341524033029114
+  }
+ ],
+ "same_formula": {
+  "p_plus_cK_sigma_40": 0.8416488699572191
+ }
+}
